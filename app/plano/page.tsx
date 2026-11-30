@@ -3,7 +3,6 @@ import {
   AlertTriangle,
   CalendarCheck,
   ClipboardList,
-  Filter,
   Inbox,
   Siren,
   UserRound,
@@ -11,10 +10,11 @@ import {
 } from "lucide-react";
 
 import { AppShell } from "@/app/components/app-shell";
-import { buttonClass, EmptyState, inputClass, PageHeader, Panel } from "@/app/components/ui";
+import { EmptyState, PageHeader, Panel } from "@/app/components/ui";
+import { PlanFilters } from "./filters";
 import { requireUser } from "@/lib/auth";
 import { dailyPlanCount, getDailyPlanData, lisbonDateValue } from "@/lib/daily-plan";
-import { formatDate, formatShortDate } from "@/lib/format";
+import { formatShortDate } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 
@@ -22,6 +22,7 @@ type DailyPlanPageProps = {
   searchParams?: Promise<{
     date?: string;
     userId?: string;
+    periodo?: string;
   }>;
 };
 
@@ -50,7 +51,7 @@ function priorityLabel(priority: string) {
 
 function dateWithTime(date: Date | null | undefined, time?: string | null) {
   if (!date) return time || "Sem data";
-  return `${formatDate(date)}${time ? ` · ${time}` : ""}`;
+  return `${new Intl.DateTimeFormat("pt-PT", { dateStyle: "medium", timeZone: "Europe/Lisbon" }).format(date)}${time ? ` · ${time}` : ""}`;
 }
 
 function priorityTone(priority: string) {
@@ -76,6 +77,7 @@ export default async function DailyPlanPage({ searchParams }: DailyPlanPageProps
   const plan = await getDailyPlanData(viewer, {
     date: selectedDate,
     userId: params.userId,
+    period: params.periodo === "mes" ? "month" : "day",
   });
   const total = dailyPlanCount(plan);
   const focusLabel = plan.isTeamView ? "Toda a equipa" : plan.selectedUser?.name ?? viewer.name;
@@ -91,8 +93,8 @@ export default async function DailyPlanPage({ searchParams }: DailyPlanPageProps
     <AppShell activeHref="/plano">
       <PageHeader
         eyebrow="Operação"
-        title="Plano do dia"
-        description="Fila diária por pessoa, com rotina prevista e tickets que precisam de decisão."
+        title={plan.period === "month" ? "Plano do mês" : "Plano do dia"}
+        description={`${plan.dateLabel} · ${focusLabel}`}
         action={
           <div className="flex flex-wrap gap-2">
             <Link href="/manutencao" className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-cyan-300/35 bg-cyan-300/10 px-4 text-sm font-semibold text-cyan-100 transition hover:border-cyan-200">
@@ -108,25 +110,7 @@ export default async function DailyPlanPage({ searchParams }: DailyPlanPageProps
       />
 
       <Panel>
-        <form className={`grid gap-3 ${plan.canViewTeam ? "md:grid-cols-[180px_minmax(220px,1fr)_auto]" : "md:grid-cols-[180px_auto]"}`}>
-          <input name="date" type="date" defaultValue={plan.dateValue} className={inputClass} />
-
-          {plan.canViewTeam ? (
-            <select name="userId" defaultValue={plan.selectedUserId ?? "ALL"} className={inputClass}>
-              <option value="ALL">Toda a equipa</option>
-              {plan.users.map((item) => (
-                <option key={item.id} value={item.id}>
-                  {item.name}
-                </option>
-              ))}
-            </select>
-          ) : null}
-
-          <button className={buttonClass}>
-            <Filter size={16} />
-            Filtrar
-          </button>
-        </form>
+        <PlanFilters key={`${plan.period}:${plan.dateValue}:${plan.selectedUserId}`} period={plan.period} date={plan.dateValue} selectedUserId={plan.selectedUserId} users={plan.users.map(({ id, name }) => ({ id, name }))} canViewTeam={plan.canViewTeam} />
 
         <div className="mt-4 grid gap-3 md:grid-cols-5">
           <div className="rounded-lg border border-zinc-800 bg-zinc-950/65 p-4 md:col-span-1">
@@ -205,7 +189,7 @@ export default async function DailyPlanPage({ searchParams }: DailyPlanPageProps
                     {lateBadge(schedule.isLate)}
                   </div>
                   <div className="mt-3 flex flex-wrap gap-2 text-xs text-zinc-500">
-                    <span className="rounded-md border border-zinc-800 px-2 py-1">{formatDate(schedule.scheduledAt)}</span>
+                    <span className="rounded-md border border-zinc-800 px-2 py-1">{dateWithTime(schedule.scheduledAt)}</span>
                     <span className="rounded-md border border-zinc-800 px-2 py-1">{schedule.assignedTo?.name ?? "Sem responsável"}</span>
                     <span className="rounded-md border border-zinc-800 px-2 py-1">{schedule.workOrder ? statusLabel(schedule.workOrder.status) : "OP por abrir"}</span>
                   </div>
@@ -228,12 +212,13 @@ export default async function DailyPlanPage({ searchParams }: DailyPlanPageProps
             {plan.tasks.length === 0 ? (
               <EmptyState title="Sem tarefas" description="Não há tarefas atribuídas para esta vista." />
             ) : (
-              plan.tasks.map((task) => (
-                <Link key={task.id} href={task.href} className="block rounded-lg border border-zinc-800 bg-zinc-950/65 p-4 transition hover:border-teal-300/50">
+              plan.tasks.map((task) => {
+                const content = <>
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <h3 className="font-semibold text-zinc-100">{task.title}</h3>
                       <p className="mt-1 text-sm text-zinc-500">{task.equipment?.name ?? "Sem equipamento"}</p>
+                      {task.description && <p className="mt-2 whitespace-pre-wrap break-words text-sm text-zinc-300">{task.description}</p>}
                     </div>
                     {lateBadge(task.isLate)}
                   </div>
@@ -242,8 +227,10 @@ export default async function DailyPlanPage({ searchParams }: DailyPlanPageProps
                     <span className="rounded-md border border-zinc-800 px-2 py-1">{task.assignedTo?.name ?? "Sem responsável"}</span>
                     <span className="rounded-md border border-zinc-800 px-2 py-1">{statusLabel(task.status)}</span>
                   </div>
-                </Link>
-              ))
+                </>;
+                const className = "block rounded-lg border border-zinc-800 bg-zinc-950/65 p-4";
+                return plan.canViewTeam ? <Link key={task.id} id={`task-${task.id}`} data-testid={`plan-task-${task.id}`} href={task.href} className={className + " transition hover:border-teal-300/50"}>{content}</Link> : <article key={task.id} id={`task-${task.id}`} data-testid={`plan-task-${task.id}`} className={className}>{content}</article>;
+              })
             )}
           </div>
         </Panel>
@@ -253,7 +240,7 @@ export default async function DailyPlanPage({ searchParams }: DailyPlanPageProps
         <Panel>
           <div className="mb-4 flex items-center justify-between gap-3">
             <div>
-              <p className="text-sm text-zinc-500">Durante o dia</p>
+              <p className="text-sm text-zinc-500">Em acompanhamento</p>
               <h2 className="text-xl font-semibold text-zinc-50">Tickets atribuídos</h2>
             </div>
             <Siren size={22} className="text-amber-300" />

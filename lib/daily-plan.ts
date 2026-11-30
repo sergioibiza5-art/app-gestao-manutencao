@@ -1,6 +1,5 @@
 import type { MaintenanceTicketPriority, PrismaClient, UserRole } from "@prisma/client";
 
-import { formatDate } from "@/lib/format";
 import { parseLisbonDateTimeInput } from "@/lib/lisbon-time";
 import { readDb } from "@/lib/prisma";
 
@@ -34,7 +33,7 @@ export function lisbonDateValue(date = new Date()) {
 }
 
 function normalizeDateValue(value?: string | null) {
-  if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+  if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value) || value.slice(0, 4) < "2000" || value.slice(0, 4) > "9998" || Number.isNaN(new Date(`${value}T12:00:00Z`).getTime()) || new Date(`${value}T12:00:00Z`).toISOString().slice(0, 10) !== value) {
     return lisbonDateValue();
   }
 
@@ -48,14 +47,18 @@ function addDaysToDateValue(value: string, days: number) {
   return `${date.getUTCFullYear()}-${String(date.getUTCMonth() + 1).padStart(2, "0")}-${String(date.getUTCDate()).padStart(2, "0")}`;
 }
 
-export function dailyPlanRange(value?: string | null) {
-  const dateValue = normalizeDateValue(value);
-  const nextDateValue = addDaysToDateValue(dateValue, 1);
+export function dailyPlanRange(value?: string | null, period: "day" | "month" = "day") {
+  const normalized = normalizeDateValue(period === "month" && value?.match(/^\d{4}-\d{2}$/) ? `${value}-01` : value);
+  const dateValue = period === "month" ? `${normalized.slice(0, 7)}-01` : normalized;
+  const [year, month] = dateValue.split("-").map(Number);
+  const nextMonth = new Date(Date.UTC(year, month, 1)).toISOString().slice(0, 10);
+  const nextDateValue = period === "month" ? nextMonth : addDaysToDateValue(dateValue, 1);
   const start = parseLisbonDateTimeInput(`${dateValue}T00:00`) ?? new Date(`${dateValue}T00:00:00`);
   const nextStart = parseLisbonDateTimeInput(`${nextDateValue}T00:00`) ?? new Date(`${nextDateValue}T00:00:00`);
   const end = new Date(nextStart.getTime() - 1);
 
-  return { dateValue, start, end };
+  const dateLabel = new Intl.DateTimeFormat("pt-PT", { timeZone: "Europe/Lisbon", ...(period === "month" ? { month: "long", year: "numeric" } : { day: "2-digit", month: "short", year: "numeric" }) }).format(start);
+  return { dateValue, start, end, period, dateLabel };
 }
 
 function priorityRank(priority: MaintenanceTicketPriority) {
@@ -80,9 +83,10 @@ function planHref(path: string) {
 export async function buildDailyPlanData(
   prisma: PrismaClient,
   viewer: DailyPlanViewer,
-  filters: { date?: string; userId?: string } = {},
+  filters: { date?: string; userId?: string; period?: "day" | "month" } = {},
 ) {
-  const { dateValue, start, end } = dailyPlanRange(filters.date);
+  const { dateValue, dateLabel, start, end, period } = dailyPlanRange(filters.date, filters.period);
+  const lateBefore = period === "month" ? dailyPlanRange().start : start;
   const teamViewAllowed = canViewTeamPlan(viewer.role);
   const selectedUserId = teamViewAllowed
     ? filters.userId && filters.userId !== "ALL"
@@ -93,6 +97,7 @@ export async function buildDailyPlanData(
   const users = teamViewAllowed
     ? await prisma.user.findMany({
         where: { active: true, role: { in: assignableRoles } },
+        select: { id: true, name: true },
         orderBy: { name: "asc" },
       })
     : [];
@@ -105,7 +110,8 @@ export async function buildDailyPlanData(
     prisma.task.findMany({
       where: {
         status: { in: [...activeTaskStatuses] },
-        OR: [{ dueDate: { lte: end } }, { nextDue: { lte: end } }],
+        OR: [{ dueDate: { lte: end } }, { dueDate: null, nextDue: { lte: end } },
+          ...(period === "month" ? [{ dueDate: null, nextDue: null, startDate: { lte: end } }] : [])],
         ...(selectedUserId ? { assignedToId: selectedUserId } : {}),
       },
       orderBy: [{ dueDate: "asc" }, { nextDue: "asc" }],
@@ -166,7 +172,8 @@ export async function buildDailyPlanData(
 
   return {
     dateValue,
-    dateLabel: formatDate(start),
+    period,
+    dateLabel,
     start,
     end,
     users,
@@ -177,6 +184,7 @@ export async function buildDailyPlanData(
     tasks: sortedTasks.map((task) => ({
       id: task.id,
       title: task.title,
+      description: task.description,
       status: task.status,
       dueDate: task.dueDate,
       nextDue: task.nextDue,
@@ -184,7 +192,7 @@ export async function buildDailyPlanData(
       equipment: task.equipment ? { name: task.equipment.name } : null,
       assignedTo: task.assignedTo ? { name: task.assignedTo.name } : null,
       href: planHref(`/tarefas?taskId=${task.id}#task-${task.id}`),
-      isLate: Boolean((task.dueDate ?? task.nextDue) && (task.dueDate ?? task.nextDue)! < start),
+      isLate: Boolean((task.dueDate ?? task.nextDue) && (task.dueDate ?? task.nextDue)! < lateBefore),
     })),
     schedules: schedules.map((schedule) => ({
       id: schedule.id,
@@ -196,7 +204,7 @@ export async function buildDailyPlanData(
       assignedTo: schedule.assignedTo ? { name: schedule.assignedTo.name } : null,
       workOrder: schedule.workOrder ? { status: schedule.workOrder.status } : null,
       href: planHref(`/manutencao/${schedule.id}`),
-      isLate: schedule.scheduledAt < start,
+      isLate: schedule.scheduledAt < lateBefore,
     })),
     tickets: sortedTickets.map((ticket) => ({
       id: ticket.id,
@@ -240,14 +248,15 @@ export function dailyPlanCount(plan: Awaited<ReturnType<typeof buildDailyPlanDat
   return plan.tasks.length + plan.schedules.length + plan.tickets.length + plan.triageTickets.length;
 }
 
-export async function getDailyPlanData(viewer: DailyPlanViewer, filters: { date?: string; userId?: string } = {}) {
-  const range = dailyPlanRange(filters.date);
+export async function getDailyPlanData(viewer: DailyPlanViewer, filters: { date?: string; userId?: string; period?: "day" | "month" } = {}) {
+  const range = dailyPlanRange(filters.date, filters.period);
 
   return readDb(
     (prisma) => buildDailyPlanData(prisma, viewer, filters),
     {
       dateValue: range.dateValue,
-      dateLabel: formatDate(range.start),
+      period: range.period,
+      dateLabel: range.dateLabel,
       start: range.start,
       end: range.end,
       users: [],

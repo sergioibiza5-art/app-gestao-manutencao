@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AlertTriangle, ArrowLeft, ArrowRight, ArrowUpRight, ClipboardCheck, Factory, Filter, Siren, Users } from "lucide-react";
+import { AlertTriangle, ArrowLeft, ArrowRight, ArrowUpRight, CalendarDays, ClipboardCheck, Factory, Filter, Siren, Users } from "lucide-react";
 import { AppShell } from "@/app/components/app-shell";
 import { inputClass, buttonClass } from "@/app/components/ui";
 import { requireUser } from "@/lib/auth";
@@ -49,7 +49,7 @@ export default async function EmployeeDayPage({ searchParams }: { searchParams: 
       <div className="min-w-0 space-y-3 sm:text-right"><p className="whitespace-nowrap text-sm font-semibold tabular-nums text-zinc-200">{event.minutes !== undefined ? minutesLabel(event.minutes) : "Sem duração"}</p>{active && event.work && <p className="text-xs text-zinc-400">{event.work.batchStatus === "OPEN" ? "Lote em curso" : "Lote fechado"} · {event.kind === "Produção" ? "Atividade individual em curso" : "Controlo individual"}</p>}{active && live && canControl && event.work?.batchStatus === "OPEN" && <EmployeeWorkControl id={event.work.id} command={event.work.command} />}</div>
     </li>;
   }
-  const shortcuts = <section className="border-t border-zinc-800 pt-4"><h2 className="mb-3 text-lg font-semibold">Acessos rápidos</h2><div className="flex flex-wrap gap-2"><Link className={secondary} href="/producao"><Factory size={17} />Produção</Link>{!["SGQ", "HSA"].includes(user.role) && <Link className={secondary} href="/tickets"><Siren size={17} />Tickets</Link>}</div>
+  const shortcuts = <section className="border-t border-zinc-800 pt-4"><h2 className="mb-3 text-lg font-semibold">Acessos rápidos</h2><div className="flex flex-wrap gap-2"><Link className={secondary} href="/producao"><Factory size={17} />Produção</Link>{!["SGQ", "HSA"].includes(user.role) && <Link className={secondary} href="/tickets"><Siren size={17} />Tickets</Link>}{!user.productionCoordinator && ["ADMIN", "MANAGER", "USER", "VIEWER"].includes(user.role) && <Link className={secondary} href={`/plano?periodo=mes&userId=${user.id}`}><CalendarDays size={17} />Tarefas do mês</Link>}</div>
     {!!mainRoutines.length && <details className="mt-4"><summary className="min-h-11 cursor-pointer py-3 font-medium">Manutenções e limpezas dos equipamentos</summary><ul className="divide-y divide-zinc-800">{mainRoutines.map(({ equipment, groups }) => <li key={equipment.id} className="flex flex-wrap items-center justify-between gap-3 py-3"><p className="min-w-0 break-words text-sm">{equipment.name} <span className="text-zinc-500">· {equipment.code}</span></p><div className="flex flex-wrap gap-2">{[groups.find(g => !isCleaning(g.key)), groups.find(g => isCleaning(g.key))].filter(g => !!g).map(g => <Link key={g.key} className={secondary} href={`${dailyPath(equipment.id)}?grupo=${g.key}`}><ClipboardCheck size={16} />{isCleaning(g.key) ? "Limpezas" : "Plano preventivo"}</Link>)}</div></li>)}</ul></details>}
   </section>;
   return <AppShell activeHref="/funcionario">
