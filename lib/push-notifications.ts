@@ -9,10 +9,16 @@ export type PushNotificationPayload = {
   tag?: string;
 };
 
-type PushNotificationResult = {
+export type PushNotificationResult = {
   sent: number;
   skipped: number;
   disabled: number;
+};
+
+export type PushNotificationOptions = {
+  subscriptionIds?: string[];
+  ttlSeconds?: number;
+  urgency?: "very-low" | "low" | "normal" | "high";
 };
 
 function pushConfig() {
@@ -36,6 +42,7 @@ function pushStatusCode(error: unknown) {
 export async function sendPushNotifications(
   recipientIds: string[],
   payload: PushNotificationPayload,
+  options: PushNotificationOptions = {},
 ): Promise<PushNotificationResult> {
   const uniqueRecipientIds = [...new Set(recipientIds.filter(Boolean))];
   const result: PushNotificationResult = { sent: 0, skipped: 0, disabled: 0 };
@@ -48,7 +55,7 @@ export async function sendPushNotifications(
 
   const prisma = getPrisma();
   const subscriptions = await prisma.pushSubscription.findMany({
-    where: { active: true, userId: { in: uniqueRecipientIds } },
+    where: { active: true, userId: { in: uniqueRecipientIds }, ...(options.subscriptionIds ? { id: { in: options.subscriptionIds } } : {}) },
   });
 
   if (subscriptions.length === 0) {
@@ -71,7 +78,11 @@ export async function sendPushNotifications(
       };
 
       try {
-        await webPush.sendNotification(webPushSubscription, JSON.stringify(payload));
+        await webPush.sendNotification(webPushSubscription, JSON.stringify(payload), {
+          ...(options.ttlSeconds === undefined ? {} : { TTL: options.ttlSeconds }),
+          ...(options.urgency ? { urgency: options.urgency } : {}),
+          timeout: 8000,
+        });
         result.sent += 1;
       } catch (error) {
         const statusCode = pushStatusCode(error);

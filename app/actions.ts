@@ -2835,7 +2835,7 @@ export async function sendTestPushNotification() {
   const result = await sendPushNotifications([user.id], {
     title: "Teste de alerta",
     body: "Esta é uma simulação. Não alterou tickets, tarefas nem o plano do dia.",
-    url: "/plano",
+    url: user.role === "SGQ" && user.qualityExecutor ? "/producao" : "/plano",
     tag: `teste-alerta-${user.id}-${Date.now()}`,
   });
 

@@ -26,10 +26,10 @@ self.addEventListener("notificationclick", (event) => {
   const url = event.notification.data?.url || "/plano";
 
   event.waitUntil(
-    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((clientList) => {
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(async (clientList) => {
       for (const client of clientList) {
         if ("focus" in client) {
-          client.navigate(url);
+          await client.navigate(url);
           return client.focus();
         }
       }

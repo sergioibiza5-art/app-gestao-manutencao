@@ -2,11 +2,13 @@
 
 import { Prisma } from "@prisma/client";
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
 import { requireUser } from "@/lib/auth";
 import { getPrisma } from "@/lib/prisma";
 import { batchButtonStatus, canExecuteQuality, canManageProduction, canWriteProduction, productionDate, productionOperations, productionWasteQuantity, validateInterval, validateQuality } from "@/lib/production";
 import { notifyQualityCall } from "@/lib/production-quality-email";
 import { scheduleQualityReminder } from "@/lib/schedule-quality-reminder";
+import { notifyQualityPush } from "@/lib/production-quality-push";
 
 export type ProductionResult = { error?: string; success?: string; batchId?: string };
 const text = (f: FormData, name: string) => String(f.get(name) ?? "").trim();
@@ -192,6 +194,11 @@ export async function productionAction(_previous: ProductionResult, form: FormDa
     revalidatePath("/funcionario", "layout");
     let success = "Registo guardado.";
     if (notificationId) {
+      const callId = notificationId;
+      const pushDelivery = notifyQualityPush(callId)
+        .then(push => { console.info("Alertas push CQ", callId, push); })
+        .catch(error => { console.error("Alertas push CQ:", error instanceof Error ? error.message : "Falha de envio"); });
+      after(() => pushDelivery);
       try {
         await scheduleQualityReminder(notificationId);
       } catch (error) {
