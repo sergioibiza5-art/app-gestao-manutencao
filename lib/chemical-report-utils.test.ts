@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { csvCell, lisbonDate, reportRange } from "./chemical-report-utils";
-import { chemicalTypes, parseProductType } from "./product-types";
+import { chemicalTypes, parseProductType, productTypeLabel } from "./product-types";
 
 test("Lisbon dates include late UTC entries on the correct summer calendar day", () => {
   assert.equal(lisbonDate(new Date("2026-07-31T23:30:00Z")), "2026-08-01");
@@ -25,6 +25,11 @@ test("CSV preserves separators, quotes and line breaks and neutralizes formulas"
 test("classification is explicit and rejects unknown submitted values", () => {
   assert.equal(parseProductType(null), "UNCLASSIFIED");
   assert.equal(parseProductType("CHEMICAL_AEROSOL"), "CHEMICAL_AEROSOL");
+  for (const [type, label] of [["CHEMICAL_GAS", "Químico — gás"], ["CHEMICAL_POWDER", "Químico — pó"]]) {
+    assert.equal(parseProductType(type), type);
+    assert.equal(productTypeLabel(type), label);
+    assert.equal(chemicalTypes.includes(type), true);
+  }
   assert.throws(() => parseProductType("LIQUID"));
   assert.throws(() => parseProductType("toString"));
   assert.equal(chemicalTypes.includes("NON_CHEMICAL"), false);

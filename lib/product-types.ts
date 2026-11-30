@@ -4,6 +4,8 @@ export const productTypes = {
   CHEMICAL_LIQUID: "Químico — líquido",
   CHEMICAL_GREASE: "Químico — massa / pasta",
   CHEMICAL_AEROSOL: "Químico — aerossol",
+  CHEMICAL_GAS: "Químico — gás",
+  CHEMICAL_POWDER: "Químico — pó",
   CHEMICAL_OTHER: "Químico — outro",
 } as const;
 
