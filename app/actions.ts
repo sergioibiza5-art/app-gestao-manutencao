@@ -21,6 +21,7 @@ import type { ParsedEnvironmentalReading } from "@/lib/environmental-workbook";
 import { parseLisbonDateTimeInput } from "@/lib/lisbon-time";
 import { getPrisma } from "@/lib/prisma";
 import { employeeHome } from "@/lib/employee-day";
+import { assignedTaskPlanHref } from "@/lib/daily-plan";
 import { sendPushNotifications } from "@/lib/push-notifications";
 
 type PushSubscriptionPayload = {
@@ -855,7 +856,7 @@ export async function createTask(formData: FormData) {
     await notifyAssignedUser(prisma, assignedUser, {
       title: "Tarefa atribuída",
       body: [task.title, task.equipment?.name].filter(Boolean).join(" - "),
-      href: "/plano",
+      href: assignedTaskPlanHref(task),
       tag: `task-${task.id}-assigned`,
       label: "Notificacao push da atribuicao da tarefa",
     });
@@ -903,7 +904,7 @@ export async function updateTask(formData: FormData) {
     await notifyAssignedUser(prisma, assignedUser, {
       title: "Tarefa atribuída",
       body: [task.title, task.equipment?.name].filter(Boolean).join(" - "),
-      href: "/plano",
+      href: assignedTaskPlanHref(task),
       tag: `task-${task.id}-assigned`,
       label: "Notificacao push da atribuicao da tarefa",
     });

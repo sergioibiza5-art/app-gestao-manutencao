@@ -3,7 +3,7 @@ import { randomBytes } from "node:crypto";
 import { createRequire } from "node:module";
 import assert from "node:assert/strict";
 import { getPrisma } from "@/lib/prisma";
-import { buildDailyPlanData } from "@/lib/daily-plan";
+import { assignedTaskPlanHref, buildDailyPlanData } from "@/lib/daily-plan";
 import { parseLisbonDateTimeInput } from "@/lib/lisbon-time";
 loadEnvConfig(process.cwd());
 const require = createRequire(import.meta.url);
@@ -75,6 +75,9 @@ async function main() {
     await page.getByTestId(`plan-task-${next.id}`).waitFor();
     await page.goto(`${base}/plano?periodo=mes&date=2032-07&userId=${other.id}`);
     await page.getByTestId(`plan-task-${future.id}`).waitFor(); assert.equal(await page.getByTestId(`plan-task-${secret.id}`).count(), 0);
+    await page.goto(base + assignedTaskPlanHref(future));
+    await page.getByTestId(`plan-task-${future.id}`).waitFor();
+    assert.equal(new URL(page.url()).hash, `#task-${future.id}`);
     await page.goto(`${base}/funcionario`);
     await page.getByRole("link", { name: "Tarefas do mês", exact: true }).click();
     await page.getByRole("heading", { name: "Plano do mês", exact: true }).waitFor();

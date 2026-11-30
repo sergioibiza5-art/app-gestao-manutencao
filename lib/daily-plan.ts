@@ -32,6 +32,12 @@ export function lisbonDateValue(date = new Date()) {
   return `${value("year")}-${value("month")}-${value("day")}`;
 }
 
+export function assignedTaskPlanHref(task: { id: string; dueDate: Date | null; nextDue: Date | null; startDate: Date; assignedToId: string | null }) {
+  const date = lisbonDateValue(task.dueDate ?? task.nextDue ?? task.startDate).slice(0, 7);
+  const query = new URLSearchParams({ periodo: "mes", date, ...(task.assignedToId ? { userId: task.assignedToId } : {}) });
+  return `/plano?${query}#task-${encodeURIComponent(task.id)}`;
+}
+
 function normalizeDateValue(value?: string | null) {
   if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value) || value.slice(0, 4) < "2000" || value.slice(0, 4) > "9998" || Number.isNaN(new Date(`${value}T12:00:00Z`).getTime()) || new Date(`${value}T12:00:00Z`).toISOString().slice(0, 10) !== value) {
     return lisbonDateValue();

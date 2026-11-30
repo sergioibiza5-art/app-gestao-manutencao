@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { dailyPlanRange, lisbonDateValue } from "./daily-plan";
+import { assignedTaskPlanHref, dailyPlanRange, lisbonDateValue } from "./daily-plan";
 
 test("Default daily range remains a single Lisbon day", () => {
   const range = dailyPlanRange("2026-11-15");
@@ -33,4 +33,13 @@ test("Invalid dates safely fall back to the current Lisbon day/month", () => {
     assert.equal(dailyPlanRange(value).dateValue, lisbonDateValue());
     assert.equal(dailyPlanRange(value, "month").dateValue.slice(0, 7), lisbonDateValue().slice(0, 7));
   }
+});
+
+test("Assignment alerts open the task's month and person, including Lisbon summer boundaries", () => {
+  const href = assignedTaskPlanHref({ id: "task1", assignedToId: "person1", dueDate: new Date("2032-06-30T23:00:00Z"), nextDue: null, startDate: new Date("2032-01-01T00:00:00Z") });
+  const url = new URL(href, "https://example.invalid");
+  assert.equal(url.searchParams.get("periodo"), "mes");
+  assert.equal(url.searchParams.get("date"), "2032-07");
+  assert.equal(url.searchParams.get("userId"), "person1");
+  assert.equal(url.hash, "#task-task1");
 });
