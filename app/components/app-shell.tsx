@@ -25,7 +25,7 @@ export async function AppShell({ activeHref = "/", children }: AppShellProps) {
     redirect(employeeHome(user.role));
   }
   const qualityAllowed = ["/funcionario", "/ambiental", "/calibracao", "/equipamentos", "/analises", "/kpis", "/producao"];
-  if (user.role === "HSA") qualityAllowed.push("/inventario");
+  if (user.role === "HSA") qualityAllowed.push("/inventario", "/hsa");
   if (!user.productionCoordinator && isQualityRole(user.role) && !qualityAllowed.some((href) => activeHref === href || activeHref.startsWith(`${href}/`))) {
     redirect("/calibracao");
   }
@@ -42,8 +42,8 @@ export async function AppShell({ activeHref = "/", children }: AppShellProps) {
     : user.role === "USER"
     ? navigation.filter((item) => userAllowedNavigation.includes(item.href))
     : ["ADMIN", "MANAGER"].includes(user.role)
-    ? navigation
-    : navigation.filter((item) => item.href !== "/ferias");
+    ? navigation.filter(item => item.href !== "/hsa" || user.role === "ADMIN")
+    : navigation.filter((item) => item.href !== "/ferias" && item.href !== "/hsa");
   const homeHref = employeeHome(user.role, user.productionCoordinator);
   const activeModule = visibleNavigation.find((item) => item.href === activeHref);
   const moduleLinks = visibleNavigation.map((item) => {

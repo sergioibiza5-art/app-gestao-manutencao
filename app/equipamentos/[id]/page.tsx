@@ -1,4 +1,5 @@
 import { requireUser } from "@/lib/auth";
+import { canHsa } from "@/lib/hsa-auth";
 import { dailyPath } from "@/lib/daily-maintenance";
 import { isCleaning, maintenancePlan } from "@/lib/mcc-maintenance-plan";
 import Link from "next/link";
@@ -495,6 +496,7 @@ const latestDl50Document =
         description="Consulta o cadastro, as checklists internas e o histórico das intervenções efetuadas."
         action={
           <div className="flex flex-wrap gap-2">
+            {canHsa(intervalEditorUser) && <Link href={`/hsa/gases/${equipment.id}`} className={buttonClass}><ShieldCheck size={17}/>Gases fluorados</Link>}
             {maintenancePlan(equipment.code).some((group) => !isCleaning(group.key)) && (
               <Link href={dailyPath(equipment.id)} className={buttonClass}>
                 <ClipboardCheck size={17} /> Plano preventivo

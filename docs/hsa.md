@@ -1,0 +1,67 @@
+# HSA
+
+## Acesso
+
+`/hsa` e as suas ações/ficheiros são exclusivos dos perfis HSA e ADMIN.
+Coordenadores de produção não recebem este acesso. O perfil HSA abre em `/hsa`.
+
+## Documentos
+
+Modelos XLSX (até 4 MB) e configurações são guardados por versão na base de dados.
+O editor associa conjuntos de dados a colunas/intervalos do modelo. Os modelos
+conhecidos de matriz e inventário Seveso recebem uma configuração inicial que
+deve ser conferida pelo HSA. Outros modelos, incluindo gases, exigem configuração.
+Não usar um relatório gerado como modelo base.
+
+A exportação altera apenas os intervalos mapeados; conserva as outras partes do
+XLSX, fórmulas e imagens. Células dos pictogramas mapeados são assinaladas e
+preenchidas a amarelo. A folha Validação HSA enumera lacunas. Sem lacunas, o
+estado é pronto para revisão, nunca submissão oficial automática.
+
+Os dados das FDS são importados de uma matriz ou revistos no formulário HSA.
+Não existe leitura automática de FDS privadas no SharePoint; a autenticação do
+navegador não é uma credencial da aplicação. Compras não são máximos armazenados.
+Os máximos simultâneos são dados próprios, introduzidos em kg, exportados em t.
+
+A matriz soma ENTRADA_DIRETA e ENTRADA_INICIAL positivas do ano civil em Lisboa.
+Não inclui ajustes nem saídas. As conversões respeitam a unidade de stock e a
+capacidade da embalagem; volume e massa não são convertidos um no outro.
+Água, eletricidade e combustíveis são registos mensais independentes.
+
+## Gases
+
+Cada equipamento pode ter circuitos independentes com gás, carga, PAG e fonte.
+O enquadramento deve ser confirmado pelo HSA. O cálculo automático cobre
+refrigeração fixa, AC fixo, bombas de calor fixas e ciclos orgânicos de Rankine;
+outros tipos ficam por validar, não isentos por omissão.
+
+Base: Regulamento (UE) 2024/573, artigos 4 a 7:
+https://eur-lex.europa.eu/eli/reg/2024/573/oj?locale=pt
+
+Fugas, reparações, pesquisas, cargas e recuperações têm registos imutáveis e
+autor/data. Uma reparação mantém a fuga pendente até verificação conforme.
+O fecho verifica 24 horas efetivas de funcionamento; o prazo é um mês de
+calendário em Lisboa, não 30 dias. Uma verificação tardia pode ser registada,
+ficando identificada como fora de prazo. Um teste de detetor falhado gera
+pendência e deixa de prolongar a periodicidade das pesquisas.
+
+Perda desconhecida não é zero nem a quantidade carregada. Para uma mesma fuga,
+o resumo anual utiliza a última quantificação conhecida sem somar estimativas
+sucessivas. Cargas e recuperações são movimentos distintos. O saldo de 1 de
+janeiro exige registo e fonte. O resumo por circuito/intervenção é preparatório;
+não substitui a validação do formulário SILiAmb, aquisições e cobertura anual.
+
+## Avisos e testes
+
+`GET /api/cron/hsa` exige CRON_SECRET. Execução diária às 07:30 UTC, com resumo
+na aplicação e por Gmail para HSA/ADMIN ativos, não coordenadores. Abrange
+pendências e os próximos 30 dias; registo de entrega impede repetição no dia.
+
+Testes:
+
+- `node node_modules/tsx/dist/cli.mjs scripts/test-hsa-core.ts`
+- `node node_modules/tsx/dist/cli.mjs scripts/verify-hsa-migration.ts` (DDL em esquema temporário, rollback)
+- `HSA_TEST_URL` define o servidor para `scripts/verify-hsa.ts` (por omissão porta 3022).
+
+O teste integrado cria dados identificados por prefixo aleatório e limpa apenas
+esses dados. O transporte de email é simulado; não envia emails reais.

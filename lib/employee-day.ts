@@ -3,7 +3,7 @@ import { stopMinutes } from "@/lib/production";
 
 export function employeeHome(role: string, productionCoordinator = false) {
   if (productionCoordinator) return "/funcionario";
-  return ["USER", "TICKET", "SGQ"].includes(role) ? "/funcionario" : role === "HSA" ? "/calibracao" : "/";
+  return ["USER", "TICKET", "SGQ"].includes(role) ? "/funcionario" : role === "HSA" ? "/hsa" : "/";
 }
 
 export function canViewEmployee(viewer: { id: string; productionCoordinator: boolean }, id: string) {

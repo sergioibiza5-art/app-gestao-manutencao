@@ -329,9 +329,174 @@ model Equipment {
   consumables                Consumable[]
   productionBatches          ProductionBatch[]
   dl50Assessments            EquipmentDl50Assessment[]
+  hsaProfile                 HsaEquipment?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+model HsaEquipment {
+  id          String @id @default(cuid())
+  equipmentId String @unique
+  equipment   Equipment @relation(fields: [equipmentId], references: [id], onDelete: Restrict)
+  containsGas Boolean @default(false)
+  circuits    HsaCircuit[]
+  updatedAt   DateTime @updatedAt
+}
+
+model HsaCircuit {
+  id             String @id @default(cuid())
+  profileId      String
+  profile        HsaEquipment @relation(fields: [profileId], references: [id], onDelete: Restrict)
+  name           String
+  gas            String
+  annex          String
+  gwp            Decimal? @db.Decimal(14, 4)
+  gwpSource      String @default("")
+  chargeKg       Decimal @db.Decimal(14, 6)
+  category       String @default("REFRIGERATION")
+  hermetic       Boolean @default(false)
+  hermeticLabel  Boolean @default(false)
+  residential    Boolean @default(false)
+  detector       Boolean @default(false)
+  detectorTestAt DateTime?
+  commissionedAt DateTime
+  confirmed      Boolean @default(false)
+  confirmation   String @default("")
+  active         Boolean @default(true)
+  incidents      HsaIncident[]
+  events         HsaGasEvent[]
+  openings       HsaGasOpening[]
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model HsaIncident {
+  id         String @id @default(cuid())
+  circuitId  String
+  circuit    HsaCircuit @relation(fields: [circuitId], references: [id], onDelete: Restrict)
+  detectedAt DateTime
+  repairedAt DateTime?
+  verifiedAt DateTime?
+  description String
+  events     HsaGasEvent[]
+  createdAt  DateTime @default(now())
+}
+
+model HsaGasEvent {
+  id            String @id @default(cuid())
+  circuitId     String
+  circuit       HsaCircuit @relation(fields: [circuitId], references: [id], onDelete: Restrict)
+  incidentId    String?
+  incident      HsaIncident? @relation(fields: [incidentId], references: [id], onDelete: Restrict)
+  kind          String
+  occurredAt    DateTime
+  result        String @default("")
+  description   String @default("")
+  lostKg        Decimal? @db.Decimal(14, 6)
+  lossMethod    String @default("UNKNOWN")
+  recoveredKg   Decimal? @db.Decimal(14, 6)
+  chargedKg     Decimal? @db.Decimal(14, 6)
+  gasOrigin     String @default("NEW")
+  recoveryUse   String @default("")
+  recoveryPlant String @default("")
+  technician    String
+  certificate   String
+  company       String
+  companyCertificate String @default("")
+  evidenceUrl   String @default("")
+  operatingHours Decimal? @db.Decimal(14, 3)
+  createdById   String
+  voidedAt      DateTime?
+  voidReason    String @default("")
+  createdAt     DateTime @default(now())
+  @@index([circuitId, occurredAt])
+}
+
+model HsaGasOpening {
+  id        String @id @default(cuid())
+  circuitId String
+  circuit   HsaCircuit @relation(fields: [circuitId], references: [id], onDelete: Restrict)
+  year      Int
+  kg        Decimal @db.Decimal(14, 6)
+  source    String
+  @@unique([circuitId, year])
+}
+
+model HsaChemical {
+  id           String @id @default(cuid())
+  consumableId String? @unique
+  name         String
+  reference    String @default("")
+  fdsDate      DateTime?
+  fdsUrl       String @default("")
+  hazards      String @default("")
+  pictograms   String @default("")
+  ler          String @default("")
+  physicalState String @default("")
+  storage      String @default("")
+  densityKgL   Decimal? @db.Decimal(14, 6)
+  maximumKg    Decimal? @db.Decimal(14, 6)
+  designated   String @default("")
+  categories   String @default("")
+  verified     Boolean @default(false)
+  notes        String @default("")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model HsaConsumption {
+  id        String @id @default(cuid())
+  resource  String
+  month     String
+  quantity  Decimal @db.Decimal(18, 6)
+  unit      String
+  cost      Decimal? @db.Decimal(18, 2)
+  invoice   String @default("")
+  notes     String @default("")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([resource, month])
+}
+
+model HsaTemplate {
+  id       String @id @default(cuid())
+  kind     String
+  name     String
+  version  String
+  fileName String
+  content  Bytes
+  mappings Json
+  active   Boolean @default(true)
+  createdById String
+  createdAt DateTime @default(now())
+}
+
+model HsaReport {
+  id         String @id @default(cuid())
+  templateId String
+  kind       String
+  year       Int
+  status     String
+  missing    Json
+  snapshot   Json
+  fileName   String
+  content    Bytes
+  createdById String
+  createdAt  DateTime @default(now())
+  @@index([kind, year])
+}
+
+model HsaAudit {
+  id        String @id @default(cuid())
+  actorId   String
+  entity    String
+  entityId  String
+  action    String
+  reason    String @default("")
+  data      Json
+  createdAt DateTime @default(now())
+  @@index([entity, entityId, createdAt])
 }
 
 model EquipmentType {
