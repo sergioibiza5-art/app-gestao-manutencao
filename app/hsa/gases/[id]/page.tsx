@@ -2,11 +2,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireHsa } from "@/lib/hsa-auth";
 import { getPrisma } from "@/lib/prisma";
-import { hsaCircuits } from "@/lib/hsa-data";
+import { hsaCircuits, hsaLeakAlerts } from "@/lib/hsa-data";
 import {
   circuitCategories,
   eventKinds,
-  recoveryUses,
+  visitResults,
   followupWindow,
 } from "@/lib/hsa-fgas";
 import { formatDate } from "@/lib/format";
@@ -14,7 +14,9 @@ import { formatLisbonDateTimeInput } from "@/lib/lisbon-time";
 import { GasFields } from "../gas-fields";
 import { PreservingHsaForm } from "../../preserving-form";
 import { GasEventChanges, GasEventEditor } from "../event-editor";
-import { inputClass, textareaClass } from "@/app/components/ui";
+import { GasEventFields } from "../event-fields";
+import { LeakAlerts } from "../leak-alerts";
+import { inputClass } from "@/app/components/ui";
 import {
   Check,
   Feedback,
@@ -50,6 +52,7 @@ export default async function EquipmentGas({
   const circuits = (await hsaCircuits()).filter(
     (c) => c.profile.equipmentId === id,
   );
+  const alerts = await hsaLeakAlerts(id);
   const audits = await getPrisma().hsaAudit.findMany({
     where: {
       entity: "gas-event",
@@ -69,6 +72,7 @@ export default async function EquipmentGas({
       <Link className={secondary} href={`/equipamentos/${id}`}>
         Ficha do equipamento
       </Link>
+      <LeakAlerts equipmentId={id} alerts={alerts} />
       <form
         action={saveHsaEquipment}
         className="flex flex-wrap items-center gap-4 border-b border-zinc-800 pb-4"
@@ -184,117 +188,27 @@ export default async function EquipmentGas({
               >
                 <input type="hidden" name="equipmentId" value={id} />
                 <input type="hidden" name="circuitId" value={c.id} />
-                <Field label="Intervenção">
-                  <select className={inputClass} name="kind">
-                    {Object.entries(eventKinds).map(([v, l]) => (
-                      <option key={v} value={v}>
-                        {l}
-                      </option>
-                    ))}
-                  </select>
-                </Field>
-                <Input
-                  label="Data e hora"
-                  name="occurredAt"
-                  type="datetime-local"
-                  value={formatLisbonDateTimeInput(new Date())}
-                  required
+                <GasEventFields
+                  initial={{
+                    kind: "VISIT",
+                    occurredAt: formatLisbonDateTimeInput(new Date()),
+                  }}
+                  incidents={c.incidents
+                    .filter((i) => !i.verifiedAt)
+                    .map((i) => ({
+                      id: i.id,
+                      label:
+                        formatDate(i.detectedAt) +
+                        " · " +
+                        i.description.slice(0, 80),
+                    }))}
+                  alerts={alerts
+                    .filter((a) => a.status === "OPEN")
+                    .map((a) => ({
+                      id: a.id,
+                      label: formatDate(a.reportedAt) + " · " + a.location,
+                    }))}
                 />
-                <Field label="Fuga associada (reparação / verificação)">
-                  <select className={inputClass} name="incidentId">
-                    <option value="">Selecionar fuga</option>
-                    {c.incidents
-                      .filter((i) => !i.verifiedAt)
-                      .map((i) => (
-                        <option key={i.id} value={i.id}>
-                          {formatDate(i.detectedAt)} ·{" "}
-                          {i.description.slice(0, 80)}
-                        </option>
-                      ))}
-                  </select>
-                </Field>
-                <Field label="Resultado da pesquisa / teste">
-                  <select className={inputClass} name="result">
-                    <option value="">Não aplicável</option>
-                    <option value="PASS">Conforme / sem fuga</option>
-                    <option value="FAIL">Não conforme / fuga</option>
-                  </select>
-                </Field>
-                <Input
-                  label="Gás perdido (kg, se conhecido)"
-                  name="lostKg"
-                  type="number"
-                  step="0.000001"
-                />
-                <Field label="Como foi determinada a perda">
-                  <select className={inputClass} name="lossMethod">
-                    <option value="UNKNOWN">Desconhecida</option>
-                    <option value="MEASURED">Medida</option>
-                    <option value="ESTIMATED">Estimada</option>
-                  </select>
-                </Field>
-                <Input
-                  label="Gás recuperado antes/durante a intervenção (kg)"
-                  name="recoveredKg"
-                  type="number"
-                  step="0.000001"
-                />
-                <Field label="Destino do gás recuperado">
-                  <select className={inputClass} name="recoveryUse">
-                    <option value="">Não aplicável</option>
-                    {Object.entries(recoveryUses).map(([v, l]) => (
-                      <option key={v} value={v}>
-                        {l}
-                      </option>
-                    ))}
-                  </select>
-                </Field>
-                <Input
-                  label="Gás carregado (kg)"
-                  name="chargedKg"
-                  type="number"
-                  step="0.000001"
-                />
-                <Field label="Origem do gás carregado">
-                  <select className={inputClass} name="gasOrigin">
-                    <option value="NEW">Novo</option>
-                    <option value="RECYCLED">Reciclado</option>
-                    <option value="RECLAIMED">Valorizado</option>
-                  </select>
-                </Field>
-                <Input
-                  label="Instalação de reciclagem/valorização, endereço e certificado"
-                  name="recoveryPlant"
-                />
-                <Input
-                  label="Horas efetivas de funcionamento após reparação"
-                  name="operatingHours"
-                  type="number"
-                  step="0.001"
-                />
-                <Input label="Técnico" name="technician" required />
-                <Input
-                  label="Certificado do técnico"
-                  name="certificate"
-                  required
-                />
-                <Input label="Empresa" name="company" required />
-                <Input
-                  label="Certificado da empresa"
-                  name="companyCertificate"
-                />
-                <Input
-                  label="Comprovativo / ficha de intervenção (HTTPS)"
-                  name="evidenceUrl"
-                  type="url"
-                />
-                <Field label="Fuga / trabalho realizado">
-                  <textarea
-                    className={textareaClass}
-                    name="description"
-                    required
-                  />
-                </Field>
                 <Submit>Guardar intervenção</Submit>
               </PreservingHsaForm>
             </details>
@@ -308,7 +222,8 @@ export default async function EquipmentGas({
           {c.events.map((e) => (
             <div
               key={e.id}
-              className="grid gap-2 border-t border-zinc-800 py-3 text-sm sm:grid-cols-[12rem_1fr]"
+              id={e.id}
+              className="grid scroll-mt-24 gap-2 border-t border-zinc-800 py-3 text-sm sm:grid-cols-[12rem_1fr]"
             >
               <p>
                 {formatDate(e.occurredAt)} ·{" "}
@@ -316,18 +231,37 @@ export default async function EquipmentGas({
               </p>
               <div className="min-w-0">
                 <p className="break-words">{e.description}</p>
+                {e.serviceReference && <p>Ficha: {e.serviceReference}</p>}
+                {e.kind === "VISIT" && (
+                  <p className="text-zinc-400">
+                    Pesquisa realizada: {e.searchPerformed ? "Sim" : "Não"}
+                  </p>
+                )}
+                {e.alertId && (
+                  <a
+                    href={`#alert-${e.alertId}`}
+                    className="block min-h-11 py-3 text-teal-200"
+                  >
+                    Sinalização:{" "}
+                    {alerts.find((a) => a.id === e.alertId)?.location}
+                  </a>
+                )}
                 <p className="text-zinc-400">
                   {e.technician} · {e.company} · Certificado {e.certificate}
                 </p>
                 {e.result && (
                   <p
                     className={
-                      e.result === "PASS" ? "text-teal-200" : "text-amber-300"
+                      ["PASS", "REPAIRED", "NOT_CONFIRMED"].includes(e.result)
+                        ? "text-teal-200"
+                        : "text-amber-300"
                     }
                   >
-                    {e.result === "PASS"
-                      ? "Conforme / sem fuga"
-                      : "Não conforme / fuga"}
+                    {e.kind === "VISIT"
+                      ? visitResults[e.result as keyof typeof visitResults]
+                      : e.result === "PASS"
+                        ? "Conforme / sem fuga"
+                        : "Não conforme / fuga"}
                   </p>
                 )}
                 {e.kind === "FOLLOWUP" &&
@@ -335,7 +269,8 @@ export default async function EquipmentGas({
                     const repair = c.events.find(
                       (r) =>
                         r.incidentId === e.incidentId &&
-                        r.kind === "REPAIR" &&
+                        (r.kind === "REPAIR" ||
+                          (r.kind === "VISIT" && r.result === "REPAIRED")) &&
                         r.occurredAt <= e.occurredAt,
                     );
                     return (
@@ -358,10 +293,23 @@ export default async function EquipmentGas({
                     );
                   })()}
                 <p>
-                  Perdido: {e.lostKg?.toString() ?? "Desconhecido"} kg ·
-                  Recuperado: {e.recoveredKg?.toString() ?? "—"} kg · Carregado:{" "}
-                  {e.chargedKg?.toString() ?? "—"} kg
+                  Perdido:{" "}
+                  {e.lostKg == null
+                    ? e.kind === "VISIT" && e.result === "NOT_CONFIRMED"
+                      ? "Não registado"
+                      : "Desconhecido"
+                    : `${e.lostKg.toString()} kg`}{" "}
+                  · Recuperado: {e.recoveredKg?.toString() ?? "—"} kg ·
+                  Carregado: {e.chargedKg?.toString() ?? "—"} kg
                 </p>
+                {e.kind === "VISIT" && (
+                  <p className="text-zinc-400">
+                    Carregado por origem · Novo:{" "}
+                    {e.chargedNewKg?.toString() ?? "—"} kg · Reciclado:{" "}
+                    {e.chargedRecycledKg?.toString() ?? "—"} kg · Valorizado:{" "}
+                    {e.chargedReclaimedKg?.toString() ?? "—"} kg
+                  </p>
+                )}
                 {e.evidenceUrl && (
                   <a
                     className="text-teal-200"
@@ -372,7 +320,11 @@ export default async function EquipmentGas({
                     Comprovativo
                   </a>
                 )}
-                <GasEventEditor event={e} equipmentId={id} />
+                <GasEventEditor
+                  event={e}
+                  equipmentId={id}
+                  alertLabel={alerts.find((a) => a.id === e.alertId)?.location}
+                />
                 {audits.some((a) => a.entityId === e.id) && (
                   <details className="mt-2">
                     <summary className="min-h-11 cursor-pointer py-3">

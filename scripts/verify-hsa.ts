@@ -785,6 +785,7 @@ async function main() {
       where: { profile: { equipmentId: equipment.id } },
     });
     await db.hsaEquipment.deleteMany({ where: { equipmentId: equipment.id } });
+    await db.hsaLeakAlert.deleteMany({where:{equipmentId:equipment.id}});
     await db.equipment.delete({ where: { id: equipment.id } });
     if (chemicalId)
       await db.hsaChemical.deleteMany({

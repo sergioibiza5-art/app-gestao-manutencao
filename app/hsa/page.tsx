@@ -1,14 +1,22 @@
 import Link from "next/link";
 import { CalendarCheck, AlertTriangle } from "lucide-react";
 import { requireHsa } from "@/lib/hsa-auth";
-import { hsaCircuits, hsaDueItems } from "@/lib/hsa-data";
+import {
+  hsaCircuits,
+  hsaDueItems,
+  hsaLeakAlerts,
+  hsaAlertDueItems,
+} from "@/lib/hsa-data";
 import { formatDate } from "@/lib/format";
 import { HsaShell, secondary } from "./ui";
 export const dynamic = "force-dynamic";
 export default async function HsaPage() {
   await requireHsa();
   const circuits = await hsaCircuits(),
-    items = hsaDueItems(circuits),
+    items = [
+      ...hsaDueItems(circuits),
+      ...hsaAlertDueItems(await hsaLeakAlerts()),
+    ].sort((a, b) => a.due.valueOf() - b.due.valueOf()),
     now = new Date();
   return (
     <HsaShell title="HSA">

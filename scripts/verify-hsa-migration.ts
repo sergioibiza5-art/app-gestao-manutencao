@@ -24,11 +24,17 @@ async function main() {
         "utf8",
       ),
     );
+    await client.query(
+      readFileSync(
+        "prisma/migrations/20261203140000_hsa_leak_reports_visits/migration.sql",
+        "utf8",
+      ),
+    );
     const tables = await client.query(
       "SELECT count(*)::int AS n FROM information_schema.tables WHERE table_schema=$1 AND table_name LIKE 'Hsa%'",
       [schema],
     );
-    if (tables.rows[0].n !== 10)
+    if (tables.rows[0].n !== 11)
       throw new Error("Unexpected migration table count");
     await client.query("ROLLBACK");
     console.log(

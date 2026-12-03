@@ -1,25 +1,60 @@
 import type { HsaGasEvent, Prisma } from "@prisma/client";
 import { Pencil } from "lucide-react";
-import { Field, Input, Submit } from "../ui";
-import { inputClass, textareaClass } from "@/app/components/ui";
+import { Input, Submit } from "../ui";
+import { GasEventFields } from "./event-fields";
 import { PreservingHsaForm } from "../preserving-form";
 import { editGasEvent } from "../actions";
 import { gasEventDateInput, gasEventRevision } from "@/lib/hsa-gas-history";
-import { eventKinds, recoveryUses } from "@/lib/hsa-fgas";
+import { recoveryUses, visitResults } from "@/lib/hsa-fgas";
 
 export function GasEventEditor({
   event: e,
   equipmentId,
+  alertLabel,
 }: {
   event: HsaGasEvent;
   equipmentId: string;
+  alertLabel?: string;
 }) {
+  const values = {
+    kind: e.kind,
+    occurredAt: gasEventDateInput(e.occurredAt),
+    result: e.result,
+    searchPerformed: e.searchPerformed,
+    ...Object.fromEntries(
+      (
+        [
+          "serviceReference",
+          "lostKg",
+          "lossMethod",
+          "recoveredKg",
+          "recoveryUse",
+          "chargedKg",
+          "gasOrigin",
+          "chargedNewKg",
+          "chargedRecycledKg",
+          "chargedReclaimedKg",
+          "recoveryPlant",
+          "operatingHours",
+          "technician",
+          "certificate",
+          "company",
+          "companyCertificate",
+          "evidenceUrl",
+          "description",
+        ] as const
+      ).map((key) => [key, e[key]?.toString() || ""]),
+    ),
+  };
   return (
     <details className="mt-3" data-testid={`edit-event-${e.id}`}>
       <summary className="inline-flex min-h-11 cursor-pointer items-center gap-2 font-semibold text-teal-200">
         <Pencil size={15} />
         Editar intervenção
       </summary>
+      {alertLabel && (
+        <p className="py-2 text-sm text-zinc-400">Sinalização: {alertLabel}</p>
+      )}
       <PreservingHsaForm
         action={editGasEvent}
         resetOnSuccess={false}
@@ -30,120 +65,7 @@ export function GasEventEditor({
         <input type="hidden" name="circuitId" value={e.circuitId} />
         <input type="hidden" name="eventId" value={e.id} />
         <input type="hidden" name="revision" value={gasEventRevision(e)} />
-        <input type="hidden" name="kind" value={e.kind} />
-        <p className="md:col-span-2">
-          {eventKinds[e.kind as keyof typeof eventKinds]}
-        </p>
-        <Input
-          label="Data e hora"
-          name="occurredAt"
-          type="datetime-local"
-          step="1"
-          value={gasEventDateInput(e.occurredAt)}
-          required
-        />
-        <Field label="Resultado da pesquisa / teste">
-          <select name="result" className={inputClass} defaultValue={e.result}>
-            <option value="">Não aplicável</option>
-            <option value="PASS">Conforme / sem fuga</option>
-            <option value="FAIL">Não conforme / fuga</option>
-          </select>
-        </Field>
-        <Input
-          label="Gás perdido (kg, se conhecido)"
-          name="lostKg"
-          type="number"
-          step="0.000001"
-          value={e.lostKg?.toString()}
-        />
-        <Field label="Como foi determinada a perda">
-          <select
-            name="lossMethod"
-            className={inputClass}
-            defaultValue={e.lossMethod}
-          >
-            <option value="UNKNOWN">Desconhecida</option>
-            <option value="MEASURED">Medida</option>
-            <option value="ESTIMATED">Estimada</option>
-          </select>
-        </Field>
-        <Input
-          label="Gás recuperado antes/durante a intervenção (kg)"
-          name="recoveredKg"
-          type="number"
-          step="0.000001"
-          value={e.recoveredKg?.toString()}
-        />
-        <Field label="Destino do gás recuperado">
-          <select
-            name="recoveryUse"
-            className={inputClass}
-            defaultValue={e.recoveryUse}
-          >
-            <option value="">Não aplicável</option>
-            {Object.entries(recoveryUses).map(([v, l]) => (
-              <option key={v} value={v}>
-                {l}
-              </option>
-            ))}
-          </select>
-        </Field>
-        <Input
-          label="Gás carregado (kg)"
-          name="chargedKg"
-          type="number"
-          step="0.000001"
-          value={e.chargedKg?.toString()}
-        />
-        <Field label="Origem do gás carregado">
-          <select
-            name="gasOrigin"
-            className={inputClass}
-            defaultValue={e.gasOrigin}
-          >
-            <option value="NEW">Novo</option>
-            <option value="RECYCLED">Reciclado</option>
-            <option value="RECLAIMED">Valorizado</option>
-          </select>
-        </Field>
-        <Input
-          label="Instalação de reciclagem/valorização, endereço e certificado"
-          name="recoveryPlant"
-          value={e.recoveryPlant}
-        />
-        <Input
-          label="Horas efetivas de funcionamento após reparação"
-          name="operatingHours"
-          type="number"
-          step="0.001"
-          value={e.operatingHours?.toString()}
-        />
-        {(
-          [
-            ["technician", "Técnico"],
-            ["certificate", "Certificado do técnico"],
-            ["company", "Empresa"],
-            ["companyCertificate", "Certificado da empresa"],
-            ["evidenceUrl", "Comprovativo / ficha de intervenção (HTTPS)"],
-          ] as const
-        ).map(([name, label]) => (
-          <Input
-            key={name}
-            name={name}
-            label={label}
-            value={e[name]}
-            type={name === "evidenceUrl" ? "url" : "text"}
-            required={["technician", "certificate", "company"].includes(name)}
-          />
-        ))}
-        <Field label="Fuga / trabalho realizado">
-          <textarea
-            className={textareaClass}
-            name="description"
-            defaultValue={e.description}
-            required
-          />
-        </Field>
+        <GasEventFields initial={values} locked />
         <Input label="Motivo da correção" name="reason" required />
         <Submit>Guardar alterações</Submit>
       </PreservingHsaForm>
@@ -159,6 +81,11 @@ export function GasEventChanges({ data }: { data: Prisma.JsonValue }) {
     after = object(snapshot?.after);
   if (!before || !after) return null;
   const labels: Record<string, string> = {
+    serviceReference: "Referência da ficha",
+    searchPerformed: "Pesquisa realizada",
+    chargedNewKg: "Gás novo carregado (kg)",
+    chargedRecycledKg: "Gás reciclado carregado (kg)",
+    chargedReclaimedKg: "Gás valorizado carregado (kg)",
     occurredAt: "Data e hora",
     result: "Resultado",
     description: "Trabalho realizado",
@@ -178,6 +105,9 @@ export function GasEventChanges({ data }: { data: Prisma.JsonValue }) {
   };
   const format = (key: string, value: Prisma.JsonValue | undefined) => {
     if (value == null || value === "") return "Não registado";
+    if (typeof value === "boolean") return value ? "Sim" : "Não";
+    if (key === "result" && Object.hasOwn(visitResults, String(value)))
+      return visitResults[String(value) as keyof typeof visitResults];
     if (key === "occurredAt")
       return gasEventDateInput(new Date(String(value))).replace("T", " ");
     if (key === "recoveryUse")

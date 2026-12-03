@@ -14,6 +14,7 @@ export const circuitCategories = {
   OTHER: "Outro / móvel (validar enquadramento)",
 };
 export const eventKinds = {
+  VISIT: "Intervenção técnica / visita única",
   CHECK: "Pesquisa de fugas",
   LEAK: "Fuga detetada",
   REPAIR: "Reparação",
@@ -22,6 +23,18 @@ export const eventKinds = {
   RECOVERY: "Recuperação",
   DETECTOR: "Teste do sistema de deteção",
 };
+export const visitResults = {
+  REPAIRED: "Fuga confirmada e reparada",
+  CONFIRMED: "Fuga confirmada, por reparar",
+  NOT_CONFIRMED: "Fuga não confirmada",
+};
+export function isGasDetection(event: { kind: string; result: string }) {
+  return (
+    event.kind === "LEAK" ||
+    (event.kind === "CHECK" && event.result === "FAIL") ||
+    (event.kind === "VISIT" && ["CONFIRMED", "REPAIRED"].includes(event.result))
+  );
+}
 export const recoveryUses = {
   SAME: "Recarga no mesmo equipamento",
   OTHER: "Recarga noutro equipamento",

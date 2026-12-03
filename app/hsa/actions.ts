@@ -9,7 +9,10 @@ import {
   parseHsaNumber,
   recoveryUses,
   validateFollowup,
+  visitResults,
+  isGasDetection,
 } from "@/lib/hsa-fgas";
+import { Prisma } from "@prisma/client";
 import {
   formatLisbonDateTimeInput,
   parseLisbonDateTimeInput,
@@ -211,8 +214,24 @@ function gasEventInput(f: FormData) {
     occurredAt = date(f, "occurredAt")!;
   if (!Object.hasOwn(eventKinds, kind))
     throw new Error("Intervenção inválida.");
+  const chargedNewKg = kind === "VISIT" ? num(f, "chargedNewKg", true) : null;
+  const chargedRecycledKg =
+    kind === "VISIT" ? num(f, "chargedRecycledKg", true) : null;
+  const chargedReclaimedKg =
+    kind === "VISIT" ? num(f, "chargedReclaimedKg", true) : null;
+  const split = [chargedNewKg, chargedRecycledKg, chargedReclaimedKg];
   const lostKg = num(f, "lostKg", true),
-    chargedKg = num(f, "chargedKg", true),
+    chargedKg =
+      kind === "VISIT"
+        ? split.every((n) => n == null)
+          ? null
+          : split
+              .reduce<Prisma.Decimal>(
+                (sum, n) => sum.plus(n || 0),
+                new Prisma.Decimal(0),
+              )
+              .toNumber()
+        : num(f, "chargedKg", true),
     recoveredKg = num(f, "recoveredKg", true),
     lossMethod = text(f, "lossMethod") || "UNKNOWN";
   if (
@@ -221,10 +240,26 @@ function gasEventInput(f: FormData) {
     (lostKg == null && lossMethod !== "UNKNOWN")
   )
     throw new Error("Indica se a perda foi medida, estimada ou desconhecida.");
-  const gasOrigin = text(f, "gasOrigin") || "NEW",
+  const gasOrigin =
+      kind === "VISIT"
+        ? split.filter((n) => n != null && n > 0).length > 1
+          ? "MIXED"
+          : chargedRecycledKg
+            ? "RECYCLED"
+            : chargedReclaimedKg
+              ? "RECLAIMED"
+              : "NEW"
+        : text(f, "gasOrigin") || "NEW",
     recoveryUse = text(f, "recoveryUse"),
     recoveryPlant = text(f, "recoveryPlant");
-  if (!["NEW", "RECYCLED", "RECLAIMED"].includes(gasOrigin))
+  if (
+    ![
+      "NEW",
+      "RECYCLED",
+      "RECLAIMED",
+      ...(kind === "VISIT" ? ["MIXED"] : []),
+    ].includes(gasOrigin)
+  )
     throw new Error("Origem do gás inválida.");
   if (chargedKg && gasOrigin !== "NEW" && !recoveryPlant)
     throw new Error(
@@ -238,6 +273,20 @@ function gasEventInput(f: FormData) {
   )
     throw new Error("Indica a quantidade movimentada.");
   const result = text(f, "result");
+  if (kind === "VISIT" && !Object.hasOwn(visitResults, result))
+    throw new Error("Indica se a fuga foi confirmada e se ficou reparada.");
+  if (
+    kind === "VISIT" &&
+    result === "NOT_CONFIRMED" &&
+    lostKg != null &&
+    lostKg > 0
+  )
+    throw new Error(
+      "Uma fuga não confirmada não pode ter perda positiva de refrigerante. Revê o resultado ou deixa a quantidade perdida por preencher.",
+    );
+  const serviceReference = text(f, "serviceReference");
+  if (serviceReference.length > 200)
+    throw new Error("A referência da ficha deve ter até 200 caracteres.");
   if (
     ["CHECK", "FOLLOWUP", "DETECTOR"].includes(kind) &&
     !["PASS", "FAIL"].includes(result)
@@ -246,6 +295,11 @@ function gasEventInput(f: FormData) {
   return {
     kind,
     occurredAt,
+    searchPerformed: kind === "VISIT" && flag(f, "searchPerformed"),
+    serviceReference,
+    chargedNewKg,
+    chargedRecycledKg,
+    chargedReclaimedKg,
     result,
     description: required(f, "description"),
     lostKg,
@@ -262,6 +316,74 @@ function gasEventInput(f: FormData) {
     companyCertificate: text(f, "companyCertificate"),
     evidenceUrl: url(f, "evidenceUrl"),
   };
+}
+export async function saveLeakAlert(_previous: HsaFormState, f: FormData) {
+  return change(
+    f,
+    async (actor) => {
+      const equipmentId = required(f, "equipmentId"),
+        id = text(f, "alertId");
+      const data = {
+        reportedAt: date(f, "reportedAt")!,
+        location: required(f, "location"),
+        description: required(f, "description"),
+      };
+      const db = getPrisma();
+      await db.$transaction(async (tx) => {
+        if (
+          !(await tx.equipment.findUnique({
+            where: { id: equipmentId },
+            select: { id: true },
+          }))
+        )
+          throw new Error("Equipamento não encontrado.");
+        if (id)
+          await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${id}))`;
+        const before = id
+          ? await tx.hsaLeakAlert.findFirst({ where: { id, equipmentId } })
+          : null;
+        if (
+          id &&
+          (!before ||
+            before.status !== "OPEN" ||
+            (await tx.hsaGasEvent.count({ where: { alertId: id } })))
+        )
+          throw new Error(
+            "Esta suspeita já foi tratada; corrige a intervenção técnica associada.",
+          );
+        if (before && gasEventRevision(before) !== text(f, "revision"))
+          throw new Error(
+            "A suspeita foi alterada entretanto. Reabre a edição.",
+          );
+        const reason = before ? required(f, "reason") : "";
+        const user = await tx.user.findUniqueOrThrow({
+          where: { id: actor },
+          select: { name: true },
+        });
+        const after = before
+          ? await tx.hsaLeakAlert.update({ where: { id }, data })
+          : await tx.hsaLeakAlert.create({
+              data: {
+                ...data,
+                equipmentId,
+                reportedById: actor,
+                reportedByName: user.name,
+              },
+            });
+        await tx.hsaAudit.create({
+          data: {
+            entity: "leak-alert",
+            entityId: after.id,
+            actorId: actor,
+            action: before ? "UPDATE" : "CREATE",
+            reason,
+            data: JSON.parse(JSON.stringify({ before, after })),
+          },
+        });
+      });
+    },
+    true,
+  );
 }
 export async function recordGasEvent(_previous: HsaFormState, f: FormData) {
   return change(
@@ -289,6 +411,33 @@ export async function recordGasEvent(_previous: HsaFormState, f: FormData) {
           throw new Error(
             "Este circuito não tem sistema automático de deteção registado.",
           );
+        if (
+          kind === "VISIT" &&
+          data.serviceReference &&
+          (await tx.hsaGasEvent.findFirst({
+            where: {
+              circuitId,
+              kind,
+              serviceReference: data.serviceReference,
+              voidedAt: null,
+            },
+            select: { id: true },
+          }))
+        )
+          throw new Error(
+            "Já existe uma visita com esta referência neste circuito. Edita o registo existente para não duplicar as quantidades.",
+          );
+        const alertId = kind === "VISIT" ? text(f, "alertId") || null : null;
+        if (alertId) {
+          await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${alertId}))`;
+          const alert = await tx.hsaLeakAlert.findFirst({
+            where: { id: alertId, equipmentId, status: "OPEN" },
+          });
+          if (!alert || occurredAt < alert.reportedAt)
+            throw new Error(
+              "Seleciona uma suspeita pendente deste equipamento com data anterior à visita.",
+            );
+        }
         let incidentId = text(f, "incidentId") || null;
         if (["REPAIR", "FOLLOWUP"].includes(kind)) {
           const incident = incidentId
@@ -328,17 +477,33 @@ export async function recordGasEvent(_previous: HsaFormState, f: FormData) {
           }
         } else {
           incidentId = null;
-          if (kind === "LEAK" || (kind === "CHECK" && result === "FAIL")) {
+          if (isGasDetection(data)) {
             incidentId = (
               await tx.hsaIncident.create({
-                data: { circuitId, detectedAt: occurredAt, description },
+                data: {
+                  circuitId,
+                  detectedAt: occurredAt,
+                  description,
+                  repairedAt:
+                    kind === "VISIT" && result === "REPAIRED"
+                      ? occurredAt
+                      : null,
+                },
               })
             ).id;
           }
         }
         const event = await tx.hsaGasEvent.create({
-          data: { ...data, circuitId, incidentId },
+          data: { ...data, circuitId, incidentId, alertId },
         });
+        if (alertId)
+          await tx.hsaLeakAlert.update({
+            where: { id: alertId },
+            data: {
+              status:
+                result === "NOT_CONFIRMED" ? "NOT_CONFIRMED" : "CONFIRMED",
+            },
+          });
         if (kind === "DETECTOR" && result === "PASS")
           await tx.hsaCircuit.updateMany({
             where: {
@@ -416,10 +581,37 @@ export async function editGasEvent(_previous: HsaFormState, f: FormData) {
           throw new Error(
             "A intervenção não tem fuga associada; é necessária revisão do registo.",
           );
-        const detection =
-          data.kind === "LEAK" ||
-          (data.kind === "CHECK" && data.result === "FAIL");
-        if (data.kind === "CHECK" && before.incidentId && !detection) {
+        if (
+          data.kind === "VISIT" &&
+          data.serviceReference &&
+          (await tx.hsaGasEvent.findFirst({
+            where: {
+              id: { not: id },
+              circuitId,
+              kind: "VISIT",
+              serviceReference: data.serviceReference,
+              voidedAt: null,
+            },
+            select: { id: true },
+          }))
+        )
+          throw new Error(
+            "Já existe uma visita com esta referência neste circuito.",
+          );
+        if (before.alertId) {
+          await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${before.alertId}))`;
+          const alert = await tx.hsaLeakAlert.findUniqueOrThrow({
+            where: { id: before.alertId },
+          });
+          if (data.occurredAt < alert.reportedAt)
+            throw new Error("A visita não pode ser anterior à sinalização.");
+        }
+        const detection = isGasDetection(data);
+        if (
+          ["CHECK", "VISIT"].includes(data.kind) &&
+          before.incidentId &&
+          !detection
+        ) {
           if (
             await tx.hsaGasEvent.count({
               where: { incidentId: before.incidentId, id: { not: id } },
@@ -444,6 +636,14 @@ export async function editGasEvent(_previous: HsaFormState, f: FormData) {
           where: { id },
           data: { ...data, incidentId },
         });
+        if (before.alertId)
+          await tx.hsaLeakAlert.update({
+            where: { id: before.alertId },
+            data: {
+              status:
+                data.result === "NOT_CONFIRMED" ? "NOT_CONFIRMED" : "CONFIRMED",
+            },
+          });
         if (incidentId) {
           const events = await tx.hsaGasEvent.findMany({
             where: { incidentId, voidedAt: null },

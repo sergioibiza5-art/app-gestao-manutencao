@@ -1,6 +1,11 @@
 import { createHash } from "node:crypto";
 import { getPrisma } from "@/lib/prisma";
-import { hsaCircuits, hsaDueItems } from "@/lib/hsa-data";
+import {
+  hsaCircuits,
+  hsaDueItems,
+  hsaLeakAlerts,
+  hsaAlertDueItems,
+} from "@/lib/hsa-data";
 import { isDeliverableEmail } from "@/lib/email-alerts";
 import { sendGmail } from "@/lib/gmail";
 
@@ -24,7 +29,10 @@ export async function sendHsaAlerts(
   const day = new Intl.DateTimeFormat("sv-SE", {
     timeZone: "Europe/Lisbon",
   }).format(now);
-  const items = hsaDueItems(await hsaCircuits(), now);
+  const items = [
+    ...hsaDueItems(await hsaCircuits(), now),
+    ...hsaAlertDueItems(await hsaLeakAlerts()),
+  ];
   if (!items.length) return { sent: 0, failed: 0, notifications: 0 };
   const users = await db.user.findMany({
     where: {

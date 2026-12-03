@@ -28,7 +28,11 @@ export async function hsaCircuits() {
       gwp: c.gwp == null ? null : Number(c.gwp),
     });
     const last = c.events.find(
-      (e) => ["CHECK", "FOLLOWUP"].includes(e.kind) && e.result === "PASS",
+      (e) =>
+        (["CHECK", "FOLLOWUP"].includes(e.kind) && e.result === "PASS") ||
+        (e.kind === "VISIT" &&
+          e.searchPerformed &&
+          e.result === "NOT_CONFIRMED"),
     );
     // A commissioned circuit without a documented check is due now, not a year later.
     const nextDue = assessment.required
@@ -38,6 +42,39 @@ export async function hsaCircuits() {
       : null;
     return { ...c, assessment, nextDue, detectorFailed };
   });
+}
+export async function hsaLeakAlerts(equipmentId?: string) {
+  return getPrisma().hsaLeakAlert.findMany({
+    where: equipmentId ? { equipmentId } : {},
+    include: {
+      equipment: { select: { name: true, code: true } },
+      events: {
+        where: { voidedAt: null },
+        select: {
+          id: true,
+          circuitId: true,
+          occurredAt: true,
+          result: true,
+          incident: { select: { verifiedAt: true, repairedAt: true } },
+        },
+      },
+    },
+    orderBy: { reportedAt: "desc" },
+  });
+}
+export function hsaAlertDueItems(
+  alerts: Awaited<ReturnType<typeof hsaLeakAlerts>>,
+) {
+  return alerts
+    .filter((a) => a.status === "OPEN")
+    .map((a) => ({
+      key: `alert-${a.id}`,
+      circuitId: "",
+      equipmentId: a.equipmentId,
+      title: `${a.equipment.code || a.equipment.name} · Suspeita por confirmar · ${a.location}`,
+      due: a.reportedAt,
+      urgent: true,
+    }));
 }
 export type HsaCircuitView = Awaited<ReturnType<typeof hsaCircuits>>[number];
 export function hsaDueItems(circuits: HsaCircuitView[], now = new Date()) {

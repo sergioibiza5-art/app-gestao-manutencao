@@ -4,7 +4,7 @@ import { chemicalTypes } from "@/lib/product-types";
 import { chemicalMeasurement } from "@/lib/chemical-volume";
 import { lisbonDate } from "@/lib/chemical-report-utils";
 import { monthlyChemicalEntryTypes } from "@/lib/chemical-monthly-report";
-import { eventKinds } from "@/lib/hsa-fgas";
+import { eventKinds, isGasDetection } from "@/lib/hsa-fgas";
 import { hsaCircuits } from "@/lib/hsa-data";
 import type { HsaRows } from "@/lib/hsa-workbook";
 
@@ -204,14 +204,18 @@ export async function hsaReportData(kind: string, year: number) {
         if (e.lostKg != null && !losses.has(key)) losses.set(key, e.lostKg);
       }
       const unknownLoss = events.some(
-        (e) =>
-          (e.kind === "LEAK" || (e.kind === "CHECK" && e.result === "FAIL")) &&
-          !losses.has(e.incidentId || e.id),
+        (e) => isGasDetection(e) && !losses.has(e.incidentId || e.id),
       );
       if (unknownLoss)
         missing.push(`${c.name}: fuga com quantidade perdida desconhecida.`);
       const sum = (
-        field: "chargedKg" | "recoveredKg" | "lostKg",
+        field:
+          | "chargedKg"
+          | "recoveredKg"
+          | "lostKg"
+          | "chargedNewKg"
+          | "chargedRecycledKg"
+          | "chargedReclaimedKg",
         use?: string,
       ) =>
         events
@@ -226,6 +230,45 @@ export async function hsaReportData(kind: string, year: number) {
         co2: c.assessment.tonnes,
         openingKg: opening ? Number(opening.kg) : null,
         chargedKg: sum("chargedKg"),
+        chargedNewKg: events
+          .reduce(
+            (s, e) =>
+              s.plus(
+                e.kind === "VISIT"
+                  ? e.chargedNewKg || 0
+                  : e.gasOrigin === "NEW"
+                    ? e.chargedKg || 0
+                    : 0,
+              ),
+            new Prisma.Decimal(0),
+          )
+          .toNumber(),
+        chargedRecycledKg: events
+          .reduce(
+            (s, e) =>
+              s.plus(
+                e.kind === "VISIT"
+                  ? e.chargedRecycledKg || 0
+                  : e.gasOrigin === "RECYCLED"
+                    ? e.chargedKg || 0
+                    : 0,
+              ),
+            new Prisma.Decimal(0),
+          )
+          .toNumber(),
+        chargedReclaimedKg: events
+          .reduce(
+            (s, e) =>
+              s.plus(
+                e.kind === "VISIT"
+                  ? e.chargedReclaimedKg || 0
+                  : e.gasOrigin === "RECLAIMED"
+                    ? e.chargedKg || 0
+                    : 0,
+              ),
+            new Prisma.Decimal(0),
+          )
+          .toNumber(),
         recoveredKg: sum("recoveredKg"),
         lostKg: unknownLoss
           ? null
@@ -253,6 +296,17 @@ export async function hsaReportData(kind: string, year: number) {
           technician: e.technician,
           certificate: e.certificate,
           description: e.description,
+          serviceReference: e.serviceReference,
+          searchPerformed:
+            e.searchPerformed || ["CHECK", "FOLLOWUP"].includes(e.kind)
+              ? "Sim"
+              : "Não",
+          result: e.result,
+          chargedNewKg: e.chargedNewKg == null ? null : Number(e.chargedNewKg),
+          chargedRecycledKg:
+            e.chargedRecycledKg == null ? null : Number(e.chargedRecycledKg),
+          chargedReclaimedKg:
+            e.chargedReclaimedKg == null ? null : Number(e.chargedReclaimedKg),
         });
     }
     if (!data.GASES.length)

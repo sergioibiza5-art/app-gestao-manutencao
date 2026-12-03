@@ -62,3 +62,27 @@ assert.notEqual(
 console.log(
   "PASS: incident replay, failed follow-up/re-repair, invalid chronology, effective hours and stale revision detection.",
 );
+const combined = event("VISIT", 2, "REPAIRED");
+assert.equal(
+  replayGasIncident([combined]).repairedAt?.valueOf(),
+  at(2).valueOf(),
+);
+assert.equal(replayGasIncident([combined]).verifiedAt, null);
+assert.equal(
+  replayGasIncident([
+    combined,
+    event("FOLLOWUP", 4, "PASS", 24),
+  ]).verifiedAt?.valueOf(),
+  at(4).valueOf(),
+);
+assert.throws(() =>
+  replayGasIncident([combined, event("FOLLOWUP", 3, "PASS", 23)]),
+);
+assert.equal(
+  replayGasIncident([
+    event("VISIT", 2, "CONFIRMED"),
+    event("REPAIR", 3),
+  ]).repairedAt?.valueOf(),
+  at(3).valueOf(),
+);
+assert.throws(() => replayGasIncident([event("VISIT", 2, "NOT_CONFIRMED")]));

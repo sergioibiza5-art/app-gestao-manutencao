@@ -330,6 +330,7 @@ model Equipment {
   productionBatches          ProductionBatch[]
   dl50Assessments            EquipmentDl50Assessment[]
   hsaProfile                 HsaEquipment?
+  hsaLeakAlerts              HsaLeakAlert[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -389,6 +390,13 @@ model HsaGasEvent {
   circuit       HsaCircuit @relation(fields: [circuitId], references: [id], onDelete: Restrict)
   incidentId    String?
   incident      HsaIncident? @relation(fields: [incidentId], references: [id], onDelete: Restrict)
+  alertId       String?
+  alert         HsaLeakAlert? @relation(fields: [alertId], references: [id], onDelete: Restrict)
+  searchPerformed Boolean @default(false)
+  serviceReference String @default("")
+  chargedNewKg Decimal? @db.Decimal(14, 6)
+  chargedRecycledKg Decimal? @db.Decimal(14, 6)
+  chargedReclaimedKg Decimal? @db.Decimal(14, 6)
   kind          String
   occurredAt    DateTime
   result        String @default("")
@@ -411,6 +419,23 @@ model HsaGasEvent {
   voidReason    String @default("")
   createdAt     DateTime @default(now())
   @@index([circuitId, occurredAt])
+  @@index([alertId])
+}
+
+model HsaLeakAlert {
+  id String @id @default(cuid())
+  equipmentId String
+  equipment Equipment @relation(fields: [equipmentId], references: [id], onDelete: Restrict)
+  reportedAt DateTime
+  reportedById String
+  reportedByName String
+  location String
+  description String
+  status String @default("OPEN")
+  events HsaGasEvent[]
+  createdAt DateTime @default(now())
+  @@index([equipmentId, reportedAt])
+  @@index([status])
 }
 
 model HsaGasOpening {

@@ -30,6 +30,29 @@ capacidade da embalagem; volume e massa não são convertidos um no outro.
 
 ## Gases
 
+### Sinalização e Visita Única
+
+A sinalização guarda data, local, observação e identidade de quem comunicou,
+sem certificado, empresa externa nem quantidades de gás. É uma suspeita, não uma
+fuga de refrigerante confirmada; pode tratar-se de água ou de outro fluido.
+Surge nas pendências HSA e no resumo diário enquanto estiver por confirmar.
+Pode ser corrigida com motivo enquanto não existir uma visita associada.
+
+A visita técnica pode ligar-se a essa sinalização ou ser um registo histórico
+sem sinalização prévia. Uma só ficha regista pesquisa, confirmação/reparação,
+recuperação e carga. O resultado distingue confirmada e reparada, confirmada
+por reparar e não confirmada. A primeira situação cria a fuga já reparada,
+mas não a dá como verificada após reparação; mantém o acompanhamento posterior.
+A última resolve a suspeita sem inventar uma fuga, perda de gás ou reparação.
+
+A carga de uma visita é a soma decimal das parcelas novo, reciclado/recuperado
+e valorizado. Não se geram movimentos separados de carga/recuperação, não se
+duplica a ficha nem se calcula perda a partir da carga nominal. A referência
+da ficha, quando indicada, não pode repetir-se em visitas do mesmo circuito.
+Sinalizações não entram nos totais de gás. Visitas entram uma única vez, com
+as parcelas de origem disponíveis no editor dos modelos Excel. Os registos
+anteriores conservam os seus tipos e quantidades; não são convertidos em visitas.
+
 Cada equipamento pode ter circuitos independentes com gás, carga, PAG e fonte.
 O seletor inclui R32, R134a, R404A, R407C, R410A e R507A. Para estas opções,
 grupo, PAG100 e fonte são preenchidos pelo catálogo versionado também no servidor
