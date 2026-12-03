@@ -14,10 +14,14 @@ export function PreservingHsaForm({
   action,
   children,
   className,
+  resetOnSuccess = true,
+  successMessage = "Intervenção guardada.",
 }: {
   action: (previous: HsaFormState, data: FormData) => Promise<HsaFormState>;
   children: ReactNode;
   className?: string;
+  resetOnSuccess?: boolean;
+  successMessage?: string;
 }) {
   const [result, submit, pending] = useActionState(action, {});
   const form = useRef<HTMLFormElement>(null);
@@ -30,10 +34,14 @@ export function PreservingHsaForm({
       error.current?.focus();
       error.current?.scrollIntoView({ block: "center", behavior: "smooth" });
     } else if (result.success) {
-      form.current?.reset();
+      if (resetOnSuccess) form.current?.reset();
+      else {
+        const reason = form.current?.elements.namedItem("reason");
+        if (reason instanceof HTMLInputElement) reason.value = "";
+      }
       router.refresh();
     }
-  }, [result, router]);
+  }, [result, router, resetOnSuccess]);
   return (
     <form
       ref={form}
@@ -65,7 +73,7 @@ export function PreservingHsaForm({
       </fieldset>
       {(pending || result.success) && (
         <p role="status" aria-live="polite" className="text-sm text-teal-200">
-          {pending ? "A guardar…" : "Intervenção guardada."}
+          {pending ? "A guardar…" : successMessage}
         </p>
       )}
     </form>

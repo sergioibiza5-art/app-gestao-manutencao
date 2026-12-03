@@ -46,8 +46,13 @@ outros tipos ficam por validar, não isentos por omissão.
 Base: Regulamento (UE) 2024/573, artigos 4 a 7:
 https://eur-lex.europa.eu/eli/reg/2024/573/oj?locale=pt
 
-Fugas, reparações, pesquisas, cargas e recuperações têm registos imutáveis e
-autor/data. Uma reparação mantém a fuga pendente até verificação conforme.
+Fugas, reparações, pesquisas, cargas e recuperações têm autor/data. A edição por
+HSA/Admin exige motivo e guarda valores anteriores/corrigidos, autor e data no
+histórico de correções. Mantém o tipo e o circuito originais, recalcula a fuga e
+o teste de detetor quando aplicável e rejeita alterações desatualizadas ou
+cronologicamente incompatíveis com registos associados. As versões dos
+relatórios já gerados não são reescritas: é necessário gerar um novo documento.
+Uma reparação mantém a fuga pendente até verificação conforme.
 O formulário de intervenção/fuga devolve erros junto ao próprio formulário,
 sem redirecionar nem repor os campos. Só após gravação bem-sucedida limpa os
 campos e atualiza o histórico. Durante o envio, impede submissões repetidas.

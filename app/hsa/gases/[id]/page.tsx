@@ -13,6 +13,7 @@ import { formatDate } from "@/lib/format";
 import { formatLisbonDateTimeInput } from "@/lib/lisbon-time";
 import { GasFields } from "../gas-fields";
 import { PreservingHsaForm } from "../../preserving-form";
+import { GasEventChanges, GasEventEditor } from "../event-editor";
 import { inputClass, textareaClass } from "@/app/components/ui";
 import {
   Check,
@@ -49,6 +50,19 @@ export default async function EquipmentGas({
   const circuits = (await hsaCircuits()).filter(
     (c) => c.profile.equipmentId === id,
   );
+  const audits = await getPrisma().hsaAudit.findMany({
+    where: {
+      entity: "gas-event",
+      action: "UPDATE",
+      entityId: { in: circuits.flatMap((c) => c.events.map((e) => e.id)) },
+    },
+    orderBy: { createdAt: "desc" },
+    take: 100,
+  });
+  const actors = await getPrisma().user.findMany({
+    where: { id: { in: [...new Set(audits.map((a) => a.actorId))] } },
+    select: { id: true, name: true },
+  });
   return (
     <HsaShell title={`${equipment.code || equipment.name} · Gases fluorados`}>
       <Feedback {...p} />
@@ -357,6 +371,39 @@ export default async function EquipmentGas({
                   >
                     Comprovativo
                   </a>
+                )}
+                <GasEventEditor event={e} equipmentId={id} />
+                {audits.some((a) => a.entityId === e.id) && (
+                  <details className="mt-2">
+                    <summary className="min-h-11 cursor-pointer py-3">
+                      Histórico de correções
+                    </summary>
+                    {audits
+                      .filter((a) => a.entityId === e.id)
+                      .map((a) => (
+                        <div
+                          key={a.id}
+                          className="space-y-2 border-t border-zinc-800 py-3"
+                        >
+                          <p>
+                            {formatLisbonDateTimeInput(a.createdAt).replace(
+                              "T",
+                              " ",
+                            )}{" "}
+                            ·{" "}
+                            {actors.find((u) => u.id === a.actorId)?.name ||
+                              a.actorId}
+                          </p>
+                          <p>{a.reason}</p>
+                          <details>
+                            <summary className="cursor-pointer py-2">
+                              Valores anteriores e corrigidos
+                            </summary>
+                            <GasEventChanges data={a.data} />
+                          </details>
+                        </div>
+                      ))}
+                  </details>
                 )}
               </div>
             </div>

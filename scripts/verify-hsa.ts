@@ -193,7 +193,7 @@ async function main() {
         .click();
       const form = page
         .locator("form")
-        .filter({ has: page.locator('[name="kind"]') });
+        .filter({ has: page.locator('select[name="kind"]') });
       await form.locator('[name="kind"]').selectOption(kind);
       await form.locator('[name="occurredAt"]').fill(time);
       await form.locator('[name="technician"]').fill("QA Technician");
@@ -211,7 +211,13 @@ async function main() {
         .getByRole("button", { name: "Guardar intervenção", exact: true })
         .click();
       await page.waitForLoadState("networkidle");
-      await page.waitForFunction(() => document.querySelector('p[role="alert"]') || Array.from(document.querySelectorAll('p[role="status"]')).some(p => p.textContent === "Intervenção guardada."));
+      await page.waitForFunction(
+        () =>
+          document.querySelector('p[role="alert"]') ||
+          Array.from(document.querySelectorAll('p[role="status"]')).some(
+            (p) => p.textContent === "Intervenção guardada.",
+          ),
+      );
       return form;
     };
     await addEvent("LEAK", "2026-11-01T10:00");
@@ -346,6 +352,155 @@ async function main() {
       null,
     );
 
+    const editable = await db.hsaGasEvent.findFirstOrThrow({
+      where: { circuitId: circuit.id, kind: "CHECK" },
+    });
+    await page.goto(`${base}/hsa/gases/${equipment.id}`);
+    const editor = page.getByTestId(`edit-event-${editable.id}`);
+    await editor.locator("summary").click();
+    const stalePage = await context.newPage();
+    await stalePage.goto(`${base}/hsa/gases/${equipment.id}`);
+    const staleEditor = stalePage.getByTestId(`edit-event-${editable.id}`);
+    await staleEditor.locator("summary").click();
+    await editor.locator('[name="company"]').fill("Corrected QA company");
+    await editor.locator('[name="occurredAt"]').fill("2026-11-07T10:00:15");
+    await editor.locator('[name="result"]').selectOption("");
+    await editor
+      .locator('[name="reason"]')
+      .fill("QA correction to supplier/date");
+    await editor
+      .getByRole("button", { name: "Guardar alterações", exact: true })
+      .click();
+    await editor.locator('p[role="alert"]').waitFor();
+    assert.equal(
+      await editor.locator('[name="company"]').inputValue(),
+      "Corrected QA company",
+    );
+    assert.equal(
+      (await db.hsaGasEvent.findUniqueOrThrow({ where: { id: editable.id } }))
+        .company,
+      editable.company,
+    );
+    await editor.locator('[name="result"]').selectOption("PASS");
+    await editor
+      .getByRole("button", { name: "Guardar alterações", exact: true })
+      .click();
+    await editor.getByText("Alterações guardadas.", { exact: true }).waitFor();
+    const edited = await db.hsaGasEvent.findUniqueOrThrow({
+      where: { id: editable.id },
+    });
+    assert.equal(edited.company, "Corrected QA company");
+    assert.equal(edited.occurredAt.toISOString(), "2026-11-07T10:00:15.000Z");
+    assert.equal(edited.createdById, editable.createdById);
+    assert.equal(edited.createdAt.valueOf(), editable.createdAt.valueOf());
+    const audit = await db.hsaAudit.findFirstOrThrow({
+      where: { entityId: editable.id, action: "UPDATE" },
+    });
+    assert.equal(audit.actorId, hsa.id);
+    assert.equal(audit.reason, "QA correction to supplier/date");
+    assert.equal(
+      (audit.data as { before: { company: string } }).before.company,
+      editable.company,
+    );
+    await staleEditor.locator('[name="company"]').fill("Stale QA value");
+    await staleEditor.locator('[name="reason"]').fill("Stale QA request");
+    await staleEditor
+      .getByRole("button", { name: "Guardar alterações", exact: true })
+      .click();
+    await staleEditor.locator('p[role="alert"]').waitFor();
+    assert.ok(
+      (await staleEditor.locator('p[role="alert"]').innerText()).includes(
+        "outra pessoa",
+      ),
+    );
+    assert.equal(
+      (await db.hsaGasEvent.findUniqueOrThrow({ where: { id: editable.id } }))
+        .company,
+      "Corrected QA company",
+    );
+    await stalePage.close();
+    const waitCorrection = async () => {
+      await page.waitForFunction((id: string) => {
+        const el = document.querySelector(`[data-testid="edit-event-${id}"]`);
+        return (
+          (el?.querySelector('[name="reason"]') as HTMLInputElement)?.value ===
+            "" &&
+          el?.querySelector('p[role="status"]')?.textContent ===
+            "Alterações guardadas."
+        );
+      }, editable.id);
+    };
+    await editor.locator('[name="result"]').selectOption("FAIL");
+    await editor
+      .locator('[name="reason"]')
+      .fill("QA correction to detected leak");
+    await editor
+      .getByRole("button", { name: "Guardar alterações", exact: true })
+      .click();
+    await waitCorrection();
+    const detected = await db.hsaGasEvent.findUniqueOrThrow({
+      where: { id: editable.id },
+    });
+    assert.ok(detected.incidentId);
+    assert.equal(
+      (
+        await db.hsaIncident.findUniqueOrThrow({
+          where: { id: detected.incidentId },
+        })
+      ).detectedAt.valueOf(),
+      detected.occurredAt.valueOf(),
+    );
+    await editor.locator('[name="result"]').selectOption("PASS");
+    await editor.locator('[name="reason"]').fill("QA correction to no leak");
+    await editor
+      .getByRole("button", { name: "Guardar alterações", exact: true })
+      .click();
+    await waitCorrection();
+    assert.equal(
+      (await db.hsaGasEvent.findUniqueOrThrow({ where: { id: editable.id } }))
+        .incidentId,
+      null,
+    );
+    assert.equal(
+      await db.hsaIncident.findUnique({ where: { id: detected.incidentId } }),
+      null,
+    );
+    const origin = await db.hsaGasEvent.findFirstOrThrow({
+      where: { circuitId: circuit.id, kind: "LEAK" },
+    });
+    const originEditor = page.getByTestId(`edit-event-${origin.id}`);
+    await originEditor.locator("summary").click();
+    await originEditor.locator('[name="occurredAt"]').fill("2026-11-08T10:00");
+    await originEditor.locator('[name="reason"]').fill("Invalid chronology QA");
+    await originEditor
+      .getByRole("button", { name: "Guardar alterações", exact: true })
+      .click();
+    await originEditor.locator('p[role="alert"]').waitFor();
+    assert.equal(
+      (
+        await db.hsaGasEvent.findUniqueOrThrow({ where: { id: origin.id } })
+      ).occurredAt.valueOf(),
+      origin.occurredAt.valueOf(),
+    );
+    assert.equal(
+      await db.hsaAudit.count({
+        where: { entityId: origin.id, action: "UPDATE" },
+      }),
+      0,
+    );
+    for (const width of [1440, 820, 390]) {
+      await page.setViewportSize({ width, height: 1000 });
+      assert.equal(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth > innerWidth + 1,
+        ),
+        false,
+      );
+      await page.screenshot({
+        path: `outputs/hsa-edit-${width}.png`,
+        fullPage: true,
+      });
+    }
     const rawHtml = await (
       await context.request.get(`${base}/hsa/gases/${equipment.id}`)
     ).text();

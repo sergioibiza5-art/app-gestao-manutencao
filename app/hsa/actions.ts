@@ -19,6 +19,11 @@ import { openHsaWorkbook } from "@/lib/hsa-workbook";
 import { chemicalTypes } from "@/lib/product-types";
 import { selectedGasPreset } from "@/lib/hsa-gas-catalog";
 import type { HsaFormState } from "@/lib/hsa-form-state";
+import {
+  gasEventDateInput,
+  gasEventRevision,
+  replayGasIncident,
+} from "@/lib/hsa-gas-history";
 
 const text = (f: FormData, k: string) => String(f.get(k) || "").trim();
 const flag = (f: FormData, k: string) => f.get(k) === "on";
@@ -201,73 +206,72 @@ export async function saveCircuit(f: FormData) {
     });
   });
 }
+function gasEventInput(f: FormData) {
+  const kind = required(f, "kind"),
+    occurredAt = date(f, "occurredAt")!;
+  if (!Object.hasOwn(eventKinds, kind))
+    throw new Error("Intervenção inválida.");
+  const lostKg = num(f, "lostKg", true),
+    chargedKg = num(f, "chargedKg", true),
+    recoveredKg = num(f, "recoveredKg", true),
+    lossMethod = text(f, "lossMethod") || "UNKNOWN";
+  if (
+    !["UNKNOWN", "MEASURED", "ESTIMATED"].includes(lossMethod) ||
+    (lostKg != null && lossMethod === "UNKNOWN") ||
+    (lostKg == null && lossMethod !== "UNKNOWN")
+  )
+    throw new Error("Indica se a perda foi medida, estimada ou desconhecida.");
+  const gasOrigin = text(f, "gasOrigin") || "NEW",
+    recoveryUse = text(f, "recoveryUse"),
+    recoveryPlant = text(f, "recoveryPlant");
+  if (!["NEW", "RECYCLED", "RECLAIMED"].includes(gasOrigin))
+    throw new Error("Origem do gás inválida.");
+  if (chargedKg && gasOrigin !== "NEW" && !recoveryPlant)
+    throw new Error(
+      "Identifica a instalação de reciclagem/valorização e certificado aplicável.",
+    );
+  if (recoveredKg && !Object.hasOwn(recoveryUses, recoveryUse))
+    throw new Error("Indica o destino do gás recuperado.");
+  if (
+    (kind === "CHARGE" && !(chargedKg && chargedKg > 0)) ||
+    (kind === "RECOVERY" && !(recoveredKg && recoveredKg > 0))
+  )
+    throw new Error("Indica a quantidade movimentada.");
+  const result = text(f, "result");
+  if (
+    ["CHECK", "FOLLOWUP", "DETECTOR"].includes(kind) &&
+    !["PASS", "FAIL"].includes(result)
+  )
+    throw new Error("Indica o resultado da verificação.");
+  return {
+    kind,
+    occurredAt,
+    result,
+    description: required(f, "description"),
+    lostKg,
+    lossMethod,
+    chargedKg,
+    recoveredKg,
+    recoveryUse,
+    recoveryPlant,
+    gasOrigin,
+    operatingHours: num(f, "operatingHours", true),
+    technician: required(f, "technician"),
+    company: required(f, "company"),
+    certificate: required(f, "certificate"),
+    companyCertificate: text(f, "companyCertificate"),
+    evidenceUrl: url(f, "evidenceUrl"),
+  };
+}
 export async function recordGasEvent(_previous: HsaFormState, f: FormData) {
   return change(
     f,
     async (actor) => {
       const db = getPrisma(),
         circuitId = required(f, "circuitId"),
-        equipmentId = required(f, "equipmentId"),
-        kind = required(f, "kind"),
-        occurredAt = date(f, "occurredAt")!;
-      if (!Object.hasOwn(eventKinds, kind))
-        throw new Error("Intervenção inválida.");
-      const lostKg = num(f, "lostKg", true),
-        chargedKg = num(f, "chargedKg", true),
-        recoveredKg = num(f, "recoveredKg", true),
-        lossMethod = text(f, "lossMethod") || "UNKNOWN";
-      if (
-        !["UNKNOWN", "MEASURED", "ESTIMATED"].includes(lossMethod) ||
-        (lostKg != null && lossMethod === "UNKNOWN") ||
-        (lostKg == null && lossMethod !== "UNKNOWN")
-      )
-        throw new Error(
-          "Indica se a perda foi medida, estimada ou desconhecida.",
-        );
-      const gasOrigin = text(f, "gasOrigin") || "NEW",
-        recoveryUse = text(f, "recoveryUse"),
-        recoveryPlant = text(f, "recoveryPlant");
-      if (!["NEW", "RECYCLED", "RECLAIMED"].includes(gasOrigin))
-        throw new Error("Origem do gás inválida.");
-      if (chargedKg && gasOrigin !== "NEW" && !recoveryPlant)
-        throw new Error(
-          "Identifica a instalação de reciclagem/valorização e certificado aplicável.",
-        );
-      if (recoveredKg && !Object.hasOwn(recoveryUses, recoveryUse))
-        throw new Error("Indica o destino do gás recuperado.");
-      if (
-        (kind === "CHARGE" && !(chargedKg && chargedKg > 0)) ||
-        (kind === "RECOVERY" && !(recoveredKg && recoveredKg > 0))
-      )
-        throw new Error("Indica a quantidade movimentada.");
-      const result = text(f, "result");
-      if (
-        ["CHECK", "FOLLOWUP", "DETECTOR"].includes(kind) &&
-        !["PASS", "FAIL"].includes(result)
-      )
-        throw new Error("Indica o resultado da verificação.");
-      const operatingHours = num(f, "operatingHours", true),
-        description = required(f, "description");
-      const data = {
-        kind,
-        occurredAt,
-        result,
-        description,
-        lostKg,
-        lossMethod,
-        chargedKg,
-        recoveredKg,
-        recoveryUse,
-        recoveryPlant,
-        gasOrigin,
-        operatingHours,
-        technician: required(f, "technician"),
-        company: required(f, "company"),
-        certificate: required(f, "certificate"),
-        companyCertificate: text(f, "companyCertificate"),
-        evidenceUrl: url(f, "evidenceUrl"),
-        createdById: actor,
-      };
+        equipmentId = required(f, "equipmentId");
+      const data = { ...gasEventInput(f), createdById: actor };
+      const { kind, occurredAt, description, result, operatingHours } = data;
       await db.$transaction(async (tx) => {
         await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${circuitId}))`;
         const circuit = await tx.hsaCircuit.findFirst({
@@ -353,6 +357,128 @@ export async function recordGasEvent(_previous: HsaFormState, f: FormData) {
             entityId: event.id,
             action: "CREATE",
             data: JSON.parse(JSON.stringify(event)),
+          },
+        });
+      });
+    },
+    true,
+  );
+}
+export async function editGasEvent(_previous: HsaFormState, f: FormData) {
+  return change(
+    f,
+    async (actor) => {
+      const equipmentId = required(f, "equipmentId"),
+        circuitId = required(f, "circuitId"),
+        id = required(f, "eventId"),
+        reason = required(f, "reason");
+      const data = gasEventInput(f),
+        db = getPrisma();
+      await db.$transaction(async (tx) => {
+        await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${circuitId}))`;
+        const before = await tx.hsaGasEvent.findFirst({
+          where: {
+            id,
+            circuitId,
+            voidedAt: null,
+            circuit: { profile: { equipmentId } },
+          },
+        });
+        if (!before)
+          throw new Error(
+            "Intervenção não encontrada neste equipamento/circuito.",
+          );
+        if (gasEventRevision(before) !== text(f, "revision"))
+          throw new Error(
+            "Este registo foi alterado por outra pessoa. Reabre a edição antes de guardar.",
+          );
+        if (data.kind !== before.kind)
+          throw new Error(
+            "O tipo da intervenção não pode ser alterado numa correção.",
+          );
+        const originalTime = gasEventDateInput(before.occurredAt);
+        if (
+          [
+            originalTime,
+            originalTime.endsWith(":00")
+              ? originalTime.slice(0, -3)
+              : originalTime,
+          ].includes(text(f, "occurredAt"))
+        )
+          data.occurredAt = before.occurredAt;
+        const circuit = await tx.hsaCircuit.findUniqueOrThrow({
+          where: { id: circuitId },
+        });
+        if (data.occurredAt < circuit.commissionedAt)
+          throw new Error("A data não pode ser anterior à entrada em serviço.");
+        let incidentId = before.incidentId;
+        if (["REPAIR", "FOLLOWUP"].includes(data.kind) && !incidentId)
+          throw new Error(
+            "A intervenção não tem fuga associada; é necessária revisão do registo.",
+          );
+        const detection =
+          data.kind === "LEAK" ||
+          (data.kind === "CHECK" && data.result === "FAIL");
+        if (data.kind === "CHECK" && before.incidentId && !detection) {
+          if (
+            await tx.hsaGasEvent.count({
+              where: { incidentId: before.incidentId, id: { not: id } },
+            })
+          )
+            throw new Error(
+              "Esta fuga tem reparações/verificações associadas. Não é possível retirar a deteção sem corrigir esses registos.",
+            );
+          incidentId = null;
+        }
+        if (detection && !incidentId)
+          incidentId = (
+            await tx.hsaIncident.create({
+              data: {
+                circuitId,
+                detectedAt: data.occurredAt,
+                description: data.description,
+              },
+            })
+          ).id;
+        const after = await tx.hsaGasEvent.update({
+          where: { id },
+          data: { ...data, incidentId },
+        });
+        if (incidentId) {
+          const events = await tx.hsaGasEvent.findMany({
+            where: { incidentId, voidedAt: null },
+          });
+          const state = replayGasIncident(events);
+          await tx.hsaIncident.update({
+            where: { id: incidentId },
+            data: state,
+          });
+        }
+        if (before.incidentId && !incidentId)
+          await tx.hsaIncident.delete({ where: { id: before.incidentId } });
+        if (data.kind === "DETECTOR") {
+          const latest = await tx.hsaGasEvent.findFirst({
+            where: {
+              circuitId,
+              kind: "DETECTOR",
+              result: "PASS",
+              voidedAt: null,
+            },
+            orderBy: { occurredAt: "desc" },
+          });
+          await tx.hsaCircuit.update({
+            where: { id: circuitId },
+            data: { detectorTestAt: latest?.occurredAt || null },
+          });
+        }
+        await tx.hsaAudit.create({
+          data: {
+            actorId: actor,
+            entity: "gas-event",
+            entityId: id,
+            action: "UPDATE",
+            reason,
+            data: JSON.parse(JSON.stringify({ before, after })),
           },
         });
       });
