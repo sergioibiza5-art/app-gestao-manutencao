@@ -8,6 +8,7 @@ import { hsaReportData } from "@/lib/hsa-reports";
 import { sendHsaAlerts } from "@/lib/hsa-alerts";
 import { openHsaWorkbook } from "@/lib/hsa-workbook";
 import { zipSync } from "fflate";
+import { gasCatalog } from "@/lib/hsa-gas-catalog";
 loadEnvConfig(process.cwd());
 const require = createRequire(import.meta.url);
 const { chromium } = require(
@@ -85,12 +86,35 @@ async function main() {
     await circuitForm
       .getByLabel("Circuito", { exact: true })
       .fill("Circuito QA");
-    await circuitForm.getByLabel("Gás / mistura").fill("R410A QA");
-    await circuitForm.locator('[name="annex"]').selectOption("I");
+    await circuitForm.locator('[name="gasPreset"]').selectOption("MANUAL");
+    await circuitForm.locator('[name="gas"]').fill("Unknown QA");
+    await circuitForm.locator('[name="annex"]').selectOption("II1");
+    await circuitForm.locator('[name="gwp"]').fill("1");
+    await circuitForm.locator('[name="gwpSource"]').fill("Manual QA source");
+    await circuitForm.locator('[name="gasPreset"]').selectOption("R410A");
+    assert.equal(await circuitForm.locator('[name="annex"]').inputValue(), "I");
+    assert.equal(
+      await circuitForm.locator('[name="gwp"]').inputValue(),
+      "2088",
+    );
+    assert.equal(
+      await circuitForm.locator('[name="gwp"]').getAttribute("readonly"),
+      "",
+    );
+    assert.equal(
+      await circuitForm.locator('[name="gwpSource"]').inputValue(),
+      gasCatalog.find((p) => p.gas === "R410A")!.source,
+    );
+    await circuitForm.locator('[name="confirmed"]').check();
+    await circuitForm.locator('[name="gasPreset"]').selectOption("R32");
+    assert.equal(
+      await circuitForm.locator('[name="confirmed"]').isChecked(),
+      false,
+    );
+    assert.equal(await circuitForm.locator('[name="gwp"]').inputValue(), "675");
+    await circuitForm.locator('[name="gasPreset"]').selectOption("R410A");
     await circuitForm.locator('[name="category"]').selectOption("AC");
     await circuitForm.locator('[name="chargeKg"]').fill("5");
-    await circuitForm.locator('[name="gwp"]').fill("2088");
-    await circuitForm.locator('[name="gwpSource"]').fill("QA label");
     await circuitForm.locator('[name="commissionedAt"]').fill("2026-01-01");
     await circuitForm.locator('[name="confirmed"]').check();
     await circuitForm.locator('[name="detector"]').check();
@@ -111,6 +135,51 @@ async function main() {
     const circuit = await db.hsaCircuit.findFirstOrThrow({
       where: { profile: { equipmentId: equipment.id } },
     });
+    assert.equal(circuit.gas, "R410A");
+    assert.equal(Number(circuit.gwp), 2088);
+    assert.equal(
+      circuit.gwpSource,
+      gasCatalog.find((p) => p.gas === "R410A")!.source,
+    );
+    const rawCircuitHtml = await (
+      await context.request.get(`${base}/hsa/gases/${equipment.id}`)
+    ).text();
+    const circuitAction = await page.evaluate((html: string) => {
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      const form = Array.from(doc.forms).find((f) =>
+        f.querySelector('[name="chargeKg"]'),
+      );
+      return form
+        ?.querySelector('input[name^="$ACTION_ID_"]')
+        ?.getAttribute("name");
+    }, rawCircuitHtml);
+    assert.ok(circuitAction);
+    await context.request.post(`${base}/hsa/gases/${equipment.id}`, {
+      multipart: {
+        [circuitAction]: "",
+        equipmentId: equipment.id,
+        name: "Spoof QA",
+        gasPreset: "R410A",
+        gas: "Forged gas",
+        annex: "II1",
+        gwp: "1",
+        gwpSource: "Forged source",
+        category: "AC",
+        chargeKg: "5",
+        commissionedAt: "2026-01-01",
+      },
+    });
+    const spoof = await db.hsaCircuit.findFirstOrThrow({
+      where: { name: "Spoof QA", profile: { equipmentId: equipment.id } },
+    });
+    assert.equal(spoof.gas, "R410A");
+    assert.equal(spoof.annex, "I");
+    assert.equal(Number(spoof.gwp), 2088);
+    assert.equal(
+      spoof.gwpSource,
+      gasCatalog.find((p) => p.gas === "R410A")!.source,
+    );
+    assert.equal(spoof.confirmed, false);
     const addEvent = async (
       kind: string,
       time: string,
@@ -417,6 +486,17 @@ async function main() {
       `/hsa/gases/${equipment.id}`,
     ]) {
       await page.goto(base + path);
+      if (path.includes("/hsa/gases/")) {
+        await page
+          .getByText("Adicionar circuito independente", { exact: true })
+          .click();
+        await page
+          .locator("form")
+          .filter({ has: page.locator('[name="chargeKg"]') })
+          .first()
+          .locator('[name="gasPreset"]')
+          .selectOption("R410A");
+      }
       for (const width of [1440, 820, 390]) {
         await page.setViewportSize({
           width,

@@ -31,6 +31,14 @@ capacidade da embalagem; volume e massa não são convertidos um no outro.
 ## Gases
 
 Cada equipamento pode ter circuitos independentes com gás, carga, PAG e fonte.
+O seletor inclui R32, R134a, R404A, R407C, R410A e R507A. Para estas opções,
+grupo, PAG100 e fonte são preenchidos pelo catálogo versionado também no servidor
+(não se confia nos valores recebidos do navegador). A revisão HSA não é automática.
+Mudar de gás retira o visto da revisão. A opção manual mantém dados históricos
+sem os substituir silenciosamente; ao alterar a designação manual, os restantes
+dados do gás são limpos para evitar reutilizar um PAG de outro gás.
+Fontes: anexos I/VI do Regulamento (UE) 2024/573 e tabela de PAG da Environmental
+Agency Gibraltar, referenciada em `lib/hsa-gas-catalog.ts`.
 O enquadramento deve ser confirmado pelo HSA. O cálculo automático cobre
 refrigeração fixa, AC fixo, bombas de calor fixas e ciclos orgânicos de Rankine;
 outros tipos ficam por validar, não isentos por omissão.

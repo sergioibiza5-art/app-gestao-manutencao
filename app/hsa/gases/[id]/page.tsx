@@ -11,6 +11,7 @@ import {
 } from "@/lib/hsa-fgas";
 import { formatDate } from "@/lib/format";
 import { formatLisbonDateTimeInput } from "@/lib/lisbon-time";
+import { GasFields } from "../gas-fields";
 import { inputClass, textareaClass } from "@/app/components/ui";
 import {
   Check,
@@ -377,22 +378,25 @@ function CircuitForm({
       <input type="hidden" name="id" value={c?.id || ""} />
       <Input label="Circuito" name="name" value={c?.name} required />
       <Input
-        label="Gás / mistura (ex.: R410A)"
-        name="gas"
-        value={c?.gas}
+        label="Carga nominal por circuito (kg)"
+        name="chargeKg"
+        type="number"
+        step="0.000001"
+        value={c?.chargeKg.toString()}
         required
       />
-      <Field label="Grupo regulamentar">
-        <select
-          className={inputClass}
-          name="annex"
-          defaultValue={c?.annex || "UNKNOWN"}
-        >
-          <option value="UNKNOWN">Por confirmar</option>
-          <option value="I">Anexo I</option>
-          <option value="II1">Anexo II, secção 1</option>
-        </select>
-      </Field>
+      <GasFields
+        initial={
+          c
+            ? {
+                gas: c.gas,
+                annex: c.annex,
+                gwp: c.gwp?.toString() || "",
+                gwpSource: c.gwpSource,
+              }
+            : undefined
+        }
+      />
       <Field label="Tipo de equipamento">
         <select
           className={inputClass}
@@ -406,26 +410,6 @@ function CircuitForm({
           ))}
         </select>
       </Field>
-      <Input
-        label="Carga nominal por circuito (kg)"
-        name="chargeKg"
-        type="number"
-        step="0.000001"
-        value={c?.chargeKg.toString()}
-        required
-      />
-      <Input
-        label="PAG / GWP"
-        name="gwp"
-        type="number"
-        step="0.0001"
-        value={c?.gwp?.toString()}
-      />
-      <Input
-        label="Fonte do PAG / rótulo / ficha técnica"
-        name="gwpSource"
-        value={c?.gwpSource}
-      />
       <Input
         label="Entrada em serviço"
         name="commissionedAt"

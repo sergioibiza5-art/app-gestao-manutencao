@@ -17,6 +17,7 @@ import {
 import * as XLSX from "xlsx";
 import { openHsaWorkbook } from "@/lib/hsa-workbook";
 import { chemicalTypes } from "@/lib/product-types";
+import { selectedGasPreset } from "@/lib/hsa-gas-catalog";
 
 const text = (f: FormData, k: string) => String(f.get(k) || "").trim();
 const flag = (f: FormData, k: string) => f.get(k) === "on";
@@ -111,15 +112,16 @@ export async function saveCircuit(f: FormData) {
     const db = getPrisma(),
       equipmentId = required(f, "equipmentId"),
       id = text(f, "id");
-    const annex = required(f, "annex"),
+    const preset = selectedGasPreset(text(f, "gasPreset"));
+    const annex = preset?.annex || required(f, "annex"),
       category = required(f, "category");
     if (
       !["I", "II1", "UNKNOWN"].includes(annex) ||
       !Object.hasOwn(circuitCategories, category)
     )
       throw new Error("Tipo de gás ou equipamento inválido.");
-    const gwp = num(f, "gwp", true),
-      gwpSource = text(f, "gwpSource");
+    const gwp = preset?.gwp ?? num(f, "gwp", true),
+      gwpSource = preset?.source || text(f, "gwpSource");
     if (gwp != null && (!gwpSource || gwp <= 0))
       throw new Error("Indica um PAG positivo e a respetiva fonte.");
     const confirmed = flag(f, "confirmed"),
@@ -131,7 +133,7 @@ export async function saveCircuit(f: FormData) {
       throw new Error("Completa os dados e a fundamentação do enquadramento.");
     const data = {
       name: required(f, "name"),
-      gas: required(f, "gas"),
+      gas: preset?.gas || required(f, "gas"),
       annex,
       category,
       gwp,
