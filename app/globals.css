@@ -1,8 +1,9 @@
 @import "tailwindcss";
 
 :root {
-  --background: #070807;
-  --foreground: #f4f4f5;
+  --background: #f3f5f7;
+  --foreground: #202a35;
+  color-scheme: light;
 }
 
 @theme inline {
@@ -10,12 +11,81 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* Existing modules share these utility tokens: light surfaces, dark ink. */
+  --color-zinc-50: #17212b;
+  --color-zinc-100: #202a35;
+  --color-zinc-200: #303d4b;
+  --color-zinc-300: #425061;
+  --color-zinc-400: #536171;
+  --color-zinc-500: #596575;
+  --color-zinc-600: #637080;
+  --color-zinc-700: #c6cdd5;
+  --color-zinc-800: #dce1e6;
+  --color-zinc-900: #edf0f3;
+  --color-zinc-950: #ffffff;
+
+  --color-teal-100: #135c54;
+  --color-teal-200: #14675e;
+  --color-teal-300: #16756b;
+  --color-teal-400: #16756b;
+  --color-emerald-100: #175c40;
+  --color-emerald-200: #196b4b;
+  --color-emerald-300: #22734f;
+  --color-emerald-400: #22734f;
+  --color-green-300: #267343;
+  --color-lime-100: #425b16;
+  --color-lime-200: #4a651b;
+  --color-lime-300: #526e20;
+  --color-lime-400: #526e20;
+  --color-amber-100: #744511;
+  --color-amber-200: #805016;
+  --color-amber-300: #8c570d;
+  --color-amber-400: #8c570d;
+  --color-amber-950: #f9e9c9;
+  --color-yellow-100: #6b5010;
+  --color-yellow-200: #75590e;
+  --color-yellow-300: #80600c;
+  --color-yellow-400: #80600c;
+  --color-orange-100: #843e18;
+  --color-orange-200: #90451c;
+  --color-orange-300: #9c4a1a;
+  --color-orange-400: #9c4a1a;
+  --color-rose-100: #8c2940;
+  --color-rose-200: #9d2d46;
+  --color-rose-300: #ad3450;
+  --color-rose-400: #ad3450;
+  --color-rose-950: #f9dfe5;
+  --color-red-100: #902a2a;
+  --color-red-200: #a32e2e;
+  --color-red-300: #b23535;
+  --color-red-400: #b23535;
+  --color-sky-100: #225678;
+  --color-sky-200: #266389;
+  --color-sky-300: #2a6b93;
+  --color-sky-400: #2a6b93;
+  --color-blue-100: #2d4d8c;
+  --color-blue-200: #335a9e;
+  --color-blue-300: #3a64aa;
+  --color-blue-400: #3a64aa;
+  --color-cyan-100: #195b6a;
+  --color-cyan-200: #1d6778;
+  --color-cyan-300: #237184;
+  --color-cyan-400: #237184;
+  --color-fuchsia-100: #793b80;
+  --color-fuchsia-200: #87428f;
+  --color-fuchsia-300: #924a9b;
+  --color-fuchsia-400: #924a9b;
+  --color-violet-200: #694d9c;
+  --color-violet-400: #7657a7;
+  --color-pink-300: #a43e70;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  letter-spacing: 0;
 }
 
 * {
@@ -30,15 +100,34 @@ textarea {
 }
 
 ::selection {
-  background: rgba(20, 184, 166, 0.35);
-  color: #ffffff;
+  background: #c6e7e1;
+  color: #17212b;
 }
 
 .glass-panel {
-  background: rgba(18, 20, 18, 0.78);
-  border: 1px solid rgba(244, 244, 245, 0.09);
-  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.34);
-  backdrop-filter: blur(18px);
+  background: #ffffff;
+  border: 1px solid #dce1e6;
+  box-shadow: 0 1px 3px rgba(32, 42, 53, 0.04);
+}
+
+input,
+select,
+textarea {
+  accent-color: #16756b;
+}
+
+input::placeholder,
+textarea::placeholder {
+  opacity: 1;
+}
+
+:where(button, a, input, select, textarea, summary):focus-visible {
+  outline: 2px solid #16756b;
+  outline-offset: 3px;
+}
+
+button:disabled {
+  cursor: not-allowed;
 }
 
 .quiet-scrollbar {

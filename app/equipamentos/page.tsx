@@ -486,7 +486,7 @@ const filteredEquipment = typedEquipment.filter((item) => {
               <textarea name="notes" className={`${textareaClass} min-h-24`} placeholder="Notas gerais do equipamento" />
               <button className={buttonClass}>Guardar equipamento</button>
             </form>
-            <div className="mt-6 rounded-lg border border-zinc-800 bg-black/20 p-4">
+            <div className="mt-6 rounded-lg border border-zinc-800 bg-zinc-900/50 p-4">
               <div className="flex items-center gap-3">
                 <FileSpreadsheet size={20} className="text-lime-300" />
                 <h3 className="font-semibold text-zinc-100">Importar por Excel/CSV</h3>
@@ -525,7 +525,7 @@ const filteredEquipment = typedEquipment.filter((item) => {
               </div>
             ) : (
               <>
-                <div className="hidden grid-cols-[120px_minmax(220px,1fr)_150px_130px_130px_110px] border-b border-zinc-800 bg-black/30 px-4 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-zinc-500 xl:grid">
+                <div className="hidden grid-cols-[120px_minmax(220px,1fr)_150px_130px_130px_110px] border-b border-zinc-800 bg-zinc-900/60 px-4 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-zinc-500 xl:grid">
                   <div>Código</div>
                   <div>Equipamento</div>
                   <div>Local</div>

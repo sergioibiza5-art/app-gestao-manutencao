@@ -144,7 +144,7 @@ export default async function Page({ searchParams }: DashboardPageProps) {
 
   return (
     <AppShell activeHref="/">
-      <section className="rounded-lg border border-zinc-800 bg-[linear-gradient(135deg,rgba(20,184,166,0.08),rgba(14,165,233,0.04)_45%,rgba(0,0,0,0.15))] p-4">
+      <section className="rounded-lg border border-zinc-800 bg-zinc-950 p-4">
         <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
           <div>
             <h1 className="text-3xl font-semibold text-zinc-50">Dashboard</h1>
@@ -225,12 +225,12 @@ export default async function Page({ searchParams }: DashboardPageProps) {
                     <h3 className="mt-2 line-clamp-2 font-semibold text-zinc-50">{alert.title}</h3>
                     <p className="mt-2 truncate text-sm text-zinc-400">{alert.detail}</p>
                   </div>
-                  <span className="shrink-0 rounded-md bg-black/25 px-2 py-1 text-xs text-zinc-200">
+                  <span className="shrink-0 rounded-md bg-zinc-900/70 px-2 py-1 text-xs text-zinc-200">
                     {formatShortDate(alert.date)}
                   </span>
                 </div>
 
-                <p className="mt-3 inline-flex rounded-md border border-white/10 bg-black/20 px-2 py-1 text-xs font-semibold text-zinc-100">
+                <p className="mt-3 inline-flex rounded-md border border-white/10 bg-zinc-900/50 px-2 py-1 text-xs font-semibold text-zinc-100">
                   {alertStatusLabels[alert.status] ?? alert.status}
                 </p>
               </Link>

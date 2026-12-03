@@ -156,7 +156,7 @@ export default async function DailyPlanPage({ searchParams }: DailyPlanPageProps
                     <h3 className="mt-2 line-clamp-2 font-semibold text-zinc-50">{ticket.title}</h3>
                     <p className="mt-2 text-sm text-zinc-300">{ticket.equipment.name}</p>
                   </div>
-                  <span className="rounded-md bg-black/25 px-2 py-1 text-xs font-semibold">{priorityLabel(ticket.priority)}</span>
+                  <span className="rounded-md bg-zinc-900/70 px-2 py-1 text-xs font-semibold">{priorityLabel(ticket.priority)}</span>
                 </div>
                 <p className="mt-3 text-xs text-zinc-400">Responsável: {ticket.assignedTo?.name ?? "sem responsável"}</p>
               </Link>
@@ -258,7 +258,7 @@ export default async function DailyPlanPage({ searchParams }: DailyPlanPageProps
                       <h3 className="mt-2 font-semibold text-zinc-50">{ticket.title}</h3>
                       <p className="mt-1 text-sm text-zinc-400">{ticket.equipment.name}</p>
                     </div>
-                    <span className="rounded-md bg-black/25 px-2 py-1 text-xs font-semibold">{priorityLabel(ticket.priority)}</span>
+                    <span className="rounded-md bg-zinc-900/70 px-2 py-1 text-xs font-semibold">{priorityLabel(ticket.priority)}</span>
                   </div>
                   <p className="mt-3 text-xs text-zinc-500">
                     {statusLabel(ticket.status)} · {ticket.assignedTo?.name ?? "Sem responsável"} · {formatShortDate(ticket.openedAt)}
@@ -291,7 +291,7 @@ export default async function DailyPlanPage({ searchParams }: DailyPlanPageProps
                         <h3 className="mt-2 font-semibold text-zinc-50">{ticket.title}</h3>
                         <p className="mt-1 text-sm text-zinc-400">{ticket.equipment.name}</p>
                       </div>
-                      <span className="rounded-md bg-black/25 px-2 py-1 text-xs font-semibold">{priorityLabel(ticket.priority)}</span>
+                      <span className="rounded-md bg-zinc-900/70 px-2 py-1 text-xs font-semibold">{priorityLabel(ticket.priority)}</span>
                     </div>
                     <p className="mt-3 text-xs text-zinc-500">
                       Aberto por {ticket.openedBy?.name ?? "Sistema"} · {formatShortDate(ticket.openedAt)}

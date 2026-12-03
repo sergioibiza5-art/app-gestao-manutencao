@@ -531,7 +531,7 @@ export default async function TicketsPage({ searchParams }: TicketsPageProps) {
                   <div className="mt-4 border-t border-zinc-800 pt-4">
                     <p className="text-sm leading-6 text-zinc-400">{ticket.problem}</p>
 
-                    <div className="mt-3 grid gap-2 rounded-lg border border-zinc-800 bg-black/20 p-3 text-xs text-zinc-400 md:grid-cols-2">
+                    <div className="mt-3 grid gap-2 rounded-lg border border-zinc-800 bg-zinc-900/50 p-3 text-xs text-zinc-400 md:grid-cols-2">
                       <p>
                         Aberto por:{" "}
                         <strong className="text-zinc-100">{ticket.openedBy?.name ?? "Sistema"}</strong>

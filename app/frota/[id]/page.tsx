@@ -314,7 +314,7 @@ export default async function VehicleDetailPage({ params, searchParams }: Vehicl
               <EmptyState title="Sem servicos" description="Regista manutencoes, revisoes, custos e inspecoes deste veiculo." />
             ) : (
               vehicle.services.map((service) => (
-                <article key={service.id} className="rounded-lg border border-zinc-800 bg-black/20 p-3">
+                <article key={service.id} className="rounded-lg border border-zinc-800 bg-zinc-900/50 p-3">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
                       <span className={`inline-flex rounded-md border px-2 py-1 text-xs font-semibold ${serviceTone(service.type)}`}>{serviceLabel(service.type)}</span>
@@ -377,7 +377,7 @@ export default async function VehicleDetailPage({ params, searchParams }: Vehicl
                 const invoice = expense.documents.find((document) => document.type === "INVOICE" && document.fileUrl);
 
                 return (
-                  <Link key={expense.id} href={`/despesas/${expense.id}`} className="block rounded-lg border border-zinc-800 bg-black/20 p-3 transition hover:border-amber-300/50 hover:bg-zinc-950/70">
+                  <Link key={expense.id} href={`/despesas/${expense.id}`} className="block rounded-lg border border-zinc-800 bg-zinc-900/50 p-3 transition hover:border-amber-300/50 hover:bg-zinc-950/70">
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                       <div>
                         <h3 className="font-semibold text-zinc-100">{expense.title}</h3>

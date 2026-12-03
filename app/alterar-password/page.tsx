@@ -8,7 +8,7 @@ export default async function ChangePasswordPage({ searchParams }: { searchParam
   if (!user) redirect("/login");
   if (!user.mustChangePassword) redirect("/");
   const params = await searchParams;
-  return <main className="fixed inset-0 flex items-center justify-center bg-black/90 p-4">
+  return <main className="fixed inset-0 flex items-center justify-center bg-background p-4">
     <section role="dialog" aria-modal="true" aria-labelledby="password-title" className="w-full max-w-md rounded-xl border border-zinc-700 bg-zinc-950 p-6">
       <h1 id="password-title" className="text-xl font-semibold">Alterar a palavra-passe</h1>
       <p className="mt-2 text-sm text-zinc-400">Olá, {user.name}. Define a tua palavra-passe pessoal para continuar. Usa pelo menos 10 caracteres e uma palavra-passe diferente da temporária.</p>

@@ -104,7 +104,7 @@ export default async function ChecklistsPage() {
                   </summary>
                   <div className="mt-4 space-y-3">
                     {type.checklistTemplates.map((template) => (
-                      <div key={template.id} className="rounded-lg border border-zinc-800 bg-black/20 p-3">
+                      <div key={template.id} className="rounded-lg border border-zinc-800 bg-zinc-900/50 p-3">
                         <div className="flex items-center justify-between gap-3">
                           <p className="font-medium text-zinc-100">{template.title}</p>
                           <p className="text-xs text-zinc-500">v{template.version}</p>

@@ -180,7 +180,7 @@ function scheduleCardTone(schedule: { scheduledAt: Date; frequency: string; stat
   if (workOrderStatus === "DONE" || workOrderStatus === "VALIDATED" || schedule.status === "DONE") {
     return "border-emerald-300/50 bg-emerald-950/20 hover:border-emerald-300/70";
   }
-  return "border-zinc-800 bg-black/30 hover:border-teal-300/50";
+  return "border-zinc-800 bg-zinc-900/60 hover:border-teal-300/50";
 }
 
 function dateInputValue(date: Date | null | undefined) {
@@ -814,7 +814,7 @@ export default async function MaintenancePage({ searchParams }: MaintenancePageP
                   <div key={day.name} className="min-h-120 border-b border-teal-300/20 md:border-b-0 md:border-r md:last:border-r-0">
                     <Link
                       href={`/manutencao?view=day&date=${calendarDateValue(day.date)}&type=${selectedType}&equipmentId=${selectedEquipmentId}`}
-                      className="block border-b border-teal-300/25 bg-teal-200/70 px-3 py-3 text-center transition hover:bg-teal-100"
+                      className="block border-b border-teal-300/25 bg-teal-300/10 px-3 py-3 text-center transition hover:bg-teal-300/15"
                     >
                       <p className="text-xs font-semibold uppercase tracking-[0.16em] text-teal-950">{day.name}</p>
                       <p className="mt-1 text-[11px] font-semibold text-teal-900">{formatDate(day.date)}</p>

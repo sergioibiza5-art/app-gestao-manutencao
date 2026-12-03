@@ -38,7 +38,7 @@ function normalize(value: unknown) {
 }
 
 function calibrationTone(nextDueDate: Date | null) {
-  if (!nextDueDate) return "border-zinc-800 bg-black/30 text-zinc-100";
+  if (!nextDueDate) return "border-zinc-800 bg-zinc-900/60 text-zinc-100";
 
   const days = daysToCalibration(nextDueDate);
 
@@ -309,7 +309,7 @@ export default async function CalibrationPage({ searchParams }: CalibrationPageP
             <button className={buttonClass}>Guardar calibracao</button>
           </form>
 
-          <div className="mt-6 rounded-lg border border-zinc-800 bg-black/20 p-4">
+          <div className="mt-6 rounded-lg border border-zinc-800 bg-zinc-900/50 p-4">
             <div className="flex items-center gap-3">
               <FileSpreadsheet size={20} className="text-lime-300" />
               <h3 className="font-semibold text-zinc-100">Importar por Excel/CSV</h3>

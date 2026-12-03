@@ -509,7 +509,7 @@ export default async function InventoryPage({ searchParams }: InventoryPageProps
                 </div>
                 <button className={`${buttonClass} md:col-span-2`}>Guardar item</button>
               </form>
-              <div className="mt-6 rounded-lg border border-zinc-800 bg-black/20 p-4">
+              <div className="mt-6 rounded-lg border border-zinc-800 bg-zinc-900/50 p-4">
                 <div className="flex items-center gap-3">
                   <FileSpreadsheet size={20} className="text-lime-300" />
                   <h3 className="font-semibold text-zinc-100">Importar por Excel/CSV</h3>

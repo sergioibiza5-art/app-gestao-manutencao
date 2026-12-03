@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     title: "Gestão de Manutenção",
-    statusBarStyle: "black-translucent",
+    statusBarStyle: "default",
   },
 };
 
@@ -33,7 +33,7 @@ export default function RootLayout({
       lang="pt"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-[#070807] text-zinc-100 flex flex-col">{children}</body>
+      <body className="min-h-full bg-background text-foreground flex flex-col">{children}</body>
     </html>
   );
 }

@@ -19,9 +19,9 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
   }
 
   return (
-    <main className="min-h-screen bg-[radial-gradient(circle_at_top_left,rgba(20,184,166,0.18),transparent_30%),radial-gradient(circle_at_80%_20%,rgba(245,158,11,0.12),transparent_24%),#070807] px-4 py-6 text-zinc-100">
+    <main className="min-h-screen bg-background px-4 py-6 text-zinc-100">
       <section className="mx-auto flex min-h-[calc(100vh-3rem)] w-full max-w-md items-center">
-        <div className="glass-panel w-full rounded-lg p-5 shadow-2xl shadow-black/40">
+        <div className="glass-panel w-full rounded-lg p-5">
           <div className="flex items-center gap-3">
             <span className="grid size-12 place-items-center rounded-lg bg-teal-400 text-zinc-950">
               <ShieldCheck size={24} />

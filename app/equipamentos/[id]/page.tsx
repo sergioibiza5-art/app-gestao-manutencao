@@ -346,7 +346,7 @@ function Dl50FieldsSectioned({ source }: { source?: Record<string, unknown> | nu
             </div>
             <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
               {section.items.map(([name, label]) => (
-                <label key={name} className="rounded-lg border border-zinc-800 bg-black/25 p-3">
+                <label key={name} className="rounded-lg border border-zinc-800 bg-zinc-900/70 p-3">
                   <span className="block min-h-10 text-sm font-medium leading-5 text-zinc-200">{label}</span>
                   <span className="mt-3 block">
                     <Dl50AnswerSelect name={name} defaultValue={typeof source?.[name] === "string" ? String(source?.[name]) : null} />
@@ -626,7 +626,7 @@ const latestDl50Document =
                     <Link
                       key={child.id}
                       href={`/equipamentos/${child.id}`}
-                      className="inline-flex max-w-full items-center gap-2 rounded-lg border border-zinc-800 bg-black/25 px-3 py-2 text-sm font-semibold text-zinc-100 transition hover:border-orange-300/60"
+                      className="inline-flex max-w-full items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-900/70 px-3 py-2 text-sm font-semibold text-zinc-100 transition hover:border-orange-300/60"
                     >
                       <span className="truncate">{child.name}</span>
                       <span className="text-xs font-medium text-zinc-500">{child.code ?? "s/código"}</span>
@@ -735,15 +735,15 @@ const latestDl50Document =
                   </div>
 
                   <dl className="mt-3 grid gap-2 text-sm sm:grid-cols-3">
-                    <div className="rounded-lg border border-zinc-800 bg-black/20 p-3">
+                    <div className="rounded-lg border border-zinc-800 bg-zinc-900/50 p-3">
                       <dt className="text-xs text-zinc-500">Tempo</dt>
                       <dd className="mt-1 font-semibold text-zinc-100">{durationLabel(workOrder.totalWorkSeconds)}</dd>
                     </div>
-                    <div className="rounded-lg border border-zinc-800 bg-black/20 p-3">
+                    <div className="rounded-lg border border-zinc-800 bg-zinc-900/50 p-3">
                       <dt className="text-xs text-zinc-500">Custo</dt>
                       <dd className="mt-1 font-semibold text-cyan-200">{formatCurrency(workOrder.maintenanceLog?.cost)}</dd>
                     </div>
-                    <div className="rounded-lg border border-zinc-800 bg-black/20 p-3">
+                    <div className="rounded-lg border border-zinc-800 bg-zinc-900/50 p-3">
                       <dt className="text-xs text-zinc-500">Resultado</dt>
                       <dd className="mt-1 font-semibold text-zinc-100">{workOrder.result ?? "Sem resultado"}</dd>
                     </div>
@@ -880,7 +880,7 @@ const latestDl50Document =
 
         <div className="space-y-2">
           {activeTemplate.items.map((item) => (
-            <div key={item.id} className="rounded-lg border border-zinc-800 bg-black/20 p-3">
+            <div key={item.id} className="rounded-lg border border-zinc-800 bg-zinc-900/50 p-3">
               <p className="text-sm font-semibold text-zinc-100">
                 {item.order}. {item.check}
               </p>
@@ -934,7 +934,7 @@ const latestDl50Document =
               </dl>
 
               {latestDl50Assessment?.conclusion && (
-                <p className="mt-4 rounded-lg border border-zinc-800 bg-black/20 p-3 text-sm leading-6 text-zinc-300">
+                <p className="mt-4 rounded-lg border border-zinc-800 bg-zinc-900/50 p-3 text-sm leading-6 text-zinc-300">
                   {latestDl50Assessment.conclusion}
                 </p>
               )}

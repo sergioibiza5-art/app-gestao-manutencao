@@ -83,7 +83,7 @@ export function WorkOrderExecution({ workOrder, equipmentId, template, consumabl
                   <h3 className="font-semibold text-zinc-100">Consumiveis utilizados</h3>
                   <div className="mt-3 space-y-2">
                     {workOrderConsumables.map((movement) => (
-                      <div key={movement.id} className="flex flex-col gap-1 rounded-lg border border-zinc-800 bg-black/20 p-3 text-sm sm:flex-row sm:items-start sm:justify-between">
+                      <div key={movement.id} className="flex flex-col gap-1 rounded-lg border border-zinc-800 bg-zinc-900/50 p-3 text-sm sm:flex-row sm:items-start sm:justify-between">
                         <div>
                           <p className="font-semibold text-zinc-100">{movement.consumable.name}</p>
                           <p className="text-xs text-zinc-500">
@@ -153,7 +153,7 @@ export function WorkOrderExecution({ workOrder, equipmentId, template, consumabl
                     </select>
                     <input name={`obs_${item.id}`} className={inputClass} placeholder="Obs." defaultValue={response?.obs ?? ""} />
                     {item.photoRequired ? (
-                      <div className="rounded-lg border border-zinc-800 bg-black/20 p-2 md:col-span-3">
+                      <div className="rounded-lg border border-zinc-800 bg-zinc-900/50 p-2 md:col-span-3">
                         <input name={`photoUrl_${item.id}`} className={inputClass} placeholder="Foto obrigatoria - link/caminho" defaultValue={photo?.fileUrl ?? ""} />
                       </div>
                     ) : null}

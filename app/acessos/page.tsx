@@ -106,7 +106,7 @@ export default async function AccessPage({ searchParams }: AccessPageProps) {
               </div>
               <div className="mt-3 flex flex-wrap gap-2">
                 {notifyDays.map(([value, label]) => (
-                  <label key={value} className="inline-flex items-center gap-2 rounded-md border border-zinc-800 bg-black/20 px-3 py-2 text-xs font-semibold text-zinc-300">
+                  <label key={value} className="inline-flex items-center gap-2 rounded-md border border-zinc-800 bg-zinc-900/50 px-3 py-2 text-xs font-semibold text-zinc-300">
                     <input type="checkbox" name="notifyDay" value={value} defaultChecked={["1", "2", "3", "4", "5"].includes(value)} className="size-4 accent-teal-300" />
                     {label}
                   </label>
@@ -124,7 +124,7 @@ export default async function AccessPage({ searchParams }: AccessPageProps) {
               <p className="text-sm font-semibold text-zinc-100">Equipamentos autorizados para ticket</p>
               <div className="mt-3 grid max-h-52 gap-2 overflow-y-auto pr-1">
                 {equipment.map((item) => (
-                  <label key={item.id} className="flex items-center gap-2 rounded-md border border-zinc-800 bg-black/20 px-3 py-2 text-sm text-zinc-300">
+                  <label key={item.id} className="flex items-center gap-2 rounded-md border border-zinc-800 bg-zinc-900/50 px-3 py-2 text-sm text-zinc-300">
                     <input type="checkbox" name="ticketEquipmentId" value={item.id} className="size-4 accent-teal-300" />
                     <span>{item.name}{item.code ? ` - ${item.code}` : ""}</span>
                   </label>
@@ -198,7 +198,7 @@ export default async function AccessPage({ searchParams }: AccessPageProps) {
                     <CleaningVerifierCheckbox checked={user.cleaningVerifier} />
                     <ProductionCoordinatorCheckbox checked={user.productionCoordinator} />
                     <QualityExecutorCheckbox checked={user.qualityExecutor} />
-                    <div className="rounded-lg border border-zinc-800 bg-black/20 p-3 md:col-span-2">
+                    <div className="rounded-lg border border-zinc-800 bg-zinc-900/50 p-3 md:col-span-2">
                       <p className="text-sm font-semibold text-zinc-100">Horário de alertas</p>
                       <div className="mt-3 grid gap-3 sm:grid-cols-2">
                         <input name="notifyStartTime" type="time" className={inputClass} defaultValue={user.notifyStartTime ?? "08:00"} aria-label="Início dos alertas" />
@@ -223,7 +223,7 @@ export default async function AccessPage({ searchParams }: AccessPageProps) {
                         </select>
                       </div>
                     </div>
-                    <div className="rounded-lg border border-zinc-800 bg-black/20 p-3 md:col-span-2">
+                    <div className="rounded-lg border border-zinc-800 bg-zinc-900/50 p-3 md:col-span-2">
                       <p className="text-sm font-semibold text-zinc-100">Equipamentos permitidos para este posto</p>
                       <div className="mt-3 grid max-h-52 gap-2 overflow-y-auto pr-1 md:grid-cols-2">
                         {equipment.map((item) => {

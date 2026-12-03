@@ -185,7 +185,7 @@ export default async function FleetPage({ searchParams }: FleetPageProps) {
                     <h3 className="mt-2 font-semibold text-zinc-100">{item.vehicle}</h3>
                     <p className="mt-1 text-sm text-zinc-500">{item.plate}</p>
                   </div>
-                  <span className="rounded-md border border-zinc-800 bg-black/30 px-2 py-1 text-xs text-zinc-300">
+                  <span className="rounded-md border border-zinc-800 bg-zinc-900/60 px-2 py-1 text-xs text-zinc-300">
                     {formatDate(item.dueDate)}
                   </span>
                 </div>
@@ -218,7 +218,7 @@ export default async function FleetPage({ searchParams }: FleetPageProps) {
               />
             ) : (
               <div className="overflow-x-auto rounded-xl border border-zinc-800 bg-zinc-950/40">
-                <div className="hidden min-w-320 grid-cols-[105px_115px_minmax(210px,1.3fr)_minmax(150px,1fr)_105px_95px_125px_155px_60px] gap-0 border-b border-zinc-800 bg-black/30 px-4 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-zinc-500 xl:grid">
+                <div className="hidden min-w-320 grid-cols-[105px_115px_minmax(210px,1.3fr)_minmax(150px,1fr)_105px_95px_125px_155px_60px] gap-0 border-b border-zinc-800 bg-zinc-900/60 px-4 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-zinc-500 xl:grid">
                   <div>Código</div>
                   <div>Matrícula</div>
                   <div>Veículo</div>
@@ -267,22 +267,22 @@ export default async function FleetPage({ searchParams }: FleetPageProps) {
                         </div>
 
                         <div className="grid grid-cols-2 gap-3 xl:contents">
-                          <div className="rounded-lg border border-zinc-800 bg-black/20 p-3 xl:border-0 xl:bg-transparent xl:p-0 xl:text-right">
+                          <div className="rounded-lg border border-zinc-800 bg-zinc-900/50 p-3 xl:border-0 xl:bg-transparent xl:p-0 xl:text-right">
                             <p className="text-xs text-zinc-500 xl:hidden">Km atuais</p>
                             <p className="font-semibold text-blue-200">{rounded(vehicle.metrics.latestKm)}</p>
                           </div>
 
-                          <div className="rounded-lg border border-zinc-800 bg-black/20 p-3 xl:border-0 xl:bg-transparent xl:p-0 xl:text-right">
+                          <div className="rounded-lg border border-zinc-800 bg-zinc-900/50 p-3 xl:border-0 xl:bg-transparent xl:p-0 xl:text-right">
                             <p className="text-xs text-zinc-500 xl:hidden">Km/dia</p>
                             <p className="font-semibold text-teal-200">{rounded(vehicle.metrics.averageKmDay)}</p>
                           </div>
 
-                          <div className="rounded-lg border border-zinc-800 bg-black/20 p-3 xl:border-0 xl:bg-transparent xl:p-0 xl:text-right">
+                          <div className="rounded-lg border border-zinc-800 bg-zinc-900/50 p-3 xl:border-0 xl:bg-transparent xl:p-0 xl:text-right">
                             <p className="text-xs text-zinc-500 xl:hidden">Custo total</p>
                             <p className="font-semibold text-amber-200">{formatCurrency(vehicle.metrics.totalCost)}</p>
                           </div>
 
-                          <div className="rounded-lg border border-zinc-800 bg-black/20 p-3 xl:border-0 xl:bg-transparent xl:p-0">
+                          <div className="rounded-lg border border-zinc-800 bg-zinc-900/50 p-3 xl:border-0 xl:bg-transparent xl:p-0">
                             <p className="text-xs text-zinc-500 xl:hidden">Próx. revisão</p>
                             <p className="font-semibold text-blue-200">
                               {formatDate(vehicle.metrics.estimatedRevisionDate)}
