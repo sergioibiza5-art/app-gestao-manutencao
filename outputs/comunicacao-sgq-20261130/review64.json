@@ -1,0 +1,578 @@
+[
+  {
+    "name": "Acetona de limpeza 1L",
+    "row": 22,
+    "sourceRow": 8,
+    "detail": "Listado na linha 22: P5c. Substância designada: não. FDS secções 2 e 15: H225; H319; H336; EUH066. P5c pressupõe as condições da FDS; validar condições reais de processo. A nova matriz indica data FDS 30/06/2025, diferente da FDS consultada (20/11/2024); confirmar a versão mais recente antes de submeter.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\6. Qualidade\\16. SST\\15 - Produtos quimicos - FDS\\1. Producao\\FDS_Acetona.PDF",
+    "bought": "Sem quantidade de compras preenchida.",
+    "classification": "P5c"
+  },
+  {
+    "name": "Ácido sulfúrico 95% TECHNICAL",
+    "row": 23,
+    "sourceRow": 9,
+    "detail": "Sem categoria Seveso atribuída: H290 e H314 (secção 2) não bastam para o enquadramento nas categorias Seveso indicadas. Não confundir ácido sulfúrico com trióxido de enxofre designado.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\6. Qualidade\\16. SST\\15 - Produtos quimicos - FDS\\2. Esterilização\\MSDS - Ácido sulfúrico - PT - 19.05.2023 - OK Regul+12.7.pdf",
+    "bought": "Sem quantidade de compras preenchida.",
+    "classification": "Sem classificação Seveso aplicável"
+  },
+  {
+    "name": "Agar de soja tríptico TSA",
+    "row": 24,
+    "sourceRow": 10,
+    "detail": "Sem categoria Seveso atribuída: mistura não classificada como perigosa na FDS secção 2. A célula J10 da nova matriz indica H412 para TSA, mas a FDS consultada não classifica a mistura; a divergência deve ser corrigida/validada na origem.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\6. Qualidade\\16. SST\\15 - Produtos quimicos - FDS\\3. Laboratório\\Meio de Cultura TSA.pdf",
+    "bought": "Sem quantidade de compras preenchida.",
+    "classification": "Sem classificação Seveso aplicável"
+  },
+  {
+    "name": "CARBOTIL 90",
+    "row": 25,
+    "sourceRow": 11,
+    "detail": "Listado na linha 25: H2 (H331) e P2 (H220). Proposta: 20. Óxido de etileno, a validar por HSA (mistura de EO 90% com CO2 10%; nota 2). Massa a declarar: da mistura, não multiplicada automaticamente por 90%.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\6. Qualidade\\16. SST\\15 - Produtos quimicos - FDS\\2. Esterilização\\SDS - Carbotil - PT - 24.11.2023.PDF",
+    "bought": "Sem quantidade de compras preenchida.",
+    "classification": "H2; P2"
+  },
+  {
+    "name": "Divinol HLP ISO 46",
+    "row": 26,
+    "sourceRow": 12,
+    "detail": "Sem categoria Seveso atribuída: Divinol HLP ISO 46, artigo 48870, não classificado como perigoso (secção 2). Foi usada a FDS do produto correto, e não a de ANDEROL 555.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\6. Qualidade\\16. SST\\15 - Produtos quimicos - FDS\\3. Laboratório\\óleo SDS_48870_P-pt.pdf",
+    "bought": "Sem quantidade de compras preenchida.",
+    "classification": "Sem classificação Seveso aplicável"
+  },
+  {
+    "name": "HOT MELT KLEANERS - HM 2008",
+    "row": 27,
+    "sourceRow": 13,
+    "detail": "Sem categoria Seveso atribuída: não classificado como perigoso (secção 2); Seveso não relevante (secção 15).",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\6. Qualidade\\16. SST\\15 - Produtos quimicos - FDS\\1. Producao\\FDS_Oleo limpeza HM 2008.pdf",
+    "bought": "Sem quantidade de compras preenchida.",
+    "classification": "Sem classificação Seveso aplicável"
+  },
+  {
+    "name": "HOT MELT KLEANERS - HM 2019",
+    "row": 28,
+    "sourceRow": 14,
+    "detail": "Sem categoria Seveso atribuída: H335 (STOT SE 3) e EUH066 na secção 2; não é H3 (STOT SE 1). Secção 15: Seveso não relevante. H225/H226 da secção 3 pertencem a componentes.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\6. Qualidade\\16. SST\\15 - Produtos quimicos - FDS\\1. Producao\\FDS_Óleo limpeza HM 2019.pdf",
+    "bought": "Sem quantidade de compras preenchida.",
+    "classification": "Sem classificação Seveso aplicável"
+  },
+  {
+    "name": "KMELT PERFECTCARE - D 2820",
+    "row": 29,
+    "sourceRow": 15,
+    "detail": "Sem categoria Seveso atribuída: não classificado como perigoso (secção 2); Seveso não relevante (secção 15). Risco térmico do adesivo quente deve continuar na avaliação de risco do trabalho.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\6. Qualidade\\16. SST\\15 - Produtos quimicos - FDS\\1. Producao\\FDS_Cola D-2820.pdf",
+    "bought": "Sem quantidade de compras preenchida.",
+    "classification": "Sem classificação Seveso aplicável"
+  },
+  {
+    "name": "ÓXIDO DE ETILENO, 1X1ML, 50000UG/ML EM\nMEOH",
+    "row": 30,
+    "sourceRow": 16,
+    "detail": "Listado na linha 30: H2 (H331), H3 (H370) e P5c (H225). Proposta: 22. Metanol, a validar por HSA (mistura; nota 2). A FDS indica metanol 90-100% e EO 5-10%; não tratar como EO puro nem duplicar a massa em duas linhas. Limiares e equiparação da mistura exigem confirmação.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\6. Qualidade\\16. SST\\15 - Produtos quimicos - FDS\\3. Laboratório\\Padrão_ Oxido_Eteleno_48838.pdf",
+    "bought": "Sem quantidade de compras preenchida.",
+    "classification": "H2; H3; P5c"
+  },
+  {
+    "name": "Oxivir Excel® Foam CE",
+    "row": 31,
+    "sourceRow": 17,
+    "detail": "Sem categoria Seveso atribuída: mistura não classificada na secção 2. Foi usada a FDS completa (PT02, 10 páginas), não apenas o resumo de segurança PT03 de 1 página.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\6. Qualidade\\16. SST\\15 - Produtos quimicos - FDS\\3. Laboratório\\Possíveis produtos\\Esporicida - MS1003183_PT02_PT_.pdf",
+    "bought": "Sem quantidade de compras preenchida.",
+    "classification": "Sem classificação Seveso aplicável"
+  },
+  {
+    "name": "Polissorbato 80 GPR RECTAPUR",
+    "row": 32,
+    "sourceRow": 18,
+    "detail": "Sem categoria Seveso atribuída: não classificado como perigoso na FDS secção 2.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\6. Qualidade\\16. SST\\15 - Produtos quimicos - FDS\\3. Laboratório\\Polisorbato 80.pdf",
+    "bought": "Sem quantidade de compras preenchida.",
+    "classification": "Sem classificação Seveso aplicável"
+  },
+  {
+    "name": "Silica gel C 2-6 mm Chameleon",
+    "row": 33,
+    "sourceRow": 19,
+    "detail": "Sem categoria Seveso atribuída: mistura não classificada na secção 2. H315/H319 na secção 3 referem-se a componentes e não à classificação do produto.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\6. Qualidade\\16. SST\\15 - Produtos quimicos - FDS\\3. Laboratório\\Silica para dessicador.pdf",
+    "bought": "Sem quantidade de compras preenchida.",
+    "classification": "Sem classificação Seveso aplicável"
+  },
+  {
+    "name": "Tergitol",
+    "row": 34,
+    "sourceRow": 20,
+    "detail": "Sem categoria Seveso atribuída: H315 e H318 não correspondem às categorias H/P/E/O do anexo I, nas condições documentadas. FDS secção 2.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\6. Qualidade\\16. SST\\15 - Produtos quimicos - FDS\\3. Laboratório\\TERGITOL-15s9.pdf",
+    "bought": "Sem quantidade de compras preenchida.",
+    "classification": "Sem classificação Seveso aplicável"
+  },
+  {
+    "name": "TGE Agar",
+    "row": 35,
+    "sourceRow": 21,
+    "detail": "Sem categoria Seveso atribuída: mistura não classificada como perigosa na FDS secção 2.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\6. Qualidade\\16. SST\\15 - Produtos quimicos - FDS\\3. Laboratório\\Meio de Cultura TGE.pdf",
+    "bought": "Sem quantidade de compras preenchida.",
+    "classification": "Sem classificação Seveso aplicável"
+  },
+  {
+    "name": "Toluidine Blue O",
+    "row": 36,
+    "sourceRow": 22,
+    "detail": "Sem categoria Seveso atribuída: sem classificação de perigo indicada na secção 2; secção 15 indica Seveso não aplicável. Confirmar os campos de classificação visualmente na FDS.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\6. Qualidade\\16. SST\\15 - Produtos quimicos - FDS\\3. Laboratório\\Toluidine_Blue_O_MTR_CLP1_PT.pdf",
+    "bought": "Sem quantidade de compras preenchida.",
+    "classification": "Sem classificação Seveso aplicável"
+  },
+  {
+    "name": "Tryptic Soy Agar + Lecithin+Tween 80",
+    "row": 37,
+    "sourceRow": 23,
+    "detail": "Sem categoria Seveso atribuída: mistura não classificada como perigosa na FDS secção 2.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\6. Qualidade\\16. SST\\15 - Produtos quimicos - FDS\\3. Laboratório\\Meito de Cultura_TSA_Lecithin_tween80.pdf",
+    "bought": "Sem quantidade de compras preenchida.",
+    "classification": "Sem classificação Seveso aplicável"
+  },
+  {
+    "name": "ALCOOL GEL",
+    "row": 38,
+    "sourceRow": 24,
+    "detail": "P5c proposto pela classificação de líquido inflamável H225/H226, sujeito à confirmação das condições reais de processo e da FDS. FDS específica não localizada. Os códigos da matriz não substituem a consulta à FDS. Não foi usada a FDS de glicerina como se fosse vaselina.",
+    "path": null,
+    "bought": "Compras até 30/10/2026 (não são máximo armazenado): 4 un x 5; total 20 Volume (L).",
+    "classification": "P5c proposto - confirmar FDS"
+  },
+  {
+    "name": "ANDEROL 555 - LUBRIFICANTE BOMBAS DE VACUO",
+    "row": 39,
+    "sourceRow": 25,
+    "detail": " Advertências do produto na matriz: H412; EUH208. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\9. Produção\\FT substâncias orgânicas produção_manutenção\\FDS_Óleo das bombas de vácuo.PDF",
+    "bought": "Compras até 30/10/2026 (não são máximo armazenado): 1 un x 20; total 20 Volume (L).",
+    "classification": "Sem classificação Seveso aplicável"
+  },
+  {
+    "name": "Anticongelante mineral Puro",
+    "row": 40,
+    "sourceRow": 26,
+    "detail": " Advertências do produto na matriz: H302; H360D; H373; EUH451. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Manutenção\\Produtos Manutenção\\ANTI-CONGELANTE PURO 5L\\FDS-ANTI-CONGELANTE PURO 5L.PDF",
+    "bought": "Compras até 30/10/2026 (não são máximo armazenado): 1 Bidão x 5; total 5 Volume (L).",
+    "classification": "Sem classificação Seveso aplicável"
+  },
+  {
+    "name": "AQUAGEN 2D ORANGE SUNSET",
+    "row": 41,
+    "sourceRow": 27,
+    "detail": " Advertências do produto na matriz: H319. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Limpeza\\Produtos Limpeza\\AQUAGEN 2D\\FDS\\Aquagen 2D Orange Sunset - FDS.PDF",
+    "bought": "Compras até 30/10/2026 (não são máximo armazenado): 8 un x 5; total 40 Volume (L).",
+    "classification": "Sem classificação Seveso aplicável"
+  },
+  {
+    "name": "AQUAGEN DFX PLUS",
+    "row": 42,
+    "sourceRow": 28,
+    "detail": " Advertências do produto na matriz: H314; H410. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Limpeza\\Produtos Limpeza\\AQUAGEN DFX PLUS\\Ficha dados e segurança\\Aquagen DFX Plus FS.PDF",
+    "bought": "Compras até 30/10/2026 (não são máximo armazenado): 9 un x 5; total 45 Volume (L).",
+    "classification": "E1"
+  },
+  {
+    "name": "AQUAGEN FRE BP2",
+    "row": 43,
+    "sourceRow": 29,
+    "detail": " Advertências do produto na matriz: H319. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Limpeza\\Produtos Limpeza\\AQUAGEN FRE\\FDS\\Aquagen FRE Limpador WC Perfumado - FDS.PDF",
+    "bought": "Compras até 30/10/2026 (não são máximo armazenado): 6 un x 2; total 12 Volume (L).",
+    "classification": "Sem classificação Seveso aplicável"
+  },
+  {
+    "name": "AQUAGEN REMOVEX - Removedor de Ferrugem e Passivante",
+    "row": 44,
+    "sourceRow": 30,
+    "detail": " Advertências do produto na matriz: H314. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Limpeza\\Produtos Limpeza\\AQUAGEN REMOVEX\\FDS\\AQUAGEN REMOVEX - FDS.pdf",
+    "bought": "Compras até 30/10/2026 (não são máximo armazenado): 2 Bidão x 5; total 10 Volume (L).",
+    "classification": "Sem classificação Seveso aplicável"
+  },
+  {
+    "name": "DINPQ AGORA ALLURE",
+    "row": 45,
+    "sourceRow": 31,
+    "detail": "P5c proposto pela classificação de líquido inflamável H225/H226, sujeito à confirmação das condições reais de processo e da FDS. Advertências do produto na matriz: H226; EUH208. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto. Divergência: H226 na secção 2 e indicação N/A para Seveso na secção 15; validar tecnicamente antes de concluir.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Limpeza\\Produtos Limpeza\\Perfume Ambiental Concentrado - Allure\\FDS\\DINPQ AGORA ALLURE - FDS.pdf",
+    "bought": "Compras até 30/10/2026 (não são máximo armazenado): 1 un x 5; total 5 Volume (L).",
+    "classification": "P5c proposto - confirmar FDS"
+  },
+  {
+    "name": "DINPQ AUTO CAR GRASS - Desengordurante de Carroçarias",
+    "row": 46,
+    "sourceRow": 32,
+    "detail": " Advertências do produto na matriz: H315; H318. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Manutenção\\Produtos Manutenção\\DINPQ AUTO CAR GRASS\\FDS\\CAR GRASS - FDS.pdf",
+    "bought": "Compras até 30/10/2026 (não são máximo armazenado): 1 UN x 20; total 20 Volume (L).",
+    "classification": "Sem classificação Seveso aplicável"
+  },
+  {
+    "name": "DINPQ DESINBAC GRASS",
+    "row": 47,
+    "sourceRow": 33,
+    "detail": " Advertências do produto na matriz: H315; H319; H410. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Limpeza\\Produtos Limpeza\\DINPQ DESINBAC GRASS\\Ficha dados e segurança\\DESINBAC GRAS - FDS.pdf",
+    "bought": "Compras até 30/10/2026 (não são máximo armazenado): 12 UN x 5; total 60 Volume (L).",
+    "classification": "E1"
+  },
+  {
+    "name": "DINPQ IGEL REP",
+    "row": 48,
+    "sourceRow": 34,
+    "detail": " Advertências do produto na matriz: H319; EUH208. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Limpeza\\Produtos Limpeza\\DINPQ IGEL REP\\Ficha dados e segurança\\00108055 - IGEL REP (Portugués).pdf",
+    "bought": "Compras até 30/10/2026 (não são máximo armazenado): 5 UN x 5; total 25 Volume (L).",
+    "classification": "Sem classificação Seveso aplicável"
+  },
+  {
+    "name": "GLADE BRISE ABSORVEODORES",
+    "row": 49,
+    "sourceRow": 35,
+    "detail": " Advertências do produto na matriz: Sem códigos H/EUH no rótulo. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Limpeza\\Produtos Limpeza\\GLADE BRISE ABSORVEODORES\\FDS\\GLADE ABSORVEODORES GEL - FDS.pdf",
+    "bought": "Compras até 30/10/2026 (não são máximo armazenado): 11 UN x 0.15; total 1.65 Peso (kg).",
+    "classification": "Sem classificação Seveso aplicável"
+  },
+  {
+    "name": "INIBIDOR DE CORROSÃO TRATAMENTO DE ÁGUA EM CIRCUITOS FECHADOS",
+    "row": 50,
+    "sourceRow": 36,
+    "detail": " Advertências do produto na matriz: H314. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\A ver\\Termofeira\\FICHA SEGURANÇA CELLAQUA CFA (V7)_ECOTERME (2).pdf",
+    "bought": "Compras até 30/10/2026 (não são máximo armazenado): 1 UN x 20; total 20 Volume (L).",
+    "classification": "Sem classificação Seveso aplicável"
+  },
+  {
+    "name": "INOVA WC GEL",
+    "row": 51,
+    "sourceRow": 37,
+    "detail": " Advertências do produto na matriz: H314. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Limpeza\\Produtos Limpeza\\INOVA WC GEL\\Ficha dados e segurança\\INOVA WC GEL - FDS.pdf",
+    "bought": "Compras até 30/10/2026 (não são máximo armazenado): 1 UN x 5; total 5 Volume (L).",
+    "classification": "Sem classificação Seveso aplicável"
+  },
+  {
+    "name": "Limpa contactos 250ml 3 EM 1 Profissional",
+    "row": 52,
+    "sourceRow": 38,
+    "detail": "Aerossol: categoria P3 retirada da secção 15 da FDS. Estado físico do modelo limitado às opções existentes; produto em recipiente pressurizado, com fase líquida/propulsor; validar a designação física no estabelecimento. Advertências do produto na matriz: H315; H336; H411; H222; H229. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto. Eventuais substâncias designadas listadas como componentes não foram atribuídas automaticamente ao aerossol completo; validar com HSA.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Manutenção\\Produtos Manutenção\\Limpa contactos 3 EM 1 PROFISSIONAL 250ML\\Limpa contactos 3 EM 1 PROFISSIONAL 250ML_fds.pdf",
+    "bought": "Compras até 30/10/2026 (não são máximo armazenado): 2 UN x 0.25; total 0.5 Volume (L).",
+    "classification": "P3a; E2"
+  },
+  {
+    "name": "Lubrificante alimentar LMS Consistent",
+    "row": 53,
+    "sourceRow": 39,
+    "detail": "Aerossol: categoria P3 retirada da secção 15 da FDS. Estado físico do modelo limitado às opções existentes; produto em recipiente pressurizado, com fase líquida/propulsor; validar a designação física no estabelecimento. Advertências do produto na matriz: H222; H229; EUH066. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto. Eventuais substâncias designadas listadas como componentes não foram atribuídas automaticamente ao aerossol completo; validar com HSA.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Manutenção\\Produtos Manutenção\\WURTH\\Wurth LMS CONSISTENT PTFE SPRAY 400ML\\FDS-LMS CONSISTENT PTFE SPRAY 400ML.PDF",
+    "bought": "Compras até 30/10/2026 (não são máximo armazenado): 4 UN x 0.4; total 1.6 Volume (L).",
+    "classification": "P3a"
+  },
+  {
+    "name": "Lubrificante de silicone 3 EM 1 PROFISSIONAL 250ML",
+    "row": 54,
+    "sourceRow": 40,
+    "detail": "Aerossol: categoria P3 retirada da secção 15 da FDS. Estado físico do modelo limitado às opções existentes; produto em recipiente pressurizado, com fase líquida/propulsor; validar a designação física no estabelecimento. Advertências do produto na matriz: H336; H222; H229; EUH066. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto. Eventuais substâncias designadas listadas como componentes não foram atribuídas automaticamente ao aerossol completo; validar com HSA.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Manutenção\\Produtos Manutenção\\Lubrificante de silicone 3 EM 1 PROFISSIONAL 250ML\\Lubrificante de silicone 3 EM 1 PROFISSIONAL 250ML_fds.pdf",
+    "bought": "Compras até 30/10/2026 (não são máximo armazenado): 2 UN x 0.25; total 0.5 Volume (L).",
+    "classification": "P3a"
+  },
+  {
+    "name": "Lubrificante para empilhador",
+    "row": 55,
+    "sourceRow": 41,
+    "detail": "Aerossol: categoria P3 retirada da secção 15 da FDS. Estado físico do modelo limitado às opções existentes; produto em recipiente pressurizado, com fase líquida/propulsor; validar a designação física no estabelecimento. Advertências do produto na matriz: H222; H229; H315; H336; H412. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto. Eventuais substâncias designadas listadas como componentes não foram atribuídas automaticamente ao aerossol completo; validar com HSA.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Manutenção\\Produtos Manutenção\\WURTH\\WURTH Lubrificante para empilhador.PDF",
+    "bought": "Compras até 30/10/2026 (não são máximo armazenado): 4 UN x 0.6; total 2.4 Volume (L).",
+    "classification": "P3a"
+  },
+  {
+    "name": "Massa consistente de lítio 3EM1 profissional multiusos 400g",
+    "row": 56,
+    "sourceRow": 42,
+    "detail": " Advertências do produto na matriz: EUH210. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Manutenção\\Produtos Manutenção\\Massa consistente de lítio 3EM1 profissional multiusos 400g\\Massa consistente de lítio 3EM1 profissional multiusos 400g_fds.pdf",
+    "bought": "Compras até 30/10/2026 (não são máximo armazenado): 2 UN x 0.4; total 0.8 Peso (kg).",
+    "classification": "Sem classificação Seveso aplicável"
+  },
+  {
+    "name": "Massa consistente de lítio em spray 3EM1 profissional 250 ml",
+    "row": 57,
+    "sourceRow": 43,
+    "detail": "Aerossol: categoria P3 retirada da secção 15 da FDS. Estado físico do modelo limitado às opções existentes; produto em recipiente pressurizado, com fase líquida/propulsor; validar a designação física no estabelecimento. Advertências do produto na matriz: H336; H411; H222; H229; EUH066; EUH208. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto. Eventuais substâncias designadas listadas como componentes não foram atribuídas automaticamente ao aerossol completo; validar com HSA.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Manutenção\\Produtos Manutenção\\Massa consistente de lítio em spray 3EM1 profissional 250 ml\\Massa consistente de lítio em spray 3EM1 profissional 250 ml_fds.pdf",
+    "bought": "Compras até 30/10/2026 (não são máximo armazenado): 1 UN x 0.25; total 0.25 Volume (L).",
+    "classification": "P3a; E2"
+  },
+  {
+    "name": "Massa consistente de lítio profissional tubo 150g 3-IN-1",
+    "row": 58,
+    "sourceRow": 44,
+    "detail": " Advertências do produto na matriz: EUH210. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Manutenção\\Produtos Manutenção\\Massa consistente de lítio 3EM1 profissional tubo 150g\\Massa consistente de lítio 3EM1 profissional tubo 150g_fds.pdf",
+    "bought": "Compras até 30/10/2026 (não são máximo armazenado): 1 UN x 0.15; total 0.15 Peso (kg).",
+    "classification": "Sem classificação Seveso aplicável"
+  },
+  {
+    "name": "Massa lubrificante multiusos IV",
+    "row": 59,
+    "sourceRow": 45,
+    "detail": " Advertências do produto na matriz: Sem códigos H/EUH no rótulo. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Manutenção\\Produtos Manutenção\\WURTH\\Wurth MASSA CONSISTENTE IV\\FDS-MASSA CONSISTENTE IV.PDF",
+    "bought": "Compras até 30/10/2026 (não são máximo armazenado): 5 un x 0.4; total 2 Peso (kg).",
+    "classification": "Sem classificação Seveso aplicável"
+  },
+  {
+    "name": "Óleo Aspirador Lundberg_ Adhesive Release Oil (AR Oil)",
+    "row": 60,
+    "sourceRow": 46,
+    "detail": " Advertências do produto na matriz: Sem códigos H/EUH no rótulo. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Manutenção\\Produtos Manutenção\\Óleo Aspirador Lundberg_ Adhesive Release Oil (AR Oil)\\Adhesive Release Oil (AR Oil) Safety data sheet.pdf",
+    "bought": "Compras até 30/10/2026 (não são máximo armazenado): 1 UN x 20; total 20 Volume (L).",
+    "classification": "Sem classificação Seveso aplicável"
+  },
+  {
+    "name": "Óleo de manutenção Multi Cobra",
+    "row": 61,
+    "sourceRow": 47,
+    "detail": "Aerossol: categoria P3 retirada da secção 15 da FDS. Estado físico do modelo limitado às opções existentes; produto em recipiente pressurizado, com fase líquida/propulsor; validar a designação física no estabelecimento. Advertências do produto na matriz: H222; H229; H336; H412; EUH066; EUH208. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto. Eventuais substâncias designadas listadas como componentes não foram atribuídas automaticamente ao aerossol completo; validar com HSA.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Manutenção\\Produtos Manutenção\\WURTH\\WURTH Óleo de manutenção Multi Cobra.PDF",
+    "bought": "Compras até 30/10/2026 (não são máximo armazenado): 7 UN x 0.4; total 2.8 Volume (L).",
+    "classification": "P3a"
+  },
+  {
+    "name": "Óleo de manutenção Multi Plus",
+    "row": 62,
+    "sourceRow": 48,
+    "detail": "Aerossol: categoria P3 retirada da secção 15 da FDS. Estado físico do modelo limitado às opções existentes; produto em recipiente pressurizado, com fase líquida/propulsor; validar a designação física no estabelecimento. Advertências do produto na matriz: H222; H229; H412; EUH066. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto. Eventuais substâncias designadas listadas como componentes não foram atribuídas automaticamente ao aerossol completo; validar com HSA.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Manutenção\\Produtos Manutenção\\WURTH\\Wurth SPRAY MANUTENÇAO MULTI PLUS NSF\\FDS-SPRAY MANUTENÇAO MULTI PLUS NSF.PDF",
+    "bought": "Compras até 30/10/2026 (não são máximo armazenado): 7 UN x 0.4; total 2.8 Volume (L).",
+    "classification": "P3a"
+  },
+  {
+    "name": "Óleo lubrificante para indústria alimentar NSF H3",
+    "row": 63,
+    "sourceRow": 49,
+    "detail": " Advertências do produto na matriz: EUH210. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Manutenção\\Produtos Manutenção\\WURTH\\Wurth OLEO LUBRIFICAÇAO NSF 5L\\FDS-OLEO LUBRIFICAÇAO NSF 5L.PDF",
+    "bought": "Compras até 30/10/2026 (não são máximo armazenado): 1 UN x 5; total 5 Volume (L).",
+    "classification": "Sem classificação Seveso aplicável"
+  },
+  {
+    "name": "PRODET GEL P (ROSA)",
+    "row": 64,
+    "sourceRow": 50,
+    "detail": " Advertências do produto na matriz: EUH208; EUH210. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Limpeza\\Produtos Limpeza\\PRODET GEL P - Rosa Tropical\\Ficha dados e segurança\\PRODET GEL P ROSA - FDS.pdf",
+    "bought": "Compras até 30/10/2026 (não são máximo armazenado): 5 UN x 5; total 25 Volume (L).",
+    "classification": "Sem classificação Seveso aplicável"
+  },
+  {
+    "name": "PRODET LAV MAQ",
+    "row": 65,
+    "sourceRow": 51,
+    "detail": " Advertências do produto na matriz: H314. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Limpeza\\Produtos Limpeza\\PRODET LAV MAQ\\FDS\\PRODET LAV MAQ Detergente Máquina Loiça - FDS.pdf",
+    "bought": "Compras até 30/10/2026 (não são máximo armazenado): 1 UN x 20; total 20 Volume (L).",
+    "classification": "Sem classificação Seveso aplicável"
+  },
+  {
+    "name": "PRODET LAV-E LAVA LOIÇA",
+    "row": 66,
+    "sourceRow": 52,
+    "detail": " Advertências do produto na matriz: H319; H315; H317. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Limpeza\\Produtos Limpeza\\PRODET LAV E\\Ficha de dados de segurança\\PRODET LAV E - FDS.pdf",
+    "bought": "Compras até 30/10/2026 (não são máximo armazenado): 3 UN x 5; total 15 Volume (L).",
+    "classification": "Sem classificação Seveso aplicável"
+  },
+  {
+    "name": "PRODET LVE",
+    "row": 67,
+    "sourceRow": 53,
+    "detail": " Advertências do produto na matriz: EUH210. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Limpeza\\Produtos Limpeza\\PRODET LVE\\FDS\\PRODET LVE Limpa Vidros - FDS.pdf",
+    "bought": "Compras até 30/10/2026 (não são máximo armazenado): 2 UN x 5; total 10 Volume (L).",
+    "classification": "Sem classificação Seveso aplicável"
+  },
+  {
+    "name": "Produto de limpeza de travões Plus",
+    "row": 68,
+    "sourceRow": 54,
+    "detail": "Aerossol: categoria P3 retirada da secção 15 da FDS. Estado físico do modelo limitado às opções existentes; produto em recipiente pressurizado, com fase líquida/propulsor; validar a designação física no estabelecimento. Advertências do produto na matriz: H222; H229; H315; H336; H411. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto. Eventuais substâncias designadas listadas como componentes não foram atribuídas automaticamente ao aerossol completo; validar com HSA.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Manutenção\\Produtos Manutenção\\WURTH\\WURTH Produto de limpeza de travões.PDF",
+    "bought": "Compras até 30/10/2026 (não são máximo armazenado): 4 UN x 0.5; total 2 Volume (L).",
+    "classification": "P3b; E2"
+  },
+  {
+    "name": "Removedor de ferrugem Rost Off Blue Ice",
+    "row": 69,
+    "sourceRow": 55,
+    "detail": "Aerossol: categoria P3 retirada da secção 15 da FDS. Estado físico do modelo limitado às opções existentes; produto em recipiente pressurizado, com fase líquida/propulsor; validar a designação física no estabelecimento. Advertências do produto na matriz: H222; H229; H315; H336; H412; EUH208. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto. Eventuais substâncias designadas listadas como componentes não foram atribuídas automaticamente ao aerossol completo; validar com HSA.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Manutenção\\Produtos Manutenção\\WURTH\\WURTH Removedor de ferrugem Rost Off Blue Ice.PDF",
+    "bought": "Compras até 30/10/2026 (não são máximo armazenado): 4 UN x 0.4; total 1.6 Volume (L).",
+    "classification": "P3a"
+  },
+  {
+    "name": "SANITEC BLU POWER WC GEL",
+    "row": 70,
+    "sourceRow": 56,
+    "detail": " Advertências do produto na matriz: H314. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Limpeza\\Produtos Limpeza\\Sanitec Blu Power WC Gel\\FDS\\SANITEC BLUE POWER WC GEL - FDS.pdf",
+    "bought": "Compras até 30/10/2026 (não são máximo armazenado): 5 UN x 0.7; total 3.5 Volume (L).",
+    "classification": "Sem classificação Seveso aplicável"
+  },
+  {
+    "name": "SANITEC WC GEL GREEN POWER",
+    "row": 71,
+    "sourceRow": 57,
+    "detail": " Advertências do produto na matriz: Sem códigos H/EUH no rótulo. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Limpeza\\Produtos Limpeza\\SANITEC GREEN POWER WC GEL\\Ficha dados e segurança\\SANITEC GREEN POWER WC GEL - FS.pdf",
+    "bought": "Compras até 30/10/2026 (não são máximo armazenado): 4 UN x 0.7; total 2.8 Volume (L).",
+    "classification": "Sem classificação Seveso aplicável"
+  },
+  {
+    "name": "Silicone líquido em spray",
+    "row": 72,
+    "sourceRow": 58,
+    "detail": "Aerossol: categoria P3 retirada da secção 15 da FDS. Estado físico do modelo limitado às opções existentes; produto em recipiente pressurizado, com fase líquida/propulsor; validar a designação física no estabelecimento. Advertências do produto na matriz: H222; H229; H315; H336; H412. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto. Eventuais substâncias designadas listadas como componentes não foram atribuídas automaticamente ao aerossol completo; validar com HSA.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Manutenção\\Produtos Manutenção\\WURTH\\WURTH Silicone líquido em spray.PDF",
+    "bought": "Compras até 30/10/2026 (não são máximo armazenado): 2 UN x 0.4; total 0.8 Volume (L).",
+    "classification": "P3a"
+  },
+  {
+    "name": "Spray de massa de silicone",
+    "row": 73,
+    "sourceRow": 59,
+    "detail": "Aerossol: categoria P3 retirada da secção 15 da FDS. Estado físico do modelo limitado às opções existentes; produto em recipiente pressurizado, com fase líquida/propulsor; validar a designação física no estabelecimento. Advertências do produto na matriz: H222; H229; H315; H336; H411. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto. Eventuais substâncias designadas listadas como componentes não foram atribuídas automaticamente ao aerossol completo; validar com HSA.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Manutenção\\Produtos Manutenção\\WURTH\\WURTH SPRAY MASSA DE SILICONE.PDF",
+    "bought": "Compras até 30/10/2026 (não são máximo armazenado): 2 UN x 0.5; total 1 Volume (L).",
+    "classification": "P3a; E2"
+  },
+  {
+    "name": "TENSOGEN THOR CREAM - LAVA MÃOS",
+    "row": 74,
+    "sourceRow": 60,
+    "detail": " Advertências do produto na matriz: Sem códigos H/EUH no rótulo. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Limpeza\\Produtos Limpeza\\TENSOGEN THOR CREAM 5kg\\Ficha dados e segurança\\Tensogen Thor Cream - FDS.PDF",
+    "bought": "Compras até 30/10/2026 (não são máximo armazenado): 2 UN x 5; total 10 Volume (L).",
+    "classification": "Sem classificação Seveso aplicável"
+  },
+  {
+    "name": "URBADET DESOIL - Desengordurante para Derrames de Óleos e Combustíveis",
+    "row": 75,
+    "sourceRow": 61,
+    "detail": " Advertências do produto na matriz: H314. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Limpeza\\Produtos Limpeza\\URBADET DESOIL\\FDS\\Urbadet Desoil - FDS.pdf",
+    "bought": "Compras até 30/10/2026 (não são máximo armazenado): 2 UN x 5; total 10 Volume (L).",
+    "classification": "Sem classificação Seveso aplicável"
+  },
+  {
+    "name": "Vaselina líquida 500 ml Lacrilar",
+    "row": 76,
+    "sourceRow": 62,
+    "detail": " FDS específica não localizada. Os códigos da matriz não substituem a consulta à FDS. Não foi usada a FDS de glicerina como se fosse vaselina.",
+    "path": null,
+    "bought": "Compras até 30/10/2026 (não são máximo armazenado): 2 UN x 0.5; total 1 Volume (L).",
+    "classification": "A confirmar - FDS em falta"
+  },
+  {
+    "name": "WD 40 DESENGORDURANTE",
+    "row": 77,
+    "sourceRow": 63,
+    "detail": "Aerossol: categoria P3 retirada da secção 15 da FDS. Estado físico do modelo limitado às opções existentes; produto em recipiente pressurizado, com fase líquida/propulsor; validar a designação física no estabelecimento. Advertências do produto na matriz: H336; H222; H229; EUH066. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto. Eventuais substâncias designadas listadas como componentes não foram atribuídas automaticamente ao aerossol completo; validar com HSA.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Manutenção\\Produtos Manutenção\\WD40\\wd40 desengordurante.pdf",
+    "bought": "Compras até 30/10/2026 (não são máximo armazenado): 2 UN x 0.5; total 1 Volume (L).",
+    "classification": "P3b"
+  },
+  {
+    "name": "WD 40 MASSA DE LÍTIO",
+    "row": 78,
+    "sourceRow": 64,
+    "detail": "Aerossol: categoria P3 retirada da secção 15 da FDS. Estado físico do modelo limitado às opções existentes; produto em recipiente pressurizado, com fase líquida/propulsor; validar a designação física no estabelecimento. Advertências do produto na matriz: H315; H336; H411; H222; H229. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto. Eventuais substâncias designadas listadas como componentes não foram atribuídas automaticamente ao aerossol completo; validar com HSA.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Manutenção\\Produtos Manutenção\\WD40\\wd40 Massa de lítio branco.pdf",
+    "bought": "Compras até 30/10/2026 (não são máximo armazenado): 2.5 UN x 0.4; total 1 Volume (L).",
+    "classification": "P3a; E2"
+  },
+  {
+    "name": "WD40 LIMPA CONTACTOS",
+    "row": 79,
+    "sourceRow": 65,
+    "detail": "Aerossol: categoria P3 retirada da secção 15 da FDS. Estado físico do modelo limitado às opções existentes; produto em recipiente pressurizado, com fase líquida/propulsor; validar a designação física no estabelecimento. Advertências do produto na matriz: H319; H315; H336; H411; H222; H229. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto. Eventuais substâncias designadas listadas como componentes não foram atribuídas automaticamente ao aerossol completo; validar com HSA.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Manutenção\\Produtos Manutenção\\WD40\\wd40 limpa contactos.pdf",
+    "bought": "Compras até 30/10/2026 (não são máximo armazenado): 2 UN x 0.4; total 0.8 Volume (L).",
+    "classification": "P3a; E2"
+  },
+  {
+    "name": "WD40 LIMPA CORRENTE",
+    "row": 80,
+    "sourceRow": 66,
+    "detail": "Aerossol: categoria P3 retirada da secção 15 da FDS. Estado físico do modelo limitado às opções existentes; produto em recipiente pressurizado, com fase líquida/propulsor; validar a designação física no estabelecimento. Advertências do produto na matriz: H336; H222; H229; EUH066. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto. Eventuais substâncias designadas listadas como componentes não foram atribuídas automaticamente ao aerossol completo; validar com HSA.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Manutenção\\Produtos Manutenção\\WD40\\wd-40 limpa correntes.pdf",
+    "bought": "Compras até 30/10/2026 (não são máximo armazenado): 2 UN x 0.4; total 0.8 Volume (L).",
+    "classification": "P3a"
+  },
+  {
+    "name": "WD40 LUBRIFICANTE DE CORRENTE",
+    "row": 81,
+    "sourceRow": 67,
+    "detail": "Aerossol: categoria P3 retirada da secção 15 da FDS. Estado físico do modelo limitado às opções existentes; produto em recipiente pressurizado, com fase líquida/propulsor; validar a designação física no estabelecimento. Advertências do produto na matriz: H315; H336; H411; H222; H229. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto. Eventuais substâncias designadas listadas como componentes não foram atribuídas automaticamente ao aerossol completo; validar com HSA.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Manutenção\\Produtos Manutenção\\WD40\\wd40 Lubrificante de correntes.pdf",
+    "bought": "Compras até 30/10/2026 (não são máximo armazenado): 2 UN x 0.4; total 0.8 Volume (L).",
+    "classification": "P3a; E2"
+  },
+  {
+    "name": "WD40 LUBRIFICANTE DE SILICONE",
+    "row": 82,
+    "sourceRow": 68,
+    "detail": "Aerossol: categoria P3 retirada da secção 15 da FDS. Estado físico do modelo limitado às opções existentes; produto em recipiente pressurizado, com fase líquida/propulsor; validar a designação física no estabelecimento. Advertências do produto na matriz: H336; H222; H229; EUH066. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto. Eventuais substâncias designadas listadas como componentes não foram atribuídas automaticamente ao aerossol completo; validar com HSA.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Manutenção\\Produtos Manutenção\\WD40\\wd40 Lubrificante de silicone.pdf",
+    "bought": "Compras até 30/10/2026 (não são máximo armazenado): 2 UN x 0.4; total 0.8 Volume (L).",
+    "classification": "P3a"
+  },
+  {
+    "name": "WD40 LUBRIFICANTE SECO",
+    "row": 83,
+    "sourceRow": 69,
+    "detail": "Aerossol: categoria P3 retirada da secção 15 da FDS. Estado físico do modelo limitado às opções existentes; produto em recipiente pressurizado, com fase líquida/propulsor; validar a designação física no estabelecimento. Advertências do produto na matriz: H315; H336; H411; H222; H229. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto. Eventuais substâncias designadas listadas como componentes não foram atribuídas automaticamente ao aerossol completo; validar com HSA.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Manutenção\\Produtos Manutenção\\WD40\\wd40 seco PTFE.pdf",
+    "bought": "Compras até 30/10/2026 (não são máximo armazenado): 3 UN x 0.4; total 1.2 Volume (L).",
+    "classification": "P3a; E2"
+  },
+  {
+    "name": "WD40 MASSA CONSISTENTE SPRAY",
+    "row": 84,
+    "sourceRow": 70,
+    "detail": "Aerossol: categoria P3 retirada da secção 15 da FDS. Estado físico do modelo limitado às opções existentes; produto em recipiente pressurizado, com fase líquida/propulsor; validar a designação física no estabelecimento. Advertências do produto na matriz: H315; H412; H222; H229. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto. Eventuais substâncias designadas listadas como componentes não foram atribuídas automaticamente ao aerossol completo; validar com HSA.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Manutenção\\Produtos Manutenção\\WD40\\WD-40 massa.pdf",
+    "bought": "Compras até 30/10/2026 (não são máximo armazenado): 2 UN x 0.4; total 0.8 Volume (L).",
+    "classification": "P3a"
+  },
+  {
+    "name": "WD40 PENETRANTE",
+    "row": 85,
+    "sourceRow": 71,
+    "detail": "Aerossol: categoria P3 retirada da secção 15 da FDS. Estado físico do modelo limitado às opções existentes; produto em recipiente pressurizado, com fase líquida/propulsor; validar a designação física no estabelecimento. Advertências do produto na matriz: H315; H336; H411; H222; H229. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto. Eventuais substâncias designadas listadas como componentes não foram atribuídas automaticamente ao aerossol completo; validar com HSA.",
+    "path": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Manutenção\\Produtos Manutenção\\WD40\\wd40 penetrante.pdf",
+    "bought": "Compras até 30/10/2026 (não são máximo armazenado): 2 UN x 0.4; total 0.8 Volume (L).",
+    "classification": "P3b; E2"
+  }
+]

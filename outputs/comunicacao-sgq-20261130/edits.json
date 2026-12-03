@@ -1,0 +1,3782 @@
+[
+  {
+    "sheet": "III. Inventário",
+    "cell": "B22",
+    "value": "Acetona de limpeza 1L",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C22",
+    "value": "Líquido",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F22",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G22",
+    "value": "P5c",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "I22",
+    "value": "P5c",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B23",
+    "value": "Ácido sulfúrico 95% TECHNICAL",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C23",
+    "value": "Líquido",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F23",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G23",
+    "value": "Sem classificação Seveso aplicável",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B24",
+    "value": "Agar de soja tríptico TSA",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C24",
+    "value": "Sólido",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F24",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G24",
+    "value": "Sem classificação Seveso aplicável",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B25",
+    "value": "CARBOTIL 90",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C25",
+    "value": "Gás liquefeito",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F25",
+    "value": "20. Óxido de etileno",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G25",
+    "value": "H2; P2",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "H25",
+    "value": "H2",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "I25",
+    "value": "P2",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B26",
+    "value": "Divinol HLP ISO 46",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C26",
+    "value": "Líquido",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F26",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G26",
+    "value": "Sem classificação Seveso aplicável",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B27",
+    "value": "HOT MELT KLEANERS - HM 2008",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C27",
+    "value": "Líquido",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F27",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G27",
+    "value": "Sem classificação Seveso aplicável",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B28",
+    "value": "HOT MELT KLEANERS - HM 2019",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C28",
+    "value": "Líquido",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F28",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G28",
+    "value": "Sem classificação Seveso aplicável",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B29",
+    "value": "KMELT PERFECTCARE - D 2820",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C29",
+    "value": "Sólido",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F29",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G29",
+    "value": "Sem classificação Seveso aplicável",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B30",
+    "value": "ÓXIDO DE ETILENO, 1X1ML, 50000UG/ML EM MEOH",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C30",
+    "value": "Líquido",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F30",
+    "value": "22. Metanol",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G30",
+    "value": "H2; H3; P5c",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "H30",
+    "value": "H2",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "I30",
+    "value": "P5c",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B31",
+    "value": "Oxivir Excel® Foam CE",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C31",
+    "value": "Líquido",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F31",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G31",
+    "value": "Sem classificação Seveso aplicável",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B32",
+    "value": "Polissorbato 80 GPR RECTAPUR",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C32",
+    "value": "Líquido",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F32",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G32",
+    "value": "Sem classificação Seveso aplicável",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B33",
+    "value": "Silica gel C 2-6 mm Chameleon",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C33",
+    "value": "Sólido",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F33",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G33",
+    "value": "Sem classificação Seveso aplicável",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B34",
+    "value": "Tergitol",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C34",
+    "value": "Líquido",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F34",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G34",
+    "value": "Sem classificação Seveso aplicável",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B35",
+    "value": "TGE Agar",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C35",
+    "value": "Sólido",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F35",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G35",
+    "value": "Sem classificação Seveso aplicável",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B36",
+    "value": "Toluidine Blue O",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C36",
+    "value": "Sólido",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F36",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G36",
+    "value": "Sem classificação Seveso aplicável",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B37",
+    "value": "Tryptic Soy Agar + Lecithin+Tween 80",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C37",
+    "value": "Sólido",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F37",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G37",
+    "value": "Sem classificação Seveso aplicável",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B38",
+    "value": "ALCOOL GEL",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C38",
+    "value": "Líquido",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F38",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G38",
+    "value": "P5c proposto - confirmar FDS",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "I38",
+    "value": "P5c",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B39",
+    "value": "ANDEROL 555 - LUBRIFICANTE BOMBAS DE VACUO",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C39",
+    "value": "Líquido",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F39",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G39",
+    "value": "Sem classificação Seveso aplicável",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B40",
+    "value": "Anticongelante mineral Puro",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C40",
+    "value": "Líquido",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F40",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G40",
+    "value": "Sem classificação Seveso aplicável",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B41",
+    "value": "AQUAGEN 2D ORANGE SUNSET",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C41",
+    "value": "Líquido",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F41",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G41",
+    "value": "Sem classificação Seveso aplicável",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B42",
+    "value": "AQUAGEN DFX PLUS",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C42",
+    "value": "Líquido",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F42",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G42",
+    "value": "E1",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "J42",
+    "value": "E1",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B43",
+    "value": "AQUAGEN FRE BP2",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C43",
+    "value": "Líquido",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F43",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G43",
+    "value": "Sem classificação Seveso aplicável",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B44",
+    "value": "AQUAGEN REMOVEX - Removedor de Ferrugem e Passivante",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C44",
+    "value": "Líquido",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F44",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G44",
+    "value": "Sem classificação Seveso aplicável",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B45",
+    "value": "DINPQ AGORA ALLURE",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C45",
+    "value": "Líquido",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F45",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G45",
+    "value": "P5c proposto - confirmar FDS",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "I45",
+    "value": "P5c",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B46",
+    "value": "DINPQ AUTO CAR GRASS - Desengordurante de Carroçarias",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C46",
+    "value": "Líquido",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F46",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G46",
+    "value": "Sem classificação Seveso aplicável",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B47",
+    "value": "DINPQ DESINBAC GRASS",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C47",
+    "value": "Líquido",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F47",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G47",
+    "value": "E1",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "J47",
+    "value": "E1",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B48",
+    "value": "DINPQ IGEL REP",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C48",
+    "value": "Líquido",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F48",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G48",
+    "value": "Sem classificação Seveso aplicável",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B49",
+    "value": "GLADE BRISE ABSORVEODORES",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C49",
+    "value": "Sólido",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F49",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G49",
+    "value": "Sem classificação Seveso aplicável",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B50",
+    "value": "INIBIDOR DE CORROSÃO TRATAMENTO DE ÁGUA EM CIRCUITOS FECHADOS",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C50",
+    "value": "Líquido",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F50",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G50",
+    "value": "Sem classificação Seveso aplicável",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B51",
+    "value": "INOVA WC GEL",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C51",
+    "value": "Líquido",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F51",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G51",
+    "value": "Sem classificação Seveso aplicável",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B52",
+    "value": "Limpa contactos 250ml 3 EM 1 Profissional",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C52",
+    "value": "Gás liquefeito",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F52",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G52",
+    "value": "P3a; E2",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "I52",
+    "value": "P3a",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "J52",
+    "value": "E2",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B53",
+    "value": "Lubrificante alimentar LMS Consistent",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C53",
+    "value": "Gás liquefeito",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F53",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G53",
+    "value": "P3a",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "I53",
+    "value": "P3a",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B54",
+    "value": "Lubrificante de silicone 3 EM 1 PROFISSIONAL 250ML",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C54",
+    "value": "Gás liquefeito",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F54",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G54",
+    "value": "P3a",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "I54",
+    "value": "P3a",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B55",
+    "value": "Lubrificante para empilhador",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C55",
+    "value": "Gás liquefeito",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F55",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G55",
+    "value": "P3a",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "I55",
+    "value": "P3a",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B56",
+    "value": "Massa consistente de lítio 3EM1 profissional multiusos 400g",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C56",
+    "value": "Sólido",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F56",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G56",
+    "value": "Sem classificação Seveso aplicável",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B57",
+    "value": "Massa consistente de lítio em spray 3EM1 profissional 250 ml",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C57",
+    "value": "Gás liquefeito",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F57",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G57",
+    "value": "P3a; E2",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "I57",
+    "value": "P3a",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "J57",
+    "value": "E2",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B58",
+    "value": "Massa consistente de lítio profissional tubo 150g 3-IN-1",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C58",
+    "value": "Sólido",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F58",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G58",
+    "value": "Sem classificação Seveso aplicável",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B59",
+    "value": "Massa lubrificante multiusos IV",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C59",
+    "value": "Sólido",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F59",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G59",
+    "value": "Sem classificação Seveso aplicável",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B60",
+    "value": "Óleo Aspirador Lundberg_ Adhesive Release Oil (AR Oil)",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C60",
+    "value": "Líquido",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F60",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G60",
+    "value": "Sem classificação Seveso aplicável",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B61",
+    "value": "Óleo de manutenção Multi Cobra",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C61",
+    "value": "Gás liquefeito",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F61",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G61",
+    "value": "P3a",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "I61",
+    "value": "P3a",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B62",
+    "value": "Óleo de manutenção Multi Plus",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C62",
+    "value": "Gás liquefeito",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F62",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G62",
+    "value": "P3a",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "I62",
+    "value": "P3a",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B63",
+    "value": "Óleo lubrificante para indústria alimentar NSF H3",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C63",
+    "value": "Líquido",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F63",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G63",
+    "value": "Sem classificação Seveso aplicável",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B64",
+    "value": "PRODET GEL P (ROSA)",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C64",
+    "value": "Líquido",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F64",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G64",
+    "value": "Sem classificação Seveso aplicável",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B65",
+    "value": "PRODET LAV MAQ",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C65",
+    "value": "Líquido",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F65",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G65",
+    "value": "Sem classificação Seveso aplicável",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B66",
+    "value": "PRODET LAV-E LAVA LOIÇA",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C66",
+    "value": "Líquido",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F66",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G66",
+    "value": "Sem classificação Seveso aplicável",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B67",
+    "value": "PRODET LVE",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C67",
+    "value": "Líquido",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F67",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G67",
+    "value": "Sem classificação Seveso aplicável",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B68",
+    "value": "Produto de limpeza de travões Plus",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C68",
+    "value": "Gás liquefeito",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F68",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G68",
+    "value": "P3b; E2",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "I68",
+    "value": "P3b",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "J68",
+    "value": "E2",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B69",
+    "value": "Removedor de ferrugem Rost Off Blue Ice",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C69",
+    "value": "Gás liquefeito",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F69",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G69",
+    "value": "P3a",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "I69",
+    "value": "P3a",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B70",
+    "value": "SANITEC BLU POWER WC GEL",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C70",
+    "value": "Líquido",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F70",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G70",
+    "value": "Sem classificação Seveso aplicável",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B71",
+    "value": "SANITEC WC GEL GREEN POWER",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C71",
+    "value": "Líquido",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F71",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G71",
+    "value": "Sem classificação Seveso aplicável",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B72",
+    "value": "Silicone líquido em spray",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C72",
+    "value": "Gás liquefeito",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F72",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G72",
+    "value": "P3a",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "I72",
+    "value": "P3a",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B73",
+    "value": "Spray de massa de silicone",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C73",
+    "value": "Gás liquefeito",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F73",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G73",
+    "value": "P3a; E2",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "I73",
+    "value": "P3a",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "J73",
+    "value": "E2",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B74",
+    "value": "TENSOGEN THOR CREAM - LAVA MÃOS",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C74",
+    "value": "Líquido",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F74",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G74",
+    "value": "Sem classificação Seveso aplicável",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B75",
+    "value": "URBADET DESOIL - Desengordurante para Derrames de Óleos e Combustíveis",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C75",
+    "value": "Líquido",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F75",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G75",
+    "value": "Sem classificação Seveso aplicável",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B76",
+    "value": "Vaselina líquida 500 ml Lacrilar",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C76",
+    "value": "Líquido",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F76",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G76",
+    "value": "A confirmar - FDS em falta",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B77",
+    "value": "WD 40 DESENGORDURANTE",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C77",
+    "value": "Gás liquefeito",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F77",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G77",
+    "value": "P3b",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "I77",
+    "value": "P3b",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B78",
+    "value": "WD 40 MASSA DE LÍTIO",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C78",
+    "value": "Gás liquefeito",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F78",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G78",
+    "value": "P3a; E2",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "I78",
+    "value": "P3a",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "J78",
+    "value": "E2",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B79",
+    "value": "WD40 LIMPA CONTACTOS",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C79",
+    "value": "Gás liquefeito",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F79",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G79",
+    "value": "P3a; E2",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "I79",
+    "value": "P3a",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "J79",
+    "value": "E2",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B80",
+    "value": "WD40 LIMPA CORRENTE",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C80",
+    "value": "Gás liquefeito",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F80",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G80",
+    "value": "P3a",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "I80",
+    "value": "P3a",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B81",
+    "value": "WD40 LUBRIFICANTE DE CORRENTE",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C81",
+    "value": "Gás liquefeito",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F81",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G81",
+    "value": "P3a; E2",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "I81",
+    "value": "P3a",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "J81",
+    "value": "E2",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B82",
+    "value": "WD40 LUBRIFICANTE DE SILICONE",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C82",
+    "value": "Gás liquefeito",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F82",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G82",
+    "value": "P3a",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "I82",
+    "value": "P3a",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B83",
+    "value": "WD40 LUBRIFICANTE SECO",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C83",
+    "value": "Gás liquefeito",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F83",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G83",
+    "value": "P3a; E2",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "I83",
+    "value": "P3a",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "J83",
+    "value": "E2",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B84",
+    "value": "WD40 MASSA CONSISTENTE SPRAY",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C84",
+    "value": "Gás liquefeito",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F84",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G84",
+    "value": "P3a",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "I84",
+    "value": "P3a",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "B85",
+    "value": "WD40 PENETRANTE",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "C85",
+    "value": "Gás liquefeito",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F85",
+    "value": "não",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "G85",
+    "value": "P3b; E2",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "I85",
+    "value": "P3b",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "J85",
+    "value": "E2",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "H11",
+    "value": "RASCUNHO - NÃO SUBMETER\n64 produtos da nova matriz listados. Quantidades de compras até 30/10/2026 não usadas como máximos armazenados. Colunas D/E por confirmar.\nCategorias propostas, FDS em falta e divergências estão identificadas na conferência. As misturas e condições de processo exigem validação HSA.\nOs produtos sem classificação Seveso aplicável permanecem listados, sem categorias H/P/E/O atribuídas. Não foi concluído o enquadramento do estabelecimento.",
+    "formula": false
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "E12",
+    "value": "=IF(OR(COUNT($E$22:$E$85)<64,COUNTIF($G$22:$G$85,\"*confirmar*\")>0),\"Pendente - dados\",Backoffice!$T$15)",
+    "formula": true
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "E16",
+    "value": "=IF(OR(COUNT($E$22:$E$85)<64,COUNTIF($G$22:$G$85,\"*confirmar*\")>0),\"Pendente\",IF(AND(Backoffice!$T$13<>\"não aplicável\",Backoffice!$X$7=FALSE), Backoffice!X11, \"-\"))",
+    "formula": true
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F16",
+    "value": "=IF(OR(COUNT($E$22:$E$85)<64,COUNTIF($G$22:$G$85,\"*confirmar*\")>0),\"Pendente\",IF(AND(Backoffice!$T$13<>\"não aplicável\",Backoffice!$X$7=FALSE), Backoffice!Y11, \"-\"))",
+    "formula": true
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "E17",
+    "value": "=IF(OR(COUNT($E$22:$E$85)<64,COUNTIF($G$22:$G$85,\"*confirmar*\")>0),\"Pendente\",IF(AND(Backoffice!$T$13<>\"não aplicável\",Backoffice!$X$7=FALSE), Backoffice!X12, \"-\"))",
+    "formula": true
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F17",
+    "value": "=IF(OR(COUNT($E$22:$E$85)<64,COUNTIF($G$22:$G$85,\"*confirmar*\")>0),\"Pendente\",IF(AND(Backoffice!$T$13<>\"não aplicável\",Backoffice!$X$7=FALSE), Backoffice!Y12, \"-\"))",
+    "formula": true
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "E18",
+    "value": "=IF(OR(COUNT($E$22:$E$85)<64,COUNTIF($G$22:$G$85,\"*confirmar*\")>0),\"Pendente\",IF(AND(Backoffice!$T$13<>\"não aplicável\",Backoffice!$X$7=FALSE), Backoffice!X13, \"-\"))",
+    "formula": true
+  },
+  {
+    "sheet": "III. Inventário",
+    "cell": "F18",
+    "value": "=IF(OR(COUNT($E$22:$E$85)<64,COUNTIF($G$22:$G$85,\"*confirmar*\")>0),\"Pendente\",IF(AND(Backoffice!$T$13<>\"não aplicável\",Backoffice!$X$7=FALSE), Backoffice!Y13, \"-\"))",
+    "formula": true
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B24",
+    "value": "CONFERÊNCIA DA NOVA MATRIZ - 64 PRODUTOS - 30/11/2026",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B25",
+    "value": "Fonte: C:\\Users\\OAS-MANUTENCAO1\\Desktop\\Cópia de IMPASS0104.00 – Matriz de consumos 2026.xlsx. Folha quimicos, linhas 8 a 71. Compras acumuladas até 30/10/2026, conforme confirmação do utilizador; não correspondem à quantidade máxima simultânea no estabelecimento.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B26",
+    "value": "Âmbito: todos os 64 produtos da matriz estão na tabela principal. Os produtos sem categoria Seveso identificada mantêm H/P/E/O em branco. Isto não significa ausência de outros perigos CLP. Este levantamento não demonstra que foram inventariadas todas as substâncias, gases, combustíveis, resíduos ou processos do estabelecimento.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B27",
+    "value": "Coluna F: substâncias designadas da parte 2. Coluna G: categorias Seveso; H:K distribuem as categorias por secção. As designações de misturas e as condições de processo têm de ser confirmadas por HSA. Não atribuir automaticamente a um produto a categoria de um dos seus componentes.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B28",
+    "value": "Preencher E22:E85 com máximos armazenados em toneladas, não compras. Converter kg dividindo por 1000; para litros usar a densidade da FDS do produto, sem igualar litros a kg. Para aerossóis, usar massa líquida total do conteúdo (incluindo propulsor), não a lata; volumes de embalagem não permitem obter a massa sem dados adicionais.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B29",
+    "value": "Faltam máximos, armazenagem e dados do operador/estabelecimento. FDS específicas em falta: ALCOOL GEL e Vaselina líquida Lacrilar. Há divergências de dados na matriz/FDS, indicadas abaixo. Resultado de enquadramento permanece pendente; requer validação técnica antes de submissão.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B30",
+    "value": "Referências: DL 150/2015, anexo I, partes 1 e 2 e notas 2, 3, 6 e 11; Guia APA para verificação do enquadramento.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B31",
+    "value": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/150-2015-69951097\nhttps://apambiente.pt/sites/default/files/_SNIAMB_Prevencao_gestao_riscos/PAG/Guia_enquadramento_PAG_DL150_2015.pdf",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B34",
+    "value": "01. Acetona de limpeza 1L | Matriz A8 -> Inventário B22",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B35",
+    "value": "Listado na linha 22: P5c. Substância designada: não. FDS secções 2 e 15: H225; H319; H336; EUH066. P5c pressupõe as condições da FDS; validar condições reais de processo. A nova matriz indica data FDS 30/06/2025, diferente da FDS consultada (20/11/2024); confirmar a versão mais recente antes de submeter.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B36",
+    "value": "Sem quantidade de compras preenchida.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B37",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\6. Qualidade\\16. SST\\15 - Produtos quimicos - FDS\\1. Producao\\FDS_Acetona.PDF",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B38",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B39",
+    "value": "02. Ácido sulfúrico 95% TECHNICAL | Matriz A9 -> Inventário B23",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B40",
+    "value": "Sem categoria Seveso atribuída: H290 e H314 (secção 2) não bastam para o enquadramento nas categorias Seveso indicadas. Não confundir ácido sulfúrico com trióxido de enxofre designado.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B41",
+    "value": "Sem quantidade de compras preenchida.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B42",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\6. Qualidade\\16. SST\\15 - Produtos quimicos - FDS\\2. Esterilização\\MSDS - Ácido sulfúrico - PT - 19.05.2023 - OK Regul+12.7.pdf",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B43",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B44",
+    "value": "03. Agar de soja tríptico TSA | Matriz A10 -> Inventário B24",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B45",
+    "value": "Sem categoria Seveso atribuída: mistura não classificada como perigosa na FDS secção 2. A célula J10 da nova matriz indica H412 para TSA, mas a FDS consultada não classifica a mistura; a divergência deve ser corrigida/validada na origem.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B46",
+    "value": "Sem quantidade de compras preenchida.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B47",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\6. Qualidade\\16. SST\\15 - Produtos quimicos - FDS\\3. Laboratório\\Meio de Cultura TSA.pdf",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B48",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B49",
+    "value": "04. CARBOTIL 90 | Matriz A11 -> Inventário B25",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B50",
+    "value": "Listado na linha 25: H2 (H331) e P2 (H220). Proposta: 20. Óxido de etileno, a validar por HSA (mistura de EO 90% com CO2 10%; nota 2). Massa a declarar: da mistura, não multiplicada automaticamente por 90%.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B51",
+    "value": "Sem quantidade de compras preenchida.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B52",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\6. Qualidade\\16. SST\\15 - Produtos quimicos - FDS\\2. Esterilização\\SDS - Carbotil - PT - 24.11.2023.PDF",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B53",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B54",
+    "value": "05. Divinol HLP ISO 46 | Matriz A12 -> Inventário B26",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B55",
+    "value": "Sem categoria Seveso atribuída: Divinol HLP ISO 46, artigo 48870, não classificado como perigoso (secção 2). Foi usada a FDS do produto correto, e não a de ANDEROL 555.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B56",
+    "value": "Sem quantidade de compras preenchida.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B57",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\6. Qualidade\\16. SST\\15 - Produtos quimicos - FDS\\3. Laboratório\\óleo SDS_48870_P-pt.pdf",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B58",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B59",
+    "value": "06. HOT MELT KLEANERS - HM 2008 | Matriz A13 -> Inventário B27",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B60",
+    "value": "Sem categoria Seveso atribuída: não classificado como perigoso (secção 2); Seveso não relevante (secção 15).",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B61",
+    "value": "Sem quantidade de compras preenchida.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B62",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\6. Qualidade\\16. SST\\15 - Produtos quimicos - FDS\\1. Producao\\FDS_Oleo limpeza HM 2008.pdf",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B63",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B64",
+    "value": "07. HOT MELT KLEANERS - HM 2019 | Matriz A14 -> Inventário B28",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B65",
+    "value": "Sem categoria Seveso atribuída: H335 (STOT SE 3) e EUH066 na secção 2; não é H3 (STOT SE 1). Secção 15: Seveso não relevante. H225/H226 da secção 3 pertencem a componentes.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B66",
+    "value": "Sem quantidade de compras preenchida.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B67",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\6. Qualidade\\16. SST\\15 - Produtos quimicos - FDS\\1. Producao\\FDS_Óleo limpeza HM 2019.pdf",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B68",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B69",
+    "value": "08. KMELT PERFECTCARE - D 2820 | Matriz A15 -> Inventário B29",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B70",
+    "value": "Sem categoria Seveso atribuída: não classificado como perigoso (secção 2); Seveso não relevante (secção 15). Risco térmico do adesivo quente deve continuar na avaliação de risco do trabalho.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B71",
+    "value": "Sem quantidade de compras preenchida.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B72",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\6. Qualidade\\16. SST\\15 - Produtos quimicos - FDS\\1. Producao\\FDS_Cola D-2820.pdf",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B73",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B74",
+    "value": "09. ÓXIDO DE ETILENO, 1X1ML, 50000UG/ML EM MEOH | Matriz A16 -> Inventário B30",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B75",
+    "value": "Listado na linha 30: H2 (H331), H3 (H370) e P5c (H225). Proposta: 22. Metanol, a validar por HSA (mistura; nota 2). A FDS indica metanol 90-100% e EO 5-10%; não tratar como EO puro nem duplicar a massa em duas linhas. Limiares e equiparação da mistura exigem confirmação.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B76",
+    "value": "Sem quantidade de compras preenchida.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B77",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\6. Qualidade\\16. SST\\15 - Produtos quimicos - FDS\\3. Laboratório\\Padrão_ Oxido_Eteleno_48838.pdf",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B78",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B79",
+    "value": "10. Oxivir Excel® Foam CE | Matriz A17 -> Inventário B31",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B80",
+    "value": "Sem categoria Seveso atribuída: mistura não classificada na secção 2. Foi usada a FDS completa (PT02, 10 páginas), não apenas o resumo de segurança PT03 de 1 página.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B81",
+    "value": "Sem quantidade de compras preenchida.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B82",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\6. Qualidade\\16. SST\\15 - Produtos quimicos - FDS\\3. Laboratório\\Possíveis produtos\\Esporicida - MS1003183_PT02_PT_.pdf",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B83",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B84",
+    "value": "11. Polissorbato 80 GPR RECTAPUR | Matriz A18 -> Inventário B32",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B85",
+    "value": "Sem categoria Seveso atribuída: não classificado como perigoso na FDS secção 2.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B86",
+    "value": "Sem quantidade de compras preenchida.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B87",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\6. Qualidade\\16. SST\\15 - Produtos quimicos - FDS\\3. Laboratório\\Polisorbato 80.pdf",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B88",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B89",
+    "value": "12. Silica gel C 2-6 mm Chameleon | Matriz A19 -> Inventário B33",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B90",
+    "value": "Sem categoria Seveso atribuída: mistura não classificada na secção 2. H315/H319 na secção 3 referem-se a componentes e não à classificação do produto.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B91",
+    "value": "Sem quantidade de compras preenchida.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B92",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\6. Qualidade\\16. SST\\15 - Produtos quimicos - FDS\\3. Laboratório\\Silica para dessicador.pdf",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B93",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B94",
+    "value": "13. Tergitol | Matriz A20 -> Inventário B34",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B95",
+    "value": "Sem categoria Seveso atribuída: H315 e H318 não correspondem às categorias H/P/E/O do anexo I, nas condições documentadas. FDS secção 2.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B96",
+    "value": "Sem quantidade de compras preenchida.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B97",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\6. Qualidade\\16. SST\\15 - Produtos quimicos - FDS\\3. Laboratório\\TERGITOL-15s9.pdf",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B98",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B99",
+    "value": "14. TGE Agar | Matriz A21 -> Inventário B35",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B100",
+    "value": "Sem categoria Seveso atribuída: mistura não classificada como perigosa na FDS secção 2.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B101",
+    "value": "Sem quantidade de compras preenchida.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B102",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\6. Qualidade\\16. SST\\15 - Produtos quimicos - FDS\\3. Laboratório\\Meio de Cultura TGE.pdf",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B103",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B104",
+    "value": "15. Toluidine Blue O | Matriz A22 -> Inventário B36",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B105",
+    "value": "Sem categoria Seveso atribuída: sem classificação de perigo indicada na secção 2; secção 15 indica Seveso não aplicável. Confirmar os campos de classificação visualmente na FDS.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B106",
+    "value": "Sem quantidade de compras preenchida.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B107",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\6. Qualidade\\16. SST\\15 - Produtos quimicos - FDS\\3. Laboratório\\Toluidine_Blue_O_MTR_CLP1_PT.pdf",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B108",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B109",
+    "value": "16. Tryptic Soy Agar + Lecithin+Tween 80 | Matriz A23 -> Inventário B37",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B110",
+    "value": "Sem categoria Seveso atribuída: mistura não classificada como perigosa na FDS secção 2.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B111",
+    "value": "Sem quantidade de compras preenchida.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B112",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\6. Qualidade\\16. SST\\15 - Produtos quimicos - FDS\\3. Laboratório\\Meito de Cultura_TSA_Lecithin_tween80.pdf",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B113",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B114",
+    "value": "17. ALCOOL GEL | Matriz A24 -> Inventário B38",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B115",
+    "value": "P5c proposto pela classificação de líquido inflamável H225/H226, sujeito à confirmação das condições reais de processo e da FDS. FDS específica não localizada. Os códigos da matriz não substituem a consulta à FDS. Não foi usada a FDS de glicerina como se fosse vaselina.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B116",
+    "value": "Compras até 30/10/2026 (não são máximo armazenado): 4 un x 5; total 20 Volume (L).",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B117",
+    "value": "FDS: Não localizada; confirmar fornecedor e documento específico.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B118",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B119",
+    "value": "18. ANDEROL 555 - LUBRIFICANTE BOMBAS DE VACUO | Matriz A25 -> Inventário B39",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B120",
+    "value": " Advertências do produto na matriz: H412; EUH208. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B121",
+    "value": "Compras até 30/10/2026 (não são máximo armazenado): 1 un x 20; total 20 Volume (L).",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B122",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\9. Produção\\FT substâncias orgânicas produção_manutenção\\FDS_Óleo das bombas de vácuo.PDF",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B123",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B124",
+    "value": "19. Anticongelante mineral Puro | Matriz A26 -> Inventário B40",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B125",
+    "value": " Advertências do produto na matriz: H302; H360D; H373; EUH451. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B126",
+    "value": "Compras até 30/10/2026 (não são máximo armazenado): 1 Bidão x 5; total 5 Volume (L).",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B127",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Manutenção\\Produtos Manutenção\\ANTI-CONGELANTE PURO 5L\\FDS-ANTI-CONGELANTE PURO 5L.PDF",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B128",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B129",
+    "value": "20. AQUAGEN 2D ORANGE SUNSET | Matriz A27 -> Inventário B41",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B130",
+    "value": " Advertências do produto na matriz: H319. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B131",
+    "value": "Compras até 30/10/2026 (não são máximo armazenado): 8 un x 5; total 40 Volume (L).",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B132",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Limpeza\\Produtos Limpeza\\AQUAGEN 2D\\FDS\\Aquagen 2D Orange Sunset - FDS.PDF",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B133",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B134",
+    "value": "21. AQUAGEN DFX PLUS | Matriz A28 -> Inventário B42",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B135",
+    "value": " Advertências do produto na matriz: H314; H410. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B136",
+    "value": "Compras até 30/10/2026 (não são máximo armazenado): 9 un x 5; total 45 Volume (L).",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B137",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Limpeza\\Produtos Limpeza\\AQUAGEN DFX PLUS\\Ficha dados e segurança\\Aquagen DFX Plus FS.PDF",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B138",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B139",
+    "value": "22. AQUAGEN FRE BP2 | Matriz A29 -> Inventário B43",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B140",
+    "value": " Advertências do produto na matriz: H319. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B141",
+    "value": "Compras até 30/10/2026 (não são máximo armazenado): 6 un x 2; total 12 Volume (L).",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B142",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Limpeza\\Produtos Limpeza\\AQUAGEN FRE\\FDS\\Aquagen FRE Limpador WC Perfumado - FDS.PDF",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B143",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B144",
+    "value": "23. AQUAGEN REMOVEX - Removedor de Ferrugem e Passivante | Matriz A30 -> Inventário B44",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B145",
+    "value": " Advertências do produto na matriz: H314. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B146",
+    "value": "Compras até 30/10/2026 (não são máximo armazenado): 2 Bidão x 5; total 10 Volume (L).",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B147",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Limpeza\\Produtos Limpeza\\AQUAGEN REMOVEX\\FDS\\AQUAGEN REMOVEX - FDS.pdf",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B148",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B149",
+    "value": "24. DINPQ AGORA ALLURE | Matriz A31 -> Inventário B45",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B150",
+    "value": "P5c proposto pela classificação de líquido inflamável H225/H226, sujeito à confirmação das condições reais de processo e da FDS. Advertências do produto na matriz: H226; EUH208. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto. Divergência: H226 na secção 2 e indicação N/A para Seveso na secção 15; validar tecnicamente antes de concluir.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B151",
+    "value": "Compras até 30/10/2026 (não são máximo armazenado): 1 un x 5; total 5 Volume (L).",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B152",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Limpeza\\Produtos Limpeza\\Perfume Ambiental Concentrado - Allure\\FDS\\DINPQ AGORA ALLURE - FDS.pdf",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B153",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B154",
+    "value": "25. DINPQ AUTO CAR GRASS - Desengordurante de Carroçarias | Matriz A32 -> Inventário B46",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B155",
+    "value": " Advertências do produto na matriz: H315; H318. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B156",
+    "value": "Compras até 30/10/2026 (não são máximo armazenado): 1 UN x 20; total 20 Volume (L).",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B157",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Manutenção\\Produtos Manutenção\\DINPQ AUTO CAR GRASS\\FDS\\CAR GRASS - FDS.pdf",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B158",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B159",
+    "value": "26. DINPQ DESINBAC GRASS | Matriz A33 -> Inventário B47",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B160",
+    "value": " Advertências do produto na matriz: H315; H319; H410. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B161",
+    "value": "Compras até 30/10/2026 (não são máximo armazenado): 12 UN x 5; total 60 Volume (L).",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B162",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Limpeza\\Produtos Limpeza\\DINPQ DESINBAC GRASS\\Ficha dados e segurança\\DESINBAC GRAS - FDS.pdf",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B163",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B164",
+    "value": "27. DINPQ IGEL REP | Matriz A34 -> Inventário B48",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B165",
+    "value": " Advertências do produto na matriz: H319; EUH208. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B166",
+    "value": "Compras até 30/10/2026 (não são máximo armazenado): 5 UN x 5; total 25 Volume (L).",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B167",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Limpeza\\Produtos Limpeza\\DINPQ IGEL REP\\Ficha dados e segurança\\00108055 - IGEL REP (Portugués).pdf",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B168",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B169",
+    "value": "28. GLADE BRISE ABSORVEODORES | Matriz A35 -> Inventário B49",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B170",
+    "value": " Advertências do produto na matriz: Sem códigos H/EUH no rótulo. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B171",
+    "value": "Compras até 30/10/2026 (não são máximo armazenado): 11 UN x 0.15; total 1.65 Peso (kg).",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B172",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Limpeza\\Produtos Limpeza\\GLADE BRISE ABSORVEODORES\\FDS\\GLADE ABSORVEODORES GEL - FDS.pdf",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B173",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B174",
+    "value": "29. INIBIDOR DE CORROSÃO TRATAMENTO DE ÁGUA EM CIRCUITOS FECHADOS | Matriz A36 -> Inventário B50",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B175",
+    "value": " Advertências do produto na matriz: H314. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B176",
+    "value": "Compras até 30/10/2026 (não são máximo armazenado): 1 UN x 20; total 20 Volume (L).",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B177",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\A ver\\Termofeira\\FICHA SEGURANÇA CELLAQUA CFA (V7)_ECOTERME (2).pdf",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B178",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B179",
+    "value": "30. INOVA WC GEL | Matriz A37 -> Inventário B51",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B180",
+    "value": " Advertências do produto na matriz: H314. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B181",
+    "value": "Compras até 30/10/2026 (não são máximo armazenado): 1 UN x 5; total 5 Volume (L).",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B182",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Limpeza\\Produtos Limpeza\\INOVA WC GEL\\Ficha dados e segurança\\INOVA WC GEL - FDS.pdf",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B183",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B184",
+    "value": "31. Limpa contactos 250ml 3 EM 1 Profissional | Matriz A38 -> Inventário B52",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B185",
+    "value": "Aerossol: categoria P3 retirada da secção 15 da FDS. Estado físico do modelo limitado às opções existentes; produto em recipiente pressurizado, com fase líquida/propulsor; validar a designação física no estabelecimento. Advertências do produto na matriz: H315; H336; H411; H222; H229. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto. Eventuais substâncias designadas listadas como componentes não foram atribuídas automaticamente ao aerossol completo; validar com HSA.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B186",
+    "value": "Compras até 30/10/2026 (não são máximo armazenado): 2 UN x 0.25; total 0.5 Volume (L).",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B187",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Manutenção\\Produtos Manutenção\\Limpa contactos 3 EM 1 PROFISSIONAL 250ML\\Limpa contactos 3 EM 1 PROFISSIONAL 250ML_fds.pdf",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B188",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B189",
+    "value": "32. Lubrificante alimentar LMS Consistent | Matriz A39 -> Inventário B53",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B190",
+    "value": "Aerossol: categoria P3 retirada da secção 15 da FDS. Estado físico do modelo limitado às opções existentes; produto em recipiente pressurizado, com fase líquida/propulsor; validar a designação física no estabelecimento. Advertências do produto na matriz: H222; H229; EUH066. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto. Eventuais substâncias designadas listadas como componentes não foram atribuídas automaticamente ao aerossol completo; validar com HSA.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B191",
+    "value": "Compras até 30/10/2026 (não são máximo armazenado): 4 UN x 0.4; total 1.6 Volume (L).",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B192",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Manutenção\\Produtos Manutenção\\WURTH\\Wurth LMS CONSISTENT PTFE SPRAY 400ML\\FDS-LMS CONSISTENT PTFE SPRAY 400ML.PDF",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B193",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B194",
+    "value": "33. Lubrificante de silicone 3 EM 1 PROFISSIONAL 250ML | Matriz A40 -> Inventário B54",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B195",
+    "value": "Aerossol: categoria P3 retirada da secção 15 da FDS. Estado físico do modelo limitado às opções existentes; produto em recipiente pressurizado, com fase líquida/propulsor; validar a designação física no estabelecimento. Advertências do produto na matriz: H336; H222; H229; EUH066. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto. Eventuais substâncias designadas listadas como componentes não foram atribuídas automaticamente ao aerossol completo; validar com HSA.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B196",
+    "value": "Compras até 30/10/2026 (não são máximo armazenado): 2 UN x 0.25; total 0.5 Volume (L).",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B197",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Manutenção\\Produtos Manutenção\\Lubrificante de silicone 3 EM 1 PROFISSIONAL 250ML\\Lubrificante de silicone 3 EM 1 PROFISSIONAL 250ML_fds.pdf",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B198",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B199",
+    "value": "34. Lubrificante para empilhador | Matriz A41 -> Inventário B55",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B200",
+    "value": "Aerossol: categoria P3 retirada da secção 15 da FDS. Estado físico do modelo limitado às opções existentes; produto em recipiente pressurizado, com fase líquida/propulsor; validar a designação física no estabelecimento. Advertências do produto na matriz: H222; H229; H315; H336; H412. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto. Eventuais substâncias designadas listadas como componentes não foram atribuídas automaticamente ao aerossol completo; validar com HSA.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B201",
+    "value": "Compras até 30/10/2026 (não são máximo armazenado): 4 UN x 0.6; total 2.4 Volume (L).",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B202",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Manutenção\\Produtos Manutenção\\WURTH\\WURTH Lubrificante para empilhador.PDF",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B203",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B204",
+    "value": "35. Massa consistente de lítio 3EM1 profissional multiusos 400g | Matriz A42 -> Inventário B56",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B205",
+    "value": " Advertências do produto na matriz: EUH210. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B206",
+    "value": "Compras até 30/10/2026 (não são máximo armazenado): 2 UN x 0.4; total 0.8 Peso (kg).",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B207",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Manutenção\\Produtos Manutenção\\Massa consistente de lítio 3EM1 profissional multiusos 400g\\Massa consistente de lítio 3EM1 profissional multiusos 400g_fds.pdf",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B208",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B209",
+    "value": "36. Massa consistente de lítio em spray 3EM1 profissional 250 ml | Matriz A43 -> Inventário B57",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B210",
+    "value": "Aerossol: categoria P3 retirada da secção 15 da FDS. Estado físico do modelo limitado às opções existentes; produto em recipiente pressurizado, com fase líquida/propulsor; validar a designação física no estabelecimento. Advertências do produto na matriz: H336; H411; H222; H229; EUH066; EUH208. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto. Eventuais substâncias designadas listadas como componentes não foram atribuídas automaticamente ao aerossol completo; validar com HSA.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B211",
+    "value": "Compras até 30/10/2026 (não são máximo armazenado): 1 UN x 0.25; total 0.25 Volume (L).",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B212",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Manutenção\\Produtos Manutenção\\Massa consistente de lítio em spray 3EM1 profissional 250 ml\\Massa consistente de lítio em spray 3EM1 profissional 250 ml_fds.pdf",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B213",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B214",
+    "value": "37. Massa consistente de lítio profissional tubo 150g 3-IN-1 | Matriz A44 -> Inventário B58",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B215",
+    "value": " Advertências do produto na matriz: EUH210. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B216",
+    "value": "Compras até 30/10/2026 (não são máximo armazenado): 1 UN x 0.15; total 0.15 Peso (kg).",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B217",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Manutenção\\Produtos Manutenção\\Massa consistente de lítio 3EM1 profissional tubo 150g\\Massa consistente de lítio 3EM1 profissional tubo 150g_fds.pdf",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B218",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B219",
+    "value": "38. Massa lubrificante multiusos IV | Matriz A45 -> Inventário B59",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B220",
+    "value": " Advertências do produto na matriz: Sem códigos H/EUH no rótulo. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B221",
+    "value": "Compras até 30/10/2026 (não são máximo armazenado): 5 un x 0.4; total 2 Peso (kg).",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B222",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Manutenção\\Produtos Manutenção\\WURTH\\Wurth MASSA CONSISTENTE IV\\FDS-MASSA CONSISTENTE IV.PDF",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B223",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B224",
+    "value": "39. Óleo Aspirador Lundberg_ Adhesive Release Oil (AR Oil) | Matriz A46 -> Inventário B60",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B225",
+    "value": " Advertências do produto na matriz: Sem códigos H/EUH no rótulo. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B226",
+    "value": "Compras até 30/10/2026 (não são máximo armazenado): 1 UN x 20; total 20 Volume (L).",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B227",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Manutenção\\Produtos Manutenção\\Óleo Aspirador Lundberg_ Adhesive Release Oil (AR Oil)\\Adhesive Release Oil (AR Oil) Safety data sheet.pdf",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B228",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B229",
+    "value": "40. Óleo de manutenção Multi Cobra | Matriz A47 -> Inventário B61",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B230",
+    "value": "Aerossol: categoria P3 retirada da secção 15 da FDS. Estado físico do modelo limitado às opções existentes; produto em recipiente pressurizado, com fase líquida/propulsor; validar a designação física no estabelecimento. Advertências do produto na matriz: H222; H229; H336; H412; EUH066; EUH208. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto. Eventuais substâncias designadas listadas como componentes não foram atribuídas automaticamente ao aerossol completo; validar com HSA.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B231",
+    "value": "Compras até 30/10/2026 (não são máximo armazenado): 7 UN x 0.4; total 2.8 Volume (L).",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B232",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Manutenção\\Produtos Manutenção\\WURTH\\WURTH Óleo de manutenção Multi Cobra.PDF",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B233",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B234",
+    "value": "41. Óleo de manutenção Multi Plus | Matriz A48 -> Inventário B62",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B235",
+    "value": "Aerossol: categoria P3 retirada da secção 15 da FDS. Estado físico do modelo limitado às opções existentes; produto em recipiente pressurizado, com fase líquida/propulsor; validar a designação física no estabelecimento. Advertências do produto na matriz: H222; H229; H412; EUH066. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto. Eventuais substâncias designadas listadas como componentes não foram atribuídas automaticamente ao aerossol completo; validar com HSA.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B236",
+    "value": "Compras até 30/10/2026 (não são máximo armazenado): 7 UN x 0.4; total 2.8 Volume (L).",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B237",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Manutenção\\Produtos Manutenção\\WURTH\\Wurth SPRAY MANUTENÇAO MULTI PLUS NSF\\FDS-SPRAY MANUTENÇAO MULTI PLUS NSF.PDF",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B238",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B239",
+    "value": "42. Óleo lubrificante para indústria alimentar NSF H3 | Matriz A49 -> Inventário B63",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B240",
+    "value": " Advertências do produto na matriz: EUH210. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B241",
+    "value": "Compras até 30/10/2026 (não são máximo armazenado): 1 UN x 5; total 5 Volume (L).",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B242",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Manutenção\\Produtos Manutenção\\WURTH\\Wurth OLEO LUBRIFICAÇAO NSF 5L\\FDS-OLEO LUBRIFICAÇAO NSF 5L.PDF",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B243",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B244",
+    "value": "43. PRODET GEL P (ROSA) | Matriz A50 -> Inventário B64",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B245",
+    "value": " Advertências do produto na matriz: EUH208; EUH210. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B246",
+    "value": "Compras até 30/10/2026 (não são máximo armazenado): 5 UN x 5; total 25 Volume (L).",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B247",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Limpeza\\Produtos Limpeza\\PRODET GEL P - Rosa Tropical\\Ficha dados e segurança\\PRODET GEL P ROSA - FDS.pdf",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B248",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B249",
+    "value": "44. PRODET LAV MAQ | Matriz A51 -> Inventário B65",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B250",
+    "value": " Advertências do produto na matriz: H314. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B251",
+    "value": "Compras até 30/10/2026 (não são máximo armazenado): 1 UN x 20; total 20 Volume (L).",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B252",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Limpeza\\Produtos Limpeza\\PRODET LAV MAQ\\FDS\\PRODET LAV MAQ Detergente Máquina Loiça - FDS.pdf",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B253",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B254",
+    "value": "45. PRODET LAV-E LAVA LOIÇA | Matriz A52 -> Inventário B66",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B255",
+    "value": " Advertências do produto na matriz: H319; H315; H317. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B256",
+    "value": "Compras até 30/10/2026 (não são máximo armazenado): 3 UN x 5; total 15 Volume (L).",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B257",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Limpeza\\Produtos Limpeza\\PRODET LAV E\\Ficha de dados de segurança\\PRODET LAV E - FDS.pdf",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B258",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B259",
+    "value": "46. PRODET LVE | Matriz A53 -> Inventário B67",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B260",
+    "value": " Advertências do produto na matriz: EUH210. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B261",
+    "value": "Compras até 30/10/2026 (não são máximo armazenado): 2 UN x 5; total 10 Volume (L).",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B262",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Limpeza\\Produtos Limpeza\\PRODET LVE\\FDS\\PRODET LVE Limpa Vidros - FDS.pdf",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B263",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B264",
+    "value": "47. Produto de limpeza de travões Plus | Matriz A54 -> Inventário B68",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B265",
+    "value": "Aerossol: categoria P3 retirada da secção 15 da FDS. Estado físico do modelo limitado às opções existentes; produto em recipiente pressurizado, com fase líquida/propulsor; validar a designação física no estabelecimento. Advertências do produto na matriz: H222; H229; H315; H336; H411. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto. Eventuais substâncias designadas listadas como componentes não foram atribuídas automaticamente ao aerossol completo; validar com HSA.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B266",
+    "value": "Compras até 30/10/2026 (não são máximo armazenado): 4 UN x 0.5; total 2 Volume (L).",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B267",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Manutenção\\Produtos Manutenção\\WURTH\\WURTH Produto de limpeza de travões.PDF",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B268",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B269",
+    "value": "48. Removedor de ferrugem Rost Off Blue Ice | Matriz A55 -> Inventário B69",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B270",
+    "value": "Aerossol: categoria P3 retirada da secção 15 da FDS. Estado físico do modelo limitado às opções existentes; produto em recipiente pressurizado, com fase líquida/propulsor; validar a designação física no estabelecimento. Advertências do produto na matriz: H222; H229; H315; H336; H412; EUH208. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto. Eventuais substâncias designadas listadas como componentes não foram atribuídas automaticamente ao aerossol completo; validar com HSA.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B271",
+    "value": "Compras até 30/10/2026 (não são máximo armazenado): 4 UN x 0.4; total 1.6 Volume (L).",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B272",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Manutenção\\Produtos Manutenção\\WURTH\\WURTH Removedor de ferrugem Rost Off Blue Ice.PDF",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B273",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B274",
+    "value": "49. SANITEC BLU POWER WC GEL | Matriz A56 -> Inventário B70",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B275",
+    "value": " Advertências do produto na matriz: H314. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B276",
+    "value": "Compras até 30/10/2026 (não são máximo armazenado): 5 UN x 0.7; total 3.5 Volume (L).",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B277",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Limpeza\\Produtos Limpeza\\Sanitec Blu Power WC Gel\\FDS\\SANITEC BLUE POWER WC GEL - FDS.pdf",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B278",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B279",
+    "value": "50. SANITEC WC GEL GREEN POWER | Matriz A57 -> Inventário B71",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B280",
+    "value": " Advertências do produto na matriz: Sem códigos H/EUH no rótulo. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B281",
+    "value": "Compras até 30/10/2026 (não são máximo armazenado): 4 UN x 0.7; total 2.8 Volume (L).",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B282",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Limpeza\\Produtos Limpeza\\SANITEC GREEN POWER WC GEL\\Ficha dados e segurança\\SANITEC GREEN POWER WC GEL - FS.pdf",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B283",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B284",
+    "value": "51. Silicone líquido em spray | Matriz A58 -> Inventário B72",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B285",
+    "value": "Aerossol: categoria P3 retirada da secção 15 da FDS. Estado físico do modelo limitado às opções existentes; produto em recipiente pressurizado, com fase líquida/propulsor; validar a designação física no estabelecimento. Advertências do produto na matriz: H222; H229; H315; H336; H412. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto. Eventuais substâncias designadas listadas como componentes não foram atribuídas automaticamente ao aerossol completo; validar com HSA.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B286",
+    "value": "Compras até 30/10/2026 (não são máximo armazenado): 2 UN x 0.4; total 0.8 Volume (L).",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B287",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Manutenção\\Produtos Manutenção\\WURTH\\WURTH Silicone líquido em spray.PDF",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B288",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B289",
+    "value": "52. Spray de massa de silicone | Matriz A59 -> Inventário B73",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B290",
+    "value": "Aerossol: categoria P3 retirada da secção 15 da FDS. Estado físico do modelo limitado às opções existentes; produto em recipiente pressurizado, com fase líquida/propulsor; validar a designação física no estabelecimento. Advertências do produto na matriz: H222; H229; H315; H336; H411. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto. Eventuais substâncias designadas listadas como componentes não foram atribuídas automaticamente ao aerossol completo; validar com HSA.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B291",
+    "value": "Compras até 30/10/2026 (não são máximo armazenado): 2 UN x 0.5; total 1 Volume (L).",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B292",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Manutenção\\Produtos Manutenção\\WURTH\\WURTH SPRAY MASSA DE SILICONE.PDF",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B293",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B294",
+    "value": "53. TENSOGEN THOR CREAM - LAVA MÃOS | Matriz A60 -> Inventário B74",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B295",
+    "value": " Advertências do produto na matriz: Sem códigos H/EUH no rótulo. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B296",
+    "value": "Compras até 30/10/2026 (não são máximo armazenado): 2 UN x 5; total 10 Volume (L).",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B297",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Limpeza\\Produtos Limpeza\\TENSOGEN THOR CREAM 5kg\\Ficha dados e segurança\\Tensogen Thor Cream - FDS.PDF",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B298",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B299",
+    "value": "54. URBADET DESOIL - Desengordurante para Derrames de Óleos e Combustíveis | Matriz A61 -> Inventário B75",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B300",
+    "value": " Advertências do produto na matriz: H314. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B301",
+    "value": "Compras até 30/10/2026 (não são máximo armazenado): 2 UN x 5; total 10 Volume (L).",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B302",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Limpeza\\Produtos Limpeza\\URBADET DESOIL\\FDS\\Urbadet Desoil - FDS.pdf",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B303",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B304",
+    "value": "55. Vaselina líquida 500 ml Lacrilar | Matriz A62 -> Inventário B76",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B305",
+    "value": " FDS específica não localizada. Os códigos da matriz não substituem a consulta à FDS. Não foi usada a FDS de glicerina como se fosse vaselina.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B306",
+    "value": "Compras até 30/10/2026 (não são máximo armazenado): 2 UN x 0.5; total 1 Volume (L).",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B307",
+    "value": "FDS: Não localizada; confirmar fornecedor e documento específico.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B308",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B309",
+    "value": "56. WD 40 DESENGORDURANTE | Matriz A63 -> Inventário B77",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B310",
+    "value": "Aerossol: categoria P3 retirada da secção 15 da FDS. Estado físico do modelo limitado às opções existentes; produto em recipiente pressurizado, com fase líquida/propulsor; validar a designação física no estabelecimento. Advertências do produto na matriz: H336; H222; H229; EUH066. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto. Eventuais substâncias designadas listadas como componentes não foram atribuídas automaticamente ao aerossol completo; validar com HSA.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B311",
+    "value": "Compras até 30/10/2026 (não são máximo armazenado): 2 UN x 0.5; total 1 Volume (L).",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B312",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Manutenção\\Produtos Manutenção\\WD40\\wd40 desengordurante.pdf",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B313",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B314",
+    "value": "57. WD 40 MASSA DE LÍTIO | Matriz A64 -> Inventário B78",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B315",
+    "value": "Aerossol: categoria P3 retirada da secção 15 da FDS. Estado físico do modelo limitado às opções existentes; produto em recipiente pressurizado, com fase líquida/propulsor; validar a designação física no estabelecimento. Advertências do produto na matriz: H315; H336; H411; H222; H229. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto. Eventuais substâncias designadas listadas como componentes não foram atribuídas automaticamente ao aerossol completo; validar com HSA.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B316",
+    "value": "Compras até 30/10/2026 (não são máximo armazenado): 2.5 UN x 0.4; total 1 Volume (L).",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B317",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Manutenção\\Produtos Manutenção\\WD40\\wd40 Massa de lítio branco.pdf",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B318",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B319",
+    "value": "58. WD40 LIMPA CONTACTOS | Matriz A65 -> Inventário B79",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B320",
+    "value": "Aerossol: categoria P3 retirada da secção 15 da FDS. Estado físico do modelo limitado às opções existentes; produto em recipiente pressurizado, com fase líquida/propulsor; validar a designação física no estabelecimento. Advertências do produto na matriz: H319; H315; H336; H411; H222; H229. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto. Eventuais substâncias designadas listadas como componentes não foram atribuídas automaticamente ao aerossol completo; validar com HSA.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B321",
+    "value": "Compras até 30/10/2026 (não são máximo armazenado): 2 UN x 0.4; total 0.8 Volume (L).",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B322",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Manutenção\\Produtos Manutenção\\WD40\\wd40 limpa contactos.pdf",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B323",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B324",
+    "value": "59. WD40 LIMPA CORRENTE | Matriz A66 -> Inventário B80",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B325",
+    "value": "Aerossol: categoria P3 retirada da secção 15 da FDS. Estado físico do modelo limitado às opções existentes; produto em recipiente pressurizado, com fase líquida/propulsor; validar a designação física no estabelecimento. Advertências do produto na matriz: H336; H222; H229; EUH066. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto. Eventuais substâncias designadas listadas como componentes não foram atribuídas automaticamente ao aerossol completo; validar com HSA.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B326",
+    "value": "Compras até 30/10/2026 (não são máximo armazenado): 2 UN x 0.4; total 0.8 Volume (L).",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B327",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Manutenção\\Produtos Manutenção\\WD40\\wd-40 limpa correntes.pdf",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B328",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B329",
+    "value": "60. WD40 LUBRIFICANTE DE CORRENTE | Matriz A67 -> Inventário B81",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B330",
+    "value": "Aerossol: categoria P3 retirada da secção 15 da FDS. Estado físico do modelo limitado às opções existentes; produto em recipiente pressurizado, com fase líquida/propulsor; validar a designação física no estabelecimento. Advertências do produto na matriz: H315; H336; H411; H222; H229. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto. Eventuais substâncias designadas listadas como componentes não foram atribuídas automaticamente ao aerossol completo; validar com HSA.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B331",
+    "value": "Compras até 30/10/2026 (não são máximo armazenado): 2 UN x 0.4; total 0.8 Volume (L).",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B332",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Manutenção\\Produtos Manutenção\\WD40\\wd40 Lubrificante de correntes.pdf",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B333",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B334",
+    "value": "61. WD40 LUBRIFICANTE DE SILICONE | Matriz A68 -> Inventário B82",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B335",
+    "value": "Aerossol: categoria P3 retirada da secção 15 da FDS. Estado físico do modelo limitado às opções existentes; produto em recipiente pressurizado, com fase líquida/propulsor; validar a designação física no estabelecimento. Advertências do produto na matriz: H336; H222; H229; EUH066. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto. Eventuais substâncias designadas listadas como componentes não foram atribuídas automaticamente ao aerossol completo; validar com HSA.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B336",
+    "value": "Compras até 30/10/2026 (não são máximo armazenado): 2 UN x 0.4; total 0.8 Volume (L).",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B337",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Manutenção\\Produtos Manutenção\\WD40\\wd40 Lubrificante de silicone.pdf",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B338",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B339",
+    "value": "62. WD40 LUBRIFICANTE SECO | Matriz A69 -> Inventário B83",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B340",
+    "value": "Aerossol: categoria P3 retirada da secção 15 da FDS. Estado físico do modelo limitado às opções existentes; produto em recipiente pressurizado, com fase líquida/propulsor; validar a designação física no estabelecimento. Advertências do produto na matriz: H315; H336; H411; H222; H229. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto. Eventuais substâncias designadas listadas como componentes não foram atribuídas automaticamente ao aerossol completo; validar com HSA.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B341",
+    "value": "Compras até 30/10/2026 (não são máximo armazenado): 3 UN x 0.4; total 1.2 Volume (L).",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B342",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Manutenção\\Produtos Manutenção\\WD40\\wd40 seco PTFE.pdf",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B343",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B344",
+    "value": "63. WD40 MASSA CONSISTENTE SPRAY | Matriz A70 -> Inventário B84",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B345",
+    "value": "Aerossol: categoria P3 retirada da secção 15 da FDS. Estado físico do modelo limitado às opções existentes; produto em recipiente pressurizado, com fase líquida/propulsor; validar a designação física no estabelecimento. Advertências do produto na matriz: H315; H412; H222; H229. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto. Eventuais substâncias designadas listadas como componentes não foram atribuídas automaticamente ao aerossol completo; validar com HSA.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B346",
+    "value": "Compras até 30/10/2026 (não são máximo armazenado): 2 UN x 0.4; total 0.8 Volume (L).",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B347",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Manutenção\\Produtos Manutenção\\WD40\\WD-40 massa.pdf",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B348",
+    "value": "",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B349",
+    "value": "64. WD40 PENETRANTE | Matriz A71 -> Inventário B85",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B350",
+    "value": "Aerossol: categoria P3 retirada da secção 15 da FDS. Estado físico do modelo limitado às opções existentes; produto em recipiente pressurizado, com fase líquida/propulsor; validar a designação física no estabelecimento. Advertências do produto na matriz: H315; H336; H411; H222; H229. Fonte: secções 2, 9 e 15 da FDS; códigos de componentes não foram promovidos automaticamente a classificação do produto. Eventuais substâncias designadas listadas como componentes não foram atribuídas automaticamente ao aerossol completo; validar com HSA.",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B351",
+    "value": "Compras até 30/10/2026 (não são máximo armazenado): 2 UN x 0.4; total 0.8 Volume (L).",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B352",
+    "value": "FDS: C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\11. Manutenção\\Manutenção\\Produtos Manutenção\\WD40\\wd40 penetrante.pdf",
+    "formula": false
+  },
+  {
+    "sheet": "Instruções de preenchimento",
+    "cell": "B353",
+    "value": "",
+    "formula": false
+  }
+]

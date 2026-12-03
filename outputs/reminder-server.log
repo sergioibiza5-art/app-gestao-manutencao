@@ -27,3 +27,24 @@
 ✓ Compiled workflows in 2.6s (20 steps, 1 workflow)
 ✓ Compiled in 564ms
 ✓ Compiled workflows in 569ms (20 steps, 1 workflow)
+✓ Compiled in 203ms
+✓ Compiled in 242ms
+✓ Compiled workflows in 1.2s (20 steps, 1 workflow)
+✓ Compiled workflows in 1.1s (20 steps, 1 workflow)
+✓ Compiled workflows in 880ms (20 steps, 1 workflow)
+✓ Compiled workflows in 553ms (20 steps, 1 workflow)
+✓ Compiled workflows in 451ms (20 steps, 1 workflow)
+✓ Compiled workflows in 665ms (20 steps, 1 workflow)
+✓ Compiled workflows in 469ms (20 steps, 1 workflow)
+✓ Compiled workflows in 563ms (20 steps, 1 workflow)
+✓ Compiled workflows in 563ms (20 steps, 1 workflow)
+✓ Compiled workflows in 645ms (20 steps, 1 workflow)
+▲ Next.js 16.2.7 (Turbopack)
+- Local:         http://localhost:3016
+- Network:       http://192.168.100.204:3016
+- Environments: .env.local, .env
+✓ Ready in 375ms
+✓ Compiled workflows in 427ms (20 steps, 1 workflow)
+- Experiments (use with caution):
+  · serverActions
+

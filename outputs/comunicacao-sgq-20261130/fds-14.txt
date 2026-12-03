@@ -1,0 +1,1096 @@
+  
+ 
+FICHA DE DADOS DE SEGURANÇA  
+Versão  4.0  Número na FDS 300000001964  
+Data de revisão 24.11.2023   
+Substitui a versão: 3.4 
+Data de Impressão 25.11.2023  
+ 
+1/17 
+MSDS_PT CARBOTIL 90  
+ 
+ 
+ 
+SECÇÃO 1: Identificação da substância/mistura e da sociedade/empresa 
+1.1. Identificador do 
+produto 
+: CARBOTIL 90  
+ 
+Identificador único de 
+fórmula 
+: UFI: 8NE5-604M-F00Q-0D3N 
+ 
+ 
+Consultar a seção 3 para ver as informações do REACH 
+ 
+ 
+1.2. Utilizações identificadas relevantes da substância ou mistura e utilizações desaconselhadas 
+ 
+Use de substância/mistura : Utilização industrial e profissional. Efectuar a avaliação de riscos antes de usar.  
+Restrições de uso : Para consumidores. 
+ 
+1.3. Identificação do 
+fornecedor da ficha de 
+dados de segurança 
+: Gasin II Unipessoal, Lda 
+R. do Progresso, 53 - Perafita 
+Apartado 3051 
+4451-801 Leça da Palmeira - Portugal 
+www.gasin.pt 
+   
+Endereço de e-mail – 
+Informações técnicas 
+: GASTECH@airproducts.com 
+ 
+   
+Telefone : +351 229 998 300 
+ 
+1.4. Número de telefone 
+de emergência 
+: + 351 229 998 300 
+Centro de Informação Antivenenos +351 800 250 250 
+ 
+ 
+SECÇÃO 2: Identificação dos perigos 
+2.1. Classificação da substância ou mistura 
+Gases inflamáveis  -      Categoria 1A H220:Gás extremamente inflamável. 
+Gases sob pressão  -      Gás liquefeito. H280:Contém gás sob pressão; risco de explosão sob a acção do calor. 
+Toxicidade aguda:  -  Oral    Categoria 3 H301:Tóxico por ingestão. 
+Toxicidade aguda:  -  Inalação    Categoria 3 H331:Tóxico por inalação. 
+Irritação da pele  -      Categoria 2 H315:Provoca irritação cutânea. 
+Danos oculares graves  -      Categoria 1 H318:Provoca lesões oculares graves. 
+Mutagenicidade de célula germinativa  -      Categoria 1B H340:Pode provocar anomalias genéticas. 
+Cancerogenicidade  -      Categoria 1B H350:Pode provocar cancro. 
+Toxicidade reprodutiva  -      Categoria 1B H360Fd:Pode afectar a fertilidade. Suspeito de afectar o nascituro. 
+Toxicidade para órgãos-alvo específicos – exposição única  -      Categoria 3 H336:Pode provocar sonolência ou 
+vertigens. 
+Toxicidade para órgãos-alvo específicos – exposição única  -      Categoria 3 H335:Pode provocar irritação das vias 
+respiratórias. 
+Toxicidade para órgãos-alvo específicos – exposição repetida  -      Categoria 1 H372:Afecta os órgãos após 
+exposição prolongada ou repetida. 
+ 
+
+FICHA DE DADOS DE SEGURANÇA  
+Versão  4.0  Número na FDS 300000001964  
+Data de revisão 24.11.2023   Data de Impressão 25.11.2023  
+ 
+2/17 
+MSDS_PT CARBOTIL 90  
+ 
+ 
+ 
+ 
+2.2. Elementos do rótulo 
+Pictogramas/símbolos de perigo 
+ 
+ 
+Palavra-sinal:    Perigo 
+ 
+Advertências de perigo:  
+H220:Gás extremamente inflamável.  
+H280:Contém gás sob pressão; risco de explosão sob a acção do calor.  
+H301+H331:Tóxico por ingestão ou inalação  
+H315:Provoca irritação cutânea.  
+H318:Provoca lesões oculares graves.  
+H335:Pode provocar irritação das vias respiratórias.  
+H336:Pode provocar sonolência ou vertigens.  
+H340:Pode provocar anomalias genéticas.  
+H350:Pode provocar cancro.  
+H360Fd:Pode afectar a fertilidade. Suspeito de afectar o nascituro.  
+H372:Afecta os órgãos após exposição prolongada ou repetida.  
+EUH071:Corrosivo para as vias respiratórias. 
+ 
+ 
+Recomendações de prudência: 
+Prevenção : P210:Manter afastado do calor, superfícies quentes, faísca, chama aberta 
+e outras fontes de ignição. Não fumar.  
+P260c:Não respirar os gases.  
+P280:Usar luvas de protecção, vestuário de protecção, protecção ocular, 
+protecção facial.  
+ 
+Resposta : P301+P310+P330 :EM CASO DE INGESTÃO: contacte imediatamente 
+um CENTRO DE INFORMAÇÃO ANTIVENENOS/médico. Enxaguar a 
+boca.  
+P305+P351+P338+P310 :SE ENTRAR EM CONTACTO COM OS 
+OLHOS: enxaguar cuidadosamente com água durante vários minutos. Se 
+usar lentes de contacto, retire-as, se tal lhe for possível. Continuar a 
+enxaguar. Contacte imediatamente um CENTRO DE INFORMAÇÃO 
+ANTIVENENOS/médico.  
+P308+P313 :EM CASO DE exposição ou suspeita de exposição: consulte 
+um médico.  
+P377 :Incêndio por fuga de gás: não apagar, a menos que se possa deter 
+a fuga em segurança.  
+P381 :Em caso de fuga, eliminar todas as fontes de ignição.  
+ 
+Armazenamento : P403+P233:Armazenar em local bem ventilado. Manter o recipiente bem 
+fechado.  
+ 
+2.3. Outros perigos 
+Pode aumentar o ritmo respiratório e cardíaco. 
+Gás sob pressão alta. 
+
+FICHA DE DADOS DE SEGURANÇA  
+Versão  4.0  Número na FDS 300000001964  
+Data de revisão 24.11.2023   Data de Impressão 25.11.2023  
+ 
+3/17 
+MSDS_PT CARBOTIL 90  
+ 
+ 
+ 
+Extremamente inflamável. 
+Podem formar misturas explosivas no ar. 
+ Um risco imediato de incêndio e explosão existe quando misturado com ar em concentrações superiores ao limite 
+inferior de inflamabilidade (LFL). 
+Não respirar os gases. 
+Pode ser necessário um aparelho de respiração autónoma (contem cilindro de ar). 
+Mistura não preenche os critérios para PBT ou mPmB de acordo com o Regulamento (CE) n.º 1907/2006, anexo 
+XIII. 
+Efeitos Ambientais 
+Perigoso para o Meio Ambiente.  
+ 
+SECÇÃO 3: Composição/informação sobre os componentes 
+3.1. Substâncias : Não aplicável, 
+ 
+3.2. Misturas
+Componentes  Número CE CAS Número  Concentração  
+   (Percentagem de peso)  
+dióxido de carbono 204-696-9 124-38-9 10 %  
+óxido de etileno 200-849-9 75-21-8 90 %  
+ 
+Componentes  Classificação (CLP) Reg. REACH n.º 
+dióxido de carbono Press. Gas (Liq.) ;H280 
+ 
+*1 
+óxido de etileno Press. Gas (Liq.) ;H280 
+Chem. Unst. Gas A ;H230 
+Flam. gas 1A ;H220 
+Carc. 1B ;H350 
+Repr. 1B ;H360Fd 
+Muta. 1B ;H340 
+Acute Tox. Inha 3 ;H331 
+Eye Dam. 1 ;H318 
+STOT SE 3 ;H335 
+Skin Corr. 1 ;H314 
+Acute Tox. Oral 3 ;H301 
+STOT RE 1 ;H372 
+STOT SE 3 ;H336 
+ 
+01-2119432402-53 
+*1:Enumerados nos Anexos IV/ V do REACH, isentos de registo 
+*2:Registo não obrigatório: substância produzida ou importada < 1 ton/ano. 
+*3:Registo não obrigatório: substância produzida ou importada < 1 ton/ano para usos não intermediários. 
+ 
+Componentes Limite de concentração 
+específico 
+M-factor ATE 
+óxido de etileno Repr.1B ;H360Fd; C  >= 0,3 % 
+STOT SE3 ;H335; C  >= 1 % 
+STOT RE2 ;H373; C  >= 1 % 
+Muta.1B ;H340; C  >= 0,1 % 
+Carc.1B ;H350; C  >= 0,1 % 
+Eye Irrit.2 ;H319; C  >= 1 % 
+Skin Irrit.2 ;H315; C  >= 1 % 
+STOT SE3 ;H336; C  >= 20 % 
+STOT RE1 ;H372; C  >= 10 % 
+ 
+- 
+ 
+Inalação ATE : 700 ppm 
+(gás)  
+Dérmico - 
+Oral ATE : 100 mg/kg  
+ 
+FICHA DE DADOS DE SEGURANÇA  
+Versão  4.0  Número na FDS 300000001964  
+Data de revisão 24.11.2023   Data de Impressão 25.11.2023  
+ 
+4/17 
+MSDS_PT CARBOTIL 90  
+ 
+ 
+ 
+Consulte a seção 16 para ler o texto integral de todas advertências de perigo (H) relevantes.  
+ 
+A concentração é nominal. Para conhecer a composição exata do produto, consulte as especificações técnicas.   
+ 
+SECÇÃO 4: Medidas de primeiros socorros 
+4.1. Descrição das medidas de primeiros socorros 
+Recomendação geral : Retirar a vítima da área contaminada utilizando o equipamento de respiração 
+autónoma. Manter a vítima quente e em repouso. Chamar o médico. Aplicar a 
+respiração artificial se a vítima parar de respirar.  
+ 
+Contacto com os olhos : Em caso de contacto com os olhos, lavar imediata e abundantemente com água, 
+e consultar um especialista. Manter os olhos bem abertos enquanto enxaguar.  
+ 
+Contacto com a pele : Passar abundantemente por água até ser disponível tratamento médico.  
+ 
+Ingestão : A ingestão não é considerada como uma via potencial de exposição.  
+ 
+Inalação : Caso tenha dificuldade em respirar, dar-lhe oxigénio. Mudar para o ar livre. 
+Consultar o médico Se a respiração parar ou tornar-se trabalhosa, ministrar 
+respiração assistida.  Pode ser indicado o uso de oxigênio suplementar.  Se o 
+coração parar, pessoal treinado deve dar início à ressuscitação cardiopulmonar 
+imediatamente.  
+ 
+4.2. Sintomas e efeitos mais importantes, tanto agudos como retardados 
+Sintomas  : Ataque de arrepios. Transpiração. Visão enevoada. Dor de cabeça. Taquicardia. 
+Respiração superficial. Taquipneia.   
+ 
+4.3. Indicações sobre cuidados médicos urgentes e tratamentos especiais necessários 
+Tratamento : Em caso de exposição ou suspeita de exposição: consultar um médico.  
+ 
+SECÇÃO 5: Medidas de combate a incêndios 
+5.1. Meios de extinção 
+Meios adequados de extinção : Desligar a fonte de gás é o método preferido de controlo. 
+Esteja ciente do risco de formação de eletricidade estática com o uso de 
+extintores de CO2. Não utilizar em locais onde possa estar presente uma 
+atmosfera inflamável. 
+ 
+Meios de extinção que não 
+devem ser utilizados por 
+razões de segurança 
+: Não utilizar água em jacto para extinguir. 
+ 
+5.2. Perigos especiais 
+decorrentes da 
+substância ou mistura 
+: Pela exposição a calor ou chama intensa, a cilindro pode purgar e/ou rebentar 
+violentamente. Se as chamas forem casualmente extintas, pode ocorrer 
+reignição explosiva devendo-se tomar as medidas adequadas; por exemplo em 
+caso de ruptura da cilindro proceder à evacuação total para proteger as pessoas 
+contra os fragmentos e contra o fumo tóxico. Se for possível cortar a fonte de gás 
+e deixar que o incêndio se auto extinga. Não extinguir uma fuga de gás 
+inflamada a menos que seja absolutamente necessário. Pode-se produzira 
+reinflamação espontânea e explosiva. Extinguir os outros fogos. Extinguir 
+incêndio somente quando fluxo de gás pode ser cortado. Afastar-Se do 
+recipiente e arrefecer com água a partir de uma de posição segura. Manter os 
+cilindros adjacentes frios regando-os com água abundante áte o fogo ser extinto. 
+Combustão de subprodutos pode ser tóxico. Não deixar entrar a água utilizada 
+FICHA DE DADOS DE SEGURANÇA  
+Versão  4.0  Número na FDS 300000001964  
+Data de revisão 24.11.2023   Data de Impressão 25.11.2023  
+ 
+5/17 
+MSDS_PT CARBOTIL 90  
+ 
+ 
+ 
+para apagar o incêndio nos esgotos e nos cursos de água.  
+ 
+5.3. Recomendações 
+para o pessoal de 
+combate a incêndios 
+: Utilizar equipamento de respiração autónoma de pressão positiva Vestuário e 
+equipamento (Aparelho de respiração autónomo) normalizado para bombeiros. 
+Norma EN 137 - aparelhos de respiração autónomos de ar comprimido de 
+circuito aberto com máscara facial completa. EN 469: Vestuário de protecção 
+para bombeiros. EN 659: Luvas de protecção para bombeiros.  
+ 
+  
+ 
+SECÇÃO 6: Medidas a tomar em caso de fugas acidentais 
+6.1. Precauções 
+individuais, equipamento 
+de proteção e 
+procedimentos de 
+emergência 
+: Monitorar o nível de dióxido de carbono. Evacuar o pessoal para áreas de 
+segurança. Retirar todas as fontes de ignição. Aproximação com precaução às 
+áreas onde se suspeita existência de fugas. Nunca entrar num espaço confinado 
+onde a concentração de gás inflamável é superior a 10% do seu limite inferior de 
+inflamação.  Utilizar equipamento de respiração autónoma de pressão positiva 
+quando entrar na área a não ser quese comprove que a atmosfera é respirável 
+Arejar a área.  
+ 
+6.2. Precauções a nível 
+ambiental 
+: Não deve ser deitado para o meio ambiente. Prevenir dispersão ou 
+derramamento ulterior se for mais seguro assim. Impedir a entrada do produto 
+em esgotos, fossas, caves ou qualquer outro lugar onde sua acumulação possa 
+ser perigosa.  
+ 
+6.3. Métodos e materiais 
+de confinamento e 
+limpeza 
+: Arejar a área. Aproximação com precaução às áreas onde se suspeita 
+existência de fugas.  
+ 
+Conselhos adicionais : Se possível eliminar a fuga do produto. Aumentar ventilação na área de 
+despressurização e monitorizar as concentrações. Se houver fuga na cilindro ou 
+na válvula da cilindro telefonar para o número de telefone de emergência. Se a 
+fuga for no sistema do cliente, fechar válvula da cilindro, aliviar a pressão em 
+local seguro e purgar com gás inerte antes de fazer reparações.  
+ 
+6.4. Remissão para 
+outras secções 
+: Para mais informações consulte as Secções 8 e 13. 
+ 
+SECÇÃO 7: Manuseamento e armazenagem 
+7.1. Precauções para um manuseamento seguro 
+Proteger cilindros de danos físicos; não arrastar, rolar, deslizar nem deixar cair. Não permitir que a temperatura 
+de armazenagem exceda 50ºC (122ºF). Somente pessoas devidamente orientadas e experientes devem 
+manusear gases comprimidos/líquidos criogênicos. Antes de usar o produto confirme a sua identidade lendo a 
+etiqueta. Conhecer e compreender as propriedades e os riscos do produto antes de o usar. Se existirem dúvidas 
+relativas aos procedimentos de utilização de um gás em particular, contactar o fornecedor. Não remover ou 
+deformar as etiquetas que identificam o conteúdo das cilindros. Para deslocação de cilindros, mesmo curtas 
+distâncias, usar os carrinhos próprios destinados ao transporte das mesmas. Não retirar a proteção da válvula até 
+que a cilindro esteja segura contra a parede, mesa laboratorial ou no suporte de cilindros respetivo. Usar a chave 
+apropriada para remover tampões apertados forte demais ou enferrujados. Antes de fazer a ligação da cilindro ao 
+sistema verificar a identidade do gás, indicadores de pressão e compatibilidade de materiais. Antes de ligar o 
+recipiente para o uso, assegurar-se que existe um sistema de protecção anti-retorno a esse recipiente. Assegurar 
+que todo o sistema é compatível com as pressões de serviço e com os materiais de construção. Assegurar que 
+todo o sistema foi verificado quanto a fugas antes de ser usado. Usar equipamento de regulação de pressão 
+FICHA DE DADOS DE SEGURANÇA  
+Versão  4.0  Número na FDS 300000001964  
+Data de revisão 24.11.2023   Data de Impressão 25.11.2023  
+ 
+6/17 
+MSDS_PT CARBOTIL 90  
+ 
+ 
+ 
+apropriado em todos os sistemas cuja pressão de trabalho é inferior à da cilindro. Nunca introduzir nenhum objeto 
+(por exemplo chave inglesa, chave de fenda, elevador, etc.) nos selos  da válvula. Ao fazê-lo poderá estragar a 
+válvula causando fuga do produto pela mesma. Abrir a válvula lentamente. Se o utilizador detectar qualquer 
+dificuldade ao trabalhar com a válvula da cilindro deve suspender a operação e contactar o fornecedor. Fechar 
+válvula de recipiente depois de cada uso e quando está  vazio, mesmo que ainda esteja ligado ao equipamento. 
+Nunca tentar reparar ou modificar as válvulas ou mecanismos de proteção. As válvulas avariadas devem ser 
+imediatamente comunicadas ao fornecedor. Fechar a válvula depois de cada utilização e quando a cilindro se 
+encontra vazia. Repor os tampões das válvulas logo que a cilindro seja desligada do equipamento. Não exponha 
+os recipientes a choque mecânico anormal. Nunca tentar suspender a cilindro pelo dispositivo protector da 
+válvula. Não usar as cilindros como rolos, suportes, ou para qualquer outro objetivo que não seja o correto. Nunca 
+acender um arco sobre uma cilindro de gás comprimido nem permitir que a cilindro faça parte de um arco elétrico. 
+Não fumar enquanto manusear o produto ou cilindros. Nunca comprimir outra vez o gás ou a mistura de gases 
+sem antes consultar o fornecedor. Nunca tentar transferir gases de uma cilindro/recipiente para outro. Usar 
+dispositivo anti retorno na tubagem. Purgar o ar da instalação antes de introduzir o gás Recomenda-Se a 
+Instalação de conjunto cruzado de purga entre a cilindro e regulador. Quando da devolução da cilindro colocar 
+tampão na válvula. Nunca usar chama direta ou aquecedores elétricos para aumentar a pressão na cilindro. As 
+cilindros não podem ser sujeitadas a temperatura acima de 50ºC (122ºF). Garantir que o equipamento esteja 
+ligado à terra  
+ 
+7.2. Condições de armazenagem segura, incluindo eventuais incompatibilidades 
+As cilindros devem ser armazenadas em local especialmente construído para o efeito, bem ventilado e 
+preferencialmente ao ar livre. Os recipientes cheios devem ser armazenados de forma a que os mais antigos 
+sejam utilizados primeiro. Cumprir todos os regulamentos e exigências locais quanto à armazenagem de 
+cilindros. As cilindros devem ser periodicamente verificadas quanto ao seu estado f ísico geral e teste de fugas. 
+Podem existir nos regulamentos locais exigências especiais quanto ao armazenamento dos gases tóxicos. 
+Proteger as cilindros armazenadas ao ar livre contra enferrujamento e intemp érie. As cilindros não devem ser 
+armazenadas em condições que podem originar corrosão. As cilindros devem ser armazenadas na posição 
+vertical e fixas para não cair. As válvulas das cilindros devem estar fechadas, e se necessário tamponadas. Os 
+protetores das válvulas devem ser no seu lugar. Guardar o recipiente hermeticamente fechado em lugar seco e 
+bem ventilado. As cilindros devem ser armazenadas em lugares livres de risco de incêndio e afastadas de fontes 
+de calor e/ou inflamação. As cilindros cheias e vazias devem ser segregados. Não permitir que a temperatura de 
+armazenagem exceda os 50ºC. Proibido fumar nas áreas de armazenagem e durante manuseamento de 
+cilindros ou produtos. Colocar a sinalética de: "É proibido fumar ou de chama aberta" nas áreas de 
+armazenagem. Armazenar quantidades mínimas de gases inflamáveis ou tóxicos no armazém. Devolver as 
+cilindros nos prazos pré - estabelecidos.  
+ 
+Medidas técnicas/Precauções 
+ Os recipientes devem ser segregados na área de armazenagem segundo as suas diferentes categorias  (p.ex. 
+inflamável, tóxico, etc.) e conforme a regulamentação local. Proporcionar arejamento suficiente e/ou sistema 
+exaustor nos locais de trabalho. Manter afastado de matérias combustíveis. Todo o equipamento elétrico na área 
+de armazém deve ser compatível com os materiais inflamáveis armazenados. As cilindros que contém os gases 
+inflamáveis devem ser armazenados longe de outros materiais combustíveis. Quando necessário, as cilindros 
+que contém oxigénio e gases oxidantes devem ser separadas dos gases inflamáveis por barreira resistente ao 
+fogo.  
+ 
+7.3. Utilização(ões) final(is) específica(s) 
+Consulte a seção 1 ou a Ficha de Informações de Segurança ampliada se aplicável. 
+ 
+ 
+SECÇÃO 8: Controlo da exposição/Proteção individual 
+8.1. Parâmetros de controlo 
+Limite(s) de exposição  
+FICHA DE DADOS DE SEGURANÇA  
+Versão  4.0  Número na FDS 300000001964  
+Data de revisão 24.11.2023   Data de Impressão 25.11.2023  
+ 
+7/17 
+MSDS_PT CARBOTIL 90  
+ 
+ 
+ 
+dióxido de carbono Tempo Médio 
+Ponderado (TWA) 
+5.000 ppm   9.000 mg/m3   UE. Valores-limite de 
+exposição profissional 
+indicativos nas Directivas 
+91/322/CEE, 2000/39/CE, 
+2006/15/CE, 2009/161/CE, 
+2017/164/UE, conforme 
+emendas 
+dióxido de carbono Média ponderada no 
+tempo (TWA) 
+5.000 ppm   9.000 mg/m3   Portugal. VLEs. Decreto-Lei n.º 
+24/2012, conforme emendas 
+dióxido de carbono Média ponderada no 
+tempo (TWA) 
+5.000 ppm   - Portugal. VLEs. Norma sobre 
+exposição profissional a 
+agentes químicos (NP 1796), 
+conforme emendas. 
+dióxido de carbono Limite de Exposição 
+de Curta Duração 
+(STEL) 
+30.000 ppm   - Portugal. VLEs. Norma sobre 
+exposição profissional a 
+agentes químicos (NP 1796), 
+conforme emendas. 
+óxido de etileno 8 horas TWA 1 ppm   1,8 mg/m3   Portugal. VLEs relativa a 
+agentes cancerígenos e 
+mutagénicos (Anexo), 
+Decreto-Lei n.º 88/2015 Diário 
+da República - I a. série n.º 103, 
+conforme emendas 
+Se aplicável, consulte a seção ampliada da Ficha de Informações de Segurança para obter mais informações sobre 
+ASC. 
+ 
+ 
+ 
+DNEL: nível derivado de exposição sem efeitos (Trabalhadores) 
+Componentes 
+óxido de etileno Efeitos agudos em inalação sistêmica 10 mg/m3 
+óxido de etileno Efeitos em inalação sistêmica de longo prazo 2 mg/m3 
+ 
+PNEC: concentração previsivelmente sem efeitos 
+Componentes 
+ 
+8.2. Controlo da exposição 
+Medidas de planeamento 
+Manusear o produto apenas em sistema fechado ou proporcionar ventilação adequada na maquinaria. 
+Providencie ventilação natural ou mecânica para evitar o acúmulo acima dos limites de exposição. 
+ 
+Protecção individual 
+Protecção respiratória : Dispor de um equipamento de respiração autónoma de pressão positiva pronto a 
+usar em caso de necessidade. Os utilizadores de aparelhos respiratórios devem 
+receber formação específica. Usar filtros de gás e máscara facial completa 
+quando os limites de exposição de curta duração possam ser excedidos. Ex: 
+conectar ou desconectar recipientes. Filtros de gás não protegem contra a 
+deficiência de Oxigénio. Filtros de gás podem ser usados se as condições 
+envolventes, por ex.: tipo e concentração de contaminante(s) e a duração da 
+utilização são conhecidas. Norma EN 14387 - filtro(s) de gás, filtro(s) 
+combinados e máscaras faciais completas - EN 136. Consultar o fornecedor do 
+sistema de respiração para a selecção do equipamento mais adequado. É 
+recomendado o uso de aparelho de respiração autónomo quando possa ocorrer 
+exposição a substâncias desconhecidas, por ex.: actividades de manutenção 
+FICHA DE DADOS DE SEGURANÇA  
+Versão  4.0  Número na FDS 300000001964  
+Data de revisão 24.11.2023   Data de Impressão 25.11.2023  
+ 
+8/17 
+MSDS_PT CARBOTIL 90  
+ 
+ 
+ 
+em instalações. 
+ Norma EN 137 - aparelhos de respiração autónomos de ar comprimido de 
+circuito aberto com máscara facial completa.  
+ 
+Protecção das mãos : Usar luvas de trabalho durante o manuseamento de recipientes. 
+Norma EN 388 - Luvas de protecção contra riscos mecânicos. 
+ 
+Proteção para os 
+olhos/face 
+: Durante o manuseamento de cilindros utilizar óculos de protecção. 
+Norma EN 166 - Protecção pessoal dos olhos. 
+ 
+Protecção do corpo e da 
+pele 
+: Considerar o uso de vestuário de segurança ignifugo e anti-estático. 
+Norma EN ISO 14116 - Materiais de limitação de propagação de chama. 
+Norma EN ISO 1149-5 - vestuário de protecção: propriedades electroestáticas. 
+Durante o manuseamento de cilindros usar sapatos com biqueira de aço. 
+Norma EN ISO 20345 - Equipamento de protecção pessoal - Sapatos de 
+segurança. 
+ 
+Instruções especiais para a 
+protecção e a higiene. 
+: Introduzir ventilação adequada, especialmente em áreas fechadas. Garantir boa 
+ventilação ou exaustão local para evitar acumulação de gases em 
+concentrações acima dos limites de exposição.  
+ 
+Controlos de exposição 
+ambiental 
+: Se aplicável, consulte a seção ampliada da Ficha de Informações de Segurança 
+para obter mais informações sobre ASC. 
+ 
+SECÇÃO 9: Propriedades físico-químicas 
+9.1. Informações sobre propriedades físicas e químicas de base 
+ 
+a) Aspeto : Gasoso. Gás liquefeito. 
+ 
+b) Cor : Gás incolor. 
+ 
+c) Odor : A mistura contém um ou mais componentes que têm o seguinte odor: Similar a 
+éter. Não detectável pelo cheiro.  
+  O limiar de detecção do odor é subjectivo e inadequado para alarme em caso de 
+sobreexposição. 
+ 
+d) Ponto de fusão/ponto de 
+congelação 
+: -111,7 °C ( -169 °F ) 
+ 
+e) Ponto de ebulição inicial e 
+intervalo de ebulição 
+: Não é tecnicamente possível determinar o ponto de ebulição ou a faixa dessa 
+mistura. 
+ 
+f) Inflamabilidade : Inflamável. 
+ 
+g) Limite superior e inferior de 
+explosividade 
+: Limite inferior de explosão : 3,0 %(V) 
+Limite de explosão, superior : Nenhum dado de teste ou método de cálculo 
+disponível. 
+ 
+h) Ponto de inflamação : -55 °C 
+ 
+i) Temperatura de autoignição : 429 °C ( 804 °F ) 
+ 
+j) Temperatura de 
+decomposição 
+: Não aplicável, 
+ 
+FICHA DE DADOS DE SEGURANÇA  
+Versão  4.0  Número na FDS 300000001964  
+Data de revisão 24.11.2023   Data de Impressão 25.11.2023  
+ 
+9/17 
+MSDS_PT CARBOTIL 90  
+ 
+ 
+ 
+k) pH : Não aplicável a gases ou misturas de gases 
+ 
+l) Viscosidade cinemática : Não aplicável a gases ou misturas de gases 
+ 
+m) Solubilidade em água 
+[20°C] 
+: Contém um ou vários componentes hidrolisáveis. 
+ 
+n) Coeficiente de partição 
+n-octanol/água (valor 
+logarítmico) 
+: Não aplicável a misturas de gases 
+ 
+o) Pressão de vapor : Não determinado. 
+ 
+p) Densidade e/ou densidade 
+relativa 
+ 
+: 0,863 - 0,874 g/cm3 a 20 °C 
+ 
+q) Densidade relativa do vapor : 1,5194 (ar = 1) 
+Mais pesado que o ar. 
+ 
+r) Características das 
+partículas 
+: Não aplicável a gases ou misturas de gases  
+Nanoformas não são relevantes para gases e misturas de gases. 
+ 
+9.2. Outras Informações 
+ 
+Inflamabilidade : As informações foram tiradas de trabalhos de referência e da literatura. 
+ 
+Propriedades comburentes : Sem propriedades oxidantes. 
+ 
+Peso molecular : 44 g/mol 
+ 
+ 
+SECÇÃO 10: Estabilidade e reatividade 
+10.1. Reatividade 
+ 
+: Nenhum perigo de reactividade diferente dos descritos nas sub-secções abaixo 
+ 
+10.2. Estabilidade química : Estável em condições normais. Estável.  
+ 
+ 
+10.3. Possibilidade de reações 
+perigosas 
+: Dados não disponíveis. 
+ 
+10.4. Condições a evitar : Calor, chamas e faíscas.  
+ 
+10.5. Materiais incompatíveis : Oxigénio. 
+Oxidantes. 
+ 
+ 
+10.6. Produtos de 
+decomposição perigosos 
+: Dados não disponíveis. 
+ 
+SECÇÃO 11: Informação toxicológica 
+FICHA DE DADOS DE SEGURANÇA  
+Versão  4.0  Número na FDS 300000001964  
+Data de revisão 24.11.2023   Data de Impressão 25.11.2023  
+ 
+10/17 
+MSDS_PT CARBOTIL 90  
+ 
+ 
+ 
+11.1. Informações sobre as classes de perigo, tal como definidas no Regulamento (CE) n.o 
+1272/2008 
+Rotas prováveis de exposição 
+Efeitos nos olhos  : Irritante para os olhos. Em caso de contacto direto com os olhos, procurar 
+assistência médica.  
+ 
+Efeitos na pele  : Irritante para a pele.   
+ 
+Efeitos da inalação  : Irritante para as vias respiratórias. Pode causar dor de cabeça, sonolência 
+ou outros efeitos no sistema nervoso central Concentrações iguais ou 
+superiores a 10% podem causar perda dos sentidos ou a morte. 
+Diferentemente de asfixiantes comuns, o dióxido d e carbono tem a 
+capacidade de causar a morte mesmo quando se mantêm níveis normais de 
+oxigênio (20-21%). O dióxido de carbono é fisiologicamente ativo, afetando 
+a circulação e respiração. Em concentrações entre 2 e 10%, o dióxido de 
+carbono pode causar náusea, tontura, dor de cabeça, confusão mental, 
+aumento da pressão arterial e da frequência respiratória. Pode ser fatal se 
+inspirado.  
+ 
+Efeitos da ingestão  : A ingestão não é considerada como uma via potencial de exposição.  
+ 
+Sintomas : Ataque de arrepios. Transpiração. Visão enevoada. Dor de cabeça. 
+Taquicardia. Respiração superficial. Taquipneia.  
+ 
+Toxicidade aguda: 
+ 
+Toxicidade oral aguda : Estimativa de toxicidade aguda (ATE) : 111,11 mg/kg Método : Método de 
+cálculo  
+  
+ 
+Toxicidade por inalação grave : ATEmix (inalação) (4h) : 778 ppm 
+  Diferentemente de asfixiantes comuns, o dióxido d e carbono tem a capacidade 
+de causar a morte mesmo quando se mantêm níveis normais de oxigênio 
+(20-21%). Sabe-se que CO2 a 5% age sinergeticamente aumentando a 
+toxicidade de certos gases (CO, NO2). Foi demonstrado que o CO2 aumenta a 
+produção de carboxiemoglobina e metiemoglobina por estes gases, 
+possivelmente devido aos efeitos estimulantes do dióxido de carbono nos 
+sistemas respiratório e circulatório.   
+ 
+Toxicidade dérmica aguda : Não existem dados disponíveis sobre este produto propriamente dito.  
+ 
+Corrosão/irritação da pele : Dados não disponíveis. 
+ 
+Dano/irritação ocular séria : Dados não disponíveis. 
+ 
+Sensibilização. : Dados não disponíveis. 
+ 
+Toxicidade ou efeitos crônicos causados por exposição prolongada 
+ 
+Cancerogenicidade : Dados não disponíveis. 
+ 
+Toxicidade reprodutiva : Não existem dados disponíveis sobre este produto propriamente dito. 
+ 
+Mutagenicidade de célula : Não existem dados disponíveis sobre este produto propriamente dito. 
+FICHA DE DADOS DE SEGURANÇA  
+Versão  4.0  Número na FDS 300000001964  
+Data de revisão 24.11.2023   Data de Impressão 25.11.2023  
+ 
+11/17 
+MSDS_PT CARBOTIL 90  
+ 
+ 
+ 
+germinativa 
+ 
+Toxicidade sistêmica em 
+órgão alvo específico 
+(exposição única) 
+: Sistema nervoso central. Sistema respiratório. Olhos. Pele.    Asma.  
+ 
+Toxicidade sistêmica em órgão 
+alvo específico (exposição 
+repetida) 
+: A exposição subcrônica a este material ou componente em testes realizados 
+com animais em laboratório resultou em anomalias nos seguintes órgãos: 
+Sistema nervoso periférico. A exposição crônica ao composto pode afetar o 
+sistema nervoso central. Os efeitos tóxicos prejudiciais à reprodução estão 
+sendo pesquisados. Este produto contém carcinógenos relacionados de acordo 
+com a Directive 67/548/EEC, IARC, ACGIH e/ou NTP em concentrações de 
+0,1% ou superiores.  
+ 
+Risco de aspiração : Dados não disponíveis. 
+ 
+Outros riscos para a saúde
+óxido de etileno IARC : 1 - Carcinógeno cancerígeno humano. 
+ ACGIH : Group A2 - Suspeito de ser um cancerígeno humano. 
+ NTP CARC : É conhecido por ser cancerígeno para os seres humanos. 
+ 
+11.2. Informações sobre outros perigos 
+ 
+A substância/mistura não possui propriedades desreguladoras endócrinas. 
+ 
+ 
+SECÇÃO 12: Informação ecológica 
+12.1. Toxicidade 
+Toxicidade aquática : Pode causar modificações de pH nos sistemas ecológicos aquosos  
+ 
+Toxicidade para os peixes - Componentes
+dióxido de carbono CL50 (1 h) : 240 mg/l Espécie : Truta 
+arco-íris 
+(Oncorhynchus 
+mykiss).  
+dióxido de carbono CL50 (96 h) : 35 mg/l Espécie : Truta 
+arco-íris 
+(Oncorhynchus 
+mykiss).  
+ 
+Toxicidade para outros 
+organismos 
+: Não existem dados disponíveis sobre este produto propriamente dito. 
+ 
+ 
+12.2. Persistência e degradabilidade 
+Dados não disponíveis. 
+ 
+12.3. Potencial de bioacumulação 
+Consulte a Secção 9 "Coeficiente de partição (n-octanol/água)".  
+           
+12.4. Mobilidade no solo 
+Devido à sua elevada volatilidade, não é provável que o produto provoque poluição do solo.  
+FICHA DE DADOS DE SEGURANÇA  
+Versão  4.0  Número na FDS 300000001964  
+Data de revisão 24.11.2023   Data de Impressão 25.11.2023  
+ 
+12/17 
+MSDS_PT CARBOTIL 90  
+ 
+ 
+ 
+ 
+12.5. Resultados da avaliação PBT e mPmB 
+ 
+Se aplicável, consulte a seção ampliada da Ficha de Informações de Segurança para obter mais informações 
+sobre ASC. 
+ 
+12.6. Propriedades desreguladoras do sistema endócrino 
+ 
+A substância/mistura não possui propriedades desreguladoras endócrinas. 
+ 
+ 
+12.7. Outros efeitos adversos 
+Descargas em grande quantidade, podem contribuir para o efeito estufa. Descargas em grande quantidade, 
+podem contribuir para o efeito estufa.   
+ 
+Efeito na camada de ozono : Não são conhecidos efeitos deste produto. 
+Factor de empobrecimento da 
+camada de ozono 
+ 
+: Nenhum 
+ 
+Efeito sobre o aquecimento global : Descargas em grande quantidade, podem contribuir 
+para o efeito estufa. 
+Potencial de aquecimento global 
+Componentes 
+:  
+dióxido de carbono :  1 
+ 
+ 
+SECÇÃO 13: Considerações relativas à eliminação 
+13.1. Métodos de 
+tratamento de resíduos 
+: Segundo as normas locais e nacionais. Em caso de necessidade contactar o 
+fornecedor para informações Devolver o produto sem uso nas cilindros originais. 
+Não purgar para a atmosfera. Consulte o código de práticas da EIGA Doc. 30 
+"Disposal of Gases", disponivel para download em http://www.eiga.org para 
+mais informações sobre os métodos adequados de eliminação. Lista de 
+resíduos perigosos: 16 05 04*: gases em recipientes sob pressão (incluindo 
+halons), contendo substâncias perigosas.  
+ 
+ 
+Embalagens 
+contaminadas 
+: Devolver o cilindro ao fornecedor.   
+ 
+SECÇÃO 14: Informações relativas ao transporte 
+14.1. Número ONU ou número de ID 
+No. UN/ID : UN3300 
+ 
+14.2. Designação oficial de transporte da ONU 
+Transporte/expedição por via 
+rodoviária/ferroviária/via navegável 
+interior (ADR/RID/ADN) 
+: ÓXIDO DE ETILENO E DIÓXIDO DE CARBONO EM MISTURA 
+Transporte/expedição por via aérea 
+(ICAO-TI / IATA-DGR) 
+: Ethylene oxide and carbon dioxide mixture 
+FICHA DE DADOS DE SEGURANÇA  
+Versão  4.0  Número na FDS 300000001964  
+Data de revisão 24.11.2023   Data de Impressão 25.11.2023  
+ 
+13/17 
+MSDS_PT CARBOTIL 90  
+ 
+ 
+ 
+Transporte/expedição por via marítima 
+(IMDG) 
+: ETHYLENE OXIDE AND CARBON DIOXIDE MIXTURE 
+ 
+14.3. Classes de perigo para efeitos de transporte 
+Etiqueta(s) : 2.3 (2.1) 
+Transporte/expedição por via rodoviária/ferroviária/via navegável interior (ADR/RID/ADN) 
+Classe ou divisão : 2 
+Nº de identificação de perigo 
+ADR/RID/ADN 
+: 263  
+Código de túneis : (B/D) 
+ 
+Transporte/expedição por via marítima (IMDG) 
+Classe ou divisão : 2.3 
+ 
+ 
+14.4. Grupo de embalagem 
+Transporte/expedição por via 
+rodoviária/ferroviária/via navegável 
+interior (ADR/RID/ADN) 
+: Não aplicável, 
+Transporte/expedição por via aérea 
+(ICAO-TI / IATA-DGR) 
+: Não aplicável, 
+Transporte/expedição por via marítima 
+(IMDG) 
+: Não aplicável, 
+ 
+14.5. Perigos para o ambiente 
+Transporte/expedição por via rodoviária/ferroviária/via navegável interior (ADR/RID/ADN) 
+Poluentes marinhos : Não 
+ 
+Transporte/expedição por via aérea (ICAO-TI / IATA-DGR) 
+Poluentes marinhos : Não 
+ 
+Transporte/expedição por via marítima (IMDG) 
+Poluentes marinhos : Não 
+Grupo de segregação : Nenhum 
+ 
+14.6. Precauções especiais para o utilizador 
+Transporte/expedição por via aérea (ICAO-TI / IATA-DGR) 
+Aviões de Passageiros e Carga : Transporte proibido 
+Apenas  Aviões de Carga : Transporte proibido 
+ 
+Informações Adicionais
+Evitar o transporte em veículos onde o espaço de carga não está separado da cabine de condução. Assegurar 
+que o condutor do veículo conhece os perigos potenciais da carga bem como as medidas a tomar em caso de 
+acidente ou emergência. As informações de transporte não têm a finalidade  de apresentar todos os dados 
+regulamentares específicos deste material. Para obter informações de transporte completas, contate um 
+representante do Serviço de Assistência ao Cliente. 
+ 
+14.7. Transporte marítimo a granel em conformidade com os instrumentos da OMI 
+Não aplicável, 
+ 
+FICHA DE DADOS DE SEGURANÇA  
+Versão  4.0  Número na FDS 300000001964  
+Data de revisão 24.11.2023   Data de Impressão 25.11.2023  
+ 
+14/17 
+MSDS_PT CARBOTIL 90  
+ 
+ 
+ 
+SECÇÃO 15: Informação sobre regulamentação 
+15.1. Regulamentação/legislação específica para a substância ou mistura em matéria de saúde, 
+segurança e ambiente 
+País  especificação de 
+regras  
+notificação  
+EUA   TSCA Incluído no Inventário.  
+Austrália   AU AIICL Incluído no Inventário.  
+Canadá   DSL Incluído no Inventário.  
+Japão   ENCS (JP) Incluído no Inventário.  
+Coréia do Sul   KECI (KR) Incluído no Inventário.  
+China   IECSC Incluído no Inventário.  
+Suíça   CH INV Incluído no Inventário.  
+Taiwan   TCSI Incluído no Inventário.  
+Outro regulamentação 
+Regulamento (CE) n.º 1907/2006 do Parlamento Europeu e do Conselho de 18 
+de Dezembro de 2006 relativo ao registo, avaliação, autorização e 
+restrição de substâncias químicas (REACH), que cria a Agência Europeia 
+das Substâncias Químicas, que altera a Directiva 1999/45/CE e revoga o 
+Regulamento (CEE) n.º 793/93 do Conselho e o Regulamento (CE) n.º 
+1488/94 da Comissão, bem como a Directiva 76/769/CEE do Conselho e as 
+Directivas 91/155/CEE, 93/67/CEE, 93/105/CE e 2000/21/CE da Comissão, 
+como emendado. 
+ 
+Decreto-Lei n.º 293/2009 - Assegura a execução, na ordem jurídica 
+nacional, das obrigações decorrentes do Regulamento (CE) n.º 1907/2006, 
+do Parlamento Europeu e do Conselho, de 18 de Dezembro, relativo ao  
+registo, avaliação, autorização e restrição dos produtos químicos 
+(REACH) e que procede à criação da Agência Europeia dos Produtos 
+Químicos. 
+ 
+REGULAMENTO (UE) 2020/878 DA COMISSÃO de 18 de junho de 2020 que altera 
+o anexo II do Regulamento (CE) n.o 1907/2006 do Parlamento Europeu e do  
+Conselho relativo ao registo, avaliação, autorização e restrição dos 
+produtos químicos (REACH), como emendado. 
+ 
+REGULAMENTO (CE) n.º 1272/2008 DO PARLAMENTO EUROPEU E DO CONSELHO de 16 
+de Dezembro de 2008 relativo à classificação, rotulagem e embalagem de 
+substâncias e misturas, que altera e revoga as Directivas 67/548/CEE e  
+1999/45/CE, e altera o Regulamento (CE) n.º 1907/2006, como emendado. 
+ 
+Decreto-Lei n.º 220/2012, de 10 de outubro, assegura a execução, na 
+ordem jurídica interna, das obrigações decorrentes do regulamento (CE) 
+n.º 1272/2008, de 16 de dezembro, relativo à classificação, rotulagem e 
+embalagem de substâncias e misturas (regulamento CLP). 
+ 
+Decreto-Lei n.º 41-A/2010, de 29 de abril, que regula o transporte 
+terrestre, rodoviário e ferroviário, de mercadorias perigosas, 
+transpondo para a ordem jurídica interna a Diretiva n.º 2006/90/CE, da 
+Comissão, de 3 de Novembro, e a Diretiva n.º 2008/68/CE, do Parlamento 
+Europeu e do Conselho, de 24 de Setembro, na sua redação mais atual. 
+ 
+Decreto-Lei n.º 150/2015, de 5 de Agosto, estabelece o regime de 
+prevenção de acidentes graves que envolvem substâncias perigosas e de 
+FICHA DE DADOS DE SEGURANÇA  
+Versão  4.0  Número na FDS 300000001964  
+Data de revisão 24.11.2023   Data de Impressão 25.11.2023  
+ 
+15/17 
+MSDS_PT CARBOTIL 90  
+ 
+ 
+ 
+limitação das suas consequências para a saúde humana e para o ambiente, 
+transpondo a Diretiva n.º 2012/18/UE, do Parlamento Europeu e do 
+Conselho, de 4 de julho de 2012, relativa ao controlo dos perigos 
+associados a acidentes graves que envolvem substâncias perigosas. 
+ 
+Decreto-Lei n.º 24/2012, de 6 de fevereiro, que consolida as prescrições 
+mínimas em matéria de proteção dos trabalhadores contra os riscos para a 
+segurança e a saúde devido à exposição a agentes químicos no trabalho, 
+na sua redação mais atual. 
+ 
+Norma Portuguesa NP 1796:2014: Valores Limite de Exposição a Agentes 
+Químicos. 
+ 
+SEVESO III: UE. DIRETIVA 2012/18/UE (Seveso III) relativa 
+dos perigos associados a acidentes graves que envolvem 
+substâncias perigosas, Anexo I 
+: Abrangido. 
+ 
+15.2. Avaliação de segurança química 
+ Para este produto não é necessário efectuar uma avaliação de risco químico. 
+ 
+SECÇÃO 16: Outras informações 
+Assegurar que todas as regulamentações nacionais ou locais são respeitadas.  
+ 
+Advertências de perigo: 
+H220 Gás extremamente inflamável. 
+H230 Pode reagir explosivamente mesmo na ausência de ar. 
+H280 Contém gás sob pressão; risco de explosão sob a acção do calor. 
+H301 Tóxico por ingestão. 
+H314 Provoca queimaduras na pele e lesões oculares graves. 
+H315 Provoca irritação cutânea. 
+H318 Provoca lesões oculares graves. 
+H319 Provoca irritação ocular grave. 
+H331 Tóxico por inalação. 
+H335 Pode provocar irritação das vias respiratórias. 
+H336 Pode provocar sonolência ou vertigens. 
+H340 Pode provocar anomalias genéticas. 
+H350 Pode provocar cancro. 
+H360Fd Pode afectar a fertilidade. Suspeito de afectar o nascituro. 
+ 
+ 
+Indicação do método:  
+Gases inflamáveis Categoria 1A Gás extremamente inflamável. Método de cálculo  
+ 
+Gases sob pressão Gás liquefeito. Contém gás sob pressão; risco de explosão sob a acção do calor. Método de 
+cálculo  
+ 
+Toxicidade aguda: Categoria 3 Tóxico por ingestão. Método de cálculo  
+ 
+Toxicidade aguda: Categoria 3 Tóxico por inalação. Método de cálculo  
+ 
+Irritação da pele Categoria 2 Provoca irritação cutânea. Método de cálculo  
+ 
+Danos oculares graves Categoria 1 Provoca lesões oculares graves. Método de cálculo  
+FICHA DE DADOS DE SEGURANÇA  
+Versão  4.0  Número na FDS 300000001964  
+Data de revisão 24.11.2023   Data de Impressão 25.11.2023  
+ 
+16/17 
+MSDS_PT CARBOTIL 90  
+ 
+ 
+ 
+ 
+Mutagenicidade de célula germinativa Categoria 1B Pode provocar anomalias genéticas. Método de cálculo  
+ 
+Cancerogenicidade Categoria 1B Pode provocar cancro. Método de cálculo  
+ 
+Toxicidade reprodutiva Categoria 1B Pode afectar a fertilidade. Suspeito de afectar o nascituro. Método de cálculo  
+ 
+Toxicidade para órgãos-alvo específicos – exposição única Categoria 3 Pode provocar sonolência ou vertigens. 
+Método de cálculo  
+ 
+Toxicidade para órgãos-alvo específicos – exposição única Categoria 3 Pode provocar irritação das vias respiratórias. 
+Método de cálculo  
+ 
+Toxicidade para órgãos-alvo específicos – exposição repetida Categoria 1 Afecta os órgãos após exposição 
+prolongada ou repetida. Método de cálculo  
+ 
+ 
+FICHA DE DADOS DE SEGURANÇA  
+Versão  4.0  Número na FDS 300000001964  
+Data de revisão 24.11.2023   Data de Impressão 25.11.2023  
+ 
+17/17 
+MSDS_PT CARBOTIL 90  
+ 
+ 
+ 
+Abreviaturas e acrónimos: 
+ATE - Estimativa da toxicidade aguda 
+CLP - Regulamento (CE) n.º 1272/2008 relativo à Classificação, Rotulagem e Embalagem 
+REACH - Regulamento (CE) n.º 1907/2006 relativo ao Registo, Avaliação, Autorização e Restrição de Produtos 
+Químicos 
+EINECS - Inventário Europeu das Substâncias Químicas Existentes no Mercado 
+ELINCS - Lista Europeia das Substâncias Químicas Notificadas 
+CAS# - Número CAS (Chemical Abstracts Service) 
+PPE - Equipamento de proteção individual 
+Kow - Coeficiente de partição octanol-água 
+DNEL - Nível derivado de exposição sem efeito 
+LC50 - Concentração letal para 50 % de uma população de teste 
+LD50 - Dose letal para 50 % de uma população de teste (dose letal mediana) 
+NOEC - concentração sem efeitos observáveis 
+PNEC - Concentração Previsivelmente Sem Efeitos 
+RMM - Medida de gestão dos riscos 
+OEL - Limite de exposição profissional 
+PBT - Substância Persistente, Bioacumulável e Tóxica 
+vPvB - Muito Persistente e muito Bioacumulável 
+STOT - Toxicidade para órgãos-alvo específicos 
+CSA - Avaliação da segurança química 
+EN - Norma Europeia 
+UN - Organização das Nações Unidas 
+ADR - Acordo Europeu relativo ao Transporte Internacional de Mercadorias Perigosas por Estrada  
+IATA - Associação Internacional de Transporte Aéreo 
+IMDG - Código Marítimo Internacional para o Transporte de Mercadorias Perigosas 
+RID - Regulamento relativo ao Transporte Internacional Ferroviário de Mercadorias Perigosas 
+ADN - Acordo Europeu relativo ao Transporte Internacional de Mercadorias Perigosas por Via Naveg ável Interior 
+WGK - classes de perigo para a água 
+ 
+Referências bibliográficas importantes e fontes dos dados utilizados: 
+ECHA - Guia de orientação sobre a elaboração das fichas de dados de segurança 
+ECHA - Orientações sobre a Aplicação dos Critérios do Regulamento CRE 
+ECHA - Banco de dados de substâncias registadas https://echa.europa.eu 
+A base de dados da 3E 
+ 
+Preparado por  : Air Products and Chemicals, Inc. Global EH&S Departamento  
+ 
+ 
+Para mais informações consulte a página web http://www.airproducts.com. 
+  
+ 
+A presente Folha de Dados de Segurança foi estabelecida de acordo com as Directivas Europeias em vigor e é 
+aplicável a todos os países que traduziramas Directivas nas suas leis nacionais. REGULAMENTO (UE) 2020/878 
+DA COMISSÃO de 18 de junho de 2020 que altera o anexo II do Regulamento (CE) n. o 1907/2006 do Parlamento 
+Europeu e do Conselho relativo ao registo, avaliação, autorização e restrição dos produtos químicos (REACH).  
+ 
+As informações dadas neste documento são consideradas exactas até ao momento da sua impressão. Embora 
+tenham sido dispensados todos os cuidados na sua elaboração, nenhuma responsabilidade será aceite em caso de 
+danos ou acidentes resultantes da sua utilização. 
+ 
+ 
+ 

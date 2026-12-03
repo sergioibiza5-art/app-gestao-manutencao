@@ -1,0 +1,1149 @@
+ 
+ 
+Supelco- 48838 Página 1  de  18 
+ 
+The life science business of Merck operates as MilliporeSigma in the US and 
+Canada 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+FICHA DE INFORMAÇÃO DE 
+SEGURANÇA DE PRODUTO 
+QUÍMICO 
+de acordo com o Regulamento (CE) No. 1907/2006 
+Versão 6.7 
+Data da revisão 14.04.2023 
+Data de impressão 01.03.2025 
+ 
+SEÇÃO 1: Identificação do produto e da empresa 
+1.1 Identificadores do produto 
+Nome do produto : ÓXIDO DE ETILENO, 1X1ML, 50000UG/ML EM 
+MEOH 
+ 
+Referência do Produto : 48838 
+Marca : Supelco 
+Número REACH : Este produto é uma mistura. Número de inscrição REACH ver o 
+capítulo 3. 
+ 
+1.2 Usos identificados da substância ou mistura e usos não recomendados 
+Usos identificados : Produtos químicos de laboratório, Manufatura de substâncias 
+1.3 Detalhes do fornecedor da Ficha de Informação de Segurança de Produto Químico 
+- FISPQ 
+Empresa : Merck Life Science S.L. 
+Sucursal em Portugal 
+Alameda Fernão Lopes 12-5º B 
+P-1495-190 ALGÉS  
+Telefone : +351 21 924 2555 
+Número de Fax : +351 21 924 2610 
+Endereço de e-mail : serviciotecnico@merckgroup.com 
+1.4 Número do telefone de emergência 
+Núnero de Telefone de 
+Emergência 
+: +(351) 308 801 773 (CHEMTREC) 800 250 
+250 (CIAV) 
+ 
+ 
+  
+SEÇÃO 2: Identificação de perigos 
+2.1 Classificação da substância ou mistura 
+Classificação de acordo com o regulamento (CE) 1272/2008 
+Líquidos inflamáveis (Categoria 2), H225 
+Toxicidade aguda, Oral (Categoria 3), H301 
+Toxicidade aguda, Inalação (Categoria 3), H331 
+Toxicidade aguda, Dérmico (Categoria 3), H311 
+Corrosivo para a pele (Categoria 1), H314 
+Lesões oculares graves (Categoria 1), H318 
+ 
+ 
+Supelco- 48838 Página 2  de  18 
+ 
+The life science business of Merck operates as MilliporeSigma in the US and 
+Canada 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Mutagenicidade em células germinativas (Categoria 1B), H340 
+Carcinogenicidade (Categoria 1B), H350 
+Toxicidade à reprodução (Categoria 1B), H360FD 
+Toxicidade sistêmica de órgão-alvo específico - exposição única (Categoria 1), Olhos, 
+Sistema nervoso central, H370 
+Toxicidade sistêmica de órgão-alvo específico - exposição repetida (Categoria 2), Sistema 
+nervoso, H373 
+Para obter o texto completo das frases de perigo mencionadas nesta seção, consulte a 
+seção 16. 
+2.2 Elementos do rótulo 
+Rotulagem de acordo com o Regulamento (CE) 1272/2008 
+Pictograma 
+ 
+ 
+Palavra de advertência Perigo  
+Declaração de perigo 
+H225 Líquido e vapores altamente inflamáveis. 
+H301 + H311 + H331 Tóxico se ingerido, em contato com a pele ou se inalado. 
+H314 Provoca queimadura severa à pele e dano aos olhos. 
+H340 Pode provocar defeitos genéticos. 
+H350 Pode provocar câncer. 
+H360FD Pode prejudicar a fertilidade. Pode prejudicar o feto. 
+H370 Provoca dano aos órgãos (Olhos, Sistema nervoso central). 
+H373 Pode provocar dano aos órgãos (Sistema nervoso) por 
+exposição repetida ou prolongada.  
+declaração de precaução 
+P202 Não manuseie o produto antes de ter lido e compreendido todas 
+as precauções de segurança. 
+P210 Mantenha afastado do calor/ faísca/ chama aberta/ superfícies 
+quentes.- Não fume. 
+P280 Use luvas protetoras/ roupas protetoras/ proteção para os 
+olhos/ proteção para o rosto. 
+P303 + P361 + P353 EM CASO DE CONTATO COM A PELE (ou com o cabelo): Retire 
+imediatamente toda a roupa contaminada. Enxague a pele com 
+água. 
+P304 + P340 + P310 EM CASO DE INALAÇÃO: Remova a pessoa para local ventilado 
+e a mantenha em repouso numa posição que não dificulte a 
+respiração. Contate imediatamente um CENTRO DE 
+INFORMAÇÃO TOXICOLÓGICA ou um médico. 
+P305 + P351 + P338 EM CASO DE CONTATO COM OS OLHOS: Enxágue 
+cuidadosamente com água durante vários minutos. No caso de 
+uso de lentes de contato, remova-as, se for fácil. Continue 
+enxaguando.  
+Frases Suplementares de 
+Perigo 
+nenhum 
+ 
+ Restrita ao uso por profissionais. 
+ 
+Rotulagem reduzida (<= 125 ml) 
+ 
+ 
+Supelco- 48838 Página 3  de  18 
+ 
+The life science business of Merck operates as MilliporeSigma in the US and 
+Canada 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Pictograma 
+ 
+ 
+Palavra de advertência Perigo  
+Declaração de perigo 
+H340 Pode provocar defeitos genéticos. 
+H350 Pode provocar câncer. 
+H370 Provoca dano aos órgãos. 
+H314 Provoca queimadura severa à pele e dano aos olhos. 
+H360FD Pode prejudicar a fertilidade. Pode prejudicar o feto. 
+H301 + H311 + H331 Tóxico se ingerido, em contato com a pele ou se inalado.  
+declaração de precaução 
+P202 Não manuseie o produto antes de ter lido e compreendido todas 
+as precauções de segurança. 
+P280 Use luvas protetoras/ roupas protetoras/ proteção para os 
+olhos/ proteção para o rosto. 
+P303 + P361 + P353 EM CASO DE CONTATO COM A PELE (ou com o cabelo): Retire 
+imediatamente toda a roupa contaminada. Enxague a pele com 
+água. 
+P304 + P340 + P310 EM CASO DE INALAÇÃO: Remova a pessoa para local ventilado 
+e a mantenha em repouso numa posição que não dificulte a 
+respiração. Contate imediatamente um CENTRO DE 
+INFORMAÇÃO TOXICOLÓGICA ou um médico. 
+P305 + P351 + P338 EM CASO DE CONTATO COM OS OLHOS: Enxágue 
+cuidadosamente com água durante vários minutos. No caso de 
+uso de lentes de contato, remova-as, se for fácil. Continue 
+enxaguando.  
+Frases Suplementares de 
+Perigo 
+nenhum 
+2.3 Outros Perigos 
+Esta substância/mistura não contém componentes que podem ser considerados 
+persistentes, bioacumulativos e tóxicos (PBT), ou muito persistentes e muito 
+bioacumulativos (vPvB) em níveis a partir de 0,1%. 
+ 
+  
+SEÇÃO 3: Composição e Informações sobre os ingredientes 
+3.2 Misturas 
+Fórmula : C2H4O 
+Peso molecular : 44,05 g/mol  
+Componente Classificação Concentração 
+Metanol 
+ Nº CAS 
+N° CE 
+N° de Index 
+Número de 
+registo 
+67-56-1 
+200-659-6 
+603-001-00-X 
+01-2119433307-44-
+XXXX 
+Flam. Liq. 2; Acute Tox. 3; 
+STOT SE 1; H225, H301, 
+H331, H311, H370 
+Limites de concentração: 
+ >= 10 %: STOT SE 1, 
+H370; 3 - < 10 %: STOT 
+SE 2, H371; 
+ 
+>= 90 - <= 
+100 % 
+ 
+ 
+Supelco- 48838 Página 4  de  18 
+ 
+The life science business of Merck operates as MilliporeSigma in the US and 
+Canada 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Ethylene oxide 
+ Nº CAS 
+N° CE 
+N° de Index 
+Número de 
+registo 
+75-21-8 
+200-849-9 
+603-023-00-X 
+01-2119432402-53-
+XXXX 
+Chem. Unst. Gas A; Flam. 
+Gas 1A; Press. Gas 
+Liquefied gas; Acute Tox. 
+3; Skin Corr. 1B; Eye 
+Dam. 1; Muta. 1B; Carc. 
+1B; Repr. 1B; STOT SE 3; 
+STOT RE 1; H230, H220, 
+H280, H301, H331, H314, 
+H318, H340, H350, 
+H360FD, H336, H335, 
+H372 
+ 
+>= 5 - < 10 
+% 
+Para obter o texto completo das frases de perigo mencionadas nesta seção, consulte a 
+seção 16. 
+  
+SEÇÃO 4: Medidas de primeiros socorros 
+4.1 Descrição das medidas de emergência 
+Recomendação geral 
+O prestador de primeiros socorros deve se proteger. Mostrar esta FISPQ ao médico de 
+plantão. 
+Se inalado 
+Após inalação: exposição ao ar fresco. Chamar imediatamente um médico. Em caso de 
+paragem respiratória: Proceder imediatamente à ventilação cardiopulmonar; 
+eventualmente aporte de oxigénio. 
+Em caso de contato com a pele 
+No caso dum contacto com a pele: Retirar imediatamente toda a roupa contaminada. 
+Enxaguar a pele com água/tomar um duche. Chamar o médico imediatamente . 
+Em caso de contato com o olho 
+Após contacto com os olhos: Enxaguar abundantemente com água. Consultar 
+imediatamente um oftalmologista. Remova as lentes de contato. 
+Se ingerido 
+Após a ingestão: ar fresco. Dar de beber etanolo à vítima (por exemplo, um copo de bebida 
+alcoólica 40%). Chamar um médico imediatamente (mencionar a ingestão de metanol). 
+Apenas em casos excepcionais, se cuidados médicos não estiverem disponíveis dentro de 
+uma hora, provocar o vómito (apenas em pessoas totalmente conscientes) e dar de beber 
+etanol novamanete à vítima (cerca de 0,3 ml de uma bebida alcoólica 40% / kg de peso 
+corporal / hora). Não tentar neutralizar o agente tóxico. 
+4.2 Sintomas e efeitos mais importantes, agudos e retardados 
+Os sintomas e efeitos mais importantes conhecidos descrevem-se na  etiqueta (ver secção 
+2.2) e / ou na secção 11 
+ 
+4.3 Indicação da atenção médica imediata e do tratamento especial necessário 
+dados não disponíveis 
+ 
+ 
+ 
+ 
+Supelco- 48838 Página 5  de  18 
+ 
+The life science business of Merck operates as MilliporeSigma in the US and 
+Canada 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+SEÇÃO 5: Medidas de combate a incêndio 
+5.1 Meios de extinção 
+Meios adequados de extinção 
+Água Espuma Dióxido de carbono (CO2) Pó seco 
+Agentes de extinção inadequados 
+Para esta substância/mistura, não há limitações dos agentes de extinção. 
+5.2 Riscos especiais resultantes da substância ou da mistura 
+Óxidos de carbono 
+Óxidos de carbono 
+Combustível. 
+Prestar atenção aos retornos. 
+Os vapores são mais pesados que o ar e podem espalhar-se junto ao solo. 
+Em caso de incêndio formam-se gases inflamáveis e vapores perigosos. 
+A formação de misturas explosivas com o ar é possível já a temperaturas normais. 
+5.3 Precauções para bombeiros 
+Não ficar na zona de perigo sem aparelhos respiratórios autónomos apropriados para 
+respiração  independente do ambiente. De forma a evitar o contacto com a pele, mantenha 
+uma distância de segurança e utilize vestuário protetor adequado. 
+5.4 Informações complementares 
+Remover o recipiente da zona de perigo; arrefecer com água. Evitar a contaminação de 
+águas superficiais e subterrâneas pela água de combate a incêndios. 
+ 
+  
+SECÇÃO 6: Medidas em caso de fuga accidental 
+6.1 Precauções pessoais, equipamentos de proteção e procedimentos de emergência 
+Conselho para o pessoal da não emergência: Não respirar vapores nem aerossóis. Evitar 
+o contacto com a substância. Assegurar ventilação adequada. Manter afastado do calor e 
+de fontes de ignição. Evacuar a área de perigo, observar os procedimentos de 
+emergência, consultar um especialista. 
+Para a proteção individual, consultar a seção 8. 
+6.2 Precauções ambientais 
+Não permitir a entrada do produto nos esgotos. Risco de explosão. 
+6.3 Métodos e materiais de contenção e limpeza 
+Cobrir os drenos. Colectar, ligar e bombear fugas para fora. Observar as possíveis 
+restricções materiais (ver secções 7 e 10). Retirar cuidadosamente com material 
+absorvente de líquidos (p.e. Chemizorb®). Em seguida junte aos resíduos a tratar. Limpe 
+a área afectada. 
+6.4 Consulta a outras seções 
+Para eliminação de resíduos ver secção 13. 
+  
+SEÇÃO 7: Manuseio e armazenamento 
+7.1 Precauções para manuseio seguro 
+Recomendações para manuseio seguro 
+Trabalhar com chaminé. Não inalar a substância/mistura. Evitar a formação de 
+vapores/aerossóis. 
+ 
+ 
+Supelco- 48838 Página 6  de  18 
+ 
+The life science business of Merck operates as MilliporeSigma in the US and 
+Canada 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Orientação para prevenção de fogo e explosão 
+Armazenar afastado de chamas, superfícies aquecidas e fontes de ignição.Evite acúmulo de 
+cargas eletrostáticas. 
+Medidas de higiene 
+Mudar imediatamente a roupa contaminada. Profilaxia cutânea. Depois de terminar o 
+trabalho, lavar as mãos e a cara. 
+Ver precauções na secção 2.2 
+7.2 Condições para armazenamento seguro, incluindo incompatibilidades 
+Condições de armazenamento 
+Guardar o recipiente hermeticamente fechado em local seco e bem ventilado. Manter 
+afastado do calor e de fontes de ignição. Manter fechado ou numa área acessível só a 
+pessoas qualificadas ou autorizadas. 
+Classe de armazenagem 
+Classe de armazenagem (Alemanha) (TRGS 510): 3: Líquidos inflamáveis 
+7.3 Utilizações finais específicas 
+Aparte dos usos mencionados na secção 1.2 não se estipulam outros usos específicos 
+  
+SEÇÃO 8: Controle de exposição e proteção individual 
+8.1 Parâmetros de controle 
+Componentes com parâmetros a controlar no local de trabalho 
+Componente Nº CAS Parâmetro
+s de 
+controle 
+Valor Base 
+Metanol 
+ 
+67-56-1 
+ 
+TWA 200 ppm  
+260 mg/m3 
+ 
+Valores limite de exposição 
+profissional indicativos 
+ Observaçõ
+es 
+Indicativo 
+Identifica a possibilidade da significante captação através 
+da pele 
+  VLE-MP 200 ppm  
+ 
+ 
+Segurança e Saúde no Trabalho 
+- Valores limite de exposição 
+profissional a agentes químicos 
+  Perigo de absorção cutânea 
+  VLE_CD 250 ppm  
+ 
+ 
+Segurança e Saúde no Trabalho 
+- Valores limite de exposição 
+profissional a agentes químicos 
+  Perigo de absorção cutânea 
+  oito horas 200 ppm  
+260 mg/m3 
+ 
+Valores limites de exposição 
+profissional indicativos 
+  Uma notação cutânea atribuída ao valor limite de exposição 
+profissional assinala a possibilidade de absorção 
+significativa através de pele. 
+ 
+ 
+Supelco- 48838 Página 7  de  18 
+ 
+The life science business of Merck operates as MilliporeSigma in the US and 
+Canada 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Ethylene oxide 
+ 
+75-21-8 
+ 
+TWA 1 ppm  
+1,8 mg/m3 
+ 
+Directiva 2004/37/CE relativa à 
+protecção dos trabalhadores 
+contra riscos ligados à 
+exposição a agentes 
+cancerígenos ou mutagénicos 
+durante o trabalho 
+  Pele 
+Agentes cancerígenos ou mutagénicos 
+  VLE-MP 1 ppm  
+ 
+ 
+Segurança e Saúde no Trabalho 
+- Valores limite de exposição 
+profissional a agentes químicos 
+  Agente carcinogénico suspeito no Homem. 
+  TWA 1 ppm  
+1,8 mg/m3 
+ 
+Valores limite de exposição 
+profissional 
+  Pele 
+Limites de exposição profissional a amostras biológicas 
+Componente Nº CAS Parametros Valor Amostras 
+biológicas 
+Base 
+Metanol 67-56-1 
+ 
+Metanol 15 mg/l Urina Norma 
+Portuguesa 1796 
+- Índices 
+biológicos de 
+exposição 
+ Observaçõ
+es 
+Fim do turno 
+8.2 Controles da exposição 
+Equipamento de Proteção Individual (EPI) 
+ 
+Proteção ocular/ facial 
+Use equipamento de proteção ocular testado e aprovado de acordo com as normas 
+governamentais adequadas, tais como NIOSH (US) ou EN 166 (EU). Óculos de 
+segurança bem ajustados 
+Proteção para a pele 
+Manusear com luvas. As luvas devem ser inspecionadas antes da utilização. Use 
+uma técnica adequada para a remoção das luvas (sem tocar a superfície exterior da 
+luva) para evitar o contacto da pele com o produto. Descarte as luvas contaminadas 
+após o uso, em conformidade com as leis e boas práticas de laboratório . Lavar e 
+secar as mãos.  
+As luvas protetoras selecionadas devem satisfazer às especificações da 
+Regulamentação 2016/425 (UE) e o padrão EN 374 correspondente.  
+Contato total 
+Materiais: borracha butílica 
+espessura mínima da capa: 0,3 mm 
+Pausa: 480 min 
+Material ensaiado:Butoject® (KCL 897 / Aldrich Z677647, Tamanho M)  
+Contato com salpicos 
+Materiais: Borracha nitrílica 
+ 
+ 
+Supelco- 48838 Página 8  de  18 
+ 
+The life science business of Merck operates as MilliporeSigma in the US and 
+Canada 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+espessura mínima da capa: 0,11 mm 
+Pausa: 30 min 
+Material ensaiado:Dermatril® (KCL 740 / Aldrich Z677272, Tamanho M)  
+fonte de dados: KCL GmbH, D-36124 Eichenzell, Telefone +49 (0)6659 87300, e-
+mail sales@kcl.de, Método de ensaio: EN374 
+Se for utilizado em solução, ou misturado com outras substâncias, sob condições 
+que diferem do EN 374, contatar o fornecedor de luvas da CE. Esta recomendação é 
+apenas desejável e deve ser avaliada por um responsável de segurança e higiene 
+industrial familiarizado com a situação específica de utilização pretendida pelos 
+nossos clientes. Não deve ser interpretado como uma oferta de aprovação para 
+qualquer cenário de uso específico  
+Proteção do corpo 
+Tecido protetor antiestático retardador de chama. 
+Proteção respiratória 
+necessário em caso de formação de vapores/aerossóis. 
+Nossas recomendações sobre proteção respiratória de filtragem são baseadas nas 
+seguintes normas: DIN EN 143, DIN 14387 e outras normas associadas relacionadas 
+ao sistema de proteção respiratória utilizado. 
+Tipo de Filtro recomendado: Filtro tipo ABEK 
+O empresário tem de garantir que a manutenção, limpeza e teste de equipamentos 
+de proteção respiratória são realizados de acordo com as instruções do produtor. 
+Estas medidas devem ser devidamente documentadas. 
+Controle da exposição ambiental 
+Não permitir a entrada do produto nos esgotos. Risco de explosão. 
+ 
+ 
+  
+SEÇÃO 9: Propriedades físicas e químicas 
+9.1 Informações sobre propriedades físico-químicas básicas 
+a) Estado físico líquido 
+b) Cor dados não disponíveis 
+c) Odor dados não disponíveis 
+d) Ponto de 
+fusão/congelamento 
+-98 °C 
+e) Ponto de ebulição 
+inicial e faixa de 
+temperatura de 
+ebulição 
+65 °C 
+f) Inflamabilidade 
+(sólido, gás) 
+dados não disponíveis 
+g) Limites superiores / 
+inferiores de 
+inflamabilidade ou de 
+explosão 
+Limite superior de explosividade: 36,5 %(V) 
+Limite inferior de explosividade: 6 %(V) 
+h) Ponto de inflamação 10 °C - vaso fechado 
+i) Temperatura de dados não disponíveis 
+ 
+ 
+Supelco- 48838 Página 9  de  18 
+ 
+The life science business of Merck operates as MilliporeSigma in the US and 
+Canada 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+autoignição 
+j) Temperatura de 
+decomposição 
+dados não disponíveis 
+k) pH dados não disponíveis 
+l) Viscosidade Viscosidade, cinemática: dados não disponíveis 
+Viscosidade, dinâmica: dados não disponíveis 
+m) Solubilidade em água solúvel 
+n) Coeficiente de 
+partição (n-
+octanol/água) 
+dados não disponíveis 
+o) Pressão de vapor 133 hPa 
+p) Densidade 0,790 gr/cm3 
+ Densidade relativa dados não disponíveis 
+q) Densidade relativa 
+do vapor 
+dados não disponíveis 
+r) Características da 
+partícula 
+dados não disponíveis 
+ 
+s) Riscos de explosão dados não disponíveis 
+t) Propriedades 
+oxidantes 
+dados não disponíveis 
+9.2 Outra informação de segurança 
+dados não disponíveis 
+  
+SEÇÃO 10: Estabilidade e reatividade 
+10.1 Reatividade 
+Os vapores podem formar misturas explosivas com o ar. 
+10.2 Estabilidade química 
+O produto é estável quimicamente sob condições ambiente padrão (temperatura 
+ambiente). 
+10.3 Possibilidade de reações perigosas 
+dados não disponíveis 
+10.4 Condições a serem evitadas 
+Aquecimento. 
+10.5 Materiais incompatíveis 
+ácidos, Cloretos ácidos, Anidridos ácidos, Oxidantes, Metais alcalinos, Agentes redutores 
+10.6 Produtos perigosos de decomposição 
+Em caso de incendio: veja-se secção 5 
+ 
+ 
+ 
+ 
+Supelco- 48838 Página 10  de  18 
+ 
+The life science business of Merck operates as MilliporeSigma in the US and 
+Canada 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+SEÇÃO 11: Informaçõoes toxicológicas 
+11.1 Informações sobre efeitos toxicológicos 
+Mistura 
+Toxicidade aguda 
+Oral: dados não disponíveis 
+Estimativa de toxicidade aguda Oral - 93,59 mg/kg 
+(Método de cálculo) 
+Sintomas: Se ingerido, queimaduras severas na boca e garganta, assim como perfuração 
+do esôfago e do estômago. 
+Estimativa de toxicidade aguda Inalação - 4 h - 2,94 mg/l - vapor(Método de cálculo) 
+ 
+Sintomas: irritação das mucosas, Tosse, Respiração superficial, Possiveis concequências:, 
+lesão das vias respiratórias 
+Estimativa de toxicidade aguda Dérmico - 300,1 mg/kg 
+(Método de cálculo) 
+Corrosão/irritação à pele. 
+Observações: dados não disponíveis 
+Lesões oculares graves/irritação ocular 
+Observações: dados não disponíveis 
+Observações:  Mistura provoca lesões oculares graves. 
+Perigo de cegueira! 
+Sensibilização respiratória ou à pele 
+dados não disponíveis 
+Mutagenicidade em células germinativas 
+Pode alterar o material genético. 
+Possível mutagênico 
+Carcinogenicidade 
+Este produto é ou contém um componente que foi relatado como sendo carcinogênico 
+segundo sua classificação pela IARC, OSHA, ACGIH, NTP ou EPA. 
+ 
+ 
+ 
+Possivelmente carcinogênico. 
+ 
+Toxicidade à reprodução 
+dados não disponíveis 
+Pode causar dano à criança em gestação. 
+Pode comprometer a fertilidade. 
+Toxicidade sistêmica de órgão-alvo específico - exposição única 
+ 
+Observações: dados não disponíveis 
+Mistura afecta os orgãos. - Olhos, Sistema nervoso central 
+Toxicidade sistêmica de órgão-alvo específico - exposição repetida 
+Observações: dados não disponíveis 
+Mistura pode afectar os órgãos após exposição prolongada ou repetida. 
+ - Sistema nervoso 
+ 
+ 
+Supelco- 48838 Página 11  de  18 
+ 
+The life science business of Merck operates as MilliporeSigma in the US and 
+Canada 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Perigo por aspiração. 
+dados não disponíveis 
+11.2 Informação adicional 
+Propriedades desreguladoras do sistema endócrino 
+Produto: 
+Avaliação : A substância/mistura não contém componentes 
+considerados como tendo propriedades 
+desreguladoras do sistema endócrino de acordo 
+com o artigo 57(f) do REACH ou o Regulamento 
+Delegado da Comissão (UE) 2017/2100 ou o 
+Regulamento da Comissão (UE) 2018/605 a 
+níveis de 0,1% ou superiores. 
+Distúrbios gastro-intestinais, Pode provocar convulsões., sensação de queimadura, Tosse, 
+respiração ruidosa, laringite, Respiração superficial, Dor de cabeça, Náusea, Vômitos, A 
+exposição a grandes quantidades pode provocar:, Convulsões 
+Até onde sabemos, as propriedades químicas, físicas e toxicológicas não foram 
+minuciosamente investigadas. 
+Outras propriedades perigosas não podem ser excluídas. 
+ 
+Esta substância deve ser manuseada com cuidado especial. 
+ 
+Manusear de acordo com as boas práticas industriais de higiene e segurança. 
+  
+Componentes   
+Metanol 
+Toxicidade aguda 
+Estimativa de toxicidade aguda Oral - 100,1 mg/kg 
+(Parecer técnico) 
+Observações: Classificado de acordo com o Regulamento (CE) 1272/2008, Anexo VI 
+(Tabela 3.1/3.2) 
+Sintomas: Náusea, Vômitos 
+Estimativa de toxicidade aguda Inalação - 4 h - 3,1 mg/l - vapor 
+(Parecer técnico) 
+Observações: Classificado de acordo com o Regulamento (CE) 1272/2008, Anexo VI 
+(Tabela 3.1/3.2) 
+Sintomas: Irritação nas vias respiratórias. 
+Estimativa de toxicidade aguda Dérmico - 300,1 mg/kg 
+(Parecer técnico) 
+Observações: Classificado de acordo com o Regulamento (CE) 1272/2008, Anexo VI 
+(Tabela 3.1/3.2) 
+Corrosão/irritação à pele. 
+Pele - Coelho 
+Resultado: Não provoca irritação na pele 
+Observações: (ECHA) 
+Observações: Efeito desengordurante com formação de pele áspera e gretada. 
+Lesões oculares graves/irritação ocular 
+Olhos - Coelho 
+Resultado: Não irrita os olhos 
+ 
+ 
+Supelco- 48838 Página 12  de  18 
+ 
+The life science business of Merck operates as MilliporeSigma in the US and 
+Canada 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Observações: (ECHA) 
+Sensibilização respiratória ou à pele 
+Teste de sensibilização: - Cobaia 
+Resultado: negativo 
+(Diretriz de Teste de OECD 406) 
+Mutagenicidade em células germinativas 
+Os critérios de classificação não são completos em relação aos dados disponíveis. 
+Tipos de testes: Teste de Ames 
+Sistema de teste: Salmonella typhimurium  
+Resultado: negativo 
+Tipos de testes: Teste de mutação de genes em células de mamíferos in vitro 
+Sistema de teste: Células pulmonares de hamster chinês  
+Resultado: negativo 
+Método: Diretriz de Teste de OECD 474 
+Espécie: Rato - masculino e feminino - Medula óssea 
+Resultado: negativo 
+Carcinogenicidade 
+Não mostrou efeitos carcinogênicos em experiências com animais. 
+Toxicidade à reprodução 
+Os critérios de classificação não são completos em relação aos dados disponíveis. 
+Toxicidade sistêmica de órgão-alvo específico - exposição única 
+Provoca dano aos órgãos. - Olhos, Sistema nervoso central 
+Observações: Classificado de acordo com o Regulamento (CE) 1272/2008, Anexo VI 
+(Tabela 3.1/3.2) 
+Toxicidade aguda oral - Náusea, Vômitos 
+Toxicidade aguda - Inalação - Irritação nas vias respiratórias. 
+Toxicidade sistêmica de órgão-alvo específico - exposição repetida 
+dados não disponíveis 
+Perigo por aspiração. 
+dados não disponíveis 
+  
+Ethylene oxide 
+Toxicidade aguda 
+DL50 Oral - Rato - 72,0 mg/kg 
+Observações: (RTECS) 
+Estimativa de toxicidade aguda Oral - 72 mg/kg 
+(Método de cálculo) 
+CL50 Inalação - Rato - masculino e feminino - 4 h - 2,76 mg/l - vapor 
+(Diretriz de Teste de OECD 403) 
+Estimativa de toxicidade aguda Inalação - 2,76 mg/l - vapor 
+(Método de cálculo) 
+Dérmico: dados não disponíveis 
+Corrosão/irritação à pele. 
+Pele - Coelho 
+Resultado: Provoca queimaduras. 
+Observações: (ECHA) 
+ 
+ 
+Supelco- 48838 Página 13  de  18 
+ 
+The life science business of Merck operates as MilliporeSigma in the US and 
+Canada 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Observações: Classificado de acordo com o Regulamento (CE) 1272/2008, Anexo VI 
+(Tabela 3.1/3.2) 
+Lesões oculares graves/irritação ocular 
+Observações: Provoca lesões oculares graves. 
+Sensibilização respiratória ou à pele 
+dados não disponíveis 
+Mutagenicidade em células germinativas 
+Pode provocar defeitos genéticos. 
+Carcinogenicidade 
+Presumido como tendo potencial carcinogênico para humanos 
+Toxicidade à reprodução 
+Pode prejudicar o feto. 
+Pode prejudicar a fertilidade. 
+Toxicidade sistêmica de órgão-alvo específico - exposição única 
+Inalação - Pode provocar irritação das vias respiratórias. - Sistema respiratório 
+Observações: Classificado de acordo com o Regulamento (CE) 1272/2008, Anexo VI 
+(Tabela 3.1/3.2) 
+Pode provocar sonolência ou vertigem. - Sistema nervoso 
+Observações: Classificado de acordo com o Regulamento (CE) 1272/2008, Anexo VI 
+(Tabela 3.1/3.2) 
+Toxicidade sistêmica de órgão-alvo específico - exposição repetida 
+Provoca danos aos órgãos por exposição repetida ou prolongada. 
+ - Sistema nervoso 
+Observações: Classificado de acordo com o Regulamento (CE) 1272/2008, Anexo VI 
+(Tabela 3.1/3.2) 
+Perigo por aspiração. 
+dados não disponíveis 
+ 
+  
+SEÇÃO 12: Informações ecológicas 
+12.1 Toxicidade 
+Mistura 
+dados não disponíveis 
+12.2 Persistência e degradabilidade 
+dados não disponíveis 
+12.3 Potencial bioacumulativo 
+dados não disponíveis 
+12.4 Mobilidade no solo 
+dados não disponíveis 
+12.5 Resultados da avaliação PBT e vPvB 
+Esta substância/mistura não contém componentes que podem ser considerados 
+persistentes, bioacumulativos e tóxicos (PBT), ou muito persistentes e muito 
+bioacumulativos (vPvB) em níveis a partir de 0,1%. 
+12.6 Propriedades desreguladoras do sistema endócrino 
+Produto:
+ 
+ 
+Supelco- 48838 Página 14  de  18 
+ 
+The life science business of Merck operates as MilliporeSigma in the US and 
+Canada 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Avaliação : A substância/mistura não contém componentes 
+considerados como tendo propriedades 
+desreguladoras do sistema endócrino de acordo com o 
+artigo 57(f) do REACH ou o Regulamento Delegado da 
+Comissão (UE) 2017/2100 ou o Regulamento da 
+Comissão (UE) 2018/605 a níveis de 0,1% ou 
+superiores. 
+ 
+12.7 Outros efeitos adversos 
+dados não disponíveis 
+Componentes 
+Metanol 
+Toxicidade para os 
+peixes 
+Ensaio por escoamento CL50 - Lepomis macrochirus - 15.400,0 
+mg/l  - 96 h 
+(US-EPA)  
+Toxicidade em 
+daphnias e outros 
+invertebrados 
+aquáticos. 
+Ensaio semiestático CE50 - Daphnia magna (pulga d'água ou 
+dáfnia) - 18.260 mg/l  - 96 h 
+(Diretrizes para o teste 202 da OECD) 
+  
+Toxicidade para as 
+algas 
+Ensaio estático CE50r - Pseudokirchneriella subcapitata (alga 
+verde) - ca. 22.000,0 mg/l  - 96 h 
+(Diretrizes para o teste 201 da OECD)  
+Toxicidade para as 
+bactérias 
+Ensaio estático CI50 - lodo ativado - > 1.000 mg/l  - 3 h 
+(Diretrizes para o teste 209 da OECD)  
+Toxicidade para os 
+peixes(Toxicidade 
+crônica) 
+NOEC - Oryzias latipes (Cyprinodontidae) - 7.900 mg/l  - 200 h 
+Observações: (Ficha de datos de seguridad externa) 
+ 
+Ethylene oxide 
+Toxicidade para os 
+peixes 
+Ensaio estático CL50 - Pimephales promelas (vairão gordo) - 84 
+mg/l  - 96 h 
+(US-EPA)  
+Toxicidade em 
+daphnias e outros 
+invertebrados 
+aquáticos. 
+Ensaio estático CL50 - Daphnia magna (pulga d'água ou dáfnia) 
+- 212 mg/l  - 48 h 
+(US-EPA) 
+  
+Toxicidade para as 
+algas 
+Ensaio estático CE50r - Pseudokirchneriella subcapitata - 240 
+mg/l  - 96 h 
+(US-EPA)  
+Toxicidade para as 
+bactérias 
+Ensaio estático CE50 - lodo ativado - > 713 mg/l  - 3 h 
+(Diretrizes para o teste 209 da OECD) 
+ 
+ 
+ 
+ 
+Supelco- 48838 Página 15  de  18 
+ 
+The life science business of Merck operates as MilliporeSigma in the US and 
+Canada 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+SEÇÃO 13: Considerações sobre tratamento e disposição 
+13.1 Métodos de tratamento de resíduos 
+Produto 
+O material residual deve ser eliminado de acordo com os regulamentos nacionais e locais. 
+Deixar os produtos químicos nos recipientes originais.  Não misturar com outros materiais 
+residuais. Manusear os recipientes não limpos como o próprio produto. Directiva relativa 
+aos resíduos 2008/98/CE nota.  
+ 
+  
+SEÇÃO 14: Informações sobre transporte 
+14.1 Número ONU 
+ADR/RID: 1230 IMDG: 1230 IATA: 1230 
+14.2 Nome de embarque correto da ONU 
+ADR/RID:  METANOL, SOLUÇÃO 
+IMDG:  METHANOL, SOLUTION 
+IATA:  Methanol, SOLUTION 
+14.3 Classes de riscos de transporte 
+ADR/RID: 3 (6.1) IMDG: 3 (6.1) IATA: 3 (6.1) 
+14.4 Grupo de embalagem 
+ADR/RID: II IMDG: II IATA: II 
+14.5 Perigos ambientais 
+ADR/RID:  não IMDG Poluente marinho: não IATA: não 
+14.6 Precauções especiais para os usuários 
+Código de restrição para 
+túneis 
+: (D/E) 
+Informações 
+complementares 
+: dados não disponíveis 
+ 
+  
+SEÇÃO 15: Regulamentações 
+15.1 Normas de segurança, saúde e ambientais específicas para a substância ou 
+mistura  
+Esta ficha de dados de segurança obedece aos requisitos do Regulamento (UE) nº 
+1907/2006. 
+Autorizações e / ou restrições de uso 
+REACH - Restrições aplicáveis ao fabrico, à 
+colocação no mercado e à utilização de 
+determinadas substâncias e preparações 
+perigosas e de certos artigos perigosos (Anexo 
+XVII) 
+: Metanol 
+Ethylene oxide 
+ 
+Legislação nacional 
+Seveso III: Diretiva 2012/18/EU do Parlamento 
+Europeu e do Conselho sobre o controle de 
+maiores perigos de acidentes envolvendo 
+substâncias perigosas. 
+: TOXICIDADE AGUDA 
+ 
+ 
+Supelco- 48838 Página 16  de  18 
+ 
+The life science business of Merck operates as MilliporeSigma in the US and 
+Canada 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ : LÍQUIDOS INFLAMÁVEIS 
+ : Metanol 
+ : Óxido de etileno 
+ 
+ 
+Outra regulamentação 
+Observe as restrições de trabalho relativas a proteção de maternidade, c o rigorosa, onde  
+aplicável.  
+Fique atento para a proteção de pessoas jovens no trabalho, conforme a Dir 94/33/CE.  
+15.2 Avaliação de segurança química 
+Para este produto não se realizou uma avaliação de segurança química 
+  
+SEÇÃO 16: Outras informações 
+Texto completo das Declarações H mencionadas nas seções 2 e 3. 
+H220 Gás extremamente inflamável. 
+H225 Líquido e vapores altamente inflamáveis. 
+H230 Pode reagir explosivamente mesmo na ausência de ar. 
+H280 Contém gás sob pressão: pode explodir sob ação do calor. 
+H301 Líquido e vapores altamente inflamáveis. 
+H301 + H311 + 
+H331 
+Tóxico se ingerido, em contato com a pele ou se inalado. 
+H311 Provoca dano aos órgãos (Olhos, Sistema nervoso central). 
+H314 Tóxico se ingerido. 
+H318 Tóxico se ingerido, em contato com a pele ou se inalado. 
+H331 Tóxico em contato com a pele. 
+H335 Provoca queimadura severa à pele e dano aos olhos. 
+H336 Provoca lesões oculares graves. 
+H340 Tóxico se inalado. 
+H350 Pode provocar irritação das vias respiratórias. 
+H360FD Gás extremamente inflamável. 
+H370 Pode reagir explosivamente mesmo na ausência de ar. 
+H371 Contém gás sob pressão: pode explodir sob ação do calor. 
+H372 Tóxico se ingerido ou se inalado. 
+H373 Provoca queimadura severa à pele e dano aos olhos. 
+ 
+ 
+Supelco- 48838 Página 17  de  18 
+ 
+The life science business of Merck operates as MilliporeSigma in the US and 
+Canada 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Texto completo de outras abreviações 
+ADN - Acordo europeu relativo ao transporte internacional de mercadorias perigosas por 
+via navegável interior; ADR - Acordo Relativo ao Transporte Internacional de 
+Mercadorias Perigosas por Estrada; AIIC - Inventário Australiano de Químicos 
+Industriais; ASTM - Sociedade Americana para a Testagem de Materiais; bw - Peso 
+corporal; CMR - Cancerígeno, mutagénico ou tóxico para a reprodução; DIN - Norma do 
+Instituto Alemão de Normalização; DSL - Lista de Substâncias Domésticas (Canadá); 
+ECx - Concentração associada pela resposta de x%; ELx - Taxa de carregamento 
+associada à resposta de x%; EmS - Procedimento de Emergência; ENCS - Substâncias 
+Químicas Novas e Existentes (Japão); ErCx - Concentração associada à resposta de taxa 
+de crescimento de x%; GHS - Sistema Globalmente Harmonizado; GLP - Boa Prática 
+Laboratorial; IARC - Agência Internacional de Pesquisa sobre Câncer; IATA - Associação 
+Internacional do Transporte Aéreo; IBC - Código Internacional para a Construção e 
+Equipamento de Navios que Transportam Substâncias Químicas Perigosas a Granel; 
+IC50 - concentração média máxima inibitória; ICAO - Organização Internacional da 
+Aviação Civil; IECSC - Relação de Substâncias Químicas Existentes na China; IMDG - 
+Código Marítimo Internacional de Mercadorias Perigosas; IMO - Organização Marítima 
+Internacional; ISHL - Lei de Saúde e Segurança Industrial (Japão); ISO - Organização 
+Internacional para a Padronização; KECI - Relação de Químicos Existentes na Coreia; 
+LC50 - Concentração Letal para 50% de uma população de teste; LD50 - Dose Letal para 
+50% de uma População de teste (Dose Letal Média); MARPOL - Convenção Internacional 
+para a Prevenção de Poluição dos Navios; n.o.s. - N.E.: Não especificado. NO(A)EC - 
+Concentração máxima que não éobservado nenhum efeito (adverso); NO(A)EL - Nivel 
+máximo que não é observado nenhum efeito (adverso); NOELR - Taxa de Carregamento 
+que não éobservado nenhum efeito; NZIoC - Relação de Químicos da Nova Zelândia; 
+OECD - Organização para a Cooperação e o Desenvolvimento Econômico; OPPTS - 
+Gabinete de Segurança Química e Prevenção à Poluição; PBT - Substância Persistente, 
+Bioacumulativa e Tóxica; PICCS - Relação de Substâncias Químicas e Químicos das 
+Filipinas; (Q)SAR - Relações (Quantitativas) entre Estrutura Química e Atividade 
+Biológica ; REACH - Regulamento (CE) No 1907/2006 do Parlamento Europeu e do 
+Concelho a propósito do Registro, da Avaliação, Autorização, e Restrição de Químicos; 
+RID - Regulamento relativo ao transporte internacional ferroviário de mercadorias 
+perigosas; SADT - Temperatura de Decomposição Autoacelerada; SDS - FISPQ: Ficha de 
+Informações de Segurança de Produtos Químicos; TCSI - Relação de Substâncias 
+Químicas de Taiwan; TECI - Inventário de Químicos Existente na Tailândia; TSCA - Lei 
+de Controle de Substâncias Tóxicas (Estados Unidos); UN - Nações Unidas; UNRTDG - 
+Recomendações para o Transporte de Produtos Perigosos das Nações Unidas; vPvB - 
+Muito Persistentes e Muito Bioacumulativos 
+Classificação da mistura Procedimento de 
+classificação: 
+Flam. Liq.2 H225 Baseado em dados ou 
+avaliações do produto 
+Acute Tox.3 H301 Método de cálculo 
+Acute Tox.3 H331 Método de cálculo 
+Acute Tox.3 H311 Método de cálculo 
+Skin Corr.1 H314 Método de cálculo 
+Eye Dam.1 H318 Método de cálculo 
+Muta.1B H340 Método de cálculo 
+Carc.1B H350 Método de cálculo 
+ 
+ 
+Supelco- 48838 Página 18  de  18 
+ 
+The life science business of Merck operates as MilliporeSigma in the US and 
+Canada 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Repr.1B H360FD Método de cálculo 
+STOT SE1 H370 Método de cálculo 
+STOT RE2 H373 Método de cálculo 
+ 
+Informações complementares 
+Acredita-se que as informações acima estejam correctas, embora não pretendam ser 
+totalmente abrangentes, devendo ser usadas apenas como um guia. A informação 
+contida neste documento esta baseada no presente estado do nosso conhecimento e é 
+aplicável ás precauções de segurança  apropriadas para o produto.  Não representa 
+nenhuma garantia das propriedades do produto. A Corporação Sigma-Aldrich e as suas 
+companhias afiliadas, não responderão por nenhum dano resultante do manuseio ou do 
+contato com o produto acima. Consultar  www.sigma-aldrich.com e/ou o verso da 
+factura ou nota que acompanha o produto para tomar conhecimento dos termos 
+adicionais e condições de venda. 
+Direitos exclusivos, 2020, da Sigma-Aldrich Co. LLC. Permissão concedida para fazer 
+número ilimitado de cópias em papel, somente para uso interno. 
+A marca no cabeçalho e/ou rodapé deste documento pode não corresponder 
+temporariamente ao produto adquirido, uma vez que alteramos a nossa marca. No 
+entanto, todas as informações no documento referentes ao produto não sofreram 
+alterações e correspondem ao produto encomendado. Para obter mais informações, 
+envie um e-mail para mlsbranding@sial.com. 
+ 
+ 
+ 
+ 

@@ -1,0 +1,555 @@
+       
+ 
+                                                                                                                                                        1 / 14 
+Ficha de dados de segurança 
+conforme Regulamento (CE) N.º 1907/2006 (REACH) 
+Data da revisão: 19.05.2023   Versão: 7.5   Data de impressão: 19.05.2023 
+SECÇÃO 1: Identificação da substância/mistura e da sociedade/empresa 
+ 
+1.1 Identificador do produto 
+Nome comercial do produto/Denominação: Ácido sulfúrico 95% TECHNICAL 
+Nº do produto: 20685 
+nº CAS: 7664-93-9 
+Número de identifição - UE: não aplicável 
+EU REACH N.º: Este produto é uma mistura. Consulte a seção 3 para obter os números de 
+registro EU REACH quando aplicável. 
+Outras designações: nenhuma 
+ 
+1.2 Utilizações identificadas relevantes da substância ou mistura e utilizações desaconselhadas 
+ Usos identificados relevantes: Reagente químicos 
+ 
+1.3 Identificação do fornecedor da ficha de dados de segurança 
+Portugal 
+ 
+VWR International – Material de Laboratório, Sociedade Unipessoal, Lda 
+Morada Edifício Ramazzotti  
+Avenida do Forte 6, P -1.09 e P-1.10 
+ 
+Código postal/Localidade 2790-072 Carnaxide (Portugal) 
+Telefone + 351 213600770 
+Telefax + 351 213600798/9 
+E-mail (pessoa competente) SDS@avantorsciences.com 
+ 
+1.4 Número de telefone de emergência 
+Telefone 800 250 250  
+CIAV (Centro de Informação Antivenenos), Rua Almirante Barroso, 36 
+1000-013 Lisboa 
+ 
+
+       
+ 
+                                                                                                                                                        2 / 14 
+SECÇÃO 2: Identificação dos perigos 
+2.1  Classificação da substância ou mistura 
+2.1.1  Classificação de acordo com o regulamento (CE) N.º 1272/2008 [CRE] 
+Classes de risco e categorias de risco Advertências de perigo 
+Substância ou mistura corrosiva para os metais, Categoria 1 H290 
+Corrosão cutânea, Categoria 1A H314 
+ 
+2.2  Elementos do rótulo 
+2.2.1  Classificação de acordo com o regulamento (CE) nº 1272/2008 [CRE] 
+Pictogramas de risco 
+ 
+ 
+Palavra-sinal: Perigo 
+ 
+Advertências de 
+perigo 
+ 
+H290 Pode ser corrosivo para os metais. 
+H314 Provoca queimaduras na pele e lesões oculares graves. 
+ 
+Recomendações de 
+prudência 
+ 
+P280 Usar luvas de protecção/vestuário de protecção/protecção ocular/protecção facial. 
+P301+P330+P331 EM CASO DE INGESTÃO: enxaguar a boca. NÃO provocar o vómito. 
+P302+P352 SE ENTRAR EM CONTACTO COM A PELE: lavar abundantemente com água/… 
+P304+P340 EM CASO DE INALAÇÃO: retirar a pessoa para uma zona ao ar livre e mantê-la numa posição que não 
+dificulte a respiração. 
+P305+P351+P338 SE ENTRAR EM CONTACTO COM OS OLHOS: enxaguar cuidadosamente com água durante vários minutos. Se 
+usar lentes de contacto, retire-as, se tal lhe for possível. Continuar a enxaguar. 
+P308+P310 EM CASO DE exposição ou suspeita de exposição: Contacte imediatamente um CENTRO DE INFORMAÇÃO 
+ANTIVENENOS/médico. 
+ 
+ 
+ 
+2.3 Outros perigos 
+As substâncias presentes na mistura não cumprem os critérios PBT/mPmB nos termos do REACH, Anexo XIII. 
+
+       
+ 
+                                                                                                                                                        3 / 14 
+SECÇÃO 3: Composição / informação sobre os componentes 
+3.1 Substâncias 
+não aplicável 
+3.2 Misturas 
+Componentes perigosos Classificação de acordo com o regulamento (CE) N.º 1272/2008 [CRE] 
+Nome da substância Concentração Identificador Classes de risco e 
+categorias de risco 
+ATE, Limites de 
+concentração e/ou 
+fator de multiplicação 
+Ácido sulfúrico 90 - 100% nº CAS: 7664-93-9 
+N.º CE: 231-639-5 
+EU REACH N.º:  
+01-2119458838-20-
+XXXX 
+Met. Corr. 1 - H290 
+Skin Corr. 1A - H314 
+Skin Corr. 1A; H314: C ≥ 
+15 % 
+Skin Irrit. 2; H315: 5 % ≤ 
+C < 15 % 
+Eye Irrit. 2; H319: 5 % ≤ 
+C < 15 % 
+ 
+ 
+ 
+ 
+SECÇÃO 4: Primeiros socorros 
+4.1 Descrição das medidas de primeiros socorros 
+Informação geral 
+EM CASO DE exposição: Contacte imediatamente um CENTRO DE INFORMAÇÃO ANTIVENENOS/médico. Em caso de perda de 
+consciência e constatação de respiração, colocar numa posição estável e pedir assistência médica. Nunca ministrar nada pela 
+boca a uma pessoa inconsciente ou a uma pessoa com espasmos. Mudar o vestuário sujo e contaminado. Não deixar as pessoas 
+atingidas sem vigilância. 
+Em caso de inalação 
+Contacte imediatamente um CENTRO DE INFORMAÇÃO ANTIVENENOS/médico. Remover a pessoa afectada para o ar livre e 
+mantê-la quente e calma. Em caso de dificuldade respiratória ou paragem respiratória, iniciar respiração artificial. 
+Em caso de contacto com a pele 
+Após contacto com a pele, lavar imediata e abundantemente com água e sabão. Despir de imediato o vestuário contaminado, 
+saturado. É necessário tratamento médico imediato, uma vez que as queimaduras químicas podem levar a feridas de cura difícil. 
+Após o contacto com os olhos: 
+Em caso de contacto com os olhos, lavar de imediato com bastante água corrente mantendo as pálpebras abertas e consultar um 
+oftalmologista. Proteger o olho não atingido. Se usar lentes de contacto, retire-as, se tal lhe for possível. Continue a enxaguar. 
+Após ingestão 
+Contacte imediatamente um CENTRO DE INFORMAÇÃO ANTIVENENOS/médico. NÃO provocar o vómito. Lavar a boca com muita 
+água. Não dar nada a comer ou a beber. 
+Auto-protecção do socorrista 
+Primeiros socorros: Atenção à própria protecção! 
+4.2 Sintomas e efeitos mais importantes, tanto agudos como retardados 
+O material é extremamente destrutivo para o tecido das membranas mucosas 
+       
+ 
+                                                                                                                                                        4 / 14 
+e trato respiratório superior, olhos e pele. Provoca queimaduras na pele e lesões oculares graves. Em caso de inalação: Tosse. 
+Dificuldade respiratória. Edema do pulmão. Após contato com a pele: Causa feridas de cura difícil. Ocorrência de queimaduras 
+químicas graves semelhantes a uma queimadura. Após o contacto com os olhos: Risco de cegueira. Depois de engolir: Risco de 
+perfuração do estômago se ingerido. 
+4.3 Indicações sobre cuidados médicos urgentes e tratamentos especiais necessários 
+Após a inalação, indica-se aplicação imediata de glicocorticóides (inalativos), administração de oxigênio e imobilização da pessoa 
+afetada. Se necessário, todas as medidas adicionais de profilaxia do edema pulmonar. Após a inalação do vapor, as funções 
+cardiovascular e pulmonar devem ser monitoradas cuidadosamente. Após a descontaminação da pele, tratamento da dor e 
+profilaxia do choque. Após ingestão: Não provoque o vómito. Sem administração oral de fluidos, carvão ativado ou laxantes, sem 
+lavagem gástrica, mas aspiração do fluido do estômago por sonda nasogástrica, evitando a intubação, se possível em 60 minutos. 
+ 
+SECÇÃO 5: Medidas de combate a incêndios 
+5.1 Meios de extinção 
+Meios de extinção adequados 
+O produto em si não é combustível. 
+Adequar as medidas de extinção ao local. 
+ 
+Agentes extintores não recomendados por motivos de segurança 
+Jacto de spray de água 
+ 
+5.2 Perigos especiais decorrentes da substância ou mistura 
+Em caso de incendio podem formar-se: 
+Enxofre óxido 
+ 
+5.3 Recomendações para o pessoal de combate a incêndios 
+Se o fogo atingir os explosivos, NÃO tentar combatê-lo. 
+Equipamento especial de protecção em caso de incêndio: 
+Utilizar aparelho respiratório autónomo e uma combinação de protecção contra as substâncias químicas. 
+Não deixar entrar a água de extinção na canalização, terras ou ambiente aquático. 
+Não inalar os gases de explosão ou combustão. 
+Utilizar água pulverizada para protecção das pessoas e refrescamento dos recipientes. 
+Em caso de incêndio: evacuar a zona. 
+ 
+SECÇÃO 6: Medidas a tomar em caso de fugas acidentais 
+6.1 Precauções individuais, equipamento de protecção e procedimentos de emergência 
+Em caso de incêndio importante e de grandes quantidades: Remover as pessoas para um local com segurança. Utilizar aparelho 
+respiratório autónomo e uma combinação de protecção contra as substâncias químicas. 
+6.2 Precauções a nível ambiental 
+Não permitir a entrada no solo/subsolo. Nao deixar verter na canalizaçao ou no ambiente aquático. 
+6.3 Métodos e materiais de confinamento e limpeza 
+Não recolocar o produto derramado no recipiente original para fins de reutilização. Limpar cuidadosamente os objectos e o chão 
+contaminados sob observação das normas ambientais. Recolher com um agente absorvente inerte e eliminar como resíduo 
+sujeito a vigilância especial. Material adequado para diluir ou neutralizar: Cal Soda 
+       
+ 
+                                                                                                                                                        5 / 14 
+6.4 Remissão para outras secções 
+Limpar de imediato as quantidades derramadas. 
+SECÇÃO 7: Manuseamento e armazenagem 
+7.1 Precauções para um manuseamento seguro 
+Evitar: 
+Inalação 
+Evitar todo o contacto com os olhos e com a pele. 
+Usar chaminé de extracção (laboratório). 
+No manuseamento aberto devem ser usados dispositivos com exaustão local. 
+No caso de a exaustão local ser impossível ou insuficiente, toda a área de trabalho deve ser ventilada tecnicamente. 
+Limpar cuidadosamente a pele imediatamente depois do manuseamento do produto. 
+Lavar as mãos antes das pausas e ao fim do trabalho. Evitar todo o contacto com os olhos e com a pele. Não comer, beber ou 
+fumar durante a utilização. Manter os irrigadores oculares a postos e assinalar visivelmente a sua localização 
+7.2 Condições de armazenagem segura, incluindo eventuais incompatibilidades 
+Temperatura de armazenamento recomendada: 15-25 °C 
+Classe de armazenamento: 8B 
+Manter o recipiente bem fechado em local bem ventilado. Manter/guardar afastado de matérias combustíveis. 
+7.3 Utilizações finais específicas 
+Para além dos usos mencionados na secção 1.2, não são previstos outros usos específicos 
+SECÇÃO 8: Controlo da exposição/protecção individual 
+8.1  Parâmetros de controlo 
+Receituário 
+(Denominação) 
+Fonte País parâmetro Valor límite Observações 
+Ácido sulfúrico DNEL EU Trabalhador, 
+Inalação, longo 
+prazo, local 
+0,05 mg/m³  
+Ácido sulfúrico DNEL EU Trabalhador, 
+Inalação, curto 
+prazo, local 
+0,1 mg/m³  
+Ácido sulfúrico Directive 98/24/EC EU LTV 0,05 mg/m³ Mist 
+Ácido sulfúrico DL24_2012 PT VLE-MP 0,05 mg/m³  
+Ácido sulfúrico Local Standard 
+NPEN1796_2014 
+PT VLE-MP 0,2 mg/m³ A2 (M); Função 
+respiratória 
+ 
+8.2  Controlo da exposição 
+8.2.1  Controlos técnicos adequados 
+Têm prioridade as medidas técnicas e o uso de processos de trabalho adequados, antes da aplicação de equipamentos de 
+protecçlão pessoal. No manuseamento aberto devem ser usados dispositivos com exaustão local. 
+ 
+       
+ 
+                                                                                                                                                        6 / 14 
+8.2.2 Protecção individual 
+Usar vestuário de protecção adequado. No trabalho com agentes químicos só pode ser usado vestuário de protecção contra 
+produtos químicos com a marcação CE, seguida do código composto por quatro dígitos. 
+Protecção dos olhos/do rosto 
+Óculos de armação com protecção lateral normas DIN (Instituto Alemão de Normalização)/NE EN 166 
+Recomendação: VWR 111-0432 
+Protecção da pele 
+No manuseamento de substâncias químicas só devem ser usadas luvas de protecção contra produtos químicos com marca CE 
+seguida do código composto por quatro dígitos. Produtos de protecção manual recomendados normas DIN (Instituto Alemão 
+de Normalização)/NE EN ISO 374 No caso de uma utilização intencional das luvas, lavá-las antes de as remover e conservá-las 
+em local arejado. 
+ 
+Em caso de contacto breve com a pele 
+Material adequado: CR (policloroprenos, borracha de cloropreno) 
+Espessura do material das luvas: 0,75 mm 
+Tempo de penetração: 120-240 min 
+Produtos de protecção manual recomendados: VWR 112-2308 
+  
+Em caso de contacto prolongado com as mãos 
+Material adequado: borracha de butilo/FKM (borracha de flúor) 
+Espessura do material das luvas: 0,70 mm 
+Tempo de penetração: > 480 min 
+Produtos de protecção manual recomendados: VWR 112-3819 
+  
+Protecção respiratória 
+É necessária protecção respiratória quando: formação de aerossol ou névoa 
+Aparelho de protecção respiratória adequado: Máscara completa/semi-máscara/quarto de máscara (EN 
+136/140) 
+Recomendação: VWR 111-0206 
+Material adequado: ABEK2P3 
+Recomendação: VWR 111-0059 
+  
+Informações suplementares 
+Lavar as mãos antes das pausas e ao fim do trabalho. Evitar todo o contacto com os olhos e com a pele. Não comer, beber ou 
+fumar durante a utilização. Manter os irrigadores oculares a postos e assinalar visivelmente a sua localização 
+8.2.3  Controlo da exposição ambiental 
+não existem dados disponíveis. 
+       
+ 
+                                                                                                                                                        7 / 14 
+SECÇÃO 9: Propriedades físicas e químicas 
+9.1  Informações sobre propriedades físicas e químicas de base 
+  a) Aspecto 
+   Estado físico: líquido/a 
+   Cor: incolor 
+  b) Odor: inodoro 
+  c) Limiar olfactivo: não existem dados disponíveis. 
+ 
+ Dados básicos relevantes de segurança 
+  
+  d) pH: < 1 (20 °C) 
+  e) Ponto de fusão/ponto de congelação: -7,5 °C 
+  f) Ponto de ebulição inicial e intervalo de ebulição: não existem dados disponíveis. 
+  g) Ponto de inflamação: não existem dados disponíveis. 
+  h) Taxa de evaporação: não existem dados disponíveis. 
+  i) Inflamabilidade (sólido, gás): não aplicável 
+  j) Limites de inflamabilidade ou de explosividade  
+   Limite inferior de explosividade: não existem dados disponíveis. 
+   Limite superior de explosão: não existem dados disponíveis. 
+  k) Pressão de vapor: não existem dados disponíveis. 
+  l) Densidade de vapor: 3,4 (20 °C) 
+  m) Densidade: 1,84 g/cm³ (20 °C) 
+  n) Solubilidade(s)  
+   Solubilidade na água: soluble (20°C) 
+  o) Coeficiente de partição n-octanol/água: não existem dados disponíveis. 
+  p) Temperatura de auto-ignição: não existem dados disponíveis. 
+  q) Temperatura de decomposição: não aplicável 
+  r) Viscosidade  
+   Viscosidade cinemática: não existem dados disponíveis. 
+   Viscosidade dinâmica: 24 mPa*s (20 °C) 
+  s) Propriedades explosivas: não aplicável 
+  t) Propriedades comburentes: não aplicável 
+ u) características de partículas: não se aplica a líquidos 
+ 
+9.2 Outras informações 
+  Densidade aparente: não existem dados disponíveis. 
+  Índice de refracção: não existem dados disponíveis. 
+  Constante de dissociação: não existem dados disponíveis. 
+  tensão superficial: não existem dados disponíveis. 
+  Constante de Henry: não existem dados disponíveis. 
+SECÇÃO 10: Estabilidade e reactividade 
+10.1 Reactividade 
+Corrosivo para os metais 
+ 
+       
+ 
+                                                                                                                                                        8 / 14 
+10.2 Estabilidade química 
+O produto é estável químicamente sob condicóes ambiente padráo (temperatura ambiente). 
+ 
+10.3 Possibilidade de reacções perigosas 
+Reação/reacções explosiva(s) com: 
+Metais alcalinos 
+Metal alcalino-terroso 
+Alcalis (lixívias) 
+Reage violentamente com: 
+metais leves 
+Metais em forma de pó 
+Reacção exotérmica com: 
+Água. 
+Substância, orgânico 
+ 
+10.4 Condições a evitar 
+Humidade 
+ 
+10.5 Materiais incompatíveis 
+Metal. 
+ 
+10.6 Produtos de decomposição perigosos 
+não existem dados disponíveis. 
+ 
+10.7 Informações suplementares 
+não existem dados disponíveis. 
+ 
+SECÇÃO 11: Informação toxicológica 
+11.1 Informações sobre as classes de perigo, tal como definidas no Regulamento (CE) n.o 1272/2008 
+Efeitos agudos 
+Toxicidade oral aguda: 
+Ácido sulfúrico - LD50: > 2140 mg/kg - Ratazana - (Merck KGaA) 
+Toxicidade dérmica aguda: 
+não existem dados disponíveis. 
+Toxicidade aguda de inalação: 
+Ácido sulfúrico - LC50: 375 mg/m³ - Ratazana - (IUCLID) 
+Efeito irritante e cauterizante: 
+Irritação primária da pele: 
+Provoca queimaduras na pele e lesões oculares graves. 
+Irritação dos olhos: 
+Provoca lesões oculares graves. 
+Irritação das vias respiratórias: 
+não aplicável 
+       
+ 
+                                                                                                                                                        9 / 14 
+Sensibilização respiratória ou cutânea 
+Em caso de contacto com a pele: não sensivel 
+Em caso de inalação: não sensivel 
+ 
+Toxicidade para órgãos-alvo específicos (STOT) - exposição única 
+não aplicável 
+ Toxicidade para órgãos-alvo específicos (STOT) - exposição repetida 
+ não aplicável 
+ Efeitos CMR (cangerígenos, mutagénicos e tóxicos para a reprodução) 
+ Cancerogenidade 
+ Não existe indicação de efeito carcinogénico no ser humano. 
+ Mutagenicidade em células germinativas 
+ Não existem indicações de mutagenecidade de células germinais no ser humano. 
+ Toxicidade reprodutiva 
+ Não existem indicações de toxicidade reprodutiva no ser humano. 
+ Perigo de aspiração 
+ não aplicável 
+ Outros efeitos adversos 
+ não existem dados disponíveis. 
+ Informações suplementares 
+ não existem dados disponíveis. 
+11.2 Informações sobre outros perigos: 
+Este produto não contém uma substância com propriedades desreguladoras do sistema endócrino em humanos, uma vez que 
+nenhum componente cumpre os critérios. 
+ 
+SECÇÃO 12: Informação ecológica 
+12.1 Ecotoxicidade 
+Tóxicidade para os peixes: 
+não existem dados disponíveis. 
+Tóxicidade daphnia: 
+Ácido sulfúrico - LC50: 42,5 mg/l (48 h) - Portmann, J.E., and K.W. Wilson 1971. The Toxicity of 140 Substances to the Brown 
+Shrimp and Other Marine Animals. Shellfish Information Leaflet No.22 (2nd Ed.), Ministry of Agric.Fish.Food, Fish.Lab.Burnham-
+on-Crouch: 12p. 
+Tóxicidade para as algas: 
+não existem dados disponíveis. 
+Tóxicidade bacteriana: 
+não existem dados disponíveis. 
+       
+ 
+                                                                                                                                                        10 / 14 
+12.2 Persistência e degradabilidade 
+não existem dados disponíveis. 
+12.3 Potencial de bioacumulação 
+Coeficiente de partição n-octanol/água: não existem dados disponíveis. 
+12.4 Mobilidade no solo: 
+não existem dados disponíveis. 
+12.5 Resultados da avaliação PTB/vPvB 
+As substâncias presentes na mistura não cumprem os critérios PBT/mPmB nos termos do REACH, Anexo XIII. 
+12.6 Propriedades desreguladoras do sistema endócrino 
+Este produto não contém uma substância que tenha propriedades de desregulação endócrina em relação ao meio ambiente. 
+12.7 Outros efeitos adversos 
+não existem dados disponíveis. 
+ 
+SECÇÃO 13: Considerações relativas à eliminação 
+13.1 Métodos de tratamento de resíduos 
+Eliminação apropriada / Produto 
+Eliminar de acordo com as disposições legais. Para o tratamento dos resíduos, contactar a entidade responsável e autorizada 
+para o tratamento. Encaminhar para uma incineração de resíduos especiais sob respeito das disposições oficiais. 
+Código de resíduos produto: não existem dados disponíveis. 
+Eliminação apropriada / Embalagem 
+Eliminar de acordo com as disposições legais. As embalagens contaminadas devem ser tratadas como a substância. 
+Informações suplementares 
+não existem dados disponíveis. 
+SECÇÃO 14: Informações relativas ao transporte 
+Transporte por via terrestre (ADR/RID) 
+ 
+14.1  Número ONU ou número de ID: 1830 
+14.2  Designação oficial de transporte da ONU:  ÁCIDO SULFÚRICO  
+14.3  Classes de perigo para efeitos de transporte: 8 
+  Código de classificação:  C1 
+  Rótulo(s) de perigo: 8 
+14.4  Grupo de embalagem:  II 
+14.5 Perigos para o ambiente: Não 
+14.6 Precauções especiais para o utilizador:   
+ Número de identificação do perigo: 80 
+ código de restriução de túneis: E 
+  (É proibida a passagem através de túneis da categoria E.) 
+       
+ 
+                                                                                                                                                        11 / 14 
+ 
+Transporte marítimo (IMDG) 
+ 
+14.1  Número ONU ou número de ID: 1830 
+14.2  Designação oficial de transporte da ONU:  SULPHURIC ACID  
+14.3  Classes de perigo para efeitos de transporte: 8 
+  Código de classificação:   
+  Rótulo(s) de perigo: 8 
+14.4  Grupo de embalagem:  II 
+14.5 Perigos para o ambiente: Não 
+ Poluente marinho: Não 
+14.6 Precauções especiais para o utilizador:   
+  Grupo de segregação: 1 
+  Número EmS F-A S-B 
+14.7 Transporte marítimo a granel em conformidade com os instrumentos da OMI 
+ insignificante 
+ 
+Transporte aéreo (ICAO-TI / IATA-DGR) 
+ 
+14.1  Número ONU ou número de ID: 1830 
+14.2  Designação oficial de transporte da ONU:  SULPHURIC ACID  
+14.3  Classes de perigo para efeitos de transporte: 8 
+  Código de classificação:   
+  Rótulo(s) de perigo: 8 
+14.4  Grupo de embalagem:  II 
+14.5  Precauções especiais para o utilizador:   
+ 
+       
+ 
+                                                                                                                                                        12 / 14 
+SECÇÃO 15: Informação sobre regulamentação 
+15.1 Regulamentaçao/legislaçao específica para a substância ou mistura em matéria de saúde, segurança e 
+ambiente 
+Directivas da UE 
+- Regulamento (CE) n. o  1907/2006 do Parlamento Europeu e do Conselho, de 18 de Dezembro de 2006 , relativo ao registo, 
+avaliação, autorização e restrição de substâncias químicas (REACH), que cria a Agência Europeia das Substâncias Químicas, que 
+altera a Directiva 1999/45/CE e revoga o Regulamento (CEE) n. o  793/93 do Conselho e o Regulamento (CE) n. o  1488/94 da 
+Comissão, bem como a Directiva 76/769/CEE do Conselho e as Directivas 91/155/CEE, 93/67/CEE, 93/105/CE e 2000/21/CE da 
+Comissão 
+- Regulamento (CE) n. o 1272/2008 do Parlamento Europeu e do Conselho, de 16 de Dezembro de 2008 , relativo à classificação, 
+rotulagem e embalagem de substâncias e misturas, que altera e revoga as Directivas 67/548/CEE e 1999/45/CE, e altera o 
+Regulamento (CE) n. o 1907/2006 
+- Regulamento (UE) 2020/878 da Comissão que altera o Regulamento (CE) n.o 1907/2006 do Parlamento Europeu e do Conselho 
+relativo ao registo, avaliação, autorização e restrição dos produtos químicos (REACH) 
+ 
+Regulamentos nacionais 
+não existem dados disponíveis. 
+Classe de perigo para a água: não existem dados disponíveis. 
+15.2 Avaliação da segurança química 
+Não foram realizadas avaliações da segurança química para substâncias contidas nesta mistura. 
+       
+ 
+                                                                                                                                                        13 / 14 
+SECÇÃO 16: Outras informações  
+Abreviaturas e acrónimos 
+VLE-CD - Limite de exposição de curta duração: valor-limite acima do qual não devem ocorrer exposições e referente a um período de 
+15 minutos, excepto quando houver especificação em contrário 
+VLE-MP - Média ponderada no tempo (limite de exposição de longa duração): medido ou calculado em relação a uma média ponderada 
+no tempo para um período de referência de oito horas 
+ACGIH - American Conference of Governmental Industrial Hygiensts 
+ADR - European Agreement concerning the International Carriage of Dangerous Goods by Road 
+AGS - Committee on Hazardous Substances (Ausschuss für Gefahrstoffe) 
+CLP - Regulation on Classification, Labelling and Packaging of Substances and Mixtures 
+DFG - German Research Foundation (Deutsche Forschungsgemeinschaft) 
+DNEL - Derived No Effect Level 
+Gestis - Information system on hazardous substances of the German Social Accident Insurance (Gefahrstoffinformationssystem der 
+Deutschen Gesetzlichen Unfallversicherung) 
+IATA-DGR - International Air Transport Association-Dangerous Goods Regulations 
+ICAO-TI - International Civil Aviation Organization-Technical Instructions 
+IMDG - International Maritime Code for Dangerous Goods 
+KOSHA - Korea Occupational Safety and Health Agency 
+LTV - Long Term Value 
+NIOSH - National Institute for Occupational Safety and Health 
+OSHA - Occupational Safety & Health Administration 
+PBT - Persistent, Bioaccumulative and Toxic 
+PNEC - Predicted No Effect Concentration 
+RID - Regulation concerning the International Carriage of Dangerous Goods by Rail 
+STV - Short Term Value 
+SVHC - Substances of Very High Concern 
+vPvB - very Persistent, very Bioaccumulative 
+H290 - Pode ser corrosivo para os metais. 
+H314 - Provoca queimaduras na pele e lesões oculares graves. 
+ 
+ 
+Instruções de formação: Providenciar aos operadores de informação, instrução e formação adequadas. 
+ 
+ 
+Referências importantes na literatura e fontes de dados 
+Esta ficha de dados de segurança foi preparada com base nas informações disponíveis ao público, como informações TOXNET, dossiê 
+de substâncias da Agência Europeia de Produtos Químicos (ECHA), documentos de institutos internacionais de pesquisa do câncer 
+(Monografias da IARC), dados do Programa Nacional de Toxicologia dos EUA, Agência dos EUA para Substâncias Tóxicas e Doenças 
+Controle (ATSDR), sites PubChem e SDS de nossos fabricantes de matéria-prima.  
+ 
+       
+ 
+                                                                                                                                                        14 / 14 
+Classificação de acordo com o regulamento (CE) N.º 1272/2008 [CRE] - Procedimento de classificação 
+Advertências de perigo Classes de risco e categorias de risco Procedimento de classificação 
+H290 Met. Corr. 1 Dados obtidos através de avaliação por 
+especialistas. 
+H314 Skin Corr. 1A Método de cálculo. 
+ 
+Informação adicional 
+Indicações de mudanças Implementação: Regulamento da Comissão (UE) 2020/878 
+Se você precisar de uma explicação da alteração, entre em contato com o fornecedor 
+(SDS@avantorsciences.com). 
+ 
+A informação contante desta ficha de segurança baseia-se no conhecimento actual. As informações devem ser 
+um ponto de referência para o manuseamento seguro do produto mencionado neste folheto informativo sobre 
+segurança, relativamente ao seu armazenamento, processamento, transporte e eliminação. As indicações não 
+são aplicáveis a outros produtos. Em caso de o produto ser misturado ou preparado com outros materiais, as 
+indicações constantes neste folheto informativo sobre segurança não são automaticamente transferíveis para 
+o novo material. 
+ 
