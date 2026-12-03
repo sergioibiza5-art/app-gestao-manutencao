@@ -12,6 +12,7 @@ import {
 import { formatDate } from "@/lib/format";
 import { formatLisbonDateTimeInput } from "@/lib/lisbon-time";
 import { GasFields } from "../gas-fields";
+import { PreservingHsaForm } from "../../preserving-form";
 import { inputClass, textareaClass } from "@/app/components/ui";
 import {
   Check,
@@ -163,7 +164,7 @@ export default async function EquipmentGas({
               <summary className="cursor-pointer py-3 font-semibold text-teal-200">
                 Registar intervenção / fuga
               </summary>
-              <form
+              <PreservingHsaForm
                 action={recordGasEvent}
                 className="grid gap-3 md:grid-cols-2"
               >
@@ -281,7 +282,7 @@ export default async function EquipmentGas({
                   />
                 </Field>
                 <Submit>Guardar intervenção</Submit>
-              </form>
+              </PreservingHsaForm>
             </details>
           )}
           <h3 className="font-semibold">Histórico de intervenções</h3>

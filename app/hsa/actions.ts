@@ -18,6 +18,7 @@ import * as XLSX from "xlsx";
 import { openHsaWorkbook } from "@/lib/hsa-workbook";
 import { chemicalTypes } from "@/lib/product-types";
 import { selectedGasPreset } from "@/lib/hsa-gas-catalog";
+import type { HsaFormState } from "@/lib/hsa-form-state";
 
 const text = (f: FormData, k: string) => String(f.get(k) || "").trim();
 const flag = (f: FormData, k: string) => f.get(k) === "on";
@@ -47,7 +48,20 @@ function url(f: FormData, k: string) {
     throw new Error("Usa uma ligação HTTPS para o comprovativo.");
   return s;
 }
-async function change(f: FormData, fn: (actor: string) => Promise<void>) {
+async function change(
+  f: FormData,
+  fn: (actor: string) => Promise<void>,
+): Promise<void>;
+async function change(
+  f: FormData,
+  fn: (actor: string) => Promise<void>,
+  inline: true,
+): Promise<HsaFormState>;
+async function change(
+  f: FormData,
+  fn: (actor: string) => Promise<void>,
+  inline = false,
+): Promise<void | HsaFormState> {
   const u = await requireHsa();
   const equipment = text(f, "equipmentId");
   const target = equipment
@@ -60,10 +74,12 @@ async function change(f: FormData, fn: (actor: string) => Promise<void>) {
       e instanceof Error && !e.name.startsWith("Prisma")
         ? e.message
         : "Não foi possível guardar o registo.";
+    if (inline) return { error: message.slice(0, 250) };
     redirect(`${target}?error=${encodeURIComponent(message.slice(0, 250))}`);
   }
   revalidatePath("/hsa", "layout");
   if (equipment) revalidatePath(`/equipamentos/${equipment}`);
+  if (inline) return { success: true };
   redirect(`${target}?saved=1`);
 }
 export async function saveHsaEquipment(f: FormData) {
@@ -185,160 +201,164 @@ export async function saveCircuit(f: FormData) {
     });
   });
 }
-export async function recordGasEvent(f: FormData) {
-  await change(f, async (actor) => {
-    const db = getPrisma(),
-      circuitId = required(f, "circuitId"),
-      equipmentId = required(f, "equipmentId"),
-      kind = required(f, "kind"),
-      occurredAt = date(f, "occurredAt")!;
-    if (!Object.hasOwn(eventKinds, kind))
-      throw new Error("Intervenção inválida.");
-    const lostKg = num(f, "lostKg", true),
-      chargedKg = num(f, "chargedKg", true),
-      recoveredKg = num(f, "recoveredKg", true),
-      lossMethod = text(f, "lossMethod") || "UNKNOWN";
-    if (
-      !["UNKNOWN", "MEASURED", "ESTIMATED"].includes(lossMethod) ||
-      (lostKg != null && lossMethod === "UNKNOWN") ||
-      (lostKg == null && lossMethod !== "UNKNOWN")
-    )
-      throw new Error(
-        "Indica se a perda foi medida, estimada ou desconhecida.",
-      );
-    const gasOrigin = text(f, "gasOrigin") || "NEW",
-      recoveryUse = text(f, "recoveryUse"),
-      recoveryPlant = text(f, "recoveryPlant");
-    if (!["NEW", "RECYCLED", "RECLAIMED"].includes(gasOrigin))
-      throw new Error("Origem do gás inválida.");
-    if (chargedKg && gasOrigin !== "NEW" && !recoveryPlant)
-      throw new Error(
-        "Identifica a instalação de reciclagem/valorização e certificado aplicável.",
-      );
-    if (recoveredKg && !Object.hasOwn(recoveryUses, recoveryUse))
-      throw new Error("Indica o destino do gás recuperado.");
-    if (
-      (kind === "CHARGE" && !(chargedKg && chargedKg > 0)) ||
-      (kind === "RECOVERY" && !(recoveredKg && recoveredKg > 0))
-    )
-      throw new Error("Indica a quantidade movimentada.");
-    const result = text(f, "result");
-    if (
-      ["CHECK", "FOLLOWUP", "DETECTOR"].includes(kind) &&
-      !["PASS", "FAIL"].includes(result)
-    )
-      throw new Error("Indica o resultado da verificação.");
-    const operatingHours = num(f, "operatingHours", true),
-      description = required(f, "description");
-    const data = {
-      kind,
-      occurredAt,
-      result,
-      description,
-      lostKg,
-      lossMethod,
-      chargedKg,
-      recoveredKg,
-      recoveryUse,
-      recoveryPlant,
-      gasOrigin,
-      operatingHours,
-      technician: required(f, "technician"),
-      company: required(f, "company"),
-      certificate: required(f, "certificate"),
-      companyCertificate: text(f, "companyCertificate"),
-      evidenceUrl: url(f, "evidenceUrl"),
-      createdById: actor,
-    };
-    await db.$transaction(async (tx) => {
-      await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${circuitId}))`;
-      const circuit = await tx.hsaCircuit.findFirst({
-        where: {
-          id: circuitId,
-          active: true,
-          profile: { equipmentId, containsGas: true },
-        },
-      });
-      if (!circuit || occurredAt < circuit.commissionedAt)
+export async function recordGasEvent(_previous: HsaFormState, f: FormData) {
+  return change(
+    f,
+    async (actor) => {
+      const db = getPrisma(),
+        circuitId = required(f, "circuitId"),
+        equipmentId = required(f, "equipmentId"),
+        kind = required(f, "kind"),
+        occurredAt = date(f, "occurredAt")!;
+      if (!Object.hasOwn(eventKinds, kind))
+        throw new Error("Intervenção inválida.");
+      const lostKg = num(f, "lostKg", true),
+        chargedKg = num(f, "chargedKg", true),
+        recoveredKg = num(f, "recoveredKg", true),
+        lossMethod = text(f, "lossMethod") || "UNKNOWN";
+      if (
+        !["UNKNOWN", "MEASURED", "ESTIMATED"].includes(lossMethod) ||
+        (lostKg != null && lossMethod === "UNKNOWN") ||
+        (lostKg == null && lossMethod !== "UNKNOWN")
+      )
         throw new Error(
-          "Circuito inválido ou data anterior à entrada em serviço.",
+          "Indica se a perda foi medida, estimada ou desconhecida.",
         );
-      if (kind === "DETECTOR" && !circuit.detector)
+      const gasOrigin = text(f, "gasOrigin") || "NEW",
+        recoveryUse = text(f, "recoveryUse"),
+        recoveryPlant = text(f, "recoveryPlant");
+      if (!["NEW", "RECYCLED", "RECLAIMED"].includes(gasOrigin))
+        throw new Error("Origem do gás inválida.");
+      if (chargedKg && gasOrigin !== "NEW" && !recoveryPlant)
         throw new Error(
-          "Este circuito não tem sistema automático de deteção registado.",
+          "Identifica a instalação de reciclagem/valorização e certificado aplicável.",
         );
-      let incidentId = text(f, "incidentId") || null;
-      if (["REPAIR", "FOLLOWUP"].includes(kind)) {
-        const incident = incidentId
-          ? await tx.hsaIncident.findFirst({
-              where: { id: incidentId, circuitId, verifiedAt: null },
-            })
-          : null;
-        if (!incident || occurredAt < incident.detectedAt)
-          throw new Error("Seleciona uma fuga pendente deste circuito.");
-        const latest = await tx.hsaGasEvent.findFirst({
-          where: { incidentId, voidedAt: null },
-          orderBy: { occurredAt: "desc" },
-          select: { occurredAt: true },
-        });
-        if (latest && occurredAt < latest.occurredAt)
-          throw new Error(
-            "A intervenção não pode ser anterior ao último registo desta fuga.",
-          );
-        if (kind === "REPAIR") {
-          if (incident.repairedAt)
-            throw new Error("Esta fuga já tem reparação registada.");
-          await tx.hsaIncident.update({
-            where: { id: incident.id },
-            data: { repairedAt: occurredAt },
-          });
-        } else {
-          if (!incident.repairedAt)
-            throw new Error("Regista primeiro a reparação.");
-          validateFollowup(incident.repairedAt, occurredAt, operatingHours);
-          await tx.hsaIncident.update({
-            where: { id: incident.id },
-            data:
-              result === "PASS"
-                ? { verifiedAt: occurredAt }
-                : { repairedAt: null },
-          });
-        }
-      } else {
-        incidentId = null;
-        if (kind === "LEAK" || (kind === "CHECK" && result === "FAIL")) {
-          incidentId = (
-            await tx.hsaIncident.create({
-              data: { circuitId, detectedAt: occurredAt, description },
-            })
-          ).id;
-        }
-      }
-      const event = await tx.hsaGasEvent.create({
-        data: { ...data, circuitId, incidentId },
-      });
-      if (kind === "DETECTOR" && result === "PASS")
-        await tx.hsaCircuit.updateMany({
+      if (recoveredKg && !Object.hasOwn(recoveryUses, recoveryUse))
+        throw new Error("Indica o destino do gás recuperado.");
+      if (
+        (kind === "CHARGE" && !(chargedKg && chargedKg > 0)) ||
+        (kind === "RECOVERY" && !(recoveredKg && recoveredKg > 0))
+      )
+        throw new Error("Indica a quantidade movimentada.");
+      const result = text(f, "result");
+      if (
+        ["CHECK", "FOLLOWUP", "DETECTOR"].includes(kind) &&
+        !["PASS", "FAIL"].includes(result)
+      )
+        throw new Error("Indica o resultado da verificação.");
+      const operatingHours = num(f, "operatingHours", true),
+        description = required(f, "description");
+      const data = {
+        kind,
+        occurredAt,
+        result,
+        description,
+        lostKg,
+        lossMethod,
+        chargedKg,
+        recoveredKg,
+        recoveryUse,
+        recoveryPlant,
+        gasOrigin,
+        operatingHours,
+        technician: required(f, "technician"),
+        company: required(f, "company"),
+        certificate: required(f, "certificate"),
+        companyCertificate: text(f, "companyCertificate"),
+        evidenceUrl: url(f, "evidenceUrl"),
+        createdById: actor,
+      };
+      await db.$transaction(async (tx) => {
+        await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${circuitId}))`;
+        const circuit = await tx.hsaCircuit.findFirst({
           where: {
             id: circuitId,
-            OR: [
-              { detectorTestAt: null },
-              { detectorTestAt: { lt: occurredAt } },
-            ],
+            active: true,
+            profile: { equipmentId, containsGas: true },
           },
-          data: { detectorTestAt: occurredAt },
         });
-      await tx.hsaAudit.create({
-        data: {
-          actorId: actor,
-          entity: "gas-event",
-          entityId: event.id,
-          action: "CREATE",
-          data: JSON.parse(JSON.stringify(event)),
-        },
+        if (!circuit || occurredAt < circuit.commissionedAt)
+          throw new Error(
+            "Circuito inválido ou data anterior à entrada em serviço.",
+          );
+        if (kind === "DETECTOR" && !circuit.detector)
+          throw new Error(
+            "Este circuito não tem sistema automático de deteção registado.",
+          );
+        let incidentId = text(f, "incidentId") || null;
+        if (["REPAIR", "FOLLOWUP"].includes(kind)) {
+          const incident = incidentId
+            ? await tx.hsaIncident.findFirst({
+                where: { id: incidentId, circuitId, verifiedAt: null },
+              })
+            : null;
+          if (!incident || occurredAt < incident.detectedAt)
+            throw new Error("Seleciona uma fuga pendente deste circuito.");
+          const latest = await tx.hsaGasEvent.findFirst({
+            where: { incidentId, voidedAt: null },
+            orderBy: { occurredAt: "desc" },
+            select: { occurredAt: true },
+          });
+          if (latest && occurredAt < latest.occurredAt)
+            throw new Error(
+              "A intervenção não pode ser anterior ao último registo desta fuga.",
+            );
+          if (kind === "REPAIR") {
+            if (incident.repairedAt)
+              throw new Error("Esta fuga já tem reparação registada.");
+            await tx.hsaIncident.update({
+              where: { id: incident.id },
+              data: { repairedAt: occurredAt },
+            });
+          } else {
+            if (!incident.repairedAt)
+              throw new Error("Regista primeiro a reparação.");
+            validateFollowup(incident.repairedAt, occurredAt, operatingHours);
+            await tx.hsaIncident.update({
+              where: { id: incident.id },
+              data:
+                result === "PASS"
+                  ? { verifiedAt: occurredAt }
+                  : { repairedAt: null },
+            });
+          }
+        } else {
+          incidentId = null;
+          if (kind === "LEAK" || (kind === "CHECK" && result === "FAIL")) {
+            incidentId = (
+              await tx.hsaIncident.create({
+                data: { circuitId, detectedAt: occurredAt, description },
+              })
+            ).id;
+          }
+        }
+        const event = await tx.hsaGasEvent.create({
+          data: { ...data, circuitId, incidentId },
+        });
+        if (kind === "DETECTOR" && result === "PASS")
+          await tx.hsaCircuit.updateMany({
+            where: {
+              id: circuitId,
+              OR: [
+                { detectorTestAt: null },
+                { detectorTestAt: { lt: occurredAt } },
+              ],
+            },
+            data: { detectorTestAt: occurredAt },
+          });
+        await tx.hsaAudit.create({
+          data: {
+            actorId: actor,
+            entity: "gas-event",
+            entityId: event.id,
+            action: "CREATE",
+            data: JSON.parse(JSON.stringify(event)),
+          },
+        });
       });
-    });
-  });
+    },
+    true,
+  );
 }
 export async function saveGasOpening(f: FormData) {
   await change(f, async (actor) => {

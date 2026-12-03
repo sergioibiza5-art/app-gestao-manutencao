@@ -48,6 +48,9 @@ https://eur-lex.europa.eu/eli/reg/2024/573/oj?locale=pt
 
 Fugas, reparações, pesquisas, cargas e recuperações têm registos imutáveis e
 autor/data. Uma reparação mantém a fuga pendente até verificação conforme.
+O formulário de intervenção/fuga devolve erros junto ao próprio formulário,
+sem redirecionar nem repor os campos. Só após gravação bem-sucedida limpa os
+campos e atualiza o histórico. Durante o envio, impede submissões repetidas.
 O fecho verifica 24 horas efetivas de funcionamento; o prazo é um mês de
 calendário em Lisboa, não 30 dias. Uma verificação tardia pode ser registada,
 ficando identificada como fora de prazo. Um teste de detetor falhado gera

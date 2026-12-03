@@ -185,6 +185,7 @@ async function main() {
       time: string,
       incident?: string,
       hours?: string,
+      result = "PASS",
     ) => {
       await page.goto(`${base}/hsa/gases/${equipment.id}`);
       await page
@@ -203,13 +204,15 @@ async function main() {
         await form.locator('[name="incidentId"]').selectOption(incident);
       if (hours) await form.locator('[name="operatingHours"]').fill(hours);
       if (["FOLLOWUP", "CHECK"].includes(kind))
-        await form.locator('[name="result"]').selectOption("PASS");
+        await form.locator('[name="result"]').selectOption(result);
       if (kind === "DETECTOR")
         await form.locator('[name="result"]').selectOption("FAIL");
       await form
         .getByRole("button", { name: "Guardar intervenção", exact: true })
         .click();
       await page.waitForLoadState("networkidle");
+      await page.waitForFunction(() => document.querySelector('p[role="alert"]') || Array.from(document.querySelectorAll('p[role="status"]')).some(p => p.textContent === "Intervenção guardada."));
+      return form;
     };
     await addEvent("LEAK", "2026-11-01T10:00");
     await page.getByRole("status").waitFor();
@@ -218,7 +221,12 @@ async function main() {
     });
     await addEvent("REPAIR", "2026-11-02T10:00", incident.id);
     await page.getByRole("status").waitFor();
-    await addEvent("FOLLOWUP", "2026-11-03T10:00", incident.id, "23");
+    const failedForm = await addEvent(
+      "FOLLOWUP",
+      "2026-11-03T10:00",
+      incident.id,
+      "23",
+    );
     await page.locator('p[role="alert"]').waitFor();
     assert.ok(
       (await page.locator('p[role="alert"]').innerText()).includes("24 horas"),
@@ -229,8 +237,57 @@ async function main() {
       }),
       0,
     );
-    await addEvent("FOLLOWUP", "2026-11-04T10:00", incident.id, "24");
-    await page.getByRole("status").waitFor();
+    assert.equal(new URL(page.url()).search, "");
+    assert.equal(
+      await failedForm.locator('[name="kind"]').inputValue(),
+      "FOLLOWUP",
+    );
+    assert.equal(
+      await failedForm.locator('[name="occurredAt"]').inputValue(),
+      "2026-11-03T10:00",
+    );
+    assert.equal(
+      await failedForm.locator('[name="incidentId"]').inputValue(),
+      incident.id,
+    );
+    assert.equal(
+      await failedForm.locator('[name="result"]').inputValue(),
+      "PASS",
+    );
+    assert.equal(
+      await failedForm.locator('[name="technician"]').inputValue(),
+      "QA Technician",
+    );
+    assert.equal(
+      await failedForm.locator('[name="certificate"]').inputValue(),
+      "QA Certificate",
+    );
+    assert.equal(
+      await failedForm.locator('[name="company"]').inputValue(),
+      "QA Company",
+    );
+    assert.equal(
+      await failedForm.locator('[name="description"]').inputValue(),
+      tag + " FOLLOWUP",
+    );
+    assert.equal(
+      await failedForm.locator('[name="operatingHours"]').inputValue(),
+      "23",
+    );
+    assert.equal(
+      await failedForm.evaluate(
+        (f: HTMLFormElement) =>
+          (f.closest("details") as HTMLDetailsElement).open,
+      ),
+      true,
+    );
+    await failedForm.locator('[name="occurredAt"]').fill("2026-11-04T10:00");
+    await failedForm.locator('[name="operatingHours"]').fill("24");
+    await failedForm
+      .getByRole("button", { name: "Guardar intervenção", exact: true })
+      .click();
+    await page.waitForLoadState("networkidle");
+    await page.getByText("Intervenção guardada.", { exact: true }).waitFor();
     assert.ok(
       (await db.hsaIncident.findUniqueOrThrow({ where: { id: incident.id } }))
         .verifiedAt,
@@ -241,6 +298,44 @@ async function main() {
       (await db.hsaCircuit.findUniqueOrThrow({ where: { id: circuit.id } }))
         .detectorTestAt,
       null,
+    );
+    const incompleteCheck = await addEvent(
+      "CHECK",
+      "2026-11-06T10:00",
+      undefined,
+      undefined,
+      "",
+    );
+    await incompleteCheck.locator('p[role="alert"]').waitFor();
+    assert.equal(
+      await incompleteCheck.locator('[name="description"]').inputValue(),
+      tag + " CHECK",
+    );
+    assert.equal(
+      await incompleteCheck.locator('[name="occurredAt"]').inputValue(),
+      "2026-11-06T10:00",
+    );
+    assert.equal(
+      await db.hsaGasEvent.count({
+        where: { circuitId: circuit.id, kind: "CHECK" },
+      }),
+      0,
+    );
+    await incompleteCheck.locator('[name="result"]').selectOption("PASS");
+    await incompleteCheck
+      .getByRole("button", { name: "Guardar intervenção", exact: true })
+      .click();
+    await page.waitForLoadState("networkidle");
+    await page.getByText("Intervenção guardada.", { exact: true }).waitFor();
+    assert.equal(
+      await db.hsaGasEvent.count({
+        where: { circuitId: circuit.id, kind: "CHECK" },
+      }),
+      1,
+    );
+    assert.equal(
+      await incompleteCheck.locator('[name="description"]').inputValue(),
+      "",
     );
     assert.equal(
       (
