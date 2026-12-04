@@ -2,6 +2,7 @@ import { formatLisbonDateTimeInput, parseLisbonDateTimeInput } from "@/lib/lisbo
 import { stopMinutes } from "@/lib/production";
 
 export function employeeHome(role: string, productionCoordinator = false) {
+  if (role === "COMMUNICATION") return "/imagem-comunicacao";
   if (productionCoordinator) return "/funcionario";
   return ["USER", "TICKET", "SGQ"].includes(role) ? "/funcionario" : role === "HSA" ? "/hsa" : "/";
 }

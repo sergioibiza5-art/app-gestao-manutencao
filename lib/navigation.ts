@@ -19,6 +19,7 @@ import {
   Siren,
   Factory,
   UserRound,
+  MessagesSquare,
 } from "lucide-react";
 
 export const navigation = [
@@ -27,6 +28,7 @@ export const navigation = [
   { name: "Plano do dia", href: "/plano", meta: "Fila por pessoa", icon: CalendarCheck, color: "bg-cyan-400/15 text-cyan-200" },
   { name: "Produção", href: "/producao", meta: "Lotes, atividades e CQ", icon: Factory, color: "bg-teal-400/15 text-teal-200" },
   { name: "Tickets", href: "/tickets", meta: "Avarias e tempos", icon: Siren, color: "bg-red-400/15 text-red-200" },
+  { name: "Imagem e Comunicação", href: "/imagem-comunicacao", meta: "Pedidos e acompanhamento", icon: MessagesSquare, color: "bg-violet-400/15 text-violet-200" },
   { name: "Manutenção", href: "/manutencao", meta: "Ativos e infraestrutura", icon: Wrench, color: "bg-cyan-400/15 text-cyan-200" },
   { name: "Tarefas", href: "/tarefas", meta: "Recorrências", icon: ClipboardCheck, color: "bg-teal-400/15 text-teal-200" },
   { name: "Equipamentos", href: "/equipamentos", meta: "Cadastro e planos", icon: Settings, color: "bg-orange-400/15 text-orange-200" }, 

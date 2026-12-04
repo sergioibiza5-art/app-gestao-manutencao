@@ -254,7 +254,7 @@ const monthIntervals: Record<TaskFrequency, number> = {
 const taskStatuses = ["PENDING", "IN_PROGRESS", "COMPLETED", "CANCELED"] as const satisfies readonly TaskStatus[];
 const equipmentStatuses = ["ACTIVE", "INACTIVE", "MAINTENANCE", "DISCARDED"] as const satisfies readonly EquipmentStatus[];
 const documentTypes = ["INVOICE", "WARRANTY", "MANUAL", "CERTIFICATE", "CONTRACT", "DL50_ASSESSMENT", "OTHER"] as const satisfies readonly DocumentType[];
-const userRoles = ["ADMIN", "MANAGER", "SGQ", "HSA", "USER", "VIEWER", "TICKET"] as const satisfies readonly UserRole[];
+const userRoles = ["ADMIN", "MANAGER", "SGQ", "HSA", "COMMUNICATION", "USER", "VIEWER", "TICKET"] as const satisfies readonly UserRole[];
 const sgqStatuses = ["DRAFT", "ACTIVE", "ARCHIVED"] as const satisfies readonly SGQStatus[];
 const maintenanceTypes = ["INTERNAL", "EXTERNAL"] as const satisfies readonly MaintenanceType[];
 const interventionKinds = ["INSPECTION", "MAINTENANCE"] as const satisfies readonly InterventionKind[];
@@ -2782,7 +2782,6 @@ async function consumeWorkOrderConsumables(
 
 export async function savePushSubscription(subscription: PushSubscriptionPayload) {
   const user = await requireUser();
-  if (user.role === "TICKET") return { ok: false };
 
   const prisma = getPrisma();
   const endpoint = subscription.endpoint?.trim();
@@ -2814,13 +2813,12 @@ export async function savePushSubscription(subscription: PushSubscriptionPayload
 
 export async function disablePushSubscription(endpoint: string) {
   const user = await requireUser();
-  if (user.role === "TICKET") return { ok: false };
 
   const value = endpoint.trim();
   if (!value) return { ok: false };
 
   await getPrisma().pushSubscription.updateMany({
-    where: { endpoint: value },
+    where: { endpoint: value, userId: user.id },
     data: { active: false },
   });
 
@@ -2829,14 +2827,11 @@ export async function disablePushSubscription(endpoint: string) {
 
 export async function sendTestPushNotification() {
   const user = await requireUser();
-  if (user.role === "TICKET") {
-    return { ok: false, message: "Este perfil não recebe alertas." };
-  }
 
   const result = await sendPushNotifications([user.id], {
     title: "Teste de alerta",
     body: "Esta é uma simulação. Não alterou tickets, tarefas nem o plano do dia.",
-    url: user.role === "SGQ" && user.qualityExecutor ? "/producao" : "/plano",
+    url: user.role === "COMMUNICATION" || user.role === "TICKET" || user.productionCoordinator ? "/imagem-comunicacao" : user.role === "SGQ" && user.qualityExecutor ? "/producao" : "/plano",
     tag: `teste-alerta-${user.id}-${Date.now()}`,
   });
 
@@ -2925,7 +2920,7 @@ async function notifyAssignedUser(
 export async function createMaintenanceTicket(formData: FormData) {
   const user = await requireUser();
 
-  if (user.role === "VIEWER" || isQualityRole(user.role)) {
+  if (user.role === "COMMUNICATION" || user.role === "VIEWER" || isQualityRole(user.role)) {
     return;
   }
   const prisma = getPrisma();
@@ -3109,6 +3104,7 @@ export async function createMaintenanceTicket(formData: FormData) {
 
 export async function resolveOwnMaintenanceTicket(formData: FormData) {
   const user = await requireUser();
+  if (user.role === "COMMUNICATION") return;
   const prisma = getPrisma();
   const id = text(formData, "id");
   if (!id) return;
@@ -4699,6 +4695,9 @@ export async function createUser(formData: FormData) {
   const prisma = getPrisma();
   const password = temporaryPassword;
   const role = enumValue(formData, "role", userRoles, "USER");
+  if (role === "COMMUNICATION" && formData.get("productionCoordinator") === "true") {
+    redirect("/acessos?erro=" + encodeURIComponent("O perfil Imagem e Comunicação não pode ser coordenador de produção."));
+  }
   if (formData.get("qualityExecutor") === "true" && role !== "SGQ") {
     redirect("/acessos?erro=" + encodeURIComponent("Para executar CQ, seleciona o perfil SGQ."));
   }
@@ -4759,6 +4758,9 @@ export async function updateUser(formData: FormData) {
   const id = text(formData, "id");
 
   const role = enumValue(formData, "role", userRoles, "USER");
+  if (role === "COMMUNICATION" && formData.get("productionCoordinator") === "true") {
+    redirect("/acessos?erro=" + encodeURIComponent("O perfil Imagem e Comunicação não pode ser coordenador de produção."));
+  }
   if (formData.get("qualityExecutor") === "true" && role !== "SGQ") {
     redirect("/acessos?erro=" + encodeURIComponent("Para executar CQ, seleciona o perfil SGQ."));
   }

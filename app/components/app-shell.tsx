@@ -12,6 +12,7 @@ import { employeeHome } from "@/lib/employee-day";
 import { coordinatorModules } from "@/lib/coordinator-access";
 import { canExecuteQuality } from "@/lib/production";
 import { QualityRequestPopup } from "@/app/components/quality-request-popup";
+import { CommunicationPopup } from "@/app/components/communication-popup";
 
 type AppShellProps = {
   activeHref?: string;
@@ -20,23 +21,27 @@ type AppShellProps = {
 
 export async function AppShell({ activeHref = "/", children }: AppShellProps) {
   const user = await requireUser();
+  const communication = activeHref === "/imagem-comunicacao";
+  if (user.role === "COMMUNICATION" && !communication) redirect("/imagem-comunicacao");
   if (user.productionCoordinator && !coordinatorModules.some(href => activeHref === href || activeHref.startsWith(`${href}/`))) redirect("/funcionario");
-  if (user.role === "TICKET" && !["/funcionario", "/tickets", "/producao"].includes(activeHref)) {
+  if (user.role === "TICKET" && !communication && !["/funcionario", "/tickets", "/producao"].includes(activeHref)) {
     redirect(employeeHome(user.role));
   }
-  const qualityAllowed = ["/funcionario", "/ambiental", "/calibracao", "/equipamentos", "/analises", "/kpis", "/producao"];
+  const qualityAllowed = ["/funcionario", "/ambiental", "/calibracao", "/equipamentos", "/analises", "/kpis", "/producao", "/imagem-comunicacao"];
   if (user.role === "HSA") qualityAllowed.push("/inventario", "/hsa");
   if (!user.productionCoordinator && isQualityRole(user.role) && !qualityAllowed.some((href) => activeHref === href || activeHref.startsWith(`${href}/`))) {
     redirect("/calibracao");
   }
-  const userAllowedNavigation = ["/funcionario", "/plano", "/tickets", "/manutencao", "/equipamentos", "/localizacoes", "/checklists", "/producao"];
+  const userAllowedNavigation = ["/funcionario", "/plano", "/tickets", "/manutencao", "/equipamentos", "/localizacoes", "/checklists", "/producao", "/imagem-comunicacao"];
   if (!user.productionCoordinator && user.role === "USER" && !userAllowedNavigation.some((href) => activeHref === href || activeHref.startsWith(`${href}/`))) {
     redirect("/plano");
   }
-  const visibleNavigation = user.productionCoordinator
+  const visibleNavigation = user.role === "COMMUNICATION"
+    ? navigation.filter(item => item.href === "/imagem-comunicacao")
+    : user.productionCoordinator
     ? navigation.filter(item => (coordinatorModules as readonly string[]).includes(item.href))
     : user.role === "TICKET"
-    ? navigation.filter((item) => ["/funcionario", "/tickets", "/producao"].includes(item.href))
+    ? navigation.filter((item) => ["/funcionario", "/tickets", "/producao", "/imagem-comunicacao"].includes(item.href))
     : isQualityRole(user.role)
     ? navigation.filter((item) => qualityAllowed.includes(item.href))
     : user.role === "USER"
@@ -74,7 +79,10 @@ export async function AppShell({ activeHref = "/", children }: AppShellProps) {
 
   return (
     <main className="min-h-screen bg-background">
-      {canExecuteQuality(user) && <QualityRequestPopup key={user.id} userId={user.id} />}
+      <div className="pointer-events-none fixed bottom-3 right-3 z-50 flex max-h-[80dvh] w-[calc(100%-1.5rem)] max-w-md flex-col gap-3 overflow-y-auto overscroll-contain sm:bottom-5 sm:right-5">
+        {canExecuteQuality(user) && <QualityRequestPopup key={user.id} userId={user.id} />}
+        <CommunicationPopup key={`ic-${user.id}`} userId={user.id} />
+      </div>
       <div className="flex w-full flex-col gap-3 px-3 py-3 sm:px-5 2xl:px-6">
         <header className="glass-panel sticky top-3 z-30 flex items-center justify-between gap-2 rounded-lg px-2 py-2 sm:px-3">
           <Link href={homeHref} className="flex min-w-0 items-center gap-3">
@@ -88,11 +96,11 @@ export async function AppShell({ activeHref = "/", children }: AppShellProps) {
           <div className="flex shrink-0 items-center gap-2">
             <div className="hidden min-w-0 text-right sm:block">
               <p className="truncate text-sm font-semibold text-zinc-100">{user.name}</p>
-              <p className="text-xs text-zinc-500">{user.role}</p>
+              <p className="text-xs text-zinc-500">{user.role === "COMMUNICATION" ? "Imagem e Comunicação" : user.role}</p>
             </div>
-            {(user.role !== "TICKET" && !user.productionCoordinator) || canExecuteQuality(user) ? (
+            {
               <PushNotificationToggle vapidPublicKey={process.env.VAPID_PRIVATE_KEY ? process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY : undefined} />
-            ) : null}
+            }
             <button className="grid size-11 place-items-center rounded-lg border border-zinc-800 bg-zinc-950/70 text-zinc-200 transition hover:border-teal-300/50 hover:text-teal-200" aria-label="Pesquisa e filtros">
               <Search size={20} />
             </button>

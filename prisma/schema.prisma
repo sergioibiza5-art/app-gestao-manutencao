@@ -11,6 +11,7 @@ enum UserRole {
   MANAGER
   SGQ
   HSA
+  COMMUNICATION
   USER
   VIEWER
   TICKET
@@ -162,6 +163,10 @@ model User {
   telegramEnabled Boolean  @default(true)
   role            UserRole @default(USER)
   active          Boolean  @default(true)
+
+  communicationRequests CommunicationTicket[] @relation("CommunicationRequester")
+  communicationAssigned CommunicationTicket[] @relation("CommunicationAssignee")
+  communicationEvents CommunicationTicketEvent[]
 
   tasksCreated           Task[]                    @relation("TaskCreatedBy")
   tasksAssigned          Task[]                    @relation("TaskAssignedTo")
@@ -1259,6 +1264,7 @@ model Notification {
 
   userId String
   user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  communicationNotice CommunicationNotice?
 
   createdAt DateTime @default(now())
 
@@ -1567,4 +1573,71 @@ model VehicleService {
   @@index([date])
   @@index([nextDueDate])
   @@index([nextDueKm])
+}
+
+model CommunicationTicket {
+  id            String @id @default(cuid())
+  number        Int @unique @default(autoincrement())
+  requestKey    String
+  subject       String
+  description   String
+  category      String @default("OTHER")
+  priority      String @default("NORMAL")
+  status        String @default("OPEN")
+  department    String @default("")
+  desiredAt     DateTime?
+  dueAt         DateTime?
+  referenceUrl  String @default("")
+  resolution    String @default("")
+  version       Int @default(1)
+  resolvedAt    DateTime?
+  closedAt      DateTime?
+  requesterId   String
+  requester     User @relation("CommunicationRequester", fields: [requesterId], references: [id], onDelete: Restrict)
+  assigneeId    String?
+  assignee      User? @relation("CommunicationAssignee", fields: [assigneeId], references: [id], onDelete: SetNull)
+  events        CommunicationTicketEvent[]
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@unique([requesterId, requestKey])
+  @@index([requesterId, status, createdAt])
+  @@index([status, priority, createdAt])
+  @@index([assigneeId, status])
+  @@index([dueAt])
+}
+
+model CommunicationTicketEvent {
+  id          String @id @default(cuid())
+  ticketId    String
+  ticket      CommunicationTicket @relation(fields: [ticketId], references: [id], onDelete: Restrict)
+  actorId     String
+  actor       User @relation(fields: [actorId], references: [id], onDelete: Restrict)
+  kind        String
+  body        String
+  internal    Boolean @default(false)
+  referenceUrl String @default("")
+  changes     Json?
+  notices     CommunicationNotice[]
+  createdAt   DateTime @default(now())
+
+  @@index([ticketId, createdAt])
+}
+
+model CommunicationNotice {
+  id              String @id @default(cuid())
+  eventId         String
+  event           CommunicationTicketEvent @relation(fields: [eventId], references: [id], onDelete: Restrict)
+  notificationId  String @unique
+  notification    Notification @relation(fields: [notificationId], references: [id], onDelete: Cascade)
+  kind            String
+  emailRequired   Boolean @default(false)
+  emailSentAt     DateTime?
+  pushAttemptedAt DateTime?
+  lastAttemptAt   DateTime?
+  attempts        Int @default(0)
+  lastError       String @default("")
+  createdAt       DateTime @default(now())
+
+  @@index([emailSentAt, lastAttemptAt])
 }

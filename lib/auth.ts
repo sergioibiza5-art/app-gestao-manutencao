@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import { getPrisma } from "@/lib/prisma";
 import type { UserRole } from "@prisma/client";
 import { coordinatorPathAllowed } from "@/lib/coordinator-access";
+import { communicationRolePathAllowed, communicationPath } from "@/lib/communication-tickets";
 
 const cookieName = "casa_sgq_session";
 const sessionTtlMs = 1000 * 60 * 60 * 12;
@@ -78,6 +79,10 @@ export async function getCurrentUser() {
     return null;
   }
 
+  if (session.user.role === "COMMUNICATION") {
+    const path = (await headers()).get("x-app-pathname");
+    if (!path || !communicationRolePathAllowed(path)) redirect(communicationPath);
+  }
   if (session.user.productionCoordinator) {
     const path = (await headers()).get("x-app-pathname");
     if (!path || !coordinatorPathAllowed(path)) redirect("/funcionario");
@@ -93,6 +98,7 @@ export async function requireUser() {
 }
 
 const roleRank: Record<UserRole, number> = {
+  COMMUNICATION: -1,
   TICKET: -1,
   VIEWER: 0,
   SGQ: 0,

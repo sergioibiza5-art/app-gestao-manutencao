@@ -59,7 +59,7 @@ export function QualityRequestPopup({ userId }: { userId: string }) {
   }
 
   if (!calls.length) return null;
-  return <section aria-label="Avisos de controlo de qualidade" data-testid="quality-request-popup" className="fixed bottom-3 right-3 z-50 w-[calc(100%-1.5rem)] max-w-md overflow-hidden rounded-lg border border-teal-300/60 bg-zinc-950 text-zinc-100 shadow-2xl sm:bottom-5 sm:right-5">
+  return <section aria-label="Avisos de controlo de qualidade" data-testid="quality-request-popup" className="pointer-events-auto w-full shrink-0 overflow-hidden rounded-lg border border-teal-300/60 bg-zinc-950 text-zinc-100 shadow-lg">
     <header className="flex items-center justify-between gap-3 border-b border-zinc-700 px-4 py-2">
       <div role="status" aria-live="polite" className="flex min-w-0 items-center gap-2 font-semibold"><FlaskConical size={20} className="shrink-0 text-teal-300" /><span>{calls.length === 1 ? "Novo pedido de CQ" : `Novos pedidos de CQ (${calls.length})`}</span></div>
       <button type="button" onClick={() => dismiss(calls.map(c => c.id))} aria-label="Dispensar todos os avisos de CQ" title="Dispensar avisos" className="grid size-11 shrink-0 place-items-center rounded-md hover:bg-zinc-800"><X size={19} /></button>
