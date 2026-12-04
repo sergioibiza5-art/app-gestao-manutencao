@@ -12,6 +12,8 @@
 
 Numeracao independente `IC-00001`. Estados: novo, em analise, em curso, aguarda informacao, resolvido, fechado, cancelado. Lista com pesquisa, filtros, contadores, responsavel, prioridade, prazo e paginacao. Cada pedido tem descricao, departamento, data pretendida e ligacao HTTPS opcional para ficheiros.
 
+A lista do Admin mostra todos os estados por omissao, incluindo fechados e cancelados. Nos restantes perfis, o filtro inicial e "Em aberto"; os tickets fechados continuam acessiveis no filtro "Todos". Fechar nao apaga pedidos nem historico.
+
 As mensagens e alteracoes ficam no historico, com autor e data de Lisboa. As notas internas so sao consultadas pela equipa e Admin, sendo excluidas da consulta e do HTML enviado aos requerentes. As alteracoes exigem motivo. Nao existem acoes de apagar tickets ou apagar o historico.
 
 O requerente pode cancelar um pedido novo, confirmar a resolucao e fechar ou reabrir um ticket resolvido/fechado. A equipa deve resolver antes de fechar. A versao do ticket impede que um formulario antigo substitua uma alteracao mais recente. Um identificador por formulario evita duplicar pedidos quando o envio e repetido.

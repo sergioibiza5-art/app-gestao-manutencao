@@ -15,7 +15,10 @@ export default async function CommunicationTickets({ searchParams }: { searchPar
   const user = await requireUser(), params = await searchParams, db = getPrisma();
   const manager = canManageCommunication(user);
   const q = (params.q || "").trim().slice(0, 180);
-  const status = params.status && Object.hasOwn(ticketStatuses, params.status) ? params.status : params.status === "ALL" ? "ALL" : "ACTIVE";
+  const defaultStatus = user.role === "ADMIN" ? "ALL" : "ACTIVE";
+  const status = params.status && Object.hasOwn(ticketStatuses, params.status)
+    ? params.status
+    : params.status === "ALL" || params.status === "ACTIVE" ? params.status : defaultStatus;
   const priority = params.priority && Object.hasOwn(ticketPriorities, params.priority) ? params.priority : "";
   const assignee = manager && ["mine", "none"].includes(params.assignee || "") ? params.assignee : "";
   const parsedNumber = Number(q.replace(/^IC-/i, ""));
