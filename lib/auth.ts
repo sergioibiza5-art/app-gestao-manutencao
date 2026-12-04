@@ -75,7 +75,8 @@ export async function getCurrentUser() {
   });
 
   if (!session || session.expiresAt < new Date() || !session.user.active) {
-    await destroySession();
+    // Server Components can read cookies, but only actions/routes can change them.
+    if (session) await prisma.session.deleteMany({ where: { token } });
     return null;
   }
 

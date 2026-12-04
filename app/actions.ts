@@ -546,19 +546,15 @@ export async function loginUser(formData: FormData) {
   const users = await prisma.user.findMany({
     where: {
       active: true,
-      OR: [{ email: credential }, { username: credential }],
+      OR: [{ email: { equals: credential, mode: "insensitive" } }, { username: { equals: credential, mode: "insensitive" } }],
     },
     orderBy: { createdAt: "asc" },
   });
-  const user = users.find((item) =>
-    item.role === "TICKET"
-      ? verifyPassword(password, item.password) || verifyPassword(password, item.pin)
-      : verifyPassword(password, item.password),
-  ) ?? (users.length === 1 ? users[0] : null);
-
-  if (!user) {
+  // Never pick between accounts that share a case-insensitive identifier.
+  if (users.length !== 1) {
     redirect("/login?erro=credenciais");
   }
+  const user = users[0];
 
   if (user.role === "TICKET") {
     if (!verifyPassword(password, user.password) && !verifyPassword(password, user.pin)) {
@@ -4716,7 +4712,7 @@ export async function createUser(formData: FormData) {
   }
 
   if (username) {
-    const duplicate = await prisma.user.findUnique({ where: { username }, select: { id: true } });
+    const duplicate = await prisma.user.findFirst({ where: { username: { equals: username, mode: "insensitive" } }, select: { id: true } });
     if (duplicate) {
       redirect(`/acessos?erro=${encodeURIComponent(`O utilizador "${username}" já existe. Usa outro nome de utilizador.`)}`);
     }
@@ -4791,7 +4787,7 @@ export async function updateUser(formData: FormData) {
   if (finalUsername) {
     const duplicate = await prisma.user.findFirst({
       where: {
-        username: finalUsername,
+        username: { equals: finalUsername, mode: "insensitive" },
         NOT: { id },
       },
       select: { id: true },
