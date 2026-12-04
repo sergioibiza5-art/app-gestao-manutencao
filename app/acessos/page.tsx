@@ -1,7 +1,7 @@
 import { requireCanAdmin } from "@/lib/auth";
-import { resetUserPassword, createSgqRecord, createUser, deleteUser, updateUser } from "@/app/actions";
+import { resetUserPassword, createUser, deleteUser, updateUser } from "@/app/actions";
 import { AppShell } from "@/app/components/app-shell";
-import { buttonClass, EmptyState, inputClass, PageHeader, Panel, textareaClass } from "@/app/components/ui";
+import { buttonClass, EmptyState, inputClass, PageHeader, Panel } from "@/app/components/ui";
 import { getModuleData } from "@/lib/data";
 
 export const dynamic = "force-dynamic";
@@ -58,14 +58,14 @@ function QualityExecutorCheckbox({ checked = false }: { checked?: boolean }) {
 export default async function AccessPage({ searchParams }: AccessPageProps) {
   const admin = await requireCanAdmin();
   const params = (await searchParams) ?? {};
-  const { users, sgqRecords, equipment } = await getModuleData();
+  const { users, equipment } = await getModuleData();
 
   return (
     <AppShell activeHref="/acessos">
       <PageHeader
-        eyebrow="Segurança e SGQ"
-        title="Utilizadores, acessos e registos SGQ"
-        description="Define níveis de acesso e mantém registos controlados com código, versão, estado e aprovação."
+        eyebrow="Segurança"
+        title="Utilizadores e acessos"
+        description="Administração de contas, perfis e permissões de acesso."
       />
 
       {params.erro ? (
@@ -140,40 +140,22 @@ export default async function AccessPage({ searchParams }: AccessPageProps) {
         </Panel>
 
         <Panel>
-          <h2 className="text-xl font-semibold text-zinc-50">Registo SGQ</h2>
-          <form action={createSgqRecord} className="mt-4 space-y-3">
-            <div className="grid grid-cols-2 gap-3">
-              <input name="code" className={inputClass} placeholder="Código" />
-              <input name="version" defaultValue="1.0" className={inputClass} placeholder="Versão" />
-            </div>
-            <input name="title" required className={inputClass} placeholder="Título" />
-            <select name="status" className={inputClass}>
-              <option value="DRAFT">Rascunho</option>
-              <option value="ACTIVE">Ativo</option>
-              <option value="ARCHIVED">Arquivado</option>
-            </select>
-            <textarea name="description" className={textareaClass} placeholder="Descrição" />
-            <button className={buttonClass}>Guardar registo SGQ</button>
-          </form>
+          <h2 className="text-xl font-semibold text-zinc-50">Níveis de acesso</h2>
+          <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-1 2xl:grid-cols-2">
+            {roleDescriptions.map(([role, description]) => (
+              <article key={role} className="rounded-lg border border-zinc-800 bg-zinc-950/65 p-4">
+                <h3 className="font-semibold text-violet-200">{role === "BASIC" ? "Utilizador base" : role === "COMMUNICATION" ? "Imagem e Comunicação" : role}</h3>
+                <p className="mt-2 text-sm leading-6 text-zinc-500">{description}</p>
+              </article>
+            ))}
+          </div>
         </Panel>
       </section>
 
-      <Panel>
-        <h2 className="text-xl font-semibold text-zinc-50">Niveis de acesso</h2>
-        <div className="mt-4 grid gap-3 md:grid-cols-2">
-          {roleDescriptions.map(([role, description]) => (
-            <article key={role} className="rounded-lg border border-zinc-800 bg-zinc-950/65 p-4">
-              <h3 className="font-semibold text-violet-200">{role}</h3>
-              <p className="mt-2 text-sm leading-6 text-zinc-500">{description}</p>
-            </article>
-          ))}
-        </div>
-      </Panel>
-
-      <section className="grid gap-4 xl:grid-cols-2">
+      <section>
         <Panel>
           <h2 className="text-xl font-semibold text-zinc-50">Utilizadores</h2>
-          <div className="mt-4 space-y-3">
+          <div className="mt-4 grid gap-4 xl:grid-cols-2">
             {users.length === 0 ? (
               <EmptyState title="Sem utilizadores" description="Cria utilizadores para separar permissões por perfil." />
             ) : (
@@ -263,26 +245,6 @@ export default async function AccessPage({ searchParams }: AccessPageProps) {
           </div>
         </Panel>
 
-        <Panel>
-          <h2 className="text-xl font-semibold text-zinc-50">Registos SGQ</h2>
-          <div className="mt-4 space-y-3">
-            {sgqRecords.length === 0 ? (
-              <EmptyState title="Sem registos SGQ" description="Cria procedimentos, evidências ou registos controlados para rastreabilidade." />
-            ) : (
-              sgqRecords.map((record) => (
-                <article key={record.id} className="rounded-lg border border-zinc-800 bg-zinc-950/65 p-4">
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <h3 className="font-semibold text-zinc-100">{record.title}</h3>
-                      <p className="mt-1 text-sm text-zinc-500">{record.code ?? "sem código"} · v{record.version}</p>
-                    </div>
-                    <p className="text-sm font-medium text-emerald-300">{record.status}</p>
-                  </div>
-                </article>
-              ))
-            )}
-          </div>
-        </Panel>
       </section>
     </AppShell>
   );

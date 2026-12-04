@@ -25,6 +25,15 @@ async function main() {
     const admin = await db.user.create({ data: { name: `${tag}-admin`, role: "ADMIN", email: "", password: randomBytes(32).toString("hex") } });
     const adminBrowser = await session(admin.id);
     await adminBrowser.page.goto(base + "/acessos");
+    await adminBrowser.page.getByRole("heading", { name: "Utilizadores e acessos", exact: true }).waitFor();
+    assert.equal(await adminBrowser.page.getByRole("heading", { name: /Registos? SGQ/ }).count(), 0);
+    assert.equal(await adminBrowser.page.getByRole("button", { name: "Guardar registo SGQ", exact: true }).count(), 0);
+    for (const width of [1440, 390]) {
+      await adminBrowser.page.setViewportSize({ width, height: 1000 });
+      await adminBrowser.page.screenshot({ path: `outputs/access-users-only-${width}.png`, fullPage: false });
+      assert(await adminBrowser.page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `Access page overflow ${width}`);
+    }
+    await adminBrowser.page.setViewportSize({ width: 1440, height: 1000 });
     const create = adminBrowser.page.locator("form").filter({ has: adminBrowser.page.locator('select[name="role"]') }).first();
     await create.locator('[name="name"]').fill(`${tag}-base`);
     await create.locator('[name="username"]').fill(`${tag}-BASE`);
