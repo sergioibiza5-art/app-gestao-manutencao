@@ -7,9 +7,12 @@ import { canVerifyCleaning, canRecordDailyMaintenance } from "./daily-maintenanc
 
 test("Communication management is explicit and does not expand coordinator permissions", () => {
   for (const role of ["ADMIN", "COMMUNICATION"]) assert(canManageCommunication({ role, productionCoordinator: false }));
-  for (const role of ["MANAGER", "HSA", "SGQ", "TICKET", "USER", "VIEWER"]) assert(!canManageCommunication({ role, productionCoordinator: false }));
+  for (const role of ["BASIC", "MANAGER", "HSA", "SGQ", "TICKET", "USER", "VIEWER"]) assert(!canManageCommunication({ role, productionCoordinator: false }));
   assert(!canManageCommunication({ role: "ADMIN", productionCoordinator: true }));
   assert.equal(employeeHome("COMMUNICATION"), "/imagem-comunicacao");
+  assert.equal(employeeHome("BASIC"), "/imagem-comunicacao/novo");
+  assert(!canVerifyCleaning({ role: "BASIC", cleaningVerifier: true }));
+  assert(!canRecordDailyMaintenance("BASIC"));
   assert(!canVerifyCleaning({ role: "COMMUNICATION", cleaningVerifier: true }));
   assert(!canRecordDailyMaintenance("COMMUNICATION"));
 });

@@ -1,6 +1,7 @@
 "use server";
 
 import { isQualityRole } from "@/lib/quality-roles";
+import { isCommunicationOnlyRole } from "@/lib/communication-tickets";
 
 
 import { decrementStock } from "@/lib/consume-stock";
@@ -254,7 +255,7 @@ const monthIntervals: Record<TaskFrequency, number> = {
 const taskStatuses = ["PENDING", "IN_PROGRESS", "COMPLETED", "CANCELED"] as const satisfies readonly TaskStatus[];
 const equipmentStatuses = ["ACTIVE", "INACTIVE", "MAINTENANCE", "DISCARDED"] as const satisfies readonly EquipmentStatus[];
 const documentTypes = ["INVOICE", "WARRANTY", "MANUAL", "CERTIFICATE", "CONTRACT", "DL50_ASSESSMENT", "OTHER"] as const satisfies readonly DocumentType[];
-const userRoles = ["ADMIN", "MANAGER", "SGQ", "HSA", "COMMUNICATION", "USER", "VIEWER", "TICKET"] as const satisfies readonly UserRole[];
+const userRoles = ["ADMIN", "MANAGER", "SGQ", "HSA", "COMMUNICATION", "BASIC", "USER", "VIEWER", "TICKET"] as const satisfies readonly UserRole[];
 const sgqStatuses = ["DRAFT", "ACTIVE", "ARCHIVED"] as const satisfies readonly SGQStatus[];
 const maintenanceTypes = ["INTERNAL", "EXTERNAL"] as const satisfies readonly MaintenanceType[];
 const interventionKinds = ["INSPECTION", "MAINTENANCE"] as const satisfies readonly InterventionKind[];
@@ -2831,7 +2832,7 @@ export async function sendTestPushNotification() {
   const result = await sendPushNotifications([user.id], {
     title: "Teste de alerta",
     body: "Esta é uma simulação. Não alterou tickets, tarefas nem o plano do dia.",
-    url: user.role === "COMMUNICATION" || user.role === "TICKET" || user.productionCoordinator ? "/imagem-comunicacao" : user.role === "SGQ" && user.qualityExecutor ? "/producao" : "/plano",
+    url: isCommunicationOnlyRole(user.role) || user.role === "TICKET" || user.productionCoordinator ? "/imagem-comunicacao" : user.role === "SGQ" && user.qualityExecutor ? "/producao" : "/plano",
     tag: `teste-alerta-${user.id}-${Date.now()}`,
   });
 
@@ -2920,7 +2921,7 @@ async function notifyAssignedUser(
 export async function createMaintenanceTicket(formData: FormData) {
   const user = await requireUser();
 
-  if (user.role === "COMMUNICATION" || user.role === "VIEWER" || isQualityRole(user.role)) {
+  if (isCommunicationOnlyRole(user.role) || user.role === "VIEWER" || isQualityRole(user.role)) {
     return;
   }
   const prisma = getPrisma();
@@ -3104,7 +3105,7 @@ export async function createMaintenanceTicket(formData: FormData) {
 
 export async function resolveOwnMaintenanceTicket(formData: FormData) {
   const user = await requireUser();
-  if (user.role === "COMMUNICATION") return;
+  if (isCommunicationOnlyRole(user.role)) return;
   const prisma = getPrisma();
   const id = text(formData, "id");
   if (!id) return;
@@ -4695,13 +4696,13 @@ export async function createUser(formData: FormData) {
   const prisma = getPrisma();
   const password = temporaryPassword;
   const role = enumValue(formData, "role", userRoles, "USER");
-  if (role === "COMMUNICATION" && formData.get("productionCoordinator") === "true") {
-    redirect("/acessos?erro=" + encodeURIComponent("O perfil Imagem e Comunicação não pode ser coordenador de produção."));
+  if (isCommunicationOnlyRole(role) && formData.get("productionCoordinator") === "true") {
+    redirect("/acessos?erro=" + encodeURIComponent("Este perfil não pode ser coordenador de produção."));
   }
   if (formData.get("qualityExecutor") === "true" && role !== "SGQ") {
     redirect("/acessos?erro=" + encodeURIComponent("Para executar CQ, seleciona o perfil SGQ."));
   }
-  const username = role === "TICKET" ? loginName(formData) : optionalText(formData, "username");
+  const username = role === "TICKET" ? loginName(formData) : role === "BASIC" ? optionalText(formData, "username")?.toLowerCase().replace(/\s+/g, ".") || null : optionalText(formData, "username");
   const email = role === "TICKET"
     ? `${username || `posto-${Date.now()}`}@ticket.local`
     : text(formData, "email").toLowerCase();
@@ -4709,6 +4710,9 @@ export async function createUser(formData: FormData) {
 
   if (role === "TICKET" && !username) {
     redirect("/acessos?erro=Define%20um%20utilizador%20para%20o%20posto%20de%20ticket.");
+  }
+  if (role === "BASIC" && !username && !email) {
+    redirect("/acessos?erro=" + encodeURIComponent("Define um utilizador ou email para o perfil Utilizador base."));
   }
 
   if (username) {
@@ -4726,7 +4730,7 @@ export async function createUser(formData: FormData) {
         email,
         password: hashPassword(password),
         mustChangePassword: true,
-        cleaningVerifier: formData.get("cleaningVerifier") === "true",
+        cleaningVerifier: !isCommunicationOnlyRole(role) && formData.get("cleaningVerifier") === "true",
         productionCoordinator: formData.get("productionCoordinator") === "true",
         qualityExecutor: role === "SGQ" && formData.get("qualityExecutor") === "true",
         pin: null,
@@ -4758,13 +4762,13 @@ export async function updateUser(formData: FormData) {
   const id = text(formData, "id");
 
   const role = enumValue(formData, "role", userRoles, "USER");
-  if (role === "COMMUNICATION" && formData.get("productionCoordinator") === "true") {
-    redirect("/acessos?erro=" + encodeURIComponent("O perfil Imagem e Comunicação não pode ser coordenador de produção."));
+  if (isCommunicationOnlyRole(role) && formData.get("productionCoordinator") === "true") {
+    redirect("/acessos?erro=" + encodeURIComponent("Este perfil não pode ser coordenador de produção."));
   }
   if (formData.get("qualityExecutor") === "true" && role !== "SGQ") {
     redirect("/acessos?erro=" + encodeURIComponent("Para executar CQ, seleciona o perfil SGQ."));
   }
-  const username = role === "TICKET" ? loginName(formData) : optionalText(formData, "username");
+  const username = role === "TICKET" ? loginName(formData) : role === "BASIC" ? optionalText(formData, "username")?.toLowerCase().replace(/\s+/g, ".") || null : optionalText(formData, "username");
   const email = role === "TICKET" ? `${username || id}@ticket.local` : text(formData, "email").toLowerCase();
   const equipmentIds = formData.getAll("ticketEquipmentId").filter((value): value is string => typeof value === "string" && value.length > 0);
 
@@ -4775,7 +4779,10 @@ export async function updateUser(formData: FormData) {
     select: { username: true },
   });
 
-  const finalUsername = username || currentUser?.username || null;
+  const finalUsername = role === "BASIC" ? (username || currentUser?.username)?.toLowerCase().replace(/\s+/g, ".") || null : username || currentUser?.username || null;
+  if (role === "BASIC" && !finalUsername && !email) {
+    redirect("/acessos?erro=" + encodeURIComponent("Define um utilizador ou email para o perfil Utilizador base."));
+  }
 
   if (role === "TICKET" && !finalUsername) {
     redirect("/acessos?erro=Define%20um%20utilizador%20para%20o%20posto%20de%20ticket.");
@@ -4801,7 +4808,7 @@ export async function updateUser(formData: FormData) {
         name: text(formData, "name"),
         username: finalUsername,
         email,
-        cleaningVerifier: formData.get("cleaningVerifier") === "true",
+        cleaningVerifier: !isCommunicationOnlyRole(role) && formData.get("cleaningVerifier") === "true",
         productionCoordinator: formData.get("productionCoordinator") === "true",
         qualityExecutor: role === "SGQ" && formData.get("qualityExecutor") === "true",
 

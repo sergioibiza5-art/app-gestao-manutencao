@@ -22,6 +22,10 @@ export const ticketCategories = {
 } as const;
 export const terminalStatuses: string[] = ["CLOSED", "CANCELED"];
 
+export function isCommunicationOnlyRole(role: string | undefined) {
+  return role === "COMMUNICATION" || role === "BASIC";
+}
+
 export function canManageCommunication(user: { role: string; productionCoordinator: boolean }) {
   return !user.productionCoordinator && ["ADMIN", "COMMUNICATION"].includes(user.role);
 }

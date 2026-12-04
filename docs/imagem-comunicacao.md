@@ -3,6 +3,7 @@
 ## Acessos
 
 - Perfil Prisma `COMMUNICATION`, identificado como "Imagem e Comunicacao" em Acessos.
+- Perfil Prisma `BASIC`, identificado como "Utilizador base": apenas cria e consulta os seus tickets deste modulo. Abre diretamente o formulario de novo ticket, nao altera estados, nao responde nem tem acesso a outros modulos. Pode receber os avisos de resolucao. Requer utilizador ou email para iniciar sessao.
 - O perfil abre diretamente `/imagem-comunicacao` e nao tem acesso aos restantes modulos.
 - ADMIN e COMMUNICATION sem a limitacao de coordenador podem gerir todos os tickets deste modulo.
 - Todos os outros perfis, incluindo Leitura e coordenadores, podem criar e acompanhar apenas os seus pedidos. Nao recebem autorizacao adicional sobre equipamentos, manutencao, SGQ ou producao.
@@ -16,7 +17,7 @@ A lista do Admin mostra todos os estados por omissao, incluindo fechados e cance
 
 As mensagens e alteracoes ficam no historico, com autor e data de Lisboa. As notas internas so sao consultadas pela equipa e Admin, sendo excluidas da consulta e do HTML enviado aos requerentes. As alteracoes exigem motivo. Nao existem acoes de apagar tickets ou apagar o historico.
 
-O requerente pode cancelar um pedido novo, confirmar a resolucao e fechar ou reabrir um ticket resolvido/fechado. A equipa deve resolver antes de fechar. A versao do ticket impede que um formulario antigo substitua uma alteracao mais recente. Um identificador por formulario evita duplicar pedidos quando o envio e repetido.
+Exceto no perfil BASIC (apenas criacao e consulta), o requerente pode cancelar um pedido novo, confirmar a resolucao e fechar ou reabrir um ticket resolvido/fechado. A equipa deve resolver antes de fechar. A versao do ticket impede que um formulario antigo substitua uma alteracao mais recente. Um identificador por formulario evita duplicar pedidos quando o envio e repetido.
 
 ## Avisos
 

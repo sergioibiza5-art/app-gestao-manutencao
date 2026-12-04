@@ -77,6 +77,7 @@ export async function createCommunicationTicket(_state: CommunicationFormState, 
 export async function updateCommunicationTicket(_state: CommunicationFormState, form: FormData): Promise<CommunicationFormState> {
   const user = await requireUser();
   try {
+    if (user.role === "BASIC") throw new TicketError("O perfil Utilizador base apenas permite criar e consultar os próprios pedidos.");
     const id = required(form, "id", 80), version = Number(form.get("version"));
     const result = await getPrisma().$transaction(async tx => {
       await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${"ic-ticket/" + id}))`;
@@ -126,6 +127,7 @@ export async function updateCommunicationTicket(_state: CommunicationFormState, 
 export async function replyCommunicationTicket(_state: CommunicationFormState, form: FormData): Promise<CommunicationFormState> {
   const user = await requireUser();
   try {
+    if (user.role === "BASIC") throw new TicketError("O perfil Utilizador base apenas permite criar e consultar os próprios pedidos.");
     const id = required(form, "id", 80), body = required(form, "body", 10000), referenceUrl = link(form);
     const internal = form.get("internal") === "on";
     await getPrisma().$transaction(async tx => {

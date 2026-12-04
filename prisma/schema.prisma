@@ -12,6 +12,7 @@ enum UserRole {
   SGQ
   HSA
   COMMUNICATION
+  BASIC
   USER
   VIEWER
   TICKET

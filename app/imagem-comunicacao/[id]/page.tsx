@@ -54,7 +54,7 @@ export default async function TicketDetail({ params, searchParams }: { params: P
       <div className="min-w-0 space-y-6">
         <section className="space-y-3 border-b border-zinc-800 pb-5"><h2 className="text-lg font-semibold">Pedido</h2><p className="whitespace-pre-wrap break-words text-sm leading-6">{ticket.description}</p>{ticket.referenceUrl && <a className="inline-flex min-h-11 items-center gap-2 text-sm text-teal-200 underline" href={ticket.referenceUrl} target="_blank" rel="noopener noreferrer"><ExternalLink size={16} />Ficheiros / referências</a>}</section>
         {ticket.resolution && <section className="border-l-2 border-emerald-300 pl-4"><h2 className="font-semibold text-emerald-200">Resolução</h2><p className="mt-2 whitespace-pre-wrap break-words text-sm leading-6">{ticket.resolution}</p></section>}
-        {!manager && <div className="flex flex-wrap gap-3">
+        {!manager && user.role !== "BASIC" && <div className="flex flex-wrap gap-3">
           {ticket.status === "OPEN" && quickAction("CANCELED", "Cancelar pedido", "Pedido cancelado pelo requerente.")}
           {ticket.status === "RESOLVED" && quickAction("CLOSED", "Confirmar resolução e fechar", "Resolução confirmada pelo requerente.")}
           {["RESOLVED", "CLOSED"].includes(ticket.status) && quickAction("OPEN", "Reabrir ticket", "Ticket reaberto pelo requerente.")}
@@ -68,7 +68,7 @@ export default async function TicketDetail({ params, searchParams }: { params: P
             {event.referenceUrl && <a href={event.referenceUrl} rel="noopener noreferrer" target="_blank" className="inline-flex min-h-11 items-center gap-2 text-sm text-teal-200 underline"><ExternalLink size={15} />Abrir ficheiro / referência</a>}
           </li>)}</ol>
           {historyPage > 1 && <Link className="inline-flex min-h-11 items-center text-sm text-teal-200 underline" href={`${communicationPath}/${id}?history=${historyPage - 1}`}>Ver registos mais recentes</Link>}
-          {!closed && <TicketForm key={`reply-${ticket.version}`} action={replyCommunicationTicket} reset>
+          {!closed && user.role !== "BASIC" && <TicketForm key={`reply-${ticket.version}`} action={replyCommunicationTicket} reset>
             <input type="hidden" name="id" value={id} />
             <label className="grid gap-1.5 text-sm"><span>Mensagem *</span><textarea name="body" className={textareaClass} maxLength={10000} required /></label>
             <label className="grid gap-1.5 text-sm"><span>Ligação para ficheiro / referência</span><input name="referenceUrl" type="url" maxLength={2000} placeholder="https://" className={inputClass} /></label>

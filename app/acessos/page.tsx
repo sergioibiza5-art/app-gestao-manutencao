@@ -12,6 +12,7 @@ const roleDescriptions = [
   ["SGQ", "SGQ/metrologia: cria e edita equipamentos e calibracoes. Apenas consulta Analises e KPIs. Sem acesso aos restantes modulos."],
   ["HSA", "Higiene, Segurança e Ambiente. Acessos do SGQ e gestão de produtos e movimentos de inventário."],
   ["COMMUNICATION", "Imagem e Comunicação: gere os tickets deste módulo, atribui responsáveis, responde e acompanha prazos. Sem acesso aos restantes módulos."],
+  ["BASIC", "Utilizador base: cria e consulta apenas os seus tickets de Imagem e Comunicação. Sem gestão de tickets nem acesso aos restantes módulos."],
   ["USER", "Executa trabalho diario: tarefas, leituras, checklists, despesas, documentos e registos de intervencao."],
   ["VIEWER", "Consulta apenas: dashboard, historicos, calendario, documentos e fichas, sem criar ou editar."],
   ["TICKET", "Posto de trabalho: apenas cria tickets de avaria para a maquina/posto, sem acesso aos restantes modulos."],
@@ -89,6 +90,7 @@ export default async function AccessPage({ searchParams }: AccessPageProps) {
               <option value="SGQ">SGQ</option>
               <option value="HSA">HSA · Higiene, Segurança e Ambiente</option>
               <option value="COMMUNICATION">Imagem e Comunicação</option>
+              <option value="BASIC">Utilizador base</option>
               <option value="USER">Utilizador</option>
               <option value="VIEWER">Leitura</option>
               <option value="TICKET">Posto / Ticket</option>
@@ -190,6 +192,7 @@ export default async function AccessPage({ searchParams }: AccessPageProps) {
                       <option value="SGQ">SGQ</option>
                       <option value="HSA">HSA · Higiene, Segurança e Ambiente</option>
                       <option value="COMMUNICATION">Imagem e Comunicação</option>
+                      <option value="BASIC">Utilizador base</option>
                       <option value="USER">Utilizador</option>
                       <option value="VIEWER">Leitura</option>
                       <option value="TICKET">Posto / Ticket</option>

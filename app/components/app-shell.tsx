@@ -13,6 +13,7 @@ import { coordinatorModules } from "@/lib/coordinator-access";
 import { canExecuteQuality } from "@/lib/production";
 import { QualityRequestPopup } from "@/app/components/quality-request-popup";
 import { CommunicationPopup } from "@/app/components/communication-popup";
+import { isCommunicationOnlyRole } from "@/lib/communication-tickets";
 
 type AppShellProps = {
   activeHref?: string;
@@ -22,7 +23,7 @@ type AppShellProps = {
 export async function AppShell({ activeHref = "/", children }: AppShellProps) {
   const user = await requireUser();
   const communication = activeHref === "/imagem-comunicacao";
-  if (user.role === "COMMUNICATION" && !communication) redirect("/imagem-comunicacao");
+  if (isCommunicationOnlyRole(user.role) && !communication) redirect("/imagem-comunicacao");
   if (user.productionCoordinator && !coordinatorModules.some(href => activeHref === href || activeHref.startsWith(`${href}/`))) redirect("/funcionario");
   if (user.role === "TICKET" && !communication && !["/funcionario", "/tickets", "/producao"].includes(activeHref)) {
     redirect(employeeHome(user.role));
@@ -36,7 +37,7 @@ export async function AppShell({ activeHref = "/", children }: AppShellProps) {
   if (!user.productionCoordinator && user.role === "USER" && !userAllowedNavigation.some((href) => activeHref === href || activeHref.startsWith(`${href}/`))) {
     redirect("/plano");
   }
-  const visibleNavigation = user.role === "COMMUNICATION"
+  const visibleNavigation = isCommunicationOnlyRole(user.role)
     ? navigation.filter(item => item.href === "/imagem-comunicacao")
     : user.productionCoordinator
     ? navigation.filter(item => (coordinatorModules as readonly string[]).includes(item.href))
@@ -96,7 +97,7 @@ export async function AppShell({ activeHref = "/", children }: AppShellProps) {
           <div className="flex shrink-0 items-center gap-2">
             <div className="hidden min-w-0 text-right sm:block">
               <p className="truncate text-sm font-semibold text-zinc-100">{user.name}</p>
-              <p className="text-xs text-zinc-500">{user.role === "COMMUNICATION" ? "Imagem e Comunicação" : user.role}</p>
+              <p className="text-xs text-zinc-500">{user.role === "COMMUNICATION" ? "Imagem e Comunicação" : user.role === "BASIC" ? "Utilizador base" : user.role}</p>
             </div>
             {
               <PushNotificationToggle vapidPublicKey={process.env.VAPID_PRIVATE_KEY ? process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY : undefined} />

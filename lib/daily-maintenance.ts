@@ -2,6 +2,7 @@ import type { DailyMaintenanceEntry, User, UserRole } from "@prisma/client";
 import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/auth";
 import { getPrisma } from "@/lib/prisma";
+import { isCommunicationOnlyRole } from "@/lib/communication-tickets";
 import { isCleaning, maintenancePlanCodes } from "@/lib/mcc-maintenance-plan";
 
 export const dailyResults = { OK: "Conforme", NOT_OK: "Não conforme" } as const;
@@ -14,7 +15,7 @@ const calendarPeriodMonths: Readonly<Record<string, number>> = {
 };
 
 export function canVerifyCleaning(user: Pick<User, "cleaningVerifier"> & { role?: UserRole }) {
-  return user.cleaningVerifier && user.role !== "COMMUNICATION";
+  return user.cleaningVerifier && !isCommunicationOnlyRole(user.role);
 }
 
 export function canRecordDailyMaintenance(role: UserRole) {
