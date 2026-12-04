@@ -20,15 +20,15 @@ async function main() {
     for (const width of [1440, 390]) {
       await page.setViewportSize({ width, height: 1000 });
       await page.goto(base + "/login");
-      await page.getByRole("heading", { name: "Portal Oasipor", exact: true }).waitFor();
-      assert.equal(await page.title(), "Portal Oasipor");
+      await page.getByRole("heading", { name: "Oasipor", exact: true }).waitFor();
+      assert.equal(await page.title(), "Oasipor");
       assert.equal(await page.getByText("Casa SGQ", { exact: true }).count(), 0);
       await page.screenshot({ path: `outputs/portal-login-${width}.png`, fullPage: false });
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     }
     const manifest = await context.request.get(base + "/manifest.webmanifest");
     const data = await manifest.json();
-    assert.equal(data.name, "Portal Oasipor");
+    assert.equal(data.name, "Oasipor");
     assert.equal(data.short_name, "Oasipor");
     const token = randomBytes(32).toString("hex");
     await db.session.create({ data: { token, userId: user.id, expiresAt: new Date(Date.now() + 3600000) } });
@@ -36,11 +36,11 @@ async function main() {
     for (const width of [1440, 390]) {
       await page.setViewportSize({ width, height: 1000 });
       await page.goto(base);
-      await page.getByRole("link", { name: "Portal Oasipor", exact: true }).waitFor();
+      await page.getByRole("link", { name: "Oasipor", exact: true }).waitFor();
       await page.getByText("Resumo diário das operações", { exact: true }).waitFor();
-      assert.equal(await page.title(), "Portal Oasipor");
+      assert.equal(await page.title(), "Oasipor");
       assert.equal(await page.getByRole("link", { name: "Gestão de manutenção", exact: true }).count(), 0);
-      assert.equal(await page.locator('meta[name="apple-mobile-web-app-title"]').getAttribute("content"), "Portal Oasipor");
+      assert.equal(await page.locator('meta[name="apple-mobile-web-app-title"]').getAttribute("content"), "Oasipor");
       await page.screenshot({ path: `outputs/portal-dashboard-${width}.png`, fullPage: false });
     }
     assert.deepEqual(errors, []);

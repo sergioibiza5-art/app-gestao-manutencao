@@ -28,7 +28,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
             </span>
             <div>
               <p className="text-xs font-medium uppercase tracking-[0.18em] text-teal-300">Acesso interno</p>
-              <h1 className="text-2xl font-semibold text-zinc-50">Portal Oasipor</h1>
+              <h1 className="text-2xl font-semibold text-zinc-50">Oasipor</h1>
             </div>
           </div>
 

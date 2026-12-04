@@ -1,7 +1,7 @@
 {
-  "name": "Portal Oasipor",
+  "name": "Oasipor",
   "short_name": "Oasipor",
-  "description": "Portal interno de gestao de operacoes, producao, manutencao, qualidade, ambiente e comunicacao.",
+  "description": "Aplicacao interna de gestao de operacoes, producao, manutencao, qualidade, ambiente e comunicacao.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

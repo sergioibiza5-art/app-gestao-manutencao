@@ -13,13 +13,13 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Portal Oasipor",
-  applicationName: "Portal Oasipor",
-  description: "Portal interno de gestão de operações, produção, manutenção, qualidade, ambiente e comunicação.",
+  title: "Oasipor",
+  applicationName: "Oasipor",
+  description: "Aplicação interna de gestão de operações, produção, manutenção, qualidade, ambiente e comunicação.",
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,
-    title: "Portal Oasipor",
+    title: "Oasipor",
     statusBarStyle: "default",
   },
 };
