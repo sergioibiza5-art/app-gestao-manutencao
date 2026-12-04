@@ -91,7 +91,7 @@ export async function AppShell({ activeHref = "/", children }: AppShellProps) {
               <HomeIcon size={22} strokeWidth={2.4} />
             </span>
             <span className="min-w-0">
-              <span className="block truncate text-lg font-semibold text-zinc-50 sm:text-2xl">Gestão de manutenção</span>
+              <span className="block truncate text-lg font-semibold text-zinc-50 sm:text-2xl">Portal Oasipor</span>
             </span>
           </Link>
           <div className="flex shrink-0 items-center gap-2">

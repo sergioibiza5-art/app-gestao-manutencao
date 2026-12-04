@@ -94,7 +94,7 @@ async function main() {
     const initial = await page.getByTestId("day-total").innerText();
     assert.ok(initial.startsWith("0h 30m"));
     await page.screenshot({ path: "outputs/employee-day-today.png", fullPage: true });
-    await page.getByRole("link", { name: "Gestão de manutenção", exact: true }).click();
+    await page.getByRole("link", { name: "Portal Oasipor", exact: true }).click();
     await page.waitForURL(base + "/funcionario");
     await page.locator('[name="dia"]').fill("2026-11-25");
     await page.getByRole("button", { name: "Consultar", exact: true }).click();

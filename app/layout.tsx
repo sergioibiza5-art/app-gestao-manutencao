@@ -13,12 +13,13 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Gestão de Manutenção",
-  description: "Aplicação privada para manutenção, despesas, inventário e controlo SGQ doméstico.",
+  title: "Portal Oasipor",
+  applicationName: "Portal Oasipor",
+  description: "Portal interno de gestão de operações, produção, manutenção, qualidade, ambiente e comunicação.",
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,
-    title: "Gestão de Manutenção",
+    title: "Portal Oasipor",
     statusBarStyle: "default",
   },
 };

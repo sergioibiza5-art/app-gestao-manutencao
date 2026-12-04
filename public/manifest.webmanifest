@@ -1,7 +1,7 @@
 {
-  "name": "Gestao de manutencao",
-  "short_name": "Manutencao",
-  "description": "App privada de gestao de manutencao, tickets e SGQ.",
+  "name": "Portal Oasipor",
+  "short_name": "Oasipor",
+  "description": "Portal interno de gestao de operacoes, producao, manutencao, qualidade, ambiente e comunicacao.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

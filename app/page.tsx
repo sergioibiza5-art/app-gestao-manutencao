@@ -148,7 +148,7 @@ export default async function Page({ searchParams }: DashboardPageProps) {
         <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
           <div>
             <h1 className="text-3xl font-semibold text-zinc-50">Dashboard</h1>
-            <p className="mt-1 text-sm text-zinc-400">Resumo diário da manutenção</p>
+            <p className="mt-1 text-sm text-zinc-400">Resumo diário das operações</p>
           </div>
 
           <form className="grid gap-2 sm:grid-cols-[180px_180px_auto]">

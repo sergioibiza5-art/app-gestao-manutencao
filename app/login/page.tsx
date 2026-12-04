@@ -27,8 +27,8 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
               <ShieldCheck size={24} />
             </span>
             <div>
-              <p className="text-xs font-medium uppercase tracking-[0.18em] text-teal-300">Casa SGQ</p>
-              <h1 className="text-2xl font-semibold text-zinc-50">Entrar na app</h1>
+              <p className="text-xs font-medium uppercase tracking-[0.18em] text-teal-300">Acesso interno</p>
+              <h1 className="text-2xl font-semibold text-zinc-50">Portal Oasipor</h1>
             </div>
           </div>
 
