@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { Factory, Plus, Save, Square, Play, Download, CheckCheck, RotateCcw, FlaskConical } from "lucide-react";
+import { Factory, Plus, Save, Square, Play, Download, CheckCheck, RotateCcw, FlaskConical, Settings2 } from "lucide-react";
 import { AppShell } from "@/app/components/app-shell";
 import { inputClass, textareaClass, buttonClass } from "@/app/components/ui";
 import { requireUser } from "@/lib/auth";
 import { getPrisma } from "@/lib/prisma";
 import { productionBatchAccess } from "@/lib/production-data";
-import { canExecuteQuality, canManageProduction, canWriteProduction, elapsedMinutes, minutesLabel, productionBatchMinutes, productionPeopleSummary, productionOperations, productionStatuses, stopMinutes } from "@/lib/production";
+import { canConfigureProductionEquipment, canExecuteQuality, canManageProduction, canWriteProduction, elapsedMinutes, minutesLabel, productionBatchMinutes, productionPeopleSummary, productionOperations, productionStatuses, stopMinutes } from "@/lib/production";
 import { formatLisbonDateTimeInput as dateInput } from "@/lib/lisbon-time";
 import { ProductionForm, StopFields, ProductionRefresh, CloseBatchControl } from "./forms";
 import type { ReactNode } from "react";
@@ -23,7 +23,7 @@ export default async function ProductionPage({ searchParams }: { searchParams: P
   const params = await searchParams;
   const db = getPrisma();
   const manager = canManageProduction(user), writer = canWriteProduction(user.role) || manager;
-  const equipment = await db.equipment.findMany({ where: { status: "ACTIVE" }, select: { id: true, name: true, code: true }, orderBy: { name: "asc" } });
+  const equipment = await db.equipment.findMany({ where: { status: "ACTIVE", productionEnabled: true }, select: { id: true, name: true, code: true }, orderBy: { name: "asc" } });
   const people = writer ? await db.user.findMany({ where: { active: true }, select: { id: true, name: true, username: true, role: true, qualityExecutor: true }, orderBy: { name: "asc" } }) : [];
   const operators = people.filter(p => p.role === "TICKET");
   const qualityPeople = people.filter(canExecuteQuality);
@@ -144,12 +144,16 @@ export default async function ProductionPage({ searchParams }: { searchParams: P
   const metadataForm = selected && unlocked && <details><summary className="min-h-11 cursor-pointer py-2 font-semibold">Quantidade e observações do lote</summary><ProductionForm command="batch" batchId={selected.id} className="max-w-3xl py-3"><div className="grid gap-3 sm:grid-cols-2">{field("Quantidade produzida", <input name="quantity" type="number" min="0" step="0.001" required defaultValue={selected.quantity.toString()} className={inputClass} />)}{field("Unidade", <input name="unit" required defaultValue={selected.unit} className={inputClass} />)}</div>{field("Observações do lote", <textarea name="notes" defaultValue={selected.notes} className={textareaClass} />)}<button className={buttonClass}><Save size={17} />Guardar lote</button></ProductionForm></details>;
 
   return <AppShell activeHref="/producao">
-    <header className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800 pb-4">
+    <header className="relative flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800 pb-4">
       <h1 className="flex items-center gap-3 text-2xl font-semibold"><Factory className="text-teal-300" />Produção</h1>
-      {writer && <details key={selected?.id || "new-lot"} className="relative"><summary className={buttonClass + " cursor-pointer list-none"}><Plus size={18} />Novo lote</summary><div className="absolute right-0 z-20 mt-2 w-[min(92vw,520px)] rounded-lg border border-zinc-700 bg-zinc-950 p-4 shadow-xl"><ProductionForm command="create">
+      <div className="flex flex-wrap gap-2">
+      {canConfigureProductionEquipment(user) && <Link href="/producao/equipamentos" className={secondary}><Settings2 size={17} />Equipamentos de produção</Link>}
+      {writer && <details key={selected?.id || "new-lot"} className="static sm:relative"><summary className={buttonClass + " cursor-pointer list-none"}><Plus size={18} />Novo lote</summary><div className="absolute right-0 top-full z-20 mt-2 w-[min(92vw,520px)] rounded-lg border border-zinc-700 bg-zinc-950 p-4 shadow-xl sm:top-auto"><ProductionForm command="create">
         <div className="grid gap-3 sm:grid-cols-2">{field("Referência", <input name="reference" required maxLength={180} className={inputClass} />)}{field("Lote", <input name="lot" required maxLength={180} className={inputClass} />)}{field("Sala / linha", <input name="line" required defaultValue="SL1" maxLength={180} className={inputClass} />)}{field("Equipamento", <select name="equipmentId" required className={inputClass}><option value="">Selecionar</option>{equipment.map(e => <option key={e.id} value={e.id}>{e.code ? e.code + " · " : ""}{e.name}</option>)}</select>)}</div>
-        <button className={buttonClass}><Plus size={17} />Criar lote</button>
+        {!equipment.length && <p role="status" className="text-sm text-amber-200">Não existem equipamentos ativos selecionados para produção.</p>}
+        <button className={buttonClass} disabled={!equipment.length}><Plus size={17} />Criar lote</button>
       </ProductionForm></div></details>}
+      </div>
     </header>
     {(user.role === "SGQ" || manager) && !selected && <QualityRequests calls={qualityQueue} now={now} />}
     {!selected ? <>

@@ -34,6 +34,9 @@ import {
   textareaClass,
 } from "@/app/components/ui";
 import { getEquipmentDetail, getEquipmentOptions, getEquipmentTypes } from "@/lib/data";
+import { canConfigureProductionEquipment } from "@/lib/production";
+import { productionEquipmentRevision } from "@/lib/production-equipment";
+import { ProductionEquipmentSelector } from "@/app/producao/equipamentos/selector";
 import { formatCurrency, formatDate } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
@@ -445,6 +448,7 @@ const latestDl50Document =
     (schedule) => schedule.status === "SCHEDULED" && !["DONE", "VALIDATED", "CANCELED"].includes(schedule.workOrder?.status ?? ""),
   ) : [];
   const intervalEditorUser = await requireUser();
+  const productionOption = { id: equipment.id, name: equipment.name, code: equipment.code, status: equipment.status, productionEnabled: equipment.productionEnabled };
   const canEditIntervals = ["ADMIN", "MANAGER"].includes(intervalEditorUser.role);
   const visibleMaintenanceSchedules = isEquipmentOperational ? equipment.maintenanceSchedules : [];
   const completedWorkOrders = equipment.workOrders
@@ -1122,6 +1126,11 @@ const latestDl50Document =
           </div>
         </Panel>
       </section>
+
+      {canConfigureProductionEquipment(intervalEditorUser) && <section className="space-y-3 border-y border-zinc-800 py-5">
+        <h2 className="text-xl font-semibold">Disponível na criação de lotes de produção</h2>
+        <ProductionEquipmentSelector equipment={[productionOption]} revision={productionEquipmentRevision([productionOption])} scopeId={equipment.id} />
+      </section>}
 
       <Panel>
         <div className="flex items-center gap-3">

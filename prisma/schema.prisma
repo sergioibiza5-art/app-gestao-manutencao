@@ -305,6 +305,7 @@ model Equipment {
   location                String?
   responsibleDepartment   String?
   isMeasurementMonitoring Boolean         @default(false)
+  productionEnabled       Boolean         @default(false)
   regulatoryRequirements  Boolean         @default(false)
   regulatoryDetails       String?
   requiresDl50            Boolean         @default(false)

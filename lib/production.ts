@@ -18,6 +18,8 @@ export function batchButtonStatus(status: string, command: "batch-start" | "batc
 export const canManageProduction = (user: { productionCoordinator: boolean }) => user.productionCoordinator;
 export const canExecuteQuality = (user: { role: string; qualityExecutor: boolean }) => user.role === "SGQ" && user.qualityExecutor;
 export const canWriteProduction = (role: string) => ["ADMIN", "MANAGER", "USER", "TICKET", "SGQ"].includes(role);
+export const canConfigureProductionEquipment = (user: { role: string; productionCoordinator: boolean }) =>
+  user.productionCoordinator || ["ADMIN", "MANAGER", "SGQ", "HSA"].includes(user.role);
 
 export function productionWasteQuantity(value: string) {
   const quantity = value.trim().replace(",", ".");
