@@ -1,15 +1,16 @@
+import { productionEquipmentLabel } from "@/lib/production";
 import { createHash } from "node:crypto";
 import { absoluteUrl, escapeHtml, isDeliverableEmail } from "@/lib/email-alerts";
 import { sendGmail } from "@/lib/gmail";
 import { getPrisma } from "@/lib/prisma";
 import { qualityReminderDue } from "@/lib/quality-reminder";
 
-export function qualityCallEmail(call: { id: string; batchId: string; calledAt: Date; hasStop: boolean; notes: string; batch: { reference: string; lot: string; line: string; equipment: { code: string | null; name: string } } }, reminder = false) {
+export function qualityCallEmail(call: { id: string; batchId: string; calledAt: Date; hasStop: boolean; notes: string; batch: { reference: string; lot: string; line: string; equipment: { code: string | null; name: string } | null } }, reminder = false) {
   const b = call.batch, esc = escapeHtml;
   const time = new Intl.DateTimeFormat("pt-PT", { timeZone: "Europe/Lisbon", dateStyle: "short", timeStyle: "medium" }).format(call.calledAt);
   return {
     subject: `${reminder ? "Lembrete · " : ""}Pedido de controlo de qualidade · Lote ${b.lot}`,
-    html: `<h2>${reminder ? "Pedido de CQ continua pendente" : "Pedido de controlo de qualidade"}</h2><p>${reminder ? "Passaram pelo menos 20 minutos desde o primeiro pedido e o controlo de qualidade ainda não foi iniciado na aplicação." : "Foi chamado um técnico de qualidade."}</p><p>Referência: <strong>${esc(b.reference)}</strong><br>Lote: <strong>${esc(b.lot)}</strong><br>Linha: ${esc(b.line)}<br>Equipamento: ${esc(b.equipment.code)} · ${esc(b.equipment.name)}<br>Chamada original (Lisboa): ${esc(time)}<br>Produção parada: <strong>${call.hasStop ? "Sim" : "Não"}</strong></p>${call.notes ? `<p>${esc(call.notes).replaceAll("\n", "<br>")}</p>` : ""}<p><a href="${esc(absoluteUrl(`/producao?lote=${encodeURIComponent(call.batchId)}#cq-${call.id}`))}">Abrir pedido de CQ</a></p>`,
+    html: `<h2>${reminder ? "Pedido de CQ continua pendente" : "Pedido de controlo de qualidade"}</h2><p>${reminder ? "Passaram pelo menos 20 minutos desde o primeiro pedido e o controlo de qualidade ainda não foi iniciado na aplicação." : "Foi chamado um técnico de qualidade."}</p><p>Referência: <strong>${esc(b.reference)}</strong><br>Lote: <strong>${esc(b.lot)}</strong><br>Linha: ${esc(b.line)}<br>Equipamento: ${esc(productionEquipmentLabel(b.equipment, true))}<br>Chamada original (Lisboa): ${esc(time)}<br>Produção parada: <strong>${call.hasStop ? "Sim" : "Não"}</strong></p>${call.notes ? `<p>${esc(call.notes).replaceAll("\n", "<br>")}</p>` : ""}<p><a href="${esc(absoluteUrl(`/producao?lote=${encodeURIComponent(call.batchId)}#cq-${call.id}`))}">Abrir pedido de CQ</a></p>`,
   };
 }
 

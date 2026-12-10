@@ -52,9 +52,10 @@ export async function productionAction(_previous: ProductionResult, form: FormDa
           reason: text(form, "reason"), before: snapshot(before), after: snapshot(after) } });
       };
       if (command === "create") {
-        const equipmentId = required(form, "equipmentId");
+        const selection = required(form, "equipmentId");
+        const equipmentId = selection === "manual" ? null : selection;
         await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext('production-equipment-selection'))`;
-        if (!await tx.equipment.findFirst({ where: { id: equipmentId, status: "ACTIVE", productionEnabled: true }, select: { id: true } })) throw new Error("Seleciona um equipamento ativo autorizado para produção.");
+        if (equipmentId && !await tx.equipment.findFirst({ where: { id: equipmentId, status: "ACTIVE", productionEnabled: true }, select: { id: true } })) throw new Error("Seleciona um equipamento ativo autorizado para produção.");
         const batch = await tx.productionBatch.create({ data: { reference: required(form, "reference"), lot: required(form, "lot"),
           line: required(form, "line"), equipmentId, createdById: user.id, status: "PLANNED" } });
         await audit(batch.id, "Lote criado", null, batch);

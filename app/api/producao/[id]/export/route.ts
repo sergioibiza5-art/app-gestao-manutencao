@@ -1,7 +1,7 @@
 import * as XLSX from "xlsx";
 import PDFDocument from "pdfkit/js/pdfkit.standalone.js";
 import { productionBatchAccess } from "@/lib/production-data";
-import { elapsedMinutes, stopMinutes, minutesLabel, productionBatchMinutes, productionPeopleSummary, productionStatuses, productionOperations } from "@/lib/production";
+import { productionEquipmentLabel, elapsedMinutes, stopMinutes, minutesLabel, productionBatchMinutes, productionPeopleSummary, productionStatuses, productionOperations } from "@/lib/production";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -28,7 +28,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
   const summary = [
     ["Registo de atividades e tempos de produção", "IMPPRO0604.00 · registo digital"],
     ["Referência", batch.reference], ["Lote", batch.lot], ["Sala / linha", batch.line],
-    ["Equipamento", `${batch.equipment.code || ""} · ${batch.equipment.name}`], ["Estado", status],
+    ["Equipamento", productionEquipmentLabel(batch.equipment, true)], ["Estado", status],
     ["Quantidade produzida", Number(batch.quantity)], ["Quantidade desperdício", batch.wasteQuantity == null ? "Não registado" : Number(batch.wasteQuantity)], ["Unidade", batch.unit],
     ["Início do lote", date(batch.startedAt)], ["Fim do lote", date(batch.endedAt)],
     ["Tempo decorrido do lote (h)", batchMinutes === null ? "Sem tempos registados" : batchMinutes / 60],

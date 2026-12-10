@@ -4,6 +4,8 @@
 - A ficha do equipamento inclui a mesma opcao num formulario independente do cadastro.
 - Configuram a lista Admin, Gestor, SGQ, HSA e coordenadores de producao. Os restantes colaboradores apenas escolhem equipamentos autorizados ao criar lotes.
 - Apenas equipamentos com `productionEnabled=true` e estado ACTIVE aparecem em "Novo lote". O servidor repete a validacao, incluindo para formularios antigos/manipulados.
+- A opcao explicita "Producao manual - sem equipamento" esta sempre disponivel. Guarda `equipmentId=null`, sem criar equipamentos ficticios. Referencia, lote e sala/linha continuam obrigatorios.
+- Lotes manuais mantem atividades, tempos, CQ, alertas, fecho e exportacoes Excel/PDF. Mostram "Producao manual" na lista, detalhe, dia do funcionario e pedidos de CQ.
 - Desmarcar nao apaga equipamentos nem altera lotes, atividades ou historico existentes. Novos equipamentos ficam desmarcados por omissao.
 - A migracao inicial assinala os equipamentos referenciados em lotes ja existentes, sem alterar esses lotes.
 - Um bloqueio partilhado serializa configuracao e criacao de lotes; a revisao da selecao impede substituir escolhas feitas entretanto noutra janela. O formulario individual altera apenas um equipamento.

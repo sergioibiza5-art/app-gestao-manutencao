@@ -206,8 +206,8 @@ model ProductionBatch {
   reference    String
   lot          String
   line         String @default("SL1")
-  equipmentId  String
-  equipment    Equipment @relation(fields: [equipmentId], references: [id], onDelete: Restrict)
+  equipmentId  String?
+  equipment    Equipment? @relation(fields: [equipmentId], references: [id], onDelete: Restrict)
   quantity     Decimal @default(0) @db.Decimal(14, 3)
   wasteQuantity Decimal? @db.Decimal(14, 3)
   unit         String @default("un")

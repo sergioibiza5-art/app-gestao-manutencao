@@ -4,7 +4,7 @@ import { getPrisma } from "@/lib/prisma";
 import { canViewEmployee, employeeDayTotals, employeeDayWindow, clipDayPeriod, type DayPeriod } from "@/lib/employee-day";
 import { cleaningPerformerName, lisbonDay } from "@/lib/daily-maintenance";
 import { isCleaning, maintenancePlan } from "@/lib/mcc-maintenance-plan";
-import { productionOperations } from "@/lib/production";
+import { productionEquipmentLabel, productionOperations } from "@/lib/production";
 
 export type DayEvent = {
   id: string; at: Date; end?: Date | null; title: string; detail: string;
@@ -116,7 +116,7 @@ export async function getEmployeeDay(viewer: User, personId: string, day: string
     ...batches.filter(b => !activeBatchIds.has(b.id)).map(b => ({
       id: `batch-${b.id}`, title: `${b.reference} · Lote ${b.lot}`, status: b.status,
       statusLabel: b.status === "OPEN" ? "Lote em curso" : "Lote por iniciar",
-      detail: `${b.equipment.code || b.equipment.name} · Lote de produção`, href: `/producao?lote=${b.id}`,
+      detail: `${productionEquipmentLabel(b.equipment)} · Lote de produção`, href: `/producao?lote=${b.id}`,
       personalStatus: b.activities[0]?.endedAt ? "A tua atividade terminou. O lote continua aberto." : "Sem atividade tua em curso neste lote.",
       resumeId: b.status === "OPEN" && b.activities[0]?.endedAt && person.role === "TICKET" ? b.id : undefined,
     })),

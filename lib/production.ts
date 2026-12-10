@@ -1,5 +1,10 @@
 import { formatLisbonDateTimeInput, parseLisbonDateTimeInput } from "@/lib/lisbon-time";
 
+export function productionEquipmentLabel(equipment: { code: string | null; name: string } | null, full = false) {
+  if (!equipment) return "Produção manual";
+  return full ? [equipment.code, equipment.name].filter(Boolean).join(" · ") : equipment.code || equipment.name;
+}
+
 export const productionOperations = {
   PCAM: "Produção de campos", PMAS: "Produção de máscaras", PTOU: "Produção de toucas",
   PCS: "Produção de cobre-sapatos", EMB: "Embalamento", SET: "Setup de máquina",

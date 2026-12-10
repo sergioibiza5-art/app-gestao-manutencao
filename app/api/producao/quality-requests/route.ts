@@ -1,6 +1,6 @@
 import { getCurrentUser } from "@/lib/auth";
 import { getPrisma } from "@/lib/prisma";
-import { canExecuteQuality } from "@/lib/production";
+import { productionEquipmentLabel, canExecuteQuality } from "@/lib/production";
 import type { QualityPopupCall } from "@/lib/quality-popup";
 
 export const dynamic = "force-dynamic";
@@ -17,6 +17,6 @@ export async function GET() {
     orderBy: [{ calledAt: "desc" }, { id: "desc" }], take: 100,
   });
   return Response.json({ calls: calls.map((c): QualityPopupCall => ({ id: c.id, batchId: c.batchId, lot: c.batch.lot,
-    reference: c.batch.reference, line: c.batch.line, equipment: c.batch.equipment.code || c.batch.equipment.name,
+    reference: c.batch.reference, line: c.batch.line, equipment: productionEquipmentLabel(c.batch.equipment),
     calledAt: c.calledAt.toISOString(), stopped: c.hasStop && !c.stopEndedAt })) }, { headers });
 }

@@ -1,10 +1,11 @@
+import { productionEquipmentLabel } from "@/lib/production";
 import { getPrisma } from "@/lib/prisma";
 import { sendPushNotifications, type PushNotificationPayload } from "@/lib/push-notifications";
 
-export function qualityPushPayload(call: { id: string; batchId: string; batch: { lot: string; line: string; equipment: { code: string | null; name: string } } }): PushNotificationPayload {
+export function qualityPushPayload(call: { id: string; batchId: string; batch: { lot: string; line: string; equipment: { code: string | null; name: string } | null } }): PushNotificationPayload {
   return {
     title: "Novo pedido de controlo de qualidade",
-    body: `Lote ${call.batch.lot} · ${call.batch.line} · ${call.batch.equipment.code || call.batch.equipment.name}`,
+    body: `Lote ${call.batch.lot} · ${call.batch.line} · ${productionEquipmentLabel(call.batch.equipment)}`,
     url: `/producao?lote=${encodeURIComponent(call.batchId)}#cq-${encodeURIComponent(call.id)}`,
     tag: `quality-call-${call.id}`,
   };
