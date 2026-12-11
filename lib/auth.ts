@@ -7,6 +7,8 @@ import { getPrisma } from "@/lib/prisma";
 import type { UserRole } from "@prisma/client";
 import { coordinatorPathAllowed } from "@/lib/coordinator-access";
 import { communicationRolePathAllowed, communicationPath, isCommunicationOnlyRole } from "@/lib/communication-tickets";
+import { canAccessDepartments } from "@/lib/department-data";
+import { isDepartmentPath } from "@/lib/departments";
 
 const cookieName = "casa_sgq_session";
 const sessionTtlMs = 1000 * 60 * 60 * 12;
@@ -80,12 +82,15 @@ export async function getCurrentUser() {
     return null;
   }
 
-  if (isCommunicationOnlyRole(session.user.role)) {
-    const path = (await headers()).get("x-app-pathname");
+  const restricted = isCommunicationOnlyRole(session.user.role) || session.user.productionCoordinator;
+  const currentPath = restricted ? (await headers()).get("x-app-pathname") : null;
+  const departmentAccess = !!currentPath && isDepartmentPath(currentPath) && await canAccessDepartments(session.user);
+  if (isCommunicationOnlyRole(session.user.role) && !departmentAccess) {
+    const path = currentPath;
     if (!path || !communicationRolePathAllowed(path)) redirect(communicationPath);
   }
-  if (session.user.productionCoordinator) {
-    const path = (await headers()).get("x-app-pathname");
+  if (session.user.productionCoordinator && !departmentAccess) {
+    const path = currentPath;
     if (!path || !coordinatorPathAllowed(path)) redirect("/funcionario");
   }
   return session.user;

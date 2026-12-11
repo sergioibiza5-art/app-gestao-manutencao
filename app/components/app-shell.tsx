@@ -14,6 +14,8 @@ import { canExecuteQuality } from "@/lib/production";
 import { QualityRequestPopup } from "@/app/components/quality-request-popup";
 import { CommunicationPopup } from "@/app/components/communication-popup";
 import { isCommunicationOnlyRole } from "@/lib/communication-tickets";
+import { canAccessDepartments } from "@/lib/department-data";
+import { departmentPath } from "@/lib/departments";
 
 type AppShellProps = {
   activeHref?: string;
@@ -22,22 +24,24 @@ type AppShellProps = {
 
 export async function AppShell({ activeHref = "/", children }: AppShellProps) {
   const user = await requireUser();
+  const departmentsAccess = await canAccessDepartments(user);
+  const departmentArea = activeHref === departmentPath && departmentsAccess;
   const communication = activeHref === "/imagem-comunicacao";
-  if (isCommunicationOnlyRole(user.role) && !communication) redirect("/imagem-comunicacao");
-  if (user.productionCoordinator && !coordinatorModules.some(href => activeHref === href || activeHref.startsWith(`${href}/`))) redirect("/funcionario");
-  if (user.role === "TICKET" && !communication && !["/funcionario", "/tickets", "/producao"].includes(activeHref)) {
+  if (isCommunicationOnlyRole(user.role) && !communication && !departmentArea) redirect("/imagem-comunicacao");
+  if (user.productionCoordinator && !departmentArea && !coordinatorModules.some(href => activeHref === href || activeHref.startsWith(`${href}/`))) redirect("/funcionario");
+  if (user.role === "TICKET" && !communication && !departmentArea && !["/funcionario", "/tickets", "/producao"].includes(activeHref)) {
     redirect(employeeHome(user.role));
   }
   const qualityAllowed = ["/funcionario", "/ambiental", "/calibracao", "/equipamentos", "/analises", "/kpis", "/producao", "/imagem-comunicacao"];
   if (user.role === "HSA") qualityAllowed.push("/inventario", "/hsa");
-  if (!user.productionCoordinator && isQualityRole(user.role) && !qualityAllowed.some((href) => activeHref === href || activeHref.startsWith(`${href}/`))) {
+  if (!departmentArea && !user.productionCoordinator && isQualityRole(user.role) && !qualityAllowed.some((href) => activeHref === href || activeHref.startsWith(`${href}/`))) {
     redirect("/calibracao");
   }
   const userAllowedNavigation = ["/funcionario", "/plano", "/tickets", "/manutencao", "/equipamentos", "/localizacoes", "/checklists", "/producao", "/imagem-comunicacao"];
-  if (!user.productionCoordinator && user.role === "USER" && !userAllowedNavigation.some((href) => activeHref === href || activeHref.startsWith(`${href}/`))) {
+  if (!departmentArea && !user.productionCoordinator && user.role === "USER" && !userAllowedNavigation.some((href) => activeHref === href || activeHref.startsWith(`${href}/`))) {
     redirect("/plano");
   }
-  const visibleNavigation = isCommunicationOnlyRole(user.role)
+  const profileNavigation = isCommunicationOnlyRole(user.role)
     ? navigation.filter(item => item.href === "/imagem-comunicacao")
     : user.productionCoordinator
     ? navigation.filter(item => (coordinatorModules as readonly string[]).includes(item.href))
@@ -50,6 +54,10 @@ export async function AppShell({ activeHref = "/", children }: AppShellProps) {
     : ["ADMIN", "MANAGER"].includes(user.role)
     ? navigation.filter(item => item.href !== "/hsa" || user.role === "ADMIN")
     : navigation.filter((item) => item.href !== "/ferias" && item.href !== "/hsa");
+  const visibleNavigation = [
+    ...profileNavigation.filter(item => item.href !== departmentPath),
+    ...(departmentsAccess ? navigation.filter(item => item.href === departmentPath) : []),
+  ];
   const homeHref = employeeHome(user.role, user.productionCoordinator);
   const activeModule = visibleNavigation.find((item) => item.href === activeHref);
   const moduleLinks = visibleNavigation.map((item) => {

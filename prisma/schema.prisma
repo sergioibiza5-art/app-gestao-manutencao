@@ -165,6 +165,11 @@ model User {
   role            UserRole @default(USER)
   active          Boolean  @default(true)
 
+  departmentId    String?
+  department      Department? @relation("DepartmentMembers", fields: [departmentId], references: [id], onDelete: SetNull)
+  attendanceCode  String? @unique
+  departmentsManaged Department[] @relation("DepartmentResponsible")
+
   communicationRequests CommunicationTicket[] @relation("CommunicationRequester")
   communicationAssigned CommunicationTicket[] @relation("CommunicationAssignee")
   communicationEvents CommunicationTicketEvent[]
@@ -199,6 +204,20 @@ model User {
   updatedAt DateTime @updatedAt
 
   @@index([email])
+  @@index([departmentId])
+}
+
+model Department {
+  id            String @id @default(cuid())
+  name          String
+  nameKey       String @unique
+  responsibleId String?
+  responsible   User? @relation("DepartmentResponsible", fields: [responsibleId], references: [id], onDelete: SetNull)
+  members       User[] @relation("DepartmentMembers")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([responsibleId])
 }
 
 model ProductionBatch {

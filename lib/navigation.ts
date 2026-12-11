@@ -20,6 +20,7 @@ import {
   Factory,
   UserRound,
   MessagesSquare,
+  Building2,
 } from "lucide-react";
 
 export const navigation = [
@@ -45,5 +46,6 @@ export const navigation = [
   { name: "Checklists", href: "/checklists", meta: "Modelos por tipo", icon: Rows3, color: "bg-sky-400/15 text-sky-200" },
   { name: "Documentos", href: "/documentos", meta: "Garantias e contratos", icon: FileText, color: "bg-rose-400/15 text-rose-200" },
   { name: "Acessos", href: "/acessos", meta: "Perfis e permissões", icon: UserCog, color: "bg-violet-400/15 text-violet-200" },
+  { name: "Departamentos", href: "/departamentos", meta: "Equipa e responsáveis", icon: Building2, color: "bg-sky-400/15 text-sky-200" },
 ];
 
