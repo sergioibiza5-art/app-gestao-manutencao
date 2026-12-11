@@ -32,6 +32,7 @@
 - Fonte alterada volta a pendente e mantem o ultimo valor aprovado ate nova aprovacao. Uma retificacao aprovada acrescenta so a diferenca, sem apagar movimentos anteriores. Rejeitar uma nova revisao nao retira valores ja aprovados.
 - Bloqueios por pessoa, revisoes e idempotencia da confirmacao e dos ajustes manuais evitam duplicacao e sobreposicao. Uma pre-visualizacao desatualizada nao substitui dias entretanto alterados.
 - Ajustes manuais exigem confirmacao, motivo, data e autor. Configuracoes e alteracoes de saldo anterior tem historico de antes/depois. Ajustes anteriores ao corte do saldo inicial sao recusados.
+- Pagamento de horas: regista apenas horas ja pagas, nao executa pagamentos. Exige data, quantidade positiva em horas:minutos, referencia/observacao e confirmacao; gera um movimento PAYMENT negativo e historico, sem apagar ou modificar picagens, propostas ou horas trabalhadas. Responsavel limitado a sua equipa e admin nas equipas autorizadas; pedido repetido nao duplica o desconto. Correcao por ajuste manual fundamentado, sem apagar o pagamento original.
 - Dias de feriado/ausencia sao sugeridos das observacoes e faltas justificadas do ficheiro; o responsavel confirma ou corrige, incluindo feriados locais. Nao assumir que todas as ausencias sem classificacao sao justificadas.
 
 ## Limites explicitos

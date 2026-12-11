@@ -4,7 +4,7 @@ import { createRequire } from "node:module";
 import assert from "node:assert/strict";
 import * as XLSX from "xlsx";
 import { getPrisma } from "@/lib/prisma";
-import { previewAttendance, confirmAttendance } from "@/lib/time-bank-service";
+import { previewAttendance, confirmAttendance, recordBankPayment, adjustBank } from "@/lib/time-bank-service";
 
 loadEnvConfig(process.cwd());
 const require = createRequire(import.meta.url);
@@ -51,7 +51,28 @@ async function main() {
     assert.equal((await db.attendanceDay.findFirstOrThrow({ where: { userId: a.id, day: "2026-01-05" } })).lunchMinutes, 60);
     for (const width of [1440, 820, 390]) { await page.setViewportSize({ width, height: 1000 }); await page.locator("#bank-lunch").scrollIntoViewIfNeeded(); await page.screenshot({ path: `outputs/bank-lunch-${width}.png` }); assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2)); }
     assert.deepEqual(errors, []); assert.equal(await db.timeBankMovement.count({ where: { userId: { in: ids } } }), 0);
-    console.log("PASS: visible personal 30/60 setting, saved per employee, existing February days updated, January fixed/read-only, day review, desktop/tablet/mobile, no bank movements. Fixtures only.");
+    await page.setViewportSize({ width: 1440, height: 1000 }); await page.getByText("Configuração e ajustes", { exact: true }).click();
+    const payment = page.locator("form").filter({ has: page.locator('input[name="command"][value="payment"]') });
+    await payment.locator('[name="day"]').fill("2026-03-31"); await payment.locator('[name="amount"]').fill("09:30"); await payment.locator('[name="reason"]').fill("QA vencimento");
+    const paymentId = await payment.locator('[name="requestId"]').inputValue();
+    await payment.getByRole("button", { name: "Registar horas pagas", exact: true }).click();
+    assert.equal(await db.timeBankMovement.count({ where: { userId: a.id } }), 0);
+    await payment.locator('[name="confirmed"]').check();
+    for (const width of [1440, 390]) { await page.setViewportSize({ width, height: 1000 }); await payment.scrollIntoViewIfNeeded(); await page.screenshot({ path: `outputs/bank-payment-${width}.png` }); }
+    await payment.getByRole("button", { name: "Registar horas pagas", exact: true }).click();
+    await page.getByRole("status").filter({ hasText: "Horas pagas registadas e descontadas" }).waitFor();
+    assert.equal(await payment.locator('[name="amount"]').inputValue(), ""); assert(!await payment.locator('[name="confirmed"]').isChecked());
+    assert.notEqual(await payment.locator('[name="requestId"]').inputValue(), paymentId);
+    await recordBankPayment(head, a.id, "2026-03-31", "09:30", "QA vencimento", paymentId);
+    await assert.rejects(() => adjustBank(head, a.id, "2026-03-31", "-09:30", "Pagamento de horas: QA vencimento", paymentId), /já foi utilizado/);
+    await assert.rejects(() => recordBankPayment(b, a.id, "2026-03-31", "01:00", "QA denied", paymentId), /fora do teu departamento/);
+    await assert.rejects(() => recordBankPayment(head, a.id, "2026-03-31", "-01:00", "QA negative", paymentId), /positiva/);
+    await assert.rejects(() => recordBankPayment(head, a.id, "2026-03-31", "09:30", "QA vencimento", paymentId, "another-department"), /departamento do colaborador mudou/);
+    const movements = await db.timeBankMovement.findMany({ where: { userId: { in: ids } } });
+    assert.equal(movements.length, 1); assert.equal(movements[0].kind, "PAYMENT"); assert.equal(movements[0].minutes, -570);
+    assert.equal(await db.attendanceDay.count({ where: { userId: { in: ids } } }), 6);
+    assert.deepEqual(errors, []);
+    console.log("PASS: personal lunch/date policy, responsive UI, payment confirmation/debit, cleared fields, idempotency, scoped permissions and preserved attendance. Fixtures only.");
   } finally {
     await browser.close(); await db.timeBankEvent.deleteMany({ where: { userId: { in: ids } } }); await db.timeBankMovement.deleteMany({ where: { userId: { in: ids } } });
     await db.attendanceDay.deleteMany({ where: { userId: { in: ids } } }); await db.attendanceUpload.deleteMany({ where: { actorId: { in: ids } } }); await db.timeBankProfile.deleteMany({ where: { userId: { in: ids } } });

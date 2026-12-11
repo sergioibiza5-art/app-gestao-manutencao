@@ -45,6 +45,19 @@ export function AttendanceImportPanel({ from, to, today }: { from: string; to: s
   </details>;
 }
 
+export function PaymentForm({ userId, today, requestId }: { userId: string; today: string; requestId: string }) {
+  const router = useRouter(), [request, setRequest] = useState(requestId), [message, setMessage] = useState("");
+  return <>
+    <BankActionForm key={request} command="payment" label="Registar horas pagas" onEdit={() => setMessage("")} onSuccess={result => { setMessage(result); setRequest(crypto.randomUUID()); router.refresh(); }}>
+      <input type="hidden" name="userId" value={userId} /><input type="hidden" name="requestId" value={request} />
+      <div className="grid gap-3 sm:grid-cols-2"><label className="grid min-w-0 gap-1 text-sm"><span>Data do pagamento</span><input name="day" type="date" max={today} required defaultValue={today} className={inputClass} /></label><label className="grid min-w-0 gap-1 text-sm"><span>Horas já pagas (horas:minutos)</span><input name="amount" required placeholder="09:30" pattern="[0-9]+:[0-5][0-9]" className={inputClass} /></label></div>
+      <label className="grid gap-1 text-sm"><span>Referência do vencimento / comprovativo / observações</span><textarea name="reason" required maxLength={1800} className={textareaClass} /></label>
+      <label className="flex min-h-11 items-center gap-3 text-sm"><input type="checkbox" name="confirmed" value="true" required className="size-4 shrink-0" />Confirmo que estas horas já foram pagas e devem ser descontadas do banco.</label>
+    </BankActionForm>
+    {message && <p role="status" className="text-sm text-teal-700">{message}</p>}
+  </>;
+}
+
 export function DayReviewForm({ id, revision, input, notes }: { id: string; revision: number; input: BankDayInput; notes: string }) {
   const januaryLunch = isJanuaryBankLunch(input.day);
   const [intervals, setIntervals] = useState<ClockInterval[]>(() => Array.from({ length: 4 }, (_, i) => input.intervals[i] || { start: "", end: "", returned: false }));

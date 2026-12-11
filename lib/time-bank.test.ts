@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { bankLunchForDate, calculateBankDay, bankBalance, signedBankMinutes, type BankDayInput } from "./time-bank";
+import { bankLunchForDate, decimalBankMinutes, calculateBankDay, bankBalance, signedBankMinutes, type BankDayInput } from "./time-bank";
 const base: BankDayInput = { day: "2026-12-11", kind: "NORMAL", morningOnly: false, lunchMinutes: 30, lunchAfter: 0, intervals: [{ start: "08:00", end: "12:00", returned: false }, { start: "12:30", end: "16:30", returned: false }] };
 test("January 2026 lunch is fixed at 60; February onward uses each employee's setting", () => {
   for (const setting of [null, 30, 60]) {
@@ -9,6 +9,14 @@ test("January 2026 lunch is fixed at 60; February onward uses each employee's se
     assert.equal(bankLunchForDate("2026-02-01", setting), setting);
     assert.equal(bankLunchForDate("2027-01-01", setting), setting);
   }
+});
+test("paid decimal hours preserve the confirmed meaning, not clock notation", () => {
+  assert.equal(decimalBankMinutes("9.5"), 570);
+  assert.equal(decimalBankMinutes("10,15"), 609);
+  assert.equal(decimalBankMinutes("2.5"), 150);
+  assert.throws(() => decimalBankMinutes("9:30"));
+  assert.throws(() => decimalBankMinutes("0.01"));
+  assert.throws(() => decimalBankMinutes("-2"));
 });
 test("daily threshold: nine ignored, ten and eleven fully credited", () => {
   for (const [extra, expected] of [[9, 0], [10, 10], [11, 11]]) {

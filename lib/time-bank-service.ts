@@ -206,18 +206,28 @@ export async function configureBank(actor: BankActor, userId: string, revision: 
 }
 
 export async function adjustBank(actor: BankActor, userId: string, day: string, amount: string, why: string, requestId: string) {
+  return postBankMovement(actor, userId, day, amount, why, requestId, "ADJUSTMENT");
+}
+
+export async function recordBankPayment(actor: BankActor, userId: string, day: string, hours: string, why: string, requestId: string, expectedDepartmentId?: string) {
+  if (signedBankMinutes(hours) <= 0) throw new TimeBankError("Indica uma quantidade positiva de horas já pagas, em horas:minutos.");
+  return postBankMovement(actor, userId, day, "-" + hours.trim().replace(/^\+/, ""), "Pagamento de horas: " + reason(why), requestId, "PAYMENT", expectedDepartmentId);
+}
+
+async function postBankMovement(actor: BankActor, userId: string, day: string, amount: string, why: string, requestId: string, kind: "ADJUSTMENT" | "PAYMENT", expectedDepartmentId?: string) {
   return getPrisma().$transaction(async tx => {
     await lockPerson(tx, userId); const p = await person(tx, actor, userId);
+    if (expectedDepartmentId && p.departmentId !== expectedDepartmentId) throw new TimeBankError("O departamento do colaborador mudou. Confirma a associação antes do pagamento.");
     date(day); const minutes = signedBankMinutes(amount);
     if (!/^[0-9a-f-]{36}$/i.test(requestId)) throw new TimeBankError("Pedido de ajuste inválido. Atualiza a página.");
     const previous = await tx.timeBankMovement.findUnique({ where: { requestId } });
     if (previous) {
-      if (previous.userId !== userId || previous.actorId !== actor.id || previous.day !== day || previous.minutes !== minutes || previous.reason !== why.trim()) throw new TimeBankError("Este pedido de ajuste já foi utilizado.");
+      if (previous.userId !== userId || previous.actorId !== actor.id || previous.day !== day || previous.minutes !== minutes || previous.reason !== why.trim() || previous.kind !== kind) throw new TimeBankError("Este pedido de movimento já foi utilizado.");
       return;
     }
     if (!minutes) throw new TimeBankError("O ajuste não pode ser zero.");
     if (p.timeBankProfile?.openingThrough && day <= p.timeBankProfile.openingThrough) throw new TimeBankError("O ajuste deve ser posterior à data do saldo anterior.");
-    const saved = await tx.timeBankMovement.create({ data: { requestId, userId, day, minutes, kind: "ADJUSTMENT", reason: reason(why), actorId: actor.id, actorName: actor.name } });
-    await event(tx, actor, userId, "Ajuste manual aprovado", why, null, saved);
+    const saved = await tx.timeBankMovement.create({ data: { requestId, userId, day, minutes, kind, reason: reason(why), actorId: actor.id, actorName: actor.name } });
+    await event(tx, actor, userId, kind === "PAYMENT" ? "Horas pagas descontadas" : "Ajuste manual aprovado", why, null, saved);
   });
 }

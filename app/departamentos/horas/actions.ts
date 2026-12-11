@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { requireUser } from "@/lib/auth";
-import { previewAttendance, confirmAttendance, reviewBankDay, approveBankDays, rejectBankDay, configureBank, adjustBank, type BankPreview } from "@/lib/time-bank-service";
+import { previewAttendance, confirmAttendance, reviewBankDay, approveBankDays, rejectBankDay, configureBank, adjustBank, recordBankPayment, type BankPreview } from "@/lib/time-bank-service";
 import { signedBankMinutes, TimeBankError } from "@/lib/time-bank";
 
 export type BankResult = { error?: string; success?: string; preview?: BankPreview };
@@ -39,6 +39,10 @@ export async function timeBankAction(_previous: BankResult, form: FormData): Pro
       if (command === "opening" && value(form, "confirmed") !== "true") throw new TimeBankError("Confirma o saldo anterior e a data de referência.");
       const result = await configureBank(actor, value(form, "userId"), number(form, "revision"), command, { lunchMinutes: value(form, "lunchMinutes") ? number(form, "lunchMinutes") : undefined, applyExisting: value(form, "applyExisting") === "true", through: value(form, "through"), amount: value(form, "amount"), reason: value(form, "reason") });
       if (command === "lunch") success = `Pausa guardada. ${result.changedDays} dia(s) recalculado(s) para revisão. Janeiro de 2026 mantém 1 hora. Dias aprovados e saldos não foram alterados.`;
+    } else if (command === "payment") {
+      if (value(form, "confirmed") !== "true") throw new TimeBankError("Confirma que as horas já foram pagas e devem ser descontadas do banco.");
+      await recordBankPayment(actor, value(form, "userId"), value(form, "day"), value(form, "amount"), value(form, "reason"), value(form, "requestId"));
+      success = "Horas pagas registadas e descontadas do banco. As horas trabalhadas foram mantidas.";
     } else if (command === "adjust") {
       if (value(form, "confirmed") !== "true") throw new TimeBankError("Confirma o ajuste manual.");
       await adjustBank(actor, value(form, "userId"), value(form, "day"), value(form, "amount"), value(form, "reason"), value(form, "requestId"));
