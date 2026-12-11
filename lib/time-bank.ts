@@ -6,7 +6,25 @@ export const automaticBankActorId = "system:time-bank";
 export const dayKinds = { NORMAL: "Dia normal", EXEMPT: "Férias / baixa / ausência justificada", REST: "Descanso", HOLIDAY: "Feriado", COMPENSATION: "Dia completo por compensação" } as const;
 export type DayKind = keyof typeof dayKinds;
 export type ClockInterval = { start: string; end: string; returned: boolean };
-export type BankDayInput = { day: string; intervals: ClockInterval[]; kind: string; morningOnly: boolean; justifiedMinutes?: number | null; lunchMinutes: number | null; lunchAfter: number | null };
+export type BankDayInput = { day: string; intervals: ClockInterval[]; kind: string; morningOnly: boolean; justifiedMinutes?: number | null; lunchMinutes: number | null; lunchAfter: number | null; scheduleStart?: string | null; scheduleEnd?: string | null };
+export type WorkSchedule = { from: string; start: string; end: string };
+export function validateWorkSchedule(start: string, end: string) {
+  if (clockMinutes(end) <= clockMinutes(start)) throw new TimeBankError("O horário previsto deve terminar depois da entrada, no mesmo dia.");
+}
+export function readWorkSchedules(value: unknown): WorkSchedule[] {
+  if (value == null) return [];
+  if (!Array.isArray(value) || value.length > 100) throw new TimeBankError("Histórico de horários inválido.");
+  const schedules = value.map((row: unknown) => {
+    if (!row || typeof row !== "object" || !("from" in row) || !("start" in row) || !("end" in row) || typeof row.from !== "string" || typeof row.start !== "string" || typeof row.end !== "string" || !validBankDate(row.from)) throw new TimeBankError("Horário ou data de início inválidos.");
+    validateWorkSchedule(row.start, row.end);
+    return { from: row.from, start: row.start, end: row.end };
+  }).sort((a, b) => a.from.localeCompare(b.from));
+  if (new Set(schedules.map(s => s.from)).size !== schedules.length) throw new TimeBankError("Há horários repetidos na mesma data.");
+  return schedules;
+}
+export function workScheduleForDate(schedules: WorkSchedule[], day: string) {
+  return schedules.filter(s => s.from <= day).sort((a, b) => b.from.localeCompare(a.from))[0] ?? null;
+}
 export const isJanuaryBankLunch = (day: string) => day >= "2026-01-01" && day <= "2026-01-31";
 export const bankLunchForDate = (day: string, personalMinutes: number | null) => isJanuaryBankLunch(day) ? 60 : personalMinutes;
 export function decimalBankMinutes(value: string) {
@@ -62,7 +80,23 @@ export function calculateBankDay(input: BankDayInput) {
   }
   const weekend = [0, 6].includes(new Date(input.day + "T12:00:00Z").getUTCDay());
   const allExtra = weekend || ["REST", "HOLIDAY"].includes(input.kind);
-  if (allExtra) return { rule: "time-bank-v1", worked, lunchActual: 0, lunchDeduction: 0, effective: worked, credit: worked, debit: 0, ignored: 0, returnedMinutes, delta: worked };
+  if (allExtra) return { rule: "time-bank-v1", worked, lunchActual: 0, lunchDeduction: 0, effective: worked, credit: worked, debit: 0, ignored: 0, returnedMinutes, delta: worked, scheduleAdjustment: 0, scheduleAdjusted: false, consideredIntervals: intervals };
+  let scheduleAdjustment = 0;
+  if (input.scheduleStart || input.scheduleEnd) {
+    if (!input.scheduleStart || !input.scheduleEnd) throw new TimeBankError("Preenche a entrada e a saída do horário previsto.");
+    validateWorkSchedule(input.scheduleStart, input.scheduleEnd);
+    if (normal.length) {
+      const start = clockMinutes(input.scheduleStart), finish = clockMinutes(input.scheduleEnd);
+      const first = normal[0], last = normal[normal.length - 1];
+      // Only the outer ordinary punches are normalized; lunch and return visits stay exact.
+      if (Math.abs(first.start - start) < 10 && first.end > start) { scheduleAdjustment += first.start - start; first.start = start; }
+      if (Math.abs(last.end - finish) < 10 && last.start < finish) { scheduleAdjustment += finish - last.end; last.end = finish; }
+    }
+  }
+  let normalIndex = 0;
+  const clock = (minutes: number) => `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
+  const consideredIntervals = intervals.map(i => { if (i.returned) return i; const n = normal[normalIndex++]; return { ...i, start: clock(n.start), end: clock(n.end) }; });
+  const scheduleAdjusted = consideredIntervals.some((row, i) => row.start !== intervals[i].start || row.end !== intervals[i].end);
   const justifiedMinutes = input.kind === "EXEMPT" ? input.justifiedMinutes ?? 480 : 0;
   if (!normal.length && (input.kind === "NORMAL" || input.kind === "EXEMPT" && justifiedMinutes < 480)) throw new TimeBankError("Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar.");
   let lunchActual = 0, lunchDeduction = 0;
@@ -75,12 +109,12 @@ export function calculateBankDay(input: BankDayInput) {
     // Recorded gaps are already excluded from worked minutes. Only subtract the shortfall.
     lunchDeduction = Math.max(0, input.lunchMinutes! - lunchActual);
   }
-  const regularEffective = Math.max(0, worked - returnedMinutes - lunchDeduction);
+  const regularEffective = Math.max(0, worked - returnedMinutes + scheduleAdjustment - lunchDeduction);
   const extra = Math.max(0, regularEffective - 480);
   const ignored = extra > 0 && extra < 10 ? extra : 0;
   const debit = Math.max(0, 480 - regularEffective - justifiedMinutes);
   const credit = extra - ignored + returnedMinutes;
-  return { rule: "time-bank-v1", worked, lunchActual, lunchDeduction, effective: regularEffective + returnedMinutes, credit, debit, ignored, returnedMinutes, delta: credit - debit };
+  return { rule: input.scheduleStart ? "time-bank-v2-schedule" : "time-bank-v1", worked, lunchActual, lunchDeduction, effective: regularEffective + returnedMinutes, credit, debit, ignored, returnedMinutes, delta: credit - debit, scheduleAdjustment, scheduleAdjusted, consideredIntervals };
 }
 export function bankBalance(opening: { openingThrough: string | null; openingMinutes: number | null } | null, movements: { day: string; minutes: number }[]) {
   const sinceOpening = movements.filter(m => !opening?.openingThrough || m.day > opening.openingThrough).reduce((sum, m) => sum + m.minutes, 0);

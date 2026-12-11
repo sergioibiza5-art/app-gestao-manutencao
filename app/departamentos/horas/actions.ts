@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { requireUser } from "@/lib/auth";
-import { previewPositiveBankDays, approvePositiveBankDays, previewAttendance, confirmAttendance, reviewBankDay, approveBankDays, rejectBankDay, configureBank, adjustBank, recordBankPayment, type BankPreview, type PositiveBankPreview } from "@/lib/time-bank-service";
+import { configureBankSchedule, previewPositiveBankDays, approvePositiveBankDays, previewAttendance, confirmAttendance, reviewBankDay, approveBankDays, rejectBankDay, configureBank, adjustBank, recordBankPayment, type BankPreview, type PositiveBankPreview } from "@/lib/time-bank-service";
 import { bankTime, signedBankMinutes, TimeBankError } from "@/lib/time-bank";
 
 export type BankResult = { error?: string; success?: string; preview?: BankPreview; positivePreview?: PositiveBankPreview };
@@ -33,7 +33,7 @@ export async function timeBankAction(_previous: BankResult, form: FormData): Pro
       const intervals = Array.from({ length: 4 }, (_, i) => ({ start: value(form, `start${i}`), end: value(form, `end${i}`), returned: value(form, `returned${i}`) === "true" })).filter(i => i.start || i.end);
       const kind = value(form, "kind");
       const justifiedMinutes = kind === "EXEMPT" && value(form, "fullExemption") !== "true" ? signedBankMinutes(value(form, "justified")) : null;
-      const result = await reviewBankDay(actor, value(form, "dayId"), number(form, "revision"), { intervals, kind, justifiedMinutes, morningOnly: value(form, "morningOnly") === "true", lunchMinutes: value(form, "lunchMinutes") ? number(form, "lunchMinutes") : null, lunchAfter: value(form, "lunchAfter") ? number(form, "lunchAfter") : null, notes: value(form, "notes"), reason: value(form, "reason") });
+      const result = await reviewBankDay(actor, value(form, "dayId"), number(form, "revision"), { intervals, kind, justifiedMinutes, morningOnly: value(form, "morningOnly") === "true", lunchMinutes: value(form, "lunchMinutes") ? number(form, "lunchMinutes") : null, lunchAfter: value(form, "lunchAfter") ? number(form, "lunchAfter") : null, notes: value(form, "notes"), reason: value(form, "reason"), scheduleOverride: value(form, "scheduleOverride") === "true", scheduleStart: value(form, "scheduleStart"), scheduleEnd: value(form, "scheduleEnd") });
       success = result.automatic ? "Dia tratado automaticamente. Banco de horas atualizado." : "Dia revisto. Falta a aprovação do administrador ou gestor do departamento.";
     } else if (command === "approve") {
       if (value(form, "confirmed") !== "true") throw new TimeBankError("Confirma os créditos e débitos selecionados.");
@@ -41,6 +41,9 @@ export async function timeBankAction(_previous: BankResult, form: FormData): Pro
       const count = await approveBankDays(actor, selected); success = `${count} dia(s) aprovado(s). Banco de horas atualizado.`;
     } else if (command === "reject") {
       await rejectBankDay(actor, value(form, "dayId"), number(form, "revision"), value(form, "reason")); success = "Revisão rejeitada. Valores anteriormente aprovados mantêm-se.";
+    } else if (command === "schedule") {
+      const result = await configureBankSchedule(actor, value(form, "userId"), number(form, "revision"), { from: value(form, "from"), start: value(form, "start"), end: value(form, "end"), applyExisting: value(form, "applyExisting") === "true", reason: value(form, "reason") });
+      success = `Horário guardado. ${result.changed} dia(s) recalculado(s), ${result.automatic} tratado(s) automaticamente. Dias já aprovados e horários específicos preservados.`;
     } else if (command === "lunch" || command === "opening") {
       if (command === "opening" && value(form, "confirmed") !== "true") throw new TimeBankError("Confirma o saldo anterior e a data de referência.");
       const result = await configureBank(actor, value(form, "userId"), number(form, "revision"), command, { lunchMinutes: value(form, "lunchMinutes") ? number(form, "lunchMinutes") : undefined, applyExisting: value(form, "applyExisting") === "true", through: value(form, "through"), amount: value(form, "amount"), reason: value(form, "reason") });

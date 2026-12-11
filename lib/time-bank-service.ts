@@ -2,7 +2,7 @@ import { Prisma } from "@prisma/client";
 import { getPrisma } from "@/lib/prisma";
 import { canAdminDepartments } from "@/lib/departments";
 import { parseAttendance, type ImportedDay } from "@/lib/attendance-import";
-import { assessBankDay, automaticBankActorId, bankLunchForDate, isJanuaryBankLunch, calculateBankDay, readIntervals, signedBankMinutes, TimeBankError, validBankDate, type BankDayInput } from "@/lib/time-bank";
+import { assessBankDay, automaticBankActorId, bankLunchForDate, isJanuaryBankLunch, calculateBankDay, readIntervals, readWorkSchedules, workScheduleForDate, validateWorkSchedule, signedBankMinutes, TimeBankError, validBankDate, type BankDayInput } from "@/lib/time-bank";
 import { lisbonDay } from "@/lib/daily-maintenance";
 import { createHash, randomUUID } from "node:crypto";
 
@@ -182,10 +182,13 @@ export async function confirmAttendance(actor: BankActor, uploadId: string) {
       const old = lookup.get(row.userId + ":" + row.day);
       if (old?.rawHash === row.rawHash) { same++; continue; }
       if ((old?.revision ?? 0) !== row.expectedRevision) throw new TimeBankError("Há dias alterados desde a pré-visualização. Volta a pré-visualizar os ficheiros.");
-      const lunchMinutes = bankLunchForDate(row.day, profiles.find(p => p.userId === row.userId)?.lunchMinutes ?? null);
-      const inputs = { day: row.day, intervals: row.intervals, kind: row.kind, morningOnly: false, justifiedMinutes: row.justifiedMinutes, lunchMinutes, lunchAfter: row.intervals.length > 1 ? 0 : null };
+      const profile = profiles.find(p => p.userId === row.userId);
+      const lunchMinutes = bankLunchForDate(row.day, profile?.lunchMinutes ?? null);
+      const habitual = workScheduleForDate(readWorkSchedules(profile?.workSchedules), row.day);
+      const schedule = old?.scheduleOverride ? { scheduleStart: old.scheduleStart, scheduleEnd: old.scheduleEnd } : { scheduleStart: habitual?.start ?? null, scheduleEnd: habitual?.end ?? null };
+      const inputs = { day: row.day, intervals: row.intervals, kind: row.kind, morningOnly: false, justifiedMinutes: row.justifiedMinutes, lunchMinutes, lunchAfter: row.intervals.length > 1 ? 0 : null, ...schedule };
       const outcome = dayOutcome(inputs, old);
-      const data = { raw: json(row.raw), rawHash: row.rawHash, sourceName: row.sourceName, importId: upload.id, intervals: json(row.intervals), morningOnly: false, justifiedMinutes: row.justifiedMinutes, lunchMinutes, lunchAfter: inputs.lunchAfter, notes: row.notes, ...outcome.fields };
+      const data = { raw: json(row.raw), rawHash: row.rawHash, sourceName: row.sourceName, importId: upload.id, intervals: json(row.intervals), morningOnly: false, justifiedMinutes: row.justifiedMinutes, lunchMinutes, lunchAfter: inputs.lunchAfter, notes: row.notes, ...schedule, ...outcome.fields };
       const id = old?.id ?? randomUUID();
       if (old) await tx.attendanceDay.update({ where: { id }, data: { ...data, revision: { increment: 1 } } });
       else newDays.push({ id, ...data, userId: row.userId, day: row.day });
@@ -202,20 +205,27 @@ export async function confirmAttendance(actor: BankActor, uploadId: string) {
   }, { timeout: 60000 });
 }
 
-export async function reviewBankDay(actor: BankActor, id: string, revision: number, inputs: { intervals: unknown; kind: string; morningOnly: boolean; justifiedMinutes?: number | null; lunchMinutes: number | null; lunchAfter: number | null; notes: string; reason: string }) {
+export async function reviewBankDay(actor: BankActor, id: string, revision: number, inputs: { intervals: unknown; kind: string; morningOnly: boolean; justifiedMinutes?: number | null; lunchMinutes: number | null; lunchAfter: number | null; notes: string; reason: string; scheduleOverride?: boolean; scheduleStart?: string; scheduleEnd?: string }) {
   return getPrisma().$transaction(async tx => {
     const found = await tx.attendanceDay.findUnique({ where: { id }, select: { userId: true } });
     if (!found) throw new TimeBankError("Dia indisponível.");
-    await lockPerson(tx, found.userId); await person(tx, actor, found.userId);
+    await lockPerson(tx, found.userId); const p = await person(tx, actor, found.userId);
     const old = await tx.attendanceDay.findUniqueOrThrow({ where: { id } });
     if (old.revision !== revision) throw new TimeBankError("O dia foi alterado noutra janela. Atualiza antes de guardar.");
     const why = reason(inputs.reason);
     if (inputs.notes.length > 2000) throw new TimeBankError("Observações: máximo de 2000 caracteres.");
     const intervals = readIntervals(inputs.intervals);
     const lunchMinutes = bankLunchForDate(old.day, inputs.lunchMinutes);
-    const outcome = dayOutcome({ ...inputs, intervals, lunchMinutes, day: old.day }, old, "READY");
+    const habitual = workScheduleForDate(readWorkSchedules(p.timeBankProfile?.workSchedules), old.day);
+    const schedule = inputs.scheduleOverride === undefined
+      ? { scheduleStart: old.scheduleStart, scheduleEnd: old.scheduleEnd, scheduleOverride: old.scheduleOverride }
+      : inputs.scheduleOverride ? { scheduleStart: inputs.scheduleStart || null, scheduleEnd: inputs.scheduleEnd || null, scheduleOverride: true }
+      : { scheduleStart: habitual?.start ?? null, scheduleEnd: habitual?.end ?? null, scheduleOverride: false };
+    if (schedule.scheduleOverride && (!schedule.scheduleStart || !schedule.scheduleEnd)) throw new TimeBankError("Preenche a entrada e a saída do horário diferente deste dia.");
+    if (schedule.scheduleStart && schedule.scheduleEnd) validateWorkSchedule(schedule.scheduleStart, schedule.scheduleEnd);
+    const outcome = dayOutcome({ ...inputs, ...schedule, intervals, lunchMinutes, day: old.day }, old, "READY");
     if (outcome.proposedMinutes === null) throw new TimeBankError("error" in outcome.calculation ? outcome.calculation.error : "Picagens por corrigir.");
-    const saved = await tx.attendanceDay.update({ where: { id }, data: { intervals: json(intervals), morningOnly: inputs.morningOnly, justifiedMinutes: inputs.justifiedMinutes ?? null, lunchMinutes, lunchAfter: inputs.lunchAfter, notes: inputs.notes, ...outcome.fields, revision: { increment: 1 } } });
+    const saved = await tx.attendanceDay.update({ where: { id }, data: { intervals: json(intervals), morningOnly: inputs.morningOnly, justifiedMinutes: inputs.justifiedMinutes ?? null, lunchMinutes, lunchAfter: inputs.lunchAfter, notes: inputs.notes, ...schedule, ...outcome.fields, revision: { increment: 1 } } });
     await event(tx, actor, old.userId, "Dia revisto", why, old, saved, id);
     const movements: Prisma.TimeBankMovementCreateManyInput[] = [], events: Prisma.TimeBankEventCreateManyInput[] = [];
     queueAutomaticDay(old.userId, old.day, id, old, outcome, movements, events); await saveAutomaticRecords(tx, movements, events);
@@ -293,6 +303,35 @@ export async function configureBank(actor: BankActor, userId: string, revision: 
     await event(tx, actor, userId, command === "lunch" ? "Pausa de almoço definida" : "Saldo anterior definido", why, old, saved);
     const result = command === "lunch" && data.applyExisting ? await refreshLunchDays(tx, actor, userId, saved.lunchMinutes, why) : { changed: 0, automatic: 0 };
     return { changedDays: result.changed, automaticDays: result.automatic };
+  }, { timeout: 60000 });
+}
+
+export async function configureBankSchedule(actor: BankActor, userId: string, revision: number, data: { from: string; start: string; end: string; applyExisting: boolean; reason: string }) {
+  if (!validBankDate(data.from)) throw new TimeBankError("Seleciona a data de início do horário habitual.");
+  validateWorkSchedule(data.start, data.end);
+  const why = reason(data.reason);
+  return getPrisma().$transaction(async tx => {
+    await lockPerson(tx, userId); await person(tx, actor, userId);
+    const old = await tx.timeBankProfile.findUnique({ where: { userId } });
+    if ((old?.revision ?? 0) !== revision) throw new TimeBankError("A configuração mudou noutra janela. Atualiza antes de guardar.");
+    const schedules = readWorkSchedules([...(readWorkSchedules(old?.workSchedules).filter(s => s.from !== data.from)), { from: data.from, start: data.start, end: data.end }]);
+    const saved = old ? await tx.timeBankProfile.update({ where: { userId }, data: { workSchedules: json(schedules), revision: { increment: 1 } } }) : await tx.timeBankProfile.create({ data: { userId, workSchedules: json(schedules) } });
+    await event(tx, actor, userId, "Horário habitual definido", why, old, saved);
+    const rows = data.applyExisting ? await tx.attendanceDay.findMany({ where: { userId, day: { gte: data.from }, status: { in: ["PENDING", "READY", "NEEDS_CONFIG"] }, scheduleOverride: false }, orderBy: { day: "asc" } }) : [];
+    const movements: Prisma.TimeBankMovementCreateManyInput[] = [], events: Prisma.TimeBankEventCreateManyInput[] = [];
+    let changed = 0, automatic = 0;
+    for (const row of rows) {
+      const habitual = workScheduleForDate(schedules, row.day)!;
+      if (row.scheduleStart === habitual.start && row.scheduleEnd === habitual.end) continue;
+      const schedule = { scheduleStart: habitual.start, scheduleEnd: habitual.end };
+      const outcome = dayOutcome({ ...row, ...schedule, intervals: readIntervals(row.intervals) }, row);
+      const revised = await tx.attendanceDay.update({ where: { id: row.id }, data: { ...schedule, ...outcome.fields, revision: { increment: 1 } } });
+      events.push({ userId, dayId: row.id, action: "Horário do dia recalculado", reason: why, actorId: actor.id, actorName: actor.name, before: json(row), after: json(revised) });
+      queueAutomaticDay(userId, row.day, row.id, row, outcome, movements, events);
+      changed++; if (outcome.automatic) automatic++;
+    }
+    await saveAutomaticRecords(tx, movements, events);
+    return { changed, automatic };
   }, { timeout: 60000 });
 }
 

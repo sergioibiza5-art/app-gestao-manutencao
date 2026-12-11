@@ -1,7 +1,39 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { assessBankDay, bankLunchForDate, decimalBankMinutes, calculateBankDay, bankBalance, signedBankMinutes, type BankDayInput } from "./time-bank";
+import { assessBankDay, bankLunchForDate, decimalBankMinutes, calculateBankDay, bankBalance, signedBankMinutes, readWorkSchedules, workScheduleForDate, type BankDayInput } from "./time-bank";
 const base: BankDayInput = { day: "2026-12-11", kind: "NORMAL", morningOnly: false, lunchMinutes: 30, lunchAfter: 0, intervals: [{ start: "08:00", end: "12:00", returned: false }, { start: "12:30", end: "16:30", returned: false }] };
+
+test("schedule grace is symmetric per outer punch, strict at ten minutes, and preserves originals", () => {
+  const input = { ...base, lunchMinutes: 60, scheduleStart: "08:00", scheduleEnd: "17:00", intervals: [{ start: "07:51", end: "12:00", returned: false }, { start: "13:00", end: "17:09", returned: false }] };
+  const original = structuredClone(input);
+  assert.equal(calculateBankDay(input).delta, 0); assert.equal(calculateBankDay(input).scheduleAdjustment, -18); assert.deepEqual(input, original);
+  for (const start of ["07:51", "07:59", "08:00", "08:09"]) for (const end of ["16:51", "17:00", "17:09"]) {
+    assert.equal(calculateBankDay({ ...input, intervals: [{ ...input.intervals[0], start }, { ...input.intervals[1], end }] }).delta, 0);
+  }
+  for (const [start, end, delta] of [["07:50", "17:00", 10], ["08:00", "17:10", 10], ["08:10", "17:00", -10], ["08:00", "16:50", -10], ["08:09", "17:10", 10], ["07:50", "16:51", 10]] as const) assert.equal(calculateBankDay({ ...input, intervals: [{ ...input.intervals[0], start }, { ...input.intervals[1], end }] }).delta, delta);
+  const zeroAdjustment = calculateBankDay({ ...input, intervals: [{ ...input.intervals[0], start: "08:09" }, input.intervals[1]] });
+  assert.equal(zeroAdjustment.scheduleAdjustment, 0); assert(zeroAdjustment.scheduleAdjusted);
+  assert.equal(calculateBankDay({ ...input, scheduleStart: null, scheduleEnd: null }).delta, 18);
+  assert.equal(calculateBankDay({ ...input, intervals: [{ ...input.intervals[0], start: "08:09" }, { ...input.intervals[1], start: "13:10", end: "16:51" }] }).debit, 10);
+});
+
+test("schedule leaves lunch, return visits, weekends, holidays and incomplete punches exact", () => {
+  const input = { ...base, scheduleStart: "08:00", scheduleEnd: "16:30", intervals: [{ start: "07:55", end: "12:00", returned: false }, { start: "12:20", end: "16:35", returned: false }, { start: "18:00", end: "18:05", returned: true }] };
+  const calc = calculateBankDay(input); assert.equal(calc.credit, 5); assert.equal(calc.lunchDeduction, 10); assert.equal(calc.returnedMinutes, 5); assert.equal(calc.consideredIntervals[1].start, "12:20");
+  for (const day of ["2026-12-12", "2026-12-13"]) assert.equal(calculateBankDay({ ...input, day }).delta, 505);
+  assert.equal(calculateBankDay({ ...input, kind: "HOLIDAY" }).scheduleAdjustment, 0);
+  assert.throws(() => calculateBankDay({ ...input, intervals: [{ start: "08:00", end: "", returned: false }] }));
+  assert.throws(() => calculateBankDay({ ...input, scheduleEnd: null }));
+});
+
+test("habitual schedule histories are dated and validated without assuming an earlier schedule", () => {
+  const history = readWorkSchedules([{ from: "2026-03-01", start: "09:00", end: "18:00" }, { from: "2026-01-01", start: "08:00", end: "17:00" }]);
+  assert.equal(workScheduleForDate(history, "2025-12-31"), null);
+  assert.equal(workScheduleForDate(history, "2026-02-28")?.start, "08:00");
+  assert.equal(workScheduleForDate(history, "2026-03-01")?.start, "09:00");
+  assert.throws(() => readWorkSchedules([{ from: "2026-01-01", start: "17:00", end: "08:00" }]));
+  assert.throws(() => readWorkSchedules([history[0], history[0]]));
+});
 test("automatic assessment: weekend rest, <=30 credit; deficits, >30 and incomplete punches require review", () => {
   const rest = assessBankDay({ ...base, day: "2026-12-05", intervals: [], lunchMinutes: null });
   assert.equal(rest.kind, "REST"); assert(rest.automatic); assert.equal(rest.proposedMinutes, 0);

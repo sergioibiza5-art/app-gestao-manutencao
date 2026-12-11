@@ -228,6 +228,7 @@ model TimeBankProfile {
   userId String @unique
   user User @relation(fields: [userId], references: [id], onDelete: Restrict)
   lunchMinutes Int?
+  workSchedules Json?
   openingThrough String?
   openingMinutes Int?
   revision Int @default(1)
@@ -261,6 +262,9 @@ model AttendanceDay {
   justifiedMinutes Int?
   lunchMinutes Int?
   lunchAfter Int?
+  scheduleStart String?
+  scheduleEnd String?
+  scheduleOverride Boolean @default(false)
   notes String @default("")
   status String @default("PENDING")
   calculation Json?
