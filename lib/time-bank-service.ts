@@ -32,7 +32,7 @@ async function event(tx: Tx, actor: BankActor, userId: string, action: string, w
   await tx.timeBankEvent.create({ data: { userId, dayId, action, reason: why, actorId: actor.id, actorName: actor.name, before: json(before), after: json(after) } });
 }
 type MappedDay = ImportedDay & { userId: string; departmentId: string; expectedRevision: number };
-export type BankPreview = { id: string; people: { name: string; code: string; days: number; newDays: number; changedDays: number; sameDays: number }[]; from: string; to: string; count: number };
+export type BankPreview = { id: string; people: { name: string; code: string; days: number; newDays: number; changedDays: number; sameDays: number }[]; from: string; to: string; count: number; ignored?: { codes: string[]; days: number } };
 
 export async function previewAttendance(actor: BankActor, files: { name: string; bytes: Uint8Array }[], from: string, to: string): Promise<BankPreview> {
   date(from); date(to);
@@ -52,12 +52,17 @@ export async function previewAttendance(actor: BankActor, files: { name: string;
   }
   if (!rows.size || rows.size > 4000) throw new TimeBankError("Seleciona entre 1 e 4000 dias no período indicado.");
   const codes = [...new Set([...rows.values()].map(r => r.code))];
+  const assigned = await db.user.findMany({ where: { attendanceCode: { in: codes }, departmentId: { not: null } }, select: { attendanceCode: true } });
+  const assignedCodes = new Set(assigned.map(p => p.attendanceCode));
+  const ignored = { codes: codes.filter(code => !assignedCodes.has(code)), days: 0 };
+  for (const [key, row] of rows) if (!assignedCodes.has(row.code)) { rows.delete(key); ignored.days++; }
+  if (!rows.size) throw new TimeBankError(`Todos os ${ignored.codes.length} números iTIME foram ignorados por não terem colaborador e departamento associados. Não há dias para importar.`);
   const people = await db.user.findMany({ where: { attendanceCode: { in: codes }, ...bankManageScope(actor) }, select: { id: true, name: true, departmentId: true, attendanceCode: true } });
-  for (const code of codes) if (!people.some(p => p.attendanceCode === code)) throw new TimeBankError(`Código iTIME não associado a colaborador autorizado: ${code}. Confirma o departamento e o número iTIME.`);
+  for (const code of codes) if (assignedCodes.has(code) && !people.some(p => p.attendanceCode === code)) throw new TimeBankError("O ficheiro inclui colaboradores de um departamento que não estás autorizado a gerir.");
   const existing = await db.attendanceDay.findMany({ where: { userId: { in: people.map(p => p.id) }, day: { gte: from, lte: to } }, select: { userId: true, day: true, rawHash: true, revision: true } });
   const lookup = new Map(existing.map(d => [d.userId + ":" + d.day, d.rawHash]));
   const payload: MappedDay[] = [...rows.values()].map(row => { const p = people.find(p => p.attendanceCode === row.code)!; return { ...row, userId: p.id, departmentId: p.departmentId!, expectedRevision: existing.find(e => e.userId === p.id && e.day === row.day)?.revision ?? 0 }; });
-  const summary = { from, to, count: payload.length, people: people.map(p => {
+  const summary = { from, to, count: payload.length, ignored, people: people.map(p => {
     const days = payload.filter(d => d.userId === p.id);
     const sameDays = days.filter(d => lookup.get(p.id + ":" + d.day) === d.rawHash).length;
     const newDays = days.filter(d => !lookup.has(p.id + ":" + d.day)).length;

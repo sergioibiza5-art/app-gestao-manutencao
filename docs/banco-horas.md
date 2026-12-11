@@ -26,7 +26,7 @@
 ## Integridade
 
 - Fonte iTIME preservada por dia, mais hash e metadados dos ficheiros. EFETIVO e EXTRAS sao retidos apenas como origem, nunca usados para calcular.
-- O codigo externo faz a associacao; nunca inferir por nome nem criar contas automaticamente. Ficheiros com codigos desconhecidos/fora de escopo sao recusados sem importacao parcial.
+- O codigo externo faz a associacao; nunca inferir por nome nem criar contas automaticamente. Codigos sem colaborador ou sem departamento atual sao ignorados, com numeros e contagem de dias na pre-visualizacao; as suas picagens nao entram no payload nem sao gravadas. Se todos forem ignorados, nao e criada importacao. Colaboradores atribuidos fora do escopo autorizado continuam a bloquear o ficheiro. Todo o historico segue o departamento atual, nao o indicado no HTM.
 - Uma linha por pessoa/dia; importacoes identicas nao modificam revisoes, aprovacoes ou movimentos.
 - Fonte alterada volta a pendente e mantem o ultimo valor aprovado ate nova aprovacao. Uma retificacao aprovada acrescenta so a diferenca, sem apagar movimentos anteriores. Rejeitar uma nova revisao nao retira valores ja aprovados.
 - Bloqueios por pessoa, revisoes e idempotencia da confirmacao e dos ajustes manuais evitam duplicacao e sobreposicao. Uma pre-visualizacao desatualizada nao substitui dias entretanto alterados.

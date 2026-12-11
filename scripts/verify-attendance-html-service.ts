@@ -23,9 +23,24 @@ async function main() {
     const again = await previewAttendance(head, source, "2026-09-01", "2026-09-30");
     assert.equal((await confirmAttendance(head, again.id)).same, 2);
     assert.equal(await db.attendanceDay.count({ where: { userId: { in: ids } } }), 2);
-    const bad = new TextEncoder().encode(attendanceHtmlFixture([{ code: "UNMAPPEDQA", name: "Unknown", days: [{ date: "01/09/2026" }] }]));
-    await assert.rejects(() => previewAttendance(head, [{ name: "bad.htm", bytes: bad }], "2026-09-01", "2026-09-30"), /não associado/);
-    console.log("PASS: multi-person HTM import, explicit code matching, reimport idempotency, unknown-code rejection; all days pending and no bank movements. Only fixtures changed.");
+    const departedCode = "QA" + randomBytes(5).toString("hex").toUpperCase();
+    const departed = await db.user.create({ data: { name: tag + "departed", role: "BASIC", email: "", attendanceCode: departedCode } }); ids.push(departed.id);
+    const unknownCode = "QA" + randomBytes(5).toString("hex").toUpperCase();
+    const skipped = [{ code: unknownCode, name: "Unknown", days: [{ date: "01/09/2026" }] }, { code: departedCode, name: departed.name, days: [{ date: "01/09/2026" }] }];
+    const allIgnored = new TextEncoder().encode(attendanceHtmlFixture(skipped));
+    await assert.rejects(() => previewAttendance(head, [{ name: "empty.htm", bytes: allIgnored }], "2026-09-01", "2026-09-30"), /Todos os 2 números iTIME foram ignorados/);
+    const mixed = new TextEncoder().encode(attendanceHtmlFixture([{ code: codes[0], name: people[0].name, department: "Departamento antigo", days: [{ date: "02/09/2026", punches: ["08:00", "12:00", "12:30", "16:30"] }] }, ...skipped]));
+    const filtered = await previewAttendance(head, [{ name: "mixed.htm", bytes: mixed }], "2026-09-01", "2026-09-30");
+    assert.equal(filtered.count, 1); assert.deepEqual(filtered.ignored, { codes: [unknownCode, departedCode], days: 2 });
+    const upload = await db.attendanceUpload.findUniqueOrThrow({ where: { id: filtered.id } });
+    assert.equal((upload.payload as unknown[]).length, 1);
+    assert.equal((await confirmAttendance(head, filtered.id)).changed, 1);
+    assert.equal(await db.attendanceDay.count({ where: { userId: departed.id } }), 0);
+    const foreign = await db.department.create({ data: { name: tag + "foreign", nameKey: tag + "foreign" } }); departments.push(foreign.id);
+    await db.user.update({ where: { id: people[1].id }, data: { departmentId: foreign.id } });
+    await assert.rejects(() => previewAttendance(head, source, "2026-09-01", "2026-09-30"), /não estás autorizado/);
+    assert.equal(await db.timeBankMovement.count({ where: { userId: { in: ids } } }), 0);
+    console.log("PASS: HTM multi-person import, current department, ignored unknown/unassigned codes, empty import rejection, scope protection, idempotency; no real records or bank movements changed.");
   } finally {
     await db.timeBankEvent.deleteMany({ where: { userId: { in: ids } } });
     await db.timeBankMovement.deleteMany({ where: { userId: { in: ids } } });

@@ -45,10 +45,12 @@ async function main() {
     const htm = process.argv.includes("--htm");
     assert((await action("preview").locator('[name="files"]').getAttribute("accept"))?.includes(".htm"));
     const sourceRows = XLSX.utils.sheet_to_json<unknown[]>(workbook.Sheets.Sheet1, { header: 1, defval: null });
-    const html = htm ? attendanceHtmlFixture([{ code, name: member.name, days: sourceRows.slice(2).map(row => ({ date: String(row[0]).replaceAll("-", "/"), punches: row.slice(1, 9).map(v => String(v ?? "")), justified: String(row[10] ?? "") })) }]) : "";
+    const ignoredCode = "QA" + randomBytes(5).toString("hex").toUpperCase();
+    const html = htm ? attendanceHtmlFixture([{ code, name: member.name, days: sourceRows.slice(2).map(row => ({ date: String(row[0]).replaceAll("-", "/"), punches: row.slice(1, 9).map(v => String(v ?? "")), justified: String(row[10] ?? "") })) }, { code: ignoredCode, name: "Former colleague", days: [{ date: "07/12/2026", punches: ["08:00", "12:00"] }] }]) : "";
     await action("preview").locator('[name="files"]').setInputFiles({ name: htm ? "attendance-test.htm" : "attendance-test.xlsx", mimeType: htm ? "text/html" : "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", buffer: htm ? Buffer.from(html, "utf8") : XLSX.write(workbook, { type: "buffer", bookType: "xlsx" }) });
     await action("preview").getByRole("button", { name: "Pré-visualizar importação", exact: true }).click();
     await page.getByRole("heading", { name: "Pré-visualização · 5 dias", exact: true }).waitFor();
+    if (htm) await page.getByRole("status").filter({ hasText: `Números: ${ignoredCode}.` }).waitFor();
     await action("confirm").locator('[name="confirmed"]').check();
     await action("confirm").getByRole("button", { name: "Importar para revisão", exact: true }).click();
     await page.getByText(/5 dia\(s\) importado\(s\) para revisão/).waitFor();
