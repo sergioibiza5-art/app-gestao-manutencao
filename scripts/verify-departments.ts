@@ -85,6 +85,7 @@ async function main() {
       await page.setViewportSize({ width, height: 1000 });
       await page.goto(base + "/departamentos");
       await page.getByLabel("Pesquisar colaborador", { exact: true }).fill(tag);
+      if (width === 390) assert((await page.getByLabel("Pesquisar colaborador", { exact: true }).boundingBox())!.width > 300, "Search remains usable on mobile");
       await page.getByRole("heading", { name: "Atribuir colaboradores", exact: true }).scrollIntoViewIfNeeded();
       await page.screenshot({ path: `outputs/departments-admin-${width}.png`, fullPage: false });
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `Assignment overflow ${width}`);
