@@ -36,6 +36,7 @@
 ## Limites explicitos
 
 - XLSX e HTM/HTML iTIME com quatro pares de picagens por dia; ate dez ficheiros, 2 MB cada e 4 MB por envio; ate 4000 dias por importacao e 30 folhas por XLSX. Pre-visualizacoes expiram apos 24 horas.
+- XLSX "iTIMEweb - Movimentos": numero e nome em cada linha, data ISO, quatro pares entrada/saida, tempo presente e observacoes. Tempo presente e apenas origem, nao entra no calculo. Folga/descanso, feriado, ferias e baixa sao sugeridos das observacoes. Este formato nao fornece duracoes justificadas; o responsavel confirma dia completo ou duracao parcial na revisao.
 - HTM de "Listagem de Processamento": varios colaboradores, cabecalhos de dois niveis com rowspan/colspan, datas com dia da semana/asterisco e acentos Windows-1252/UTF-8/UTF-16. Resumos e totais sao ignorados. Apenas o ficheiro HTM e necessario; CSS/imagens da pasta auxiliar nao sao lidos.
 - O HTM e analisado como dados por parse5, sem abrir paginas, executar scripts ou carregar enderecos externos. Limites: 250 tabelas, 100 colaboradores, 200000 nos, profundidade 100 e 300000 celulas expandidas. Colunas em falta, datas ambiguas e sobreposicoes de celulas sao recusadas.
 - Departamento escrito no HTM e apenas proveniencia; a permissao e a associacao continuam a depender do numero iTIME e departamento configurados na aplicacao. Conta corrente, extras autorizados, extras, tolerancia e outros totais da origem sao preservados em `raw.report`, nunca usados para creditar saldos.

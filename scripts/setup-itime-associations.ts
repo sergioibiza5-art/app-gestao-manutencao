@@ -19,7 +19,7 @@ async function main() {
   try {
     const sources = new Map<string, Set<string>>();
     for (const directory of readdirSync(root, { withFileTypes: true }).filter(d => d.isDirectory() && d.name.startsWith("Ponto_"))) {
-      for (const name of readdirSync(join(root, directory.name)).filter(n => /\.html?$/i.test(n))) {
+      for (const name of readdirSync(join(root, directory.name)).filter(n => /\.(html?|xlsx)$/i.test(n) && !n.startsWith("~$"))) {
         for (const row of parseAttendance(readFileSync(join(root, directory.name, name)), name)) {
           const names = sources.get(row.code) || new Set<string>(); names.add(row.name); sources.set(row.code, names);
         }

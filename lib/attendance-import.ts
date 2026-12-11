@@ -11,6 +11,7 @@ const normalize = (v: unknown) => clean(v).normalize("NFD").replace(/[\u0300-\u0
 function dateValue(value: unknown, date1904 = false) {
   if (value instanceof Date) return value.toISOString().slice(0, 10);
   if (typeof value === "number") { const d = XLSX.SSF.parse_date_code(value, { date1904 }); return d ? `${d.y}-${String(d.m).padStart(2, "0")}-${String(d.d).padStart(2, "0")}` : ""; }
+  if (/^20\d{2}-\d{2}-\d{2}$/.test(clean(value))) return clean(value);
   const m = clean(value).match(/^(\d{2})[-/](\d{2})[-/](20\d{2})$/);
   return m ? `${m[3]}-${m[2]}-${m[1]}` : "";
 }
@@ -52,9 +53,27 @@ export function parseAttendance(buffer: Uint8Array, sourceName: string): Importe
   for (const input of sheets) {
     const { name: sheet, rows } = input;
     let identity: { code: string; name: string } | null = null, header: string[] | null = null;
+    let movementsFormat = false;
     for (let r = 0; r < rows.length; r++) {
-      const row = rows[r], title = clean(row[0]).match(/^([A-Za-z0-9._]+)\s*-\s*(.+)$/);
-      if (title && !dateValue(row[0], date1904)) {
+      let row = rows[r];
+      if (normalize(row[0]) === "NUMERO" && normalize(row[1]) === "NOME") {
+        const fields = row.map(normalize);
+        const expected = ["NUMERO", "NOME", "DATA", "ENTRADA", "SAIDA", "ENTRADA", "SAIDA", "ENTRADA", "SAIDA", "ENTRADA", "SAIDA", "TEMPO PRESENTE", "OBS."];
+        if (fields.length !== expected.length || fields.some((field, i) => field !== expected[i])) throw new TimeBankError(`Formato de movimentos iTIME não reconhecido em ${sheet}.`);
+        movementsFormat = true;
+        identity = null;
+        header = ["DATA", "ENTRADA", "SAIDA", "ENTRADA", "SAIDA", "ENTRADA", "SAIDA", "ENTRADA", "SAIDA", "EFETIVO", "FALTAS JUST.", "FALTAS INJUST.", "AUSENCIAS.", "EXTRAS", "OBS."];
+        continue;
+      }
+      if (movementsFormat) {
+        if (row.every(v => !clean(v))) continue;
+        const code = clean(row[0]), name = clean(row[1]);
+        if (row.length !== 13 || !/^[A-Za-z0-9._-]{1,40}$/.test(code) || !name || name.length > 180) throw new TimeBankError(`Colaborador ou colunas inválidos em ${sheet}, linha ${r + 1}.`);
+        identity = { code: attendanceCode(code)!, name };
+        row = [row[2], ...row.slice(3, 11), row[11], "", "", "", "", row[12]];
+      }
+      const title = clean(row[0]).match(/^([A-Za-z0-9._]+)\s*-\s*(.+)$/);
+      if (!movementsFormat && title && !dateValue(row[0], date1904)) {
         if (title[2].length > 180) throw new TimeBankError("Nome de colaborador demasiado longo no ficheiro.");
         identity = { code: attendanceCode(title[1])!, name: title[2] }; header = null; continue;
       }
@@ -65,7 +84,7 @@ export function parseAttendance(buffer: Uint8Array, sourceName: string): Importe
         continue;
       }
       const day = dateValue(row[0], date1904);
-      if (!day) continue;
+      if (!day) { if (movementsFormat) throw new TimeBankError(`Data inválida em ${sheet}, linha ${r + 1}.`); continue; }
       if (!identity || !header || !validBankDate(day)) throw new TimeBankError(`Data ou colaborador inválido em ${sheet}, linha ${r + 1}.`);
       const key = identity.code + ":" + day;
       if (keys.has(key)) throw new TimeBankError(`Data repetida para o código ${identity.code}: ${day}.`);
@@ -83,7 +102,7 @@ export function parseAttendance(buffer: Uint8Array, sourceName: string): Importe
       const note = normalize(observation);
       const justified = /^\d{1,3}:[0-5]\d$/.test(source.justified) && source.justified !== "00:00";
       const justifiedMinutes = justified ? Number(source.justified.split(":")[0]) * 60 + Number(source.justified.split(":")[1]) : null;
-      const kind: DayKind = note.includes("FERIADO") ? "HOLIDAY" : justified || /FERIAS|BAIXA|JUSTIFICAD/.test(note) && !/INJUSTIFICAD/.test(note) ? "EXEMPT" : [0, 6].includes(new Date(day + "T12:00:00Z").getUTCDay()) ? "REST" : "NORMAL";
+      const kind: DayKind = note.includes("FERIADO") ? "HOLIDAY" : justified || /FERIAS|BAIXA|JUSTIFICAD/.test(note) && !/INJUSTIFICAD/.test(note) ? "EXEMPT" : /\b(FOLGA|DESCANSO)\b/.test(note) || [0, 6].includes(new Date(day + "T12:00:00Z").getUTCDay()) ? "REST" : "NORMAL";
       const report = input.reports?.get(r);
       const raw = { punches, observation, ...source, sheet, row: report?.sourceRow ?? r + 1, annotation: annotation || !!report?.dateMarked, ...(report ? { report } : {}) };
       const reportContent = report ? { ...report, sourceRow: undefined } : undefined;

@@ -26,3 +26,25 @@ test("partial absences retain their duration and missing absence columns reject 
   assert.equal(day.kind, "EXEMPT"); assert.equal(day.justifiedMinutes, 60);
   assert.throws(() => parseAttendance(file([["25 - Person"], header.slice(0, 10), ["09-12-2026"]]), "test.xlsx"), /colunas/);
 });
+const movementHeader = ["NÚMERO ", "NOME ", "DATA ", "ENTRADA", "SAÍDA", "ENTRADA", "SAÍDA", "ENTRADA", "SAÍDA", "ENTRADA", "SAÍDA", "TEMPO PRESENTE", "OBS."];
+const movementRow = (code: unknown, name: string, day: unknown, note = "") => [code, name, day, "08:05", "12:05", "12:35", "16:45", null, null, null, null, "99:00", note];
+test("flat iTIME Movimentos identifies each row, preserves source rows and ignores source totals", () => {
+  const rows = [["iTIMEweb - Movimentos"], movementHeader, movementRow(50, "Mafalda Costa", "2026-10-01"), movementRow("60", "Ermelinda Sousa", "2026-10-01"), movementRow(50, "Mafalda Costa", "2026-10-02", "Folga")];
+  const result = parseAttendance(file(rows), "movements.xlsx");
+  assert.equal(result.length, 3);
+  assert.deepEqual(result.map(d => d.code), ["50", "60", "50"]);
+  assert.equal(result[1].name, "Ermelinda Sousa");
+  assert.equal(result[0].day, "2026-10-01");
+  assert.equal(result[0].raw.row, 3);
+  assert.equal(result[0].raw.effective, "99:00");
+  assert.equal(result[0].raw.sourceExtras, "");
+  assert.deepEqual(result[0].raw.punches, ["08:05", "12:05", "12:35", "16:45", "", "", "", ""]);
+  assert.equal(result[2].kind, "REST");
+  for (const [note, kind] of [["Feriado", "HOLIDAY"], ["Férias", "EXEMPT"], ["Baixa", "EXEMPT"]]) assert.equal(parseAttendance(file([movementHeader, movementRow(50, "Person", "2026-10-01", note)]), "m.xlsx")[0].kind, kind);
+});
+test("flat movements reject missing identities, bad dates/headers and duplicate person-days", () => {
+  for (const row of [movementRow(null, "Person", "2026-10-01"), movementRow(50, "", "2026-10-01"), movementRow(50, "Person", "2026-02-30"), movementRow(50, "Person", "bad date")]) assert.throws(() => parseAttendance(file([movementHeader, row]), "m.xlsx"));
+  assert.throws(() => parseAttendance(file([movementHeader.slice(0, 12), movementRow(50, "Person", "2026-10-01")]), "m.xlsx"), /Formato/);
+  const row = movementRow(50, "Person", "2026-10-01");
+  assert.throws(() => parseAttendance(file([movementHeader, row, row]), "m.xlsx"), /repetida/);
+});
