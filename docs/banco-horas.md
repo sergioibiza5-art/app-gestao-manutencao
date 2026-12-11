@@ -7,6 +7,7 @@
 - Sabados, domingos e dias marcados como feriado/descanso: todo o tempo efetivamente trabalhado conta, sem tolerancia nem desconto artificial de almoco.
 - Os periodos assinalados como regresso apos saida contam integralmente. Mostram credito separado do debito normal do mesmo dia; o saldo e o valor liquido.
 - Almoco por pessoa: 30 ou 60 minutos. As picagens excluem os intervalos; apenas o tempo em falta face a pausa prevista e descontado adicionalmente. Pausas maiores nunca sao descontadas duas vezes.
+- Janeiro de 2026: pausa prevista de 60 minutos para todos, independentemente do perfil. Desde 01/02/2026, usa-se a pausa individual de 30 ou 60 minutos; sem escolha, fica por definir. A regra de janeiro nao se repete automaticamente noutros anos. Apenas-manha, descanso e feriado continuam sem desconto artificial de almoco.
 - O responsavel confirma por dia qual e a pausa de almoco e se trabalhou apenas de manha (nesse caso, sem desconto de almoco). Nao se infere um horario de manha fixo.
 - Ferias, baixa e ausencia justificada nao geram debito. Trabalho alem das oito horas ou em regresso continua elegivel.
 - Ausencias justificadas parciais so cobrem os minutos justificados do deficit, sem gerar credito adicional. O responsavel confirma duracao ou dia completo. A duracao da coluna FALTAS JUST. e sugerida quando existe; nao se somam cegamente colunas de ausencia.
@@ -16,7 +17,7 @@
 ## Fluxo e acessos
 
 1. Em Departamentos, atribuir colaboradores e numeros iTIME unicos.
-2. Em Banco de horas da equipa, definir a pausa de cada pessoa. Mudar a pausa so afeta novas importacoes; dias existentes mantem a sua configuracao ate revisao explicita.
+2. Em Banco de horas da equipa, selecionar a pessoa e definir "Pausa desde 01/02/2026". Ao guardar com "Recalcular tambem os dias por validar ja importados", os dias PENDING/READY de 2026 em diante recebem a pausa individual, exceto janeiro de 2026, que mantem 60 minutos. Dias alterados voltam a PENDING com nova revisao e historico. Desmarcar aplica apenas a novas importacoes. Aprovados, rejeitados e movimentos existentes nao sao alterados.
 3. Selecionar ficheiros e periodo; pre-visualizar os colaboradores/dias novos, alterados e iguais. Confirmar grava apenas dias pendentes.
 4. Rever cada dia: tipo, picagens corrigidas, regresso, pausa e indicador apenas-manha. O calculo no servidor repete a validacao do calculo apresentado.
 5. Selecionar ate 50 dias revistos e confirmar os creditos/debitos. A aprovacao e atomica e revista no servidor, incluindo revisoes e pertença atual ao departamento.

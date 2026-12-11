@@ -6,6 +6,8 @@ export const dayKinds = { NORMAL: "Dia normal", EXEMPT: "Férias / baixa / ausê
 export type DayKind = keyof typeof dayKinds;
 export type ClockInterval = { start: string; end: string; returned: boolean };
 export type BankDayInput = { day: string; intervals: ClockInterval[]; kind: string; morningOnly: boolean; justifiedMinutes?: number | null; lunchMinutes: number | null; lunchAfter: number | null };
+export const isJanuaryBankLunch = (day: string) => day >= "2026-01-01" && day <= "2026-01-31";
+export const bankLunchForDate = (day: string, personalMinutes: number | null) => isJanuaryBankLunch(day) ? 60 : personalMinutes;
 export function validBankDate(day: string) {
   return /^20\d{2}-\d{2}-\d{2}$/.test(day) && !Number.isNaN(Date.parse(day)) && new Date(day + "T12:00:00Z").toISOString().slice(0, 10) === day;
 }

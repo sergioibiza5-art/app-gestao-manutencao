@@ -2,7 +2,7 @@ import { Prisma } from "@prisma/client";
 import { getPrisma } from "@/lib/prisma";
 import { canAdminDepartments } from "@/lib/departments";
 import { parseAttendance, type ImportedDay } from "@/lib/attendance-import";
-import { calculateBankDay, readIntervals, signedBankMinutes, TimeBankError, validBankDate } from "@/lib/time-bank";
+import { bankLunchForDate, isJanuaryBankLunch, calculateBankDay, readIntervals, signedBankMinutes, TimeBankError, validBankDate } from "@/lib/time-bank";
 import { lisbonDay } from "@/lib/daily-maintenance";
 import { createHash, randomUUID } from "node:crypto";
 
@@ -96,7 +96,7 @@ export async function confirmAttendance(actor: BankActor, uploadId: string) {
       const old = lookup.get(row.userId + ":" + row.day);
       if (old?.rawHash === row.rawHash) { same++; continue; }
       if ((old?.revision ?? 0) !== row.expectedRevision) throw new TimeBankError("Há dias alterados desde a pré-visualização. Volta a pré-visualizar os ficheiros.");
-      const lunchMinutes = profiles.find(p => p.userId === row.userId)?.lunchMinutes ?? null;
+      const lunchMinutes = bankLunchForDate(row.day, profiles.find(p => p.userId === row.userId)?.lunchMinutes ?? null);
       const inputs = { day: row.day, intervals: row.intervals, kind: row.kind, morningOnly: false, justifiedMinutes: row.justifiedMinutes, lunchMinutes, lunchAfter: row.intervals.length > 1 ? 0 : null };
       let calculation: Prisma.InputJsonValue, proposedMinutes: number | null = null;
       try { const calc = calculateBankDay(inputs); calculation = json(calc); proposedMinutes = calc.delta; }
@@ -125,8 +125,9 @@ export async function reviewBankDay(actor: BankActor, id: string, revision: numb
     const why = reason(inputs.reason);
     if (inputs.notes.length > 2000) throw new TimeBankError("Observações: máximo de 2000 caracteres.");
     const intervals = readIntervals(inputs.intervals);
-    const calc = calculateBankDay({ ...inputs, intervals, day: old.day });
-    const saved = await tx.attendanceDay.update({ where: { id }, data: { intervals: json(intervals), kind: inputs.kind, morningOnly: inputs.morningOnly, justifiedMinutes: inputs.justifiedMinutes ?? null, lunchMinutes: inputs.lunchMinutes, lunchAfter: inputs.lunchAfter, notes: inputs.notes, calculation: json(calc), proposedMinutes: calc.delta, status: "READY", revision: { increment: 1 } } });
+    const lunchMinutes = bankLunchForDate(old.day, inputs.lunchMinutes);
+    const calc = calculateBankDay({ ...inputs, intervals, lunchMinutes, day: old.day });
+    const saved = await tx.attendanceDay.update({ where: { id }, data: { intervals: json(intervals), kind: inputs.kind, morningOnly: inputs.morningOnly, justifiedMinutes: inputs.justifiedMinutes ?? null, lunchMinutes, lunchAfter: inputs.lunchAfter, notes: inputs.notes, calculation: json(calc), proposedMinutes: calc.delta, status: "READY", revision: { increment: 1 } } });
     await event(tx, actor, old.userId, "Dia revisto", why, old, saved, id);
     return calc;
   });
@@ -141,6 +142,7 @@ export async function approveBankDays(actor: BankActor, selected: { id: string; 
     const current = await tx.attendanceDay.findMany({ where: { id: { in: selected.map(s => s.id) } } });
     for (const row of current) {
       if (row.revision !== selected.find(s => s.id === row.id)!.revision || row.status !== "READY" || row.proposedMinutes === null) throw new TimeBankError("Um dia mudou ou ainda não está revisto. Atualiza a lista.");
+      if (isJanuaryBankLunch(row.day) && row.lunchMinutes !== 60) throw new TimeBankError("Janeiro de 2026 tem pausa de 1 hora. Revê o dia antes de aprovar.");
       const calc = calculateBankDay({ ...row, intervals: readIntervals(row.intervals) });
       if (calc.delta !== row.proposedMinutes) throw new TimeBankError("O cálculo mudou. Revê o dia antes de aprovar.");
       const saved = await tx.attendanceDay.update({ where: { id: row.id }, data: { approvedMinutes: calc.delta, approvedAt: new Date(), approvedById: actor.id, approvedByName: actor.name, status: "APPROVED", revision: { increment: 1 } } });
@@ -163,7 +165,30 @@ export async function rejectBankDay(actor: BankActor, id: string, revision: numb
   });
 }
 
-export async function configureBank(actor: BankActor, userId: string, revision: number, command: "lunch" | "opening", data: { lunchMinutes?: number; through?: string; amount?: string; reason: string }) {
+async function refreshLunchDays(tx: Tx, actor: BankActor, userId: string, personalMinutes: number | null, why: string, januaryOnly = false) {
+  const rows = await tx.attendanceDay.findMany({ where: { userId, status: { in: ["PENDING", "READY"] }, day: { gte: "2026-01-01", ...(januaryOnly ? { lte: "2026-01-31" } : {}) } } });
+  const events: Prisma.TimeBankEventCreateManyInput[] = [];
+  for (const old of rows) {
+    const lunchMinutes = bankLunchForDate(old.day, personalMinutes);
+    if (old.lunchMinutes === lunchMinutes) continue;
+    let calculation: Prisma.InputJsonValue, proposedMinutes: number | null = null;
+    try { const calc = calculateBankDay({ ...old, intervals: readIntervals(old.intervals), lunchMinutes }); calculation = json(calc); proposedMinutes = calc.delta; }
+    catch (error) { if (!(error instanceof TimeBankError)) throw error; calculation = { error: error.message }; }
+    const saved = await tx.attendanceDay.update({ where: { id: old.id }, data: { lunchMinutes, calculation, proposedMinutes, status: "PENDING", revision: { increment: 1 } } });
+    events.push({ userId, dayId: old.id, action: "Pausa de almoço recalculada", reason: why, actorId: actor.id, actorName: actor.name, before: json(old), after: json(saved) });
+  }
+  for (let i = 0; i < events.length; i += 200) await tx.timeBankEvent.createMany({ data: events.slice(i, i + 200) });
+  return events.length;
+}
+
+export async function reconcileJanuaryLunch(actor: BankActor, userId: string) {
+  return getPrisma().$transaction(async tx => {
+    await lockPerson(tx, userId); await person(tx, actor, userId);
+    return refreshLunchDays(tx, actor, userId, null, "Janeiro de 2026: pausa de 1 hora definida para todos. Sem alteração de movimentos aprovados.", true);
+  }, { timeout: 60000 });
+}
+
+export async function configureBank(actor: BankActor, userId: string, revision: number, command: "lunch" | "opening", data: { lunchMinutes?: number; applyExisting?: boolean; through?: string; amount?: string; reason: string }) {
   return getPrisma().$transaction(async tx => {
     await lockPerson(tx, userId); await person(tx, actor, userId);
     if (command === "opening" && !canAdminDepartments(actor)) throw new TimeBankError("Só o administrador pode introduzir ou corrigir saldos anteriores.");
@@ -175,7 +200,9 @@ export async function configureBank(actor: BankActor, userId: string, revision: 
       : { openingThrough: date(data.through || ""), openingMinutes: signedBankMinutes(data.amount || "") };
     const saved = old ? await tx.timeBankProfile.update({ where: { userId }, data: { ...update, revision: { increment: 1 } } }) : await tx.timeBankProfile.create({ data: { userId, ...update } });
     await event(tx, actor, userId, command === "lunch" ? "Pausa de almoço definida" : "Saldo anterior definido", why, old, saved);
-  });
+    const changedDays = command === "lunch" && data.applyExisting ? await refreshLunchDays(tx, actor, userId, saved.lunchMinutes, why) : 0;
+    return { changedDays };
+  }, { timeout: 60000 });
 }
 
 export async function adjustBank(actor: BankActor, userId: string, day: string, amount: string, why: string, requestId: string) {

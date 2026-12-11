@@ -39,7 +39,7 @@ async function main() {
     assert.equal((await confirmAttendance(head, preview.id)).changed, 0);
     assert.equal(await db.timeBankMovement.count({ where: { userId: member.id } }), 0);
     assert.equal((await bankStatement(member, member.id, false, { from, to })).available, null);
-    await assert.rejects(() => previewAttendance(outsider, file(), from, to), /não associado/);
+    await assert.rejects(() => previewAttendance(outsider, file(), from, to), /não estás autorizado/);
     async function review(day: string, patch: { morningOnly?: boolean; markReturn?: boolean } = {}) {
       const row = await db.attendanceDay.findUniqueOrThrow({ where: { userId_day: { userId: member.id, day } } });
       const intervals = readIntervals(row.intervals); if (patch.markReturn) intervals[2].returned = true;

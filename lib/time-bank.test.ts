@@ -1,7 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { calculateBankDay, bankBalance, signedBankMinutes, type BankDayInput } from "./time-bank";
+import { bankLunchForDate, calculateBankDay, bankBalance, signedBankMinutes, type BankDayInput } from "./time-bank";
 const base: BankDayInput = { day: "2026-12-11", kind: "NORMAL", morningOnly: false, lunchMinutes: 30, lunchAfter: 0, intervals: [{ start: "08:00", end: "12:00", returned: false }, { start: "12:30", end: "16:30", returned: false }] };
+test("January 2026 lunch is fixed at 60; February onward uses each employee's setting", () => {
+  for (const setting of [null, 30, 60]) {
+    assert.equal(bankLunchForDate("2026-01-01", setting), 60);
+    assert.equal(bankLunchForDate("2026-01-31", setting), 60);
+    assert.equal(bankLunchForDate("2026-02-01", setting), setting);
+    assert.equal(bankLunchForDate("2027-01-01", setting), setting);
+  }
+});
 test("daily threshold: nine ignored, ten and eleven fully credited", () => {
   for (const [extra, expected] of [[9, 0], [10, 10], [11, 11]]) {
     const input = structuredClone(base); input.intervals[1].end = `16:${30 + extra}`;

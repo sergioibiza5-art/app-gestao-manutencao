@@ -37,7 +37,8 @@ export async function timeBankAction(_previous: BankResult, form: FormData): Pro
       await rejectBankDay(actor, value(form, "dayId"), number(form, "revision"), value(form, "reason")); success = "Revisão rejeitada. Valores anteriormente aprovados mantêm-se.";
     } else if (command === "lunch" || command === "opening") {
       if (command === "opening" && value(form, "confirmed") !== "true") throw new TimeBankError("Confirma o saldo anterior e a data de referência.");
-      await configureBank(actor, value(form, "userId"), number(form, "revision"), command, { lunchMinutes: value(form, "lunchMinutes") ? number(form, "lunchMinutes") : undefined, through: value(form, "through"), amount: value(form, "amount"), reason: value(form, "reason") });
+      const result = await configureBank(actor, value(form, "userId"), number(form, "revision"), command, { lunchMinutes: value(form, "lunchMinutes") ? number(form, "lunchMinutes") : undefined, applyExisting: value(form, "applyExisting") === "true", through: value(form, "through"), amount: value(form, "amount"), reason: value(form, "reason") });
+      if (command === "lunch") success = `Pausa guardada. ${result.changedDays} dia(s) recalculado(s) para revisão. Janeiro de 2026 mantém 1 hora. Dias aprovados e saldos não foram alterados.`;
     } else if (command === "adjust") {
       if (value(form, "confirmed") !== "true") throw new TimeBankError("Confirma o ajuste manual.");
       await adjustBank(actor, value(form, "userId"), value(form, "day"), value(form, "amount"), value(form, "reason"), value(form, "requestId"));
