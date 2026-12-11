@@ -2,6 +2,7 @@ import { parseLisbonDateTimeInput } from "@/lib/lisbon-time";
 
 export class TimeBankError extends Error {}
 export const personalBankPath = "/banco-horas";
+export const automaticBankActorId = "system:time-bank";
 export const dayKinds = { NORMAL: "Dia normal", EXEMPT: "Férias / baixa / ausência justificada", REST: "Descanso", HOLIDAY: "Feriado", COMPENSATION: "Dia completo por compensação" } as const;
 export type DayKind = keyof typeof dayKinds;
 export type ClockInterval = { start: string; end: string; returned: boolean };
@@ -84,4 +85,19 @@ export function calculateBankDay(input: BankDayInput) {
 export function bankBalance(opening: { openingThrough: string | null; openingMinutes: number | null } | null, movements: { day: string; minutes: number }[]) {
   const sinceOpening = movements.filter(m => !opening?.openingThrough || m.day > opening.openingThrough).reduce((sum, m) => sum + m.minutes, 0);
   return { available: opening?.openingMinutes == null || !opening.openingThrough ? null : opening.openingMinutes + sinceOpening, approved: sinceOpening };
+}
+
+export function assessBankDay(input: BankDayInput) {
+  let kind = input.kind;
+  try {
+    const intervals = readIntervals(input.intervals).filter(i => i.start || i.end);
+    if (validBankDate(input.day) && [0, 6].includes(new Date(input.day + "T12:00:00Z").getUTCDay()) && !intervals.length) kind = "REST";
+    const calc = calculateBankDay({ ...input, intervals, kind });
+    const partialAbsence = kind === "EXEMPT" && input.justifiedMinutes == null && intervals.length > 0 && calc.worked < 480 && ![0, 6].includes(new Date(input.day + "T12:00:00Z").getUTCDay());
+    const calculation = { ...calc, ...(partialAbsence ? { reviewReason: "Ausência justificada com picagens: falta confirmar a duração da ausência." } : {}) };
+    return { kind, calculation, proposedMinutes: calculation.delta, automatic: !partialAbsence && calculation.debit === 0 && calculation.credit <= 30, configurationRequired: false };
+  } catch (error) {
+    if (!(error instanceof TimeBankError)) throw error;
+    return { kind, calculation: { error: error.message }, proposedMinutes: null, automatic: false, configurationRequired: error.message === "Define a pausa de almoço de 30 ou 60 minutos." };
+  }
 }

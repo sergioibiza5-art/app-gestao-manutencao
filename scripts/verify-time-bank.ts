@@ -21,7 +21,7 @@ async function main() {
     const code = "QA" + randomBytes(5).toString("hex").toUpperCase();
     await db.user.update({ where: { id: member.id }, data: { departmentId: a.id, attendanceCode: code } });
     const from = "2026-12-05", to = "2026-12-11";
-    function file(end = "16:40") {
+    function file(end = "17:10") {
       const w = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(w, XLSX.utils.aoa_to_sheet([
         [code + " - " + member.name], header,
         ["05-12-2026", "08:00", "08:05"],
@@ -37,7 +37,7 @@ async function main() {
     assert.equal(preview.count, 6);
     assert.equal((await confirmAttendance(head, preview.id)).changed, 6);
     assert.equal((await confirmAttendance(head, preview.id)).changed, 0);
-    assert.equal(await db.timeBankMovement.count({ where: { userId: member.id } }), 0);
+    assert.equal((await db.timeBankMovement.aggregate({ where: { userId: member.id }, _sum: { minutes: true } }))._sum.minutes, 8);
     assert.equal((await bankStatement(member, member.id, false, { from, to })).available, null);
     await assert.rejects(() => previewAttendance(outsider, file(), from, to), /não estás autorizado/);
     async function review(day: string, patch: { morningOnly?: boolean; markReturn?: boolean } = {}) {
@@ -46,23 +46,23 @@ async function main() {
       await reviewBankDay(head, row.id, row.revision, { intervals, kind: row.kind, morningOnly: patch.morningOnly || false, lunchMinutes: row.lunchMinutes, lunchAfter: row.lunchAfter, notes: row.notes, reason: "QA validation" });
       return db.attendanceDay.findUniqueOrThrow({ where: { id: row.id } });
     }
-    let normal = await review("2026-12-07"); assert.equal(normal.proposedMinutes, 10);
+    let normal = await review("2026-12-07"); assert.equal(normal.proposedMinutes, 40);
     await assert.rejects(() => approveBankDays(member, [{ id: normal.id, revision: normal.revision }]), /fora do teu departamento/);
     const concurrent = await Promise.allSettled([approveBankDays(head, [{ id: normal.id, revision: normal.revision }]), approveBankDays(head, [{ id: normal.id, revision: normal.revision }])]);
     assert.equal(concurrent.filter(x => x.status === "fulfilled").length, 1);
-    assert.equal((await db.timeBankMovement.aggregate({ where: { userId: member.id }, _sum: { minutes: true } }))._sum.minutes, 10);
+    assert.equal((await db.timeBankMovement.aggregate({ where: { userId: member.id }, _sum: { minutes: true } }))._sum.minutes, 48);
     const weekend = await review("2026-12-05"), holiday = await review("2026-12-08"), negative = await review("2026-12-09", { morningOnly: true }), returned = await review("2026-12-10", { markReturn: true }), exempt = await review("2026-12-11");
     assert.equal(weekend.proposedMinutes, 5); assert.equal(holiday.proposedMinutes, 3); assert.equal(negative.proposedMinutes, -240); assert.equal(returned.proposedMinutes, 5); assert.equal(exempt.proposedMinutes, 0);
-    await approveBankDays(head, [weekend, holiday, negative, returned, exempt].map(d => ({ id: d.id, revision: d.revision })));
-    assert.equal((await bankStatement(member, member.id, false, { from, to })).approved, -217);
+    await approveBankDays(head, [{ id: negative.id, revision: negative.revision }]);
+    assert.equal((await bankStatement(member, member.id, false, { from, to })).approved, -187);
     const same = await previewAttendance(head, file(), from, to); assert.equal((await confirmAttendance(head, same.id)).same, 6);
-    const modified = await previewAttendance(head, file("16:50"), from, to); assert.equal((await confirmAttendance(head, modified.id)).changed, 1);
-    assert.equal((await bankStatement(member, member.id, false, { from, to })).approved, -217);
+    const modified = await previewAttendance(head, file("17:20"), from, to); assert.equal((await confirmAttendance(head, modified.id)).changed, 1);
+    assert.equal((await bankStatement(member, member.id, false, { from, to })).approved, -187);
     normal = await review("2026-12-07"); await approveBankDays(head, [{ id: normal.id, revision: normal.revision }]);
-    assert.equal((await bankStatement(member, member.id, false, { from, to })).approved, -207);
+    assert.equal((await bankStatement(member, member.id, false, { from, to })).approved, -177);
     normal = await review("2026-12-07"); await rejectBankDay(head, normal.id, normal.revision, "QA rejected revision");
-    assert.equal((await bankStatement(member, member.id, false, { from, to })).approved, -207);
-    const stale = await previewAttendance(head, file("17:00"), from, to); await review("2026-12-07");
+    assert.equal((await bankStatement(member, member.id, false, { from, to })).approved, -177);
+    const stale = await previewAttendance(head, file("17:30"), from, to); await review("2026-12-07");
     await assert.rejects(() => confirmAttendance(head, stale.id), /pré-visualização/);
     const profile = await db.timeBankProfile.findUniqueOrThrow({ where: { userId: member.id } });
     await assert.rejects(() => configureBank(head, member.id, profile.revision, "opening", { through: "2026-12-08", amount: "01:00", reason: "QA opening" }), /administrador/);

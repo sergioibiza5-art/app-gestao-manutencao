@@ -18,7 +18,7 @@ async function main() {
     await configureBank(head, a.id, 0, "lunch", { lunchMinutes: 30, reason: "QA personal 30" });
     const book = XLSX.utils.book_new();
     const header = ["DATA", "ENTRADA", "SAÍDA", "ENTRADA", "SAÍDA", "ENTRADA", "SAÍDA", "ENTRADA", "SAÍDA", "EFETIVO", "FALTAS JUST.", "FALTAS INJUST.", "AUSÊNCIAS.", "EXTRAS", "OBS."];
-    for (let i = 0; i < people.length; i++) XLSX.utils.book_append_sheet(book, XLSX.utils.aoa_to_sheet([[codes[i] + " - " + people[i].name], header, ...["05-01-2026", "06-01-2026", "07-01-2026", "02-02-2026", "03-02-2026"].map(day => [day, "08:00", "12:00", "12:30", "16:30"])]), "Person" + i);
+    for (let i = 0; i < people.length; i++) XLSX.utils.book_append_sheet(book, XLSX.utils.aoa_to_sheet([[codes[i] + " - " + people[i].name], header, ...["05-01-2026", "06-01-2026", "07-01-2026", "02-02-2026", "03-02-2026"].map(day => [day, "08:00", "12:00", "12:30", day === "03-02-2026" ? "17:10" : "16:30"])]), "Person" + i);
     const source = [{ name: "lunch.xlsx", bytes: XLSX.write(book, { type: "buffer", bookType: "xlsx" }) }];
     const preview = await previewAttendance(head, source, "2026-01-01", "2026-02-28"); await confirmAttendance(head, preview.id);
     const day = (userId: string, date: string) => db.attendanceDay.findUniqueOrThrow({ where: { userId_day: { userId, day: date } } });
@@ -36,7 +36,7 @@ async function main() {
     }
     const january = await review("2026-01-05", 30);
     assert.equal(january.lunchMinutes, 60); assert.equal(january.proposedMinutes, -30);
-    const approved = await review("2026-02-02"); await approveBankDays(head, [{ id: approved.id, revision: approved.revision }]);
+    const approved = await review("2026-02-02"); assert.equal(approved.status, "APPROVED");
     const ready = await review("2026-02-03");
     const profile = await db.timeBankProfile.findUniqueOrThrow({ where: { userId: a.id } });
     await assert.rejects(() => configureBank(foreign, a.id, profile.revision, "lunch", { lunchMinutes: 60, applyExisting: true, reason: "QA denied" }), /fora do teu departamento/);
@@ -44,8 +44,8 @@ async function main() {
     assert.equal(changed.changedDays, 1);
     assert.equal((await day(a.id, "2026-02-02")).status, "APPROVED");
     assert.equal((await day(a.id, "2026-02-02")).lunchMinutes, 30);
-    assert.equal((await day(a.id, "2026-02-03")).status, "PENDING");
-    assert.equal((await day(a.id, "2026-02-03")).proposedMinutes, -30);
+    assert.equal((await day(a.id, "2026-02-03")).status, "APPROVED");
+    assert.equal((await day(a.id, "2026-02-03")).proposedMinutes, 10);
     await assert.rejects(() => approveBankDays(head, [{ id: ready.id, revision: ready.revision }]), /mudou/);
     await assert.rejects(() => configureBank(head, a.id, profile.revision, "lunch", { lunchMinutes: 30, reason: "QA stale" }), /mudou/);
     await configureBank(head, a.id, profile.revision + 1, "lunch", { lunchMinutes: 30, reason: "QA future only" });
@@ -55,8 +55,8 @@ async function main() {
     assert.equal(await reconcileJanuaryLunch(head, a.id), 1);
     assert.equal(await reconcileJanuaryLunch(head, a.id), 0);
     assert.equal((await day(a.id, "2026-01-07")).lunchMinutes, 60);
-    assert.equal((await db.timeBankMovement.aggregate({ where: { userId: { in: ids } }, _sum: { minutes: true } }))._sum.minutes, 0);
-    assert.equal(await db.timeBankMovement.count({ where: { userId: { in: ids } } }), 1);
+    assert.equal((await db.timeBankMovement.aggregate({ where: { userId: { in: ids } }, _sum: { minutes: true } }))._sum.minutes, 20);
+    assert.equal(await db.timeBankMovement.count({ where: { userId: { in: ids } } }), 2);
     console.log("PASS: January fixed 60, personal February 30/60 or unset, existing pending recalculation, approval/revision protection, future-only option, idempotent January correction and scoped access. Fixtures only.");
   } finally {
     await db.timeBankEvent.deleteMany({ where: { userId: { in: ids } } }); await db.timeBankMovement.deleteMany({ where: { userId: { in: ids } } });

@@ -1,7 +1,23 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { bankLunchForDate, decimalBankMinutes, calculateBankDay, bankBalance, signedBankMinutes, type BankDayInput } from "./time-bank";
+import { assessBankDay, bankLunchForDate, decimalBankMinutes, calculateBankDay, bankBalance, signedBankMinutes, type BankDayInput } from "./time-bank";
 const base: BankDayInput = { day: "2026-12-11", kind: "NORMAL", morningOnly: false, lunchMinutes: 30, lunchAfter: 0, intervals: [{ start: "08:00", end: "12:00", returned: false }, { start: "12:30", end: "16:30", returned: false }] };
+test("automatic assessment: weekend rest, <=30 credit; deficits, >30 and incomplete punches require review", () => {
+  const rest = assessBankDay({ ...base, day: "2026-12-05", intervals: [], lunchMinutes: null });
+  assert.equal(rest.kind, "REST"); assert(rest.automatic); assert.equal(rest.proposedMinutes, 0);
+  for (const [end, expected, automatic] of [["16:39", 0, true], ["16:40", 10, true], ["17:00", 30, true], ["17:01", 31, false], ["16:29", -1, false]] as const) {
+    const outcome = assessBankDay({ ...base, intervals: [base.intervals[0], { ...base.intervals[1], end }] });
+    assert.equal(outcome.proposedMinutes, expected); assert.equal(outcome.automatic, automatic);
+  }
+  assert(!assessBankDay({ ...base, intervals: [] }).automatic);
+  assert(!assessBankDay({ ...base, intervals: [{ start: "08:00", end: "", returned: false }] }).automatic);
+  const weekend = assessBankDay({ ...base, day: "2026-12-05", intervals: [{ start: "08:00", end: "08:05", returned: false }], lunchMinutes: null });
+  assert(weekend.automatic); assert.equal(weekend.proposedMinutes, 5);
+  const returned = assessBankDay({ ...base, intervals: [...base.intervals, { start: "19:00", end: "19:05", returned: true }] });
+  assert(returned.automatic); assert.equal(returned.proposedMinutes, 5);
+  assert(assessBankDay({ ...base, kind: "EXEMPT", intervals: [] }).automatic);
+  assert(!assessBankDay({ ...base, kind: "EXEMPT", intervals: [{ start: "08:00", end: "14:00", returned: false }] }).automatic);
+});
 test("January 2026 lunch is fixed at 60; February onward uses each employee's setting", () => {
   for (const setting of [null, 30, 60]) {
     assert.equal(bankLunchForDate("2026-01-01", setting), 60);

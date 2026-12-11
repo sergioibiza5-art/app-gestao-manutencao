@@ -19,7 +19,7 @@ async function main() {
     assert.equal(preview.people.length, 2); assert.equal(preview.count, 2);
     assert.equal((await confirmAttendance(head, preview.id)).changed, 2);
     assert.equal(await db.timeBankMovement.count({ where: { userId: { in: ids } } }), 0);
-    assert.equal(await db.attendanceDay.count({ where: { userId: { in: ids }, status: "PENDING" } }), 2);
+    assert.equal(await db.attendanceDay.count({ where: { userId: { in: ids }, status: "NEEDS_CONFIG" } }), 2);
     const again = await previewAttendance(head, source, "2026-09-01", "2026-09-30");
     assert.equal((await confirmAttendance(head, again.id)).same, 2);
     assert.equal(await db.attendanceDay.count({ where: { userId: { in: ids } } }), 2);

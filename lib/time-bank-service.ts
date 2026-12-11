@@ -2,7 +2,7 @@ import { Prisma } from "@prisma/client";
 import { getPrisma } from "@/lib/prisma";
 import { canAdminDepartments } from "@/lib/departments";
 import { parseAttendance, type ImportedDay } from "@/lib/attendance-import";
-import { bankLunchForDate, isJanuaryBankLunch, calculateBankDay, readIntervals, signedBankMinutes, TimeBankError, validBankDate } from "@/lib/time-bank";
+import { assessBankDay, automaticBankActorId, bankLunchForDate, isJanuaryBankLunch, calculateBankDay, readIntervals, signedBankMinutes, TimeBankError, validBankDate, type BankDayInput } from "@/lib/time-bank";
 import { lisbonDay } from "@/lib/daily-maintenance";
 import { createHash, randomUUID } from "node:crypto";
 
@@ -30,6 +30,29 @@ function reason(value: string) {
 }
 async function event(tx: Tx, actor: BankActor, userId: string, action: string, why: string, before: unknown, after: unknown, dayId?: string) {
   await tx.timeBankEvent.create({ data: { userId, dayId, action, reason: why, actorId: actor.id, actorName: actor.name, before: json(before), after: json(after) } });
+}
+
+const automaticActor = { id: automaticBankActorId, name: "Automático" };
+type PriorApproval = { approvedAt: Date | null; approvedById: string | null; approvedMinutes: number };
+function dayOutcome(input: BankDayInput, old?: PriorApproval, pendingStatus = "PENDING") {
+  const assessment = assessBankDay(input);
+  // Previously manual approvals require a human to confirm any revised source.
+  const automatic = assessment.automatic && (!old?.approvedAt || old.approvedById === automaticActor.id);
+  return { ...assessment, automatic, fields: {
+    kind: assessment.kind, calculation: json(assessment.calculation), proposedMinutes: assessment.proposedMinutes,
+    status: automatic ? "APPROVED" : assessment.configurationRequired ? "NEEDS_CONFIG" : pendingStatus,
+    ...(automatic ? { approvedMinutes: assessment.proposedMinutes!, approvedAt: new Date(), approvedById: automaticActor.id, approvedByName: automaticActor.name } : {}),
+  } };
+}
+function queueAutomaticDay(userId: string, day: string, id: string, old: PriorApproval | undefined, outcome: ReturnType<typeof dayOutcome>, movements: Prisma.TimeBankMovementCreateManyInput[], events: Prisma.TimeBankEventCreateManyInput[]) {
+  if (!outcome.automatic) return;
+  const minutes = outcome.proposedMinutes! - (old?.approvedMinutes ?? 0);
+  if (minutes) movements.push({ userId, dayId: id, day, minutes, kind: "DAY", reason: "Apuramento automático: extra até 30 minutos, sem horas em falta", actorId: automaticActor.id, actorName: automaticActor.name });
+  events.push({ userId, dayId: id, action: "Dia aprovado automaticamente", reason: "Regras automáticas: descanso ou crédito até 30 minutos, sem débito e sem erros nas picagens.", actorId: automaticActor.id, actorName: automaticActor.name, before: json(old ?? null), after: json(outcome.fields) });
+}
+async function saveAutomaticRecords(tx: Tx, movements: Prisma.TimeBankMovementCreateManyInput[], events: Prisma.TimeBankEventCreateManyInput[]) {
+  for (let i = 0; i < movements.length; i += 200) await tx.timeBankMovement.createMany({ data: movements.slice(i, i + 200) });
+  for (let i = 0; i < events.length; i += 200) await tx.timeBankEvent.createMany({ data: events.slice(i, i + 200) });
 }
 type MappedDay = ImportedDay & { userId: string; departmentId: string; expectedRevision: number };
 export type BankPreview = { id: string; people: { name: string; code: string; days: number; newDays: number; changedDays: number; sameDays: number }[]; from: string; to: string; count: number; ignored?: { codes: string[]; days: number } };
@@ -85,12 +108,12 @@ export async function confirmAttendance(actor: BankActor, uploadId: string) {
       const p = await person(tx, actor, id);
       if (rows.some(r => r.userId === id && (r.code !== p.attendanceCode || r.departmentId !== p.departmentId))) throw new TimeBankError("As atribuições da equipa mudaram. Cria uma nova pré-visualização.");
     }
-    if (upload.status === "IMPORTED") return { changed: 0, same: rows.length };
-    let changed = 0, same = 0;
+    if (upload.status === "IMPORTED") return { changed: 0, same: rows.length, automatic: 0, configuration: 0 };
+    let changed = 0, same = 0, automatic = 0, configuration = 0;
     const profiles = await tx.timeBankProfile.findMany({ where: { userId: { in: ids } } });
     const existing = await tx.attendanceDay.findMany({ where: { userId: { in: ids }, day: { in: [...new Set(rows.map(r => r.day))] } } });
     const lookup = new Map(existing.map(d => [d.userId + ":" + d.day, d]));
-    const newDays: Prisma.AttendanceDayCreateManyInput[] = [], events: Prisma.TimeBankEventCreateManyInput[] = [];
+    const newDays: Prisma.AttendanceDayCreateManyInput[] = [], events: Prisma.TimeBankEventCreateManyInput[] = [], movements: Prisma.TimeBankMovementCreateManyInput[] = [];
     if (rows.filter(r => { const old = lookup.get(r.userId + ":" + r.day); return old && old.rawHash !== r.rawHash; }).length > 500) throw new TimeBankError("Há mais de 500 dias alterados. Divide a importação por meses.");
     for (const row of rows) {
       const old = lookup.get(row.userId + ":" + row.day);
@@ -98,20 +121,21 @@ export async function confirmAttendance(actor: BankActor, uploadId: string) {
       if ((old?.revision ?? 0) !== row.expectedRevision) throw new TimeBankError("Há dias alterados desde a pré-visualização. Volta a pré-visualizar os ficheiros.");
       const lunchMinutes = bankLunchForDate(row.day, profiles.find(p => p.userId === row.userId)?.lunchMinutes ?? null);
       const inputs = { day: row.day, intervals: row.intervals, kind: row.kind, morningOnly: false, justifiedMinutes: row.justifiedMinutes, lunchMinutes, lunchAfter: row.intervals.length > 1 ? 0 : null };
-      let calculation: Prisma.InputJsonValue, proposedMinutes: number | null = null;
-      try { const calc = calculateBankDay(inputs); calculation = json(calc); proposedMinutes = calc.delta; }
-      catch (error) { calculation = { error: error instanceof TimeBankError ? error.message : "Picagens por rever." }; }
-      const data = { raw: json(row.raw), rawHash: row.rawHash, sourceName: row.sourceName, importId: upload.id, intervals: json(row.intervals), kind: row.kind, morningOnly: false, justifiedMinutes: row.justifiedMinutes, lunchMinutes, lunchAfter: inputs.lunchAfter, notes: row.notes, status: "PENDING", calculation, proposedMinutes };
+      const outcome = dayOutcome(inputs, old);
+      const data = { raw: json(row.raw), rawHash: row.rawHash, sourceName: row.sourceName, importId: upload.id, intervals: json(row.intervals), morningOnly: false, justifiedMinutes: row.justifiedMinutes, lunchMinutes, lunchAfter: inputs.lunchAfter, notes: row.notes, ...outcome.fields };
       const id = old?.id ?? randomUUID();
       if (old) await tx.attendanceDay.update({ where: { id }, data: { ...data, revision: { increment: 1 } } });
       else newDays.push({ id, ...data, userId: row.userId, day: row.day });
       events.push({ userId: row.userId, dayId: id, action: old ? "Nova origem importada" : "Picagens importadas", reason: row.sourceName, actorId: actor.id, actorName: actor.name, before: json(old ?? null), after: json({ ...data, id, day: row.day }) });
+      queueAutomaticDay(row.userId, row.day, id, old, outcome, movements, events);
+      if (outcome.automatic) automatic++;
+      if (outcome.configurationRequired) configuration++;
       changed++;
     }
     for (let i = 0; i < newDays.length; i += 200) await tx.attendanceDay.createMany({ data: newDays.slice(i, i + 200) });
-    for (let i = 0; i < events.length; i += 200) await tx.timeBankEvent.createMany({ data: events.slice(i, i + 200) });
+    await saveAutomaticRecords(tx, movements, events);
     await tx.attendanceUpload.update({ where: { id: upload.id }, data: { status: "IMPORTED", importedAt: new Date() } });
-    return { changed, same };
+    return { changed, same, automatic, configuration };
   }, { timeout: 60000 });
 }
 
@@ -126,10 +150,13 @@ export async function reviewBankDay(actor: BankActor, id: string, revision: numb
     if (inputs.notes.length > 2000) throw new TimeBankError("Observações: máximo de 2000 caracteres.");
     const intervals = readIntervals(inputs.intervals);
     const lunchMinutes = bankLunchForDate(old.day, inputs.lunchMinutes);
-    const calc = calculateBankDay({ ...inputs, intervals, lunchMinutes, day: old.day });
-    const saved = await tx.attendanceDay.update({ where: { id }, data: { intervals: json(intervals), kind: inputs.kind, morningOnly: inputs.morningOnly, justifiedMinutes: inputs.justifiedMinutes ?? null, lunchMinutes, lunchAfter: inputs.lunchAfter, notes: inputs.notes, calculation: json(calc), proposedMinutes: calc.delta, status: "READY", revision: { increment: 1 } } });
+    const outcome = dayOutcome({ ...inputs, intervals, lunchMinutes, day: old.day }, old, "READY");
+    if (outcome.proposedMinutes === null) throw new TimeBankError("error" in outcome.calculation ? outcome.calculation.error : "Picagens por corrigir.");
+    const saved = await tx.attendanceDay.update({ where: { id }, data: { intervals: json(intervals), morningOnly: inputs.morningOnly, justifiedMinutes: inputs.justifiedMinutes ?? null, lunchMinutes, lunchAfter: inputs.lunchAfter, notes: inputs.notes, ...outcome.fields, revision: { increment: 1 } } });
     await event(tx, actor, old.userId, "Dia revisto", why, old, saved, id);
-    return calc;
+    const movements: Prisma.TimeBankMovementCreateManyInput[] = [], events: Prisma.TimeBankEventCreateManyInput[] = [];
+    queueAutomaticDay(old.userId, old.day, id, old, outcome, movements, events); await saveAutomaticRecords(tx, movements, events);
+    return { ...outcome.calculation, automatic: outcome.automatic };
   });
 }
 
@@ -166,25 +193,26 @@ export async function rejectBankDay(actor: BankActor, id: string, revision: numb
 }
 
 async function refreshLunchDays(tx: Tx, actor: BankActor, userId: string, personalMinutes: number | null, why: string, januaryOnly = false) {
-  const rows = await tx.attendanceDay.findMany({ where: { userId, status: { in: ["PENDING", "READY"] }, day: { gte: "2026-01-01", ...(januaryOnly ? { lte: "2026-01-31" } : {}) } } });
-  const events: Prisma.TimeBankEventCreateManyInput[] = [];
+  const rows = await tx.attendanceDay.findMany({ where: { userId, status: { in: ["PENDING", "READY", "NEEDS_CONFIG"] }, day: { gte: "2026-01-01", ...(januaryOnly ? { lte: "2026-01-31" } : {}) } } });
+  const events: Prisma.TimeBankEventCreateManyInput[] = [], movements: Prisma.TimeBankMovementCreateManyInput[] = [];
+  let changed = 0, automatic = 0;
   for (const old of rows) {
     const lunchMinutes = bankLunchForDate(old.day, personalMinutes);
     if (old.lunchMinutes === lunchMinutes) continue;
-    let calculation: Prisma.InputJsonValue, proposedMinutes: number | null = null;
-    try { const calc = calculateBankDay({ ...old, intervals: readIntervals(old.intervals), lunchMinutes }); calculation = json(calc); proposedMinutes = calc.delta; }
-    catch (error) { if (!(error instanceof TimeBankError)) throw error; calculation = { error: error.message }; }
-    const saved = await tx.attendanceDay.update({ where: { id: old.id }, data: { lunchMinutes, calculation, proposedMinutes, status: "PENDING", revision: { increment: 1 } } });
+    const outcome = dayOutcome({ ...old, intervals: readIntervals(old.intervals), lunchMinutes }, old);
+    const saved = await tx.attendanceDay.update({ where: { id: old.id }, data: { lunchMinutes, ...outcome.fields, revision: { increment: 1 } } });
     events.push({ userId, dayId: old.id, action: "Pausa de almoço recalculada", reason: why, actorId: actor.id, actorName: actor.name, before: json(old), after: json(saved) });
+    queueAutomaticDay(userId, old.day, old.id, old, outcome, movements, events);
+    changed++; if (outcome.automatic) automatic++;
   }
-  for (let i = 0; i < events.length; i += 200) await tx.timeBankEvent.createMany({ data: events.slice(i, i + 200) });
-  return events.length;
+  await saveAutomaticRecords(tx, movements, events);
+  return { changed, automatic };
 }
 
 export async function reconcileJanuaryLunch(actor: BankActor, userId: string) {
   return getPrisma().$transaction(async tx => {
     await lockPerson(tx, userId); await person(tx, actor, userId);
-    return refreshLunchDays(tx, actor, userId, null, "Janeiro de 2026: pausa de 1 hora definida para todos. Sem alteração de movimentos aprovados.", true);
+    return (await refreshLunchDays(tx, actor, userId, null, "Janeiro de 2026: pausa de 1 hora definida para todos. Aprovações anteriores preservadas.", true)).changed;
   }, { timeout: 60000 });
 }
 
@@ -200,8 +228,34 @@ export async function configureBank(actor: BankActor, userId: string, revision: 
       : { openingThrough: date(data.through || ""), openingMinutes: signedBankMinutes(data.amount || "") };
     const saved = old ? await tx.timeBankProfile.update({ where: { userId }, data: { ...update, revision: { increment: 1 } } }) : await tx.timeBankProfile.create({ data: { userId, ...update } });
     await event(tx, actor, userId, command === "lunch" ? "Pausa de almoço definida" : "Saldo anterior definido", why, old, saved);
-    const changedDays = command === "lunch" && data.applyExisting ? await refreshLunchDays(tx, actor, userId, saved.lunchMinutes, why) : 0;
-    return { changedDays };
+    const result = command === "lunch" && data.applyExisting ? await refreshLunchDays(tx, actor, userId, saved.lunchMinutes, why) : { changed: 0, automatic: 0 };
+    return { changedDays: result.changed, automaticDays: result.automatic };
+  }, { timeout: 60000 });
+}
+
+export async function reconcileBankAutomation(actor: BankActor, userId: string) {
+  return getPrisma().$transaction(async tx => {
+    await lockPerson(tx, userId); await person(tx, actor, userId);
+    const rows = await tx.attendanceDay.findMany({ where: { userId, status: { in: ["PENDING", "READY", "NEEDS_CONFIG"] } }, orderBy: { day: "asc" } });
+    const events: Prisma.TimeBankEventCreateManyInput[] = [], movements: Prisma.TimeBankMovementCreateManyInput[] = [];
+    let automatic = 0, configuration = 0;
+    for (const old of rows) {
+      const outcome = dayOutcome({ ...old, intervals: readIntervals(old.intervals) }, old, old.status);
+      if (!outcome.automatic) {
+        if (outcome.configurationRequired) {
+          configuration++;
+          if (old.status !== "NEEDS_CONFIG") {
+            const saved = await tx.attendanceDay.update({ where: { id: old.id }, data: { ...outcome.fields, revision: { increment: 1 } } });
+            events.push({ userId, dayId: old.id, action: "Dia a aguardar pausa de almoço", reason: "Falta escolher a pausa individual de 30 ou 60 minutos.", actorId: automaticActor.id, actorName: automaticActor.name, before: json(old), after: json(saved) });
+          }
+        }
+        continue;
+      }
+      await tx.attendanceDay.update({ where: { id: old.id }, data: { ...outcome.fields, revision: { increment: 1 } } });
+      queueAutomaticDay(userId, old.day, old.id, old, outcome, movements, events); automatic++;
+    }
+    await saveAutomaticRecords(tx, movements, events);
+    return { automatic, configuration, pending: rows.length - automatic - configuration, minutes: movements.reduce((s, m) => s + m.minutes, 0) };
   }, { timeout: 60000 });
 }
 

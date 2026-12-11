@@ -36,6 +36,9 @@ async function main() {
       await lunch().getByRole("button", { name: "Guardar pausa", exact: true }).click(); await saved;
     }
     await page.goto(url(a.id)); await page.getByText("Janeiro de 2026: 1 hora.", { exact: true }).waitFor();
+    await page.getByRole("link", { name: "Pausa por definir", exact: true }).click();
+    await page.locator('nav[aria-label="Vista dos dias"] a[aria-current="page"]').filter({ hasText: "Pausa por definir" }).waitFor();
+    assert.equal(await page.locator('[data-testid^="bank-day-"]').count(), 2);
     assert.equal(await lunch().getByLabel("Pausa desde 01/02/2026").inputValue(), "");
     await saveLunch("30");
     assert.equal((await db.timeBankProfile.findUniqueOrThrow({ where: { userId: a.id } })).lunchMinutes, 30);
@@ -72,7 +75,7 @@ async function main() {
     assert.equal(movements.length, 1); assert.equal(movements[0].kind, "PAYMENT"); assert.equal(movements[0].minutes, -570);
     assert.equal(await db.attendanceDay.count({ where: { userId: { in: ids } } }), 6);
     assert.deepEqual(errors, []);
-    console.log("PASS: personal lunch/date policy, responsive UI, payment confirmation/debit, cleared fields, idempotency, scoped permissions and preserved attendance. Fixtures only.");
+    console.log("PASS: separate lunch configuration queue, personal lunch/date policy, responsive UI, payment confirmation/debit, cleared fields, idempotency, scoped permissions and preserved attendance. Fixtures only.");
   } finally {
     await browser.close(); await db.timeBankEvent.deleteMany({ where: { userId: { in: ids } } }); await db.timeBankMovement.deleteMany({ where: { userId: { in: ids } } });
     await db.attendanceDay.deleteMany({ where: { userId: { in: ids } } }); await db.attendanceUpload.deleteMany({ where: { actorId: { in: ids } } }); await db.timeBankProfile.deleteMany({ where: { userId: { in: ids } } });

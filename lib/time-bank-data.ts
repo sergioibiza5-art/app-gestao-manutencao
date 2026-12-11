@@ -14,20 +14,21 @@ export async function bankTeam(actor: BankActor) {
   const sums = people.length ? await db.timeBankMovement.groupBy({ by: ["userId"], where: { OR: people.map(p => ({ userId: p.id, ...(p.timeBankProfile?.openingThrough ? { day: { gt: p.timeBankProfile.openingThrough } } : {}) })) }, _sum: { minutes: true } }) : [];
   return people.map(p => { const approved = sums.find(s => s.userId === p.id)?._sum.minutes ?? 0; return { ...p, approved, available: p.timeBankProfile?.openingMinutes == null ? null : p.timeBankProfile.openingMinutes + approved }; });
 }
-export async function bankStatement(actor: BankActor, userId: string, manage: boolean, period: { from: string; to: string }, page = 1) {
+export async function bankStatement(actor: BankActor, userId: string, manage: boolean, period: { from: string; to: string }, page = 1, pendingOnly = false, configurationOnly = false) {
   const db = getPrisma();
   if (!manage && userId !== actor.id) throw new TimeBankError("Só podes consultar o teu banco de horas.");
   const person = await db.user.findFirst({ where: { id: userId, ...(manage ? bankManageScope(actor) : {}) }, select: { id: true, name: true, attendanceCode: true, department: { select: { name: true } }, timeBankProfile: true } });
   if (!person) throw new TimeBankError("Colaborador indisponível.");
   const where = { userId, day: { gte: period.from, lte: period.to } };
+  const dayWhere = { ...where, ...(configurationOnly ? { status: "NEEDS_CONFIG" } : pendingOnly ? { status: { in: ["PENDING", "READY"] } } : {}) };
   const [days, count, sum, movements, events] = await Promise.all([
-    db.attendanceDay.findMany({ where, orderBy: { day: "desc" }, take: 50, skip: (page - 1) * 50 }),
-    db.attendanceDay.count({ where }),
+    db.attendanceDay.findMany({ where: dayWhere, orderBy: { day: "desc" }, take: 50, skip: (page - 1) * 50 }),
+    db.attendanceDay.count({ where: dayWhere }),
     db.timeBankMovement.aggregate({ where: { userId, ...(person.timeBankProfile?.openingThrough ? { day: { gt: person.timeBankProfile.openingThrough } } : {}) }, _sum: { minutes: true } }),
     db.timeBankMovement.findMany({ where, orderBy: [{ day: "desc" }, { createdAt: "desc" }], take: 100 }),
     db.timeBankEvent.findMany({ where: { userId }, select: { id: true, action: true, reason: true, actorName: true, createdAt: true }, orderBy: { createdAt: "desc" }, take: 50 }),
   ]);
   const approved = sum._sum.minutes ?? 0;
-  return { person, days, count, movements, events, approved, available: person.timeBankProfile?.openingMinutes == null ? null : person.timeBankProfile.openingMinutes + approved };
+  return { person, days, count, movements, events, approved, pendingOnly, configurationOnly, available: person.timeBankProfile?.openingMinutes == null ? null : person.timeBankProfile.openingMinutes + approved };
 }
 export type BankStatementData = Awaited<ReturnType<typeof bankStatement>>;

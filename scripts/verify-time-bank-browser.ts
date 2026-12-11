@@ -28,7 +28,7 @@ async function main() {
     }
     const headContext = await login(head.id), page = await headContext.newPage();
     const errors: string[] = []; page.on("pageerror", (e: Error) => errors.push(e.message));
-    const url = `/departamentos/horas?pessoa=${member.id}&from=2026-12-05&to=2026-12-11`;
+    const url = `/departamentos/horas?pessoa=${member.id}&from=2026-12-05&to=2026-12-11&vista=todos`;
     const action = (command: string) => page.locator("form").filter({ has: page.locator(`input[name="command"][value="${command}"]`) });
     await page.goto(base + url);
     assert(!await page.getByText(foreign.name, { exact: true }).count());
@@ -55,9 +55,14 @@ async function main() {
     await page.getByRole("heading", { name: "Pré-visualização · 5 dias", exact: true }).waitFor();
     if (htm || movements) await page.getByRole("status").filter({ hasText: `Números: ${ignoredCode}.` }).waitFor();
     await action("confirm").locator('[name="confirmed"]').check();
-    await action("confirm").getByRole("button", { name: "Importar para revisão", exact: true }).click();
-    await page.getByText(/5 dia\(s\) importado\(s\) para revisão/).waitFor();
-    assert.equal(await db.timeBankMovement.count({ where: { userId: member.id } }), 0);
+    await action("confirm").getByRole("button", { name: "Confirmar importação", exact: true }).click();
+    await page.getByText(/5 dia\(s\) importado\(s\):/).waitFor();
+    assert.equal((await db.timeBankMovement.aggregate({ where: { userId: member.id }, _sum: { minutes: true } }))._sum.minutes, 15);
+    await page.getByRole("link", { name: "Por validar", exact: true }).click();
+    await page.locator('nav[aria-label="Vista dos dias"] a[aria-current="page"]').filter({ hasText: "Por validar" }).waitFor();
+    assert.equal(await page.locator('[data-testid^="bank-day-"]').count(), 2);
+    await page.getByRole("link", { name: "Todos os dias", exact: true }).click();
+    await page.locator('nav[aria-label="Vista dos dias"] a[aria-current="page"]').filter({ hasText: "Todos os dias" }).waitFor();
     for (const day of ["2026-12-05", "2026-12-07", "2026-12-09", "2026-12-10", "2026-12-11"]) {
       const row = page.getByTestId("bank-day-" + day);
       await row.getByText("Rever / corrigir dia", { exact: true }).click();
@@ -68,12 +73,12 @@ async function main() {
       }
       if (day === "2026-12-10") await row.locator('[name="returned2"]').check();
       await row.getByRole("button", { name: "Guardar revisão do dia", exact: true }).click();
-      await row.getByText("Por aprovar", { exact: true }).waitFor();
+      await row.getByText(["2026-12-09", "2026-12-11"].includes(day) ? "Por aprovar" : "Automático", { exact: true }).waitFor();
     }
-    for (const day of ["2026-12-05", "2026-12-07", "2026-12-09", "2026-12-10", "2026-12-11"]) await page.getByRole("checkbox", { name: "Aprovar " + day, exact: true }).check();
+    for (const day of ["2026-12-09", "2026-12-11"]) await page.getByRole("checkbox", { name: "Aprovar " + day, exact: true }).check();
     await action("approve").locator('[name="confirmed"]').check();
     await action("approve").getByRole("button", { name: "Aprovar dias selecionados", exact: true }).click();
-    await page.getByTestId("bank-day-2026-12-07").getByText("Aprovado", { exact: true }).waitFor();
+    await page.getByTestId("bank-day-2026-12-09").getByText("Aprovado", { exact: true }).waitFor();
     assert.equal((await db.timeBankMovement.aggregate({ where: { userId: member.id }, _sum: { minutes: true } }))._sum.minutes, -280);
     await page.getByTestId("bank-available").filter({ hasText: "Por apurar" }).waitFor();
     const adminContext = await login(admin.id), adminPage = await adminContext.newPage();

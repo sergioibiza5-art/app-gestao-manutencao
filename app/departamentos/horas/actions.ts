@@ -22,13 +22,13 @@ export async function timeBankAction(_previous: BankResult, form: FormData): Pro
     } else if (command === "confirm") {
       if (value(form, "confirmed") !== "true") throw new TimeBankError("Confirma a importação.");
       const result = await confirmAttendance(actor, value(form, "uploadId"));
-      success = `${result.changed} dia(s) importado(s) para revisão; ${result.same} sem alterações. Nenhum saldo foi alterado.`;
+      success = `${result.changed} dia(s) importado(s): ${result.automatic} automático(s), ${result.configuration} com pausa por definir e ${result.changed - result.automatic - result.configuration} para validação; ${result.same} sem alterações.`;
     } else if (command === "review") {
       const intervals = Array.from({ length: 4 }, (_, i) => ({ start: value(form, `start${i}`), end: value(form, `end${i}`), returned: value(form, `returned${i}`) === "true" })).filter(i => i.start || i.end);
       const kind = value(form, "kind");
       const justifiedMinutes = kind === "EXEMPT" && value(form, "fullExemption") !== "true" ? signedBankMinutes(value(form, "justified")) : null;
-      await reviewBankDay(actor, value(form, "dayId"), number(form, "revision"), { intervals, kind, justifiedMinutes, morningOnly: value(form, "morningOnly") === "true", lunchMinutes: value(form, "lunchMinutes") ? number(form, "lunchMinutes") : null, lunchAfter: value(form, "lunchAfter") ? number(form, "lunchAfter") : null, notes: value(form, "notes"), reason: value(form, "reason") });
-      success = "Dia revisto. Falta a aprovação para alterar o banco de horas.";
+      const result = await reviewBankDay(actor, value(form, "dayId"), number(form, "revision"), { intervals, kind, justifiedMinutes, morningOnly: value(form, "morningOnly") === "true", lunchMinutes: value(form, "lunchMinutes") ? number(form, "lunchMinutes") : null, lunchAfter: value(form, "lunchAfter") ? number(form, "lunchAfter") : null, notes: value(form, "notes"), reason: value(form, "reason") });
+      success = result.automatic ? "Dia tratado automaticamente. Banco de horas atualizado." : "Dia revisto. Falta a aprovação do administrador ou gestor do departamento.";
     } else if (command === "approve") {
       if (value(form, "confirmed") !== "true") throw new TimeBankError("Confirma os créditos e débitos selecionados.");
       const selected = form.getAll("selected").map(item => { const [id, revision] = String(item).split(":"); if (!id || !/^\d+$/.test(revision)) throw new TimeBankError("Seleção inválida."); return { id, revision: Number(revision) }; });
@@ -38,7 +38,7 @@ export async function timeBankAction(_previous: BankResult, form: FormData): Pro
     } else if (command === "lunch" || command === "opening") {
       if (command === "opening" && value(form, "confirmed") !== "true") throw new TimeBankError("Confirma o saldo anterior e a data de referência.");
       const result = await configureBank(actor, value(form, "userId"), number(form, "revision"), command, { lunchMinutes: value(form, "lunchMinutes") ? number(form, "lunchMinutes") : undefined, applyExisting: value(form, "applyExisting") === "true", through: value(form, "through"), amount: value(form, "amount"), reason: value(form, "reason") });
-      if (command === "lunch") success = `Pausa guardada. ${result.changedDays} dia(s) recalculado(s) para revisão. Janeiro de 2026 mantém 1 hora. Dias aprovados e saldos não foram alterados.`;
+      if (command === "lunch") success = `Pausa guardada. ${result.changedDays} dia(s) recalculado(s), ${result.automaticDays} tratado(s) automaticamente. Janeiro de 2026 mantém 1 hora. Aprovações anteriores preservadas.`;
     } else if (command === "payment") {
       if (value(form, "confirmed") !== "true") throw new TimeBankError("Confirma que as horas já foram pagas e devem ser descontadas do banco.");
       await recordBankPayment(actor, value(form, "userId"), value(form, "day"), value(form, "amount"), value(form, "reason"), value(form, "requestId"));
