@@ -1,0 +1,10 @@
+export type HtmlFixturePerson = { code: string; name: string; department?: string; days: { date: string; punches?: string[]; justified?: string; unjustified?: string; observation?: string }[] };
+const esc = (s: string) => s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+export function attendanceHtmlFixture(people: HtmlFixturePerson[]) {
+  return `<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN"><html><head><meta charset=utf-8></head><body><link rel=stylesheet href="missing/styles.css"><img src="missing/logo.jpg"><table><tbody></tbody></table>${people.map(person => `<TABLE id=tabela><TBODY>
+    <TR><TD colspan=22><B>${esc(person.code)} - ${esc(person.name)} | ${esc(person.department || "Produção")}</B></TD></TR>
+    <TR><TD rowspan=2>Data</TD><TD colspan=8>Movimentos</TD><TD rowspan=2>Tempo<BR>Presente</TD><TD colspan=2>Efetivo</TD><TD colspan=2>Faltas</TD><TD colspan=5>Extras Autorizados</TD><TD colspan=2>Extras</TD><TD rowspan=2>Conta<BR>Corrente</TD><TD rowspan=2>Sub.<BR>Alimentação</TD><TD rowspan=2>Tolerância</TD><TD rowspan=2>Observações</TD></TR>
+    <TR>${["Entrada", "Saída", "Entrada", "Saída", "Entrada", "Saída", "Entrada", "Saída", "Total", "Noite", "Injustificadas", "Justificadas", "1ªH", "2ªH", "Noite", "FDS", "Feriados", "Aguarda Autorização", "Não Autorizado"].map(h => `<TD>${h}</TD>`).join("")}</TR>
+    ${person.days.map(day => `<TR>${[day.date, ...Array.from({ length: 8 }, (_, i) => day.punches?.[i] || ""), "99:00", "99:00", "99:00", day.unjustified || "", day.justified || "", ...Array.from({ length: 7 }, () => "99:00"), "99:00", "1", "99:00", day.observation || ""].map((s, i) => `<TD${i > 13 && i < 21 ? ' class=extras style="display:none"' : ""}>${esc(s).replaceAll(" ", "&nbsp;")}</TD>`).join("")}</TR>`).join("")}
+    <TR><TD colspan=10>Totais</TD><TD>999:00</TD></TR></TBODY></TABLE><table id=tabela><tr><td>Resumo de Horas</td><td>999:00</td></tr></table>`).join("")}</body></html>`;
+}

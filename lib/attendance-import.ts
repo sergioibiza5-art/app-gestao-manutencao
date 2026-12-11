@@ -3,8 +3,9 @@ import { unzipSync } from "fflate";
 import { createHash } from "node:crypto";
 import { attendanceCode } from "@/lib/departments";
 import { TimeBankError, validBankDate, type ClockInterval, type DayKind } from "@/lib/time-bank";
+import { readHtmlAttendance, type AttendanceSheet, type HtmlAttendanceReport } from "@/lib/attendance-html";
 
-export type ImportedDay = { code: string; name: string; day: string; intervals: ClockInterval[]; kind: DayKind; justifiedMinutes: number | null; notes: string; rawHash: string; raw: { punches: string[]; observation: string; justified: string; unjustified: string; absences: string; effective: string; sourceExtras: string; sheet: string; row: number; annotation: boolean }; sourceName: string };
+export type ImportedDay = { code: string; name: string; day: string; intervals: ClockInterval[]; kind: DayKind; justifiedMinutes: number | null; notes: string; rawHash: string; raw: { punches: string[]; observation: string; justified: string; unjustified: string; absences: string; effective: string; sourceExtras: string; sheet: string; row: number; annotation: boolean; report?: HtmlAttendanceReport }; sourceName: string };
 const clean = (v: unknown) => String(v ?? "").replace(/\u00a0/g, " ").trim();
 const normalize = (v: unknown) => clean(v).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
 function dateValue(value: unknown, date1904 = false) {
@@ -23,25 +24,33 @@ function clockValue(value: unknown) {
   return clean(value);
 }
 export function parseAttendance(buffer: Uint8Array, sourceName: string): ImportedDay[] {
-  if (!sourceName.toLowerCase().endsWith(".xlsx") || buffer.length > 2_000_000) throw new TimeBankError("Usa ficheiros XLSX até 2 MB cada.");
-  let size = 0, entries = 0, workbookFound = false;
-  try {
-    unzipSync(buffer, { filter: file => {
-      size += file.originalSize; entries++;
-      if (size > 20_000_000 || entries > 1000) throw new TimeBankError("O ficheiro excede o limite de conteúdo Excel.");
-      if (file.name === "xl/workbook.xml") workbookFound = true;
-      return false;
-    } });
-  } catch (error) { if (error instanceof TimeBankError) throw error; throw new TimeBankError("Ficheiro XLSX inválido."); }
-  if (!workbookFound) throw new TimeBankError("Não foi encontrado um livro Excel válido.");
-  const book = XLSX.read(buffer, { type: "array", cellDates: false, sheetRows: 4002 });
-  const date1904 = !!book.Workbook?.WBProps?.date1904;
-  if (book.SheetNames.length > 30) throw new TimeBankError("Máximo de 30 folhas por ficheiro.");
+  const html = /\.html?$/i.test(sourceName);
+  if ((!html && !sourceName.toLowerCase().endsWith(".xlsx")) || buffer.length > 2_000_000) throw new TimeBankError("Usa ficheiros XLSX, HTM ou HTML até 2 MB cada.");
+  let sheets: AttendanceSheet[], date1904 = false;
+  if (html) sheets = readHtmlAttendance(buffer);
+  else {
+    let size = 0, entries = 0, workbookFound = false;
+    try {
+      unzipSync(buffer, { filter: file => {
+        size += file.originalSize; entries++;
+        if (size > 20_000_000 || entries > 1000) throw new TimeBankError("O ficheiro excede o limite de conteúdo Excel.");
+        if (file.name === "xl/workbook.xml") workbookFound = true;
+        return false;
+      } });
+    } catch (error) { if (error instanceof TimeBankError) throw error; throw new TimeBankError("Ficheiro XLSX inválido."); }
+    if (!workbookFound) throw new TimeBankError("Não foi encontrado um livro Excel válido.");
+    const book = XLSX.read(buffer, { type: "array", cellDates: false, sheetRows: 4002 });
+    date1904 = !!book.Workbook?.WBProps?.date1904;
+    if (book.SheetNames.length > 30) throw new TimeBankError("Máximo de 30 folhas por ficheiro.");
+    sheets = book.SheetNames.map(sheet => {
+      const fullRange = book.Sheets[sheet]["!fullref"] || book.Sheets[sheet]["!ref"];
+      if (fullRange && XLSX.utils.decode_range(fullRange).e.r > 4001) throw new TimeBankError("A folha excede 4000 linhas de dados.");
+      return { name: sheet, rows: XLSX.utils.sheet_to_json<unknown[]>(book.Sheets[sheet], { header: 1, raw: true, defval: null }) };
+    });
+  }
   const result: ImportedDay[] = [], keys = new Set<string>();
-  for (const sheet of book.SheetNames) {
-    const fullRange = book.Sheets[sheet]["!fullref"] || book.Sheets[sheet]["!ref"];
-    if (fullRange && XLSX.utils.decode_range(fullRange).e.r > 4001) throw new TimeBankError("A folha excede 4000 linhas de dados.");
-    const rows = XLSX.utils.sheet_to_json<unknown[]>(book.Sheets[sheet], { header: 1, raw: true, defval: null });
+  for (const input of sheets) {
+    const { name: sheet, rows } = input;
     let identity: { code: string; name: string } | null = null, header: string[] | null = null;
     for (let r = 0; r < rows.length; r++) {
       const row = rows[r], title = clean(row[0]).match(/^([A-Za-z0-9._]+)\s*-\s*(.+)$/);
@@ -75,8 +84,10 @@ export function parseAttendance(buffer: Uint8Array, sourceName: string): Importe
       const justified = /^\d{1,3}:[0-5]\d$/.test(source.justified) && source.justified !== "00:00";
       const justifiedMinutes = justified ? Number(source.justified.split(":")[0]) * 60 + Number(source.justified.split(":")[1]) : null;
       const kind: DayKind = note.includes("FERIADO") ? "HOLIDAY" : justified || /FERIAS|BAIXA|JUSTIFICAD/.test(note) && !/INJUSTIFICAD/.test(note) ? "EXEMPT" : [0, 6].includes(new Date(day + "T12:00:00Z").getUTCDay()) ? "REST" : "NORMAL";
-      const raw = { punches, observation, ...source, sheet, row: r + 1, annotation };
-      const rawHash = createHash("sha256").update(JSON.stringify({ code: identity.code, day, punches, observation, ...source })).digest("hex");
+      const report = input.reports?.get(r);
+      const raw = { punches, observation, ...source, sheet, row: report?.sourceRow ?? r + 1, annotation: annotation || !!report?.dateMarked, ...(report ? { report } : {}) };
+      const reportContent = report ? { ...report, sourceRow: undefined } : undefined;
+      const rawHash = createHash("sha256").update(JSON.stringify({ code: identity.code, day, punches, observation, ...source, ...(reportContent ? { report: reportContent } : {}) })).digest("hex");
       result.push({ ...identity, day, intervals, kind, justifiedMinutes, notes: observation, rawHash, raw, sourceName });
       if (result.length > 4000) throw new TimeBankError("Máximo de 4000 dias por importação.");
     }

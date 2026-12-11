@@ -35,7 +35,10 @@
 
 ## Limites explicitos
 
-- XLSX iTIME com quatro pares de picagens por dia; ate dez ficheiros, 2 MB cada e 4 MB por envio; ate 4000 dias e 30 folhas por ficheiro. Pre-visualizacoes expiram apos 24 horas.
+- XLSX e HTM/HTML iTIME com quatro pares de picagens por dia; ate dez ficheiros, 2 MB cada e 4 MB por envio; ate 4000 dias por importacao e 30 folhas por XLSX. Pre-visualizacoes expiram apos 24 horas.
+- HTM de "Listagem de Processamento": varios colaboradores, cabecalhos de dois niveis com rowspan/colspan, datas com dia da semana/asterisco e acentos Windows-1252/UTF-8/UTF-16. Resumos e totais sao ignorados. Apenas o ficheiro HTM e necessario; CSS/imagens da pasta auxiliar nao sao lidos.
+- O HTM e analisado como dados por parse5, sem abrir paginas, executar scripts ou carregar enderecos externos. Limites: 250 tabelas, 100 colaboradores, 200000 nos, profundidade 100 e 300000 celulas expandidas. Colunas em falta, datas ambiguas e sobreposicoes de celulas sao recusadas.
+- Departamento escrito no HTM e apenas proveniencia; a permissao e a associacao continuam a depender do numero iTIME e departamento configurados na aplicacao. Conta corrente, extras autorizados, extras, tolerancia e outros totais da origem sao preservados em `raw.report`, nunca usados para creditar saldos.
 - Conteudo ZIP limitado a 20 MB expandidos e 1000 entradas. Formatos/datas/codigos ambiguos, periodos sobrepostos, picagens incompletas e segundos que exijam arredondamento ficam por corrigir.
 - Turnos que atravessem a meia-noite e picagens de madrugada em dias de mudanca da hora nao sao apurados automaticamente nesta versao. O responsavel pode rejeitar o dia e registar um ajuste manual fundamentado apos apuramento.
 - Alteracoes de mais de 500 dias existentes devem ser divididas por meses. O livro original fornecido e os dados reais nao sao alterados pelos testes.
@@ -44,5 +47,7 @@
 ## Verificacao
 
 `lib/time-bank.test.ts`, `lib/attendance-import.test.ts`, `scripts/verify-time-bank-migration.ts`, `scripts/verify-time-bank.ts --source`, `scripts/verify-time-bank-browser.ts`.
+
+HTM: `lib/attendance-html.test.ts`, `scripts/verify-attendance-html-sources.ts` (leitura apenas dos ficheiros reais disponiveis, compara todas as picagens), `scripts/verify-attendance-html-service.ts` (varios colaboradores, codigos, repeticao e nenhum movimento aprovado), `scripts/verify-time-bank-browser.ts --htm` (fluxo completo pelo navegador).
 
 Testes usam exclusivamente contas, departamentos e dados temporarios proprios. O teste opcional de origem le o XLSX fornecido sem o importar para contas reais. `TIME_BANK_TEST_URL` permite verificar o servidor publicado.

@@ -4,6 +4,7 @@ import { createRequire } from "node:module";
 import assert from "node:assert/strict";
 import * as XLSX from "xlsx";
 import { getPrisma } from "@/lib/prisma";
+import { attendanceHtmlFixture } from "./fixtures/attendance-html";
 
 loadEnvConfig(process.cwd());
 const require = createRequire(import.meta.url);
@@ -41,7 +42,11 @@ async function main() {
     const header = ["DATA", "ENTRADA", "SAÍDA", "ENTRADA", "SAÍDA", "ENTRADA", "SAÍDA", "ENTRADA", "SAÍDA", "EFETIVO", "FALTAS JUST.", "FALTAS INJUST.", "AUSÊNCIAS.", "EXTRAS", "OBS."];
     const workbook = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(workbook, XLSX.utils.aoa_to_sheet([[code + " - " + member.name], header,
       ["05-12-2026", "08:00", "08:05"], ["07-12-2026", "08:00", "12:00", "12:30", "16:40"], ["09-12-2026", "08:00", "12:00"], ["10-12-2026", "08:00", "12:00", "12:30", "16:30", "19:00", "19:05"], ["11-12-2026", "08:00", "14:00", null, null, null, null, null, null, null, "01:00"]]), "Sheet1");
-    await action("preview").locator('[name="files"]').setInputFiles({ name: "attendance-test.xlsx", mimeType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", buffer: XLSX.write(workbook, { type: "buffer", bookType: "xlsx" }) });
+    const htm = process.argv.includes("--htm");
+    assert((await action("preview").locator('[name="files"]').getAttribute("accept"))?.includes(".htm"));
+    const sourceRows = XLSX.utils.sheet_to_json<unknown[]>(workbook.Sheets.Sheet1, { header: 1, defval: null });
+    const html = htm ? attendanceHtmlFixture([{ code, name: member.name, days: sourceRows.slice(2).map(row => ({ date: String(row[0]).replaceAll("-", "/"), punches: row.slice(1, 9).map(v => String(v ?? "")), justified: String(row[10] ?? "") })) }]) : "";
+    await action("preview").locator('[name="files"]').setInputFiles({ name: htm ? "attendance-test.htm" : "attendance-test.xlsx", mimeType: htm ? "text/html" : "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", buffer: htm ? Buffer.from(html, "utf8") : XLSX.write(workbook, { type: "buffer", bookType: "xlsx" }) });
     await action("preview").getByRole("button", { name: "Pré-visualizar importação", exact: true }).click();
     await page.getByRole("heading", { name: "Pré-visualização · 5 dias", exact: true }).waitFor();
     await action("confirm").locator('[name="confirmed"]').check();
