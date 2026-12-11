@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { requireUser } from "@/lib/auth";
 import { previewAttendance, confirmAttendance, reviewBankDay, approveBankDays, rejectBankDay, configureBank, adjustBank, type BankPreview } from "@/lib/time-bank-service";
-import { TimeBankError } from "@/lib/time-bank";
+import { signedBankMinutes, TimeBankError } from "@/lib/time-bank";
 
 export type BankResult = { error?: string; success?: string; preview?: BankPreview };
 const value = (f: FormData, key: string) => String(f.get(key) ?? "").trim();
@@ -25,7 +25,9 @@ export async function timeBankAction(_previous: BankResult, form: FormData): Pro
       success = `${result.changed} dia(s) importado(s) para revisão; ${result.same} sem alterações. Nenhum saldo foi alterado.`;
     } else if (command === "review") {
       const intervals = Array.from({ length: 4 }, (_, i) => ({ start: value(form, `start${i}`), end: value(form, `end${i}`), returned: value(form, `returned${i}`) === "true" })).filter(i => i.start || i.end);
-      await reviewBankDay(actor, value(form, "dayId"), number(form, "revision"), { intervals, kind: value(form, "kind"), morningOnly: value(form, "morningOnly") === "true", lunchMinutes: value(form, "lunchMinutes") ? number(form, "lunchMinutes") : null, lunchAfter: value(form, "lunchAfter") ? number(form, "lunchAfter") : null, notes: value(form, "notes"), reason: value(form, "reason") });
+      const kind = value(form, "kind");
+      const justifiedMinutes = kind === "EXEMPT" && value(form, "fullExemption") !== "true" ? signedBankMinutes(value(form, "justified")) : null;
+      await reviewBankDay(actor, value(form, "dayId"), number(form, "revision"), { intervals, kind, justifiedMinutes, morningOnly: value(form, "morningOnly") === "true", lunchMinutes: value(form, "lunchMinutes") ? number(form, "lunchMinutes") : null, lunchAfter: value(form, "lunchAfter") ? number(form, "lunchAfter") : null, notes: value(form, "notes"), reason: value(form, "reason") });
       success = "Dia revisto. Falta a aprovação para alterar o banco de horas.";
     } else if (command === "approve") {
       if (value(form, "confirmed") !== "true") throw new TimeBankError("Confirma os créditos e débitos selecionados.");

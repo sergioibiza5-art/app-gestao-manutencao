@@ -20,3 +20,9 @@ test("holiday and justified absence notes, missing punches and duplicates are ha
   assert.throws(() => parseAttendance(file([["25 - Person"], header, ["09-12-2026"], ["09-12-2026"]]), "test.xlsx"));
   assert.throws(() => parseAttendance(new Uint8Array([0, 1]), "test.xlsx"));
 });
+test("partial absences retain their duration and missing absence columns reject the format", () => {
+  const rows = [["25 - Person"], header, ["09-12-2026", "08:00", "14:00", null, null, null, null, null, null, null, "01:00"]];
+  const day = parseAttendance(file(rows), "test.xlsx")[0];
+  assert.equal(day.kind, "EXEMPT"); assert.equal(day.justifiedMinutes, 60);
+  assert.throws(() => parseAttendance(file([["25 - Person"], header.slice(0, 10), ["09-12-2026"]]), "test.xlsx"), /colunas/);
+});

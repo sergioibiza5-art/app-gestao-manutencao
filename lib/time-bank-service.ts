@@ -73,6 +73,7 @@ export async function confirmAttendance(actor: BankActor, uploadId: string) {
     const upload = await tx.attendanceUpload.findFirst({ where: { id: uploadId, actorId: actor.id } });
     if (!upload || Date.now() - upload.createdAt.getTime() > 86400000) throw new TimeBankError("Pré-visualização expirada. Volta a selecionar os ficheiros.");
     const rows = upload.payload as unknown as MappedDay[];
+    if (rows.some(row => !("justifiedMinutes" in row))) throw new TimeBankError("O formato de revisão foi atualizado. Volta a pré-visualizar os ficheiros.");
     const ids = [...new Set(rows.map(r => r.userId))].sort();
     for (const id of ids) await lockPerson(tx, id);
     for (const id of ids) {
@@ -91,11 +92,11 @@ export async function confirmAttendance(actor: BankActor, uploadId: string) {
       if (old?.rawHash === row.rawHash) { same++; continue; }
       if ((old?.revision ?? 0) !== row.expectedRevision) throw new TimeBankError("Há dias alterados desde a pré-visualização. Volta a pré-visualizar os ficheiros.");
       const lunchMinutes = profiles.find(p => p.userId === row.userId)?.lunchMinutes ?? null;
-      const inputs = { day: row.day, intervals: row.intervals, kind: row.kind, morningOnly: false, lunchMinutes, lunchAfter: row.intervals.length > 1 ? 0 : null };
+      const inputs = { day: row.day, intervals: row.intervals, kind: row.kind, morningOnly: false, justifiedMinutes: row.justifiedMinutes, lunchMinutes, lunchAfter: row.intervals.length > 1 ? 0 : null };
       let calculation: Prisma.InputJsonValue, proposedMinutes: number | null = null;
       try { const calc = calculateBankDay(inputs); calculation = json(calc); proposedMinutes = calc.delta; }
       catch (error) { calculation = { error: error instanceof TimeBankError ? error.message : "Picagens por rever." }; }
-      const data = { raw: json(row.raw), rawHash: row.rawHash, sourceName: row.sourceName, importId: upload.id, intervals: json(row.intervals), kind: row.kind, morningOnly: false, lunchMinutes, lunchAfter: inputs.lunchAfter, notes: row.notes, status: "PENDING", calculation, proposedMinutes };
+      const data = { raw: json(row.raw), rawHash: row.rawHash, sourceName: row.sourceName, importId: upload.id, intervals: json(row.intervals), kind: row.kind, morningOnly: false, justifiedMinutes: row.justifiedMinutes, lunchMinutes, lunchAfter: inputs.lunchAfter, notes: row.notes, status: "PENDING", calculation, proposedMinutes };
       const id = old?.id ?? randomUUID();
       if (old) await tx.attendanceDay.update({ where: { id }, data: { ...data, revision: { increment: 1 } } });
       else newDays.push({ id, ...data, userId: row.userId, day: row.day });
@@ -109,7 +110,7 @@ export async function confirmAttendance(actor: BankActor, uploadId: string) {
   }, { timeout: 60000 });
 }
 
-export async function reviewBankDay(actor: BankActor, id: string, revision: number, inputs: { intervals: unknown; kind: string; morningOnly: boolean; lunchMinutes: number | null; lunchAfter: number | null; notes: string; reason: string }) {
+export async function reviewBankDay(actor: BankActor, id: string, revision: number, inputs: { intervals: unknown; kind: string; morningOnly: boolean; justifiedMinutes?: number | null; lunchMinutes: number | null; lunchAfter: number | null; notes: string; reason: string }) {
   return getPrisma().$transaction(async tx => {
     const found = await tx.attendanceDay.findUnique({ where: { id }, select: { userId: true } });
     if (!found) throw new TimeBankError("Dia indisponível.");
@@ -120,7 +121,7 @@ export async function reviewBankDay(actor: BankActor, id: string, revision: numb
     if (inputs.notes.length > 2000) throw new TimeBankError("Observações: máximo de 2000 caracteres.");
     const intervals = readIntervals(inputs.intervals);
     const calc = calculateBankDay({ ...inputs, intervals, day: old.day });
-    const saved = await tx.attendanceDay.update({ where: { id }, data: { intervals: json(intervals), kind: inputs.kind, morningOnly: inputs.morningOnly, lunchMinutes: inputs.lunchMinutes, lunchAfter: inputs.lunchAfter, notes: inputs.notes, calculation: json(calc), proposedMinutes: calc.delta, status: "READY", revision: { increment: 1 } } });
+    const saved = await tx.attendanceDay.update({ where: { id }, data: { intervals: json(intervals), kind: inputs.kind, morningOnly: inputs.morningOnly, justifiedMinutes: inputs.justifiedMinutes ?? null, lunchMinutes: inputs.lunchMinutes, lunchAfter: inputs.lunchAfter, notes: inputs.notes, calculation: json(calc), proposedMinutes: calc.delta, status: "READY", revision: { increment: 1 } } });
     await event(tx, actor, old.userId, "Dia revisto", why, old, saved, id);
     return calc;
   });

@@ -13,6 +13,7 @@ async function main() {
     await db.query(`CREATE SCHEMA "${schema}"`); await db.query(`SET LOCAL search_path TO "${schema}", public`);
     await db.query('CREATE TABLE "User" (id TEXT PRIMARY KEY); INSERT INTO "User" VALUES (\'person\')');
     await db.query(readFileSync("prisma/migrations/20261211100000_time_bank/migration.sql", "utf8"));
+    await db.query(readFileSync("prisma/migrations/20261211110000_time_bank_partial_absences/migration.sql", "utf8"));
     await db.query('INSERT INTO "TimeBankProfile" (id,"userId","updatedAt") VALUES (\'profile\',\'person\',NOW())');
     assert.equal((await db.query('SELECT "openingMinutes" FROM "TimeBankProfile"')).rows[0].openingMinutes, null);
     await db.query("SAVEPOINT invalid_lunch");

@@ -9,6 +9,7 @@
 - Almoco por pessoa: 30 ou 60 minutos. As picagens excluem os intervalos; apenas o tempo em falta face a pausa prevista e descontado adicionalmente. Pausas maiores nunca sao descontadas duas vezes.
 - O responsavel confirma por dia qual e a pausa de almoco e se trabalhou apenas de manha (nesse caso, sem desconto de almoco). Nao se infere um horario de manha fixo.
 - Ferias, baixa e ausencia justificada nao geram debito. Trabalho alem das oito horas ou em regresso continua elegivel.
+- Ausencias justificadas parciais so cobrem os minutos justificados do deficit, sem gerar credito adicional. O responsavel confirma duracao ou dia completo. A duracao da coluna FALTAS JUST. e sugerida quando existe; nao se somam cegamente colunas de ausencia.
 - Sem picagens num dia normal: nao inventar falta nem debito; identificar ausencia, dia por compensacao ou corrigir picagens. Um dia completo explicitamente marcado por compensacao propoe -480 minutos.
 - Todo o credito e debito exige revisao e aprovacao do responsavel/admin antes de alterar o banco. Nao ha pagamentos nem expiracao anual.
 

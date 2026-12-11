@@ -258,6 +258,7 @@ model AttendanceDay {
   intervals Json
   kind String @default("NORMAL")
   morningOnly Boolean @default(false)
+  justifiedMinutes Int?
   lunchMinutes Int?
   lunchAfter Int?
   notes String @default("")

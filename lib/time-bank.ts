@@ -5,7 +5,7 @@ export const personalBankPath = "/banco-horas";
 export const dayKinds = { NORMAL: "Dia normal", EXEMPT: "Férias / baixa / ausência justificada", REST: "Descanso", HOLIDAY: "Feriado", COMPENSATION: "Dia completo por compensação" } as const;
 export type DayKind = keyof typeof dayKinds;
 export type ClockInterval = { start: string; end: string; returned: boolean };
-export type BankDayInput = { day: string; intervals: ClockInterval[]; kind: string; morningOnly: boolean; lunchMinutes: number | null; lunchAfter: number | null };
+export type BankDayInput = { day: string; intervals: ClockInterval[]; kind: string; morningOnly: boolean; justifiedMinutes?: number | null; lunchMinutes: number | null; lunchAfter: number | null };
 export function validBankDate(day: string) {
   return /^20\d{2}-\d{2}-\d{2}$/.test(day) && !Number.isNaN(Date.parse(day)) && new Date(day + "T12:00:00Z").toISOString().slice(0, 10) === day;
 }
@@ -30,6 +30,7 @@ export function readIntervals(json: unknown): ClockInterval[] {
 }
 export function calculateBankDay(input: BankDayInput) {
   if (!validBankDate(input.day) || !Object.hasOwn(dayKinds, input.kind)) throw new TimeBankError("Data ou tipo de dia inválido.");
+  if (input.justifiedMinutes != null && (!Number.isInteger(input.justifiedMinutes) || input.justifiedMinutes < 0 || input.justifiedMinutes > 480)) throw new TimeBankError("A ausência justificada deve ter entre 00:00 e 08:00.");
   const intervals = readIntervals(input.intervals).filter(i => i.start || i.end);
   let end = -1, returnedSeen = false;
   const next = new Date(input.day + "T12:00:00Z"); next.setUTCDate(next.getUTCDate() + 1);
@@ -52,7 +53,8 @@ export function calculateBankDay(input: BankDayInput) {
   const weekend = [0, 6].includes(new Date(input.day + "T12:00:00Z").getUTCDay());
   const allExtra = weekend || ["REST", "HOLIDAY"].includes(input.kind);
   if (allExtra) return { rule: "time-bank-v1", worked, lunchActual: 0, lunchDeduction: 0, effective: worked, credit: worked, debit: 0, ignored: 0, returnedMinutes, delta: worked };
-  if (!normal.length && input.kind === "NORMAL") throw new TimeBankError("Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar.");
+  const justifiedMinutes = input.kind === "EXEMPT" ? input.justifiedMinutes ?? 480 : 0;
+  if (!normal.length && (input.kind === "NORMAL" || input.kind === "EXEMPT" && justifiedMinutes < 480)) throw new TimeBankError("Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar.");
   let lunchActual = 0, lunchDeduction = 0;
   if (normal.length && !input.morningOnly) {
     if (![30, 60].includes(input.lunchMinutes ?? -1)) throw new TimeBankError("Define a pausa de almoço de 30 ou 60 minutos.");
@@ -66,7 +68,7 @@ export function calculateBankDay(input: BankDayInput) {
   const regularEffective = Math.max(0, worked - returnedMinutes - lunchDeduction);
   const extra = Math.max(0, regularEffective - 480);
   const ignored = extra > 0 && extra < 10 ? extra : 0;
-  const debit = input.kind === "EXEMPT" ? 0 : Math.max(0, 480 - regularEffective);
+  const debit = Math.max(0, 480 - regularEffective - justifiedMinutes);
   const credit = extra - ignored + returnedMinutes;
   return { rule: "time-bank-v1", worked, lunchActual, lunchDeduction, effective: regularEffective + returnedMinutes, credit, debit, ignored, returnedMinutes, delta: credit - debit };
 }

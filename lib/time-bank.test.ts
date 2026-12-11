@@ -59,3 +59,10 @@ test("clock-change ambiguities are flagged, ordinary daytime work is unaffected"
     assert.equal(calculateBankDay({ ...base, day, intervals: [{ start: "08:00", end: "08:05", returned: false }] }).delta, 5);
   }
 });
+test("partial justified absences only cover their own missing time and never create extra credit", () => {
+  const input = { ...base, kind: "EXEMPT", morningOnly: true, justifiedMinutes: 60, intervals: [{ start: "08:00", end: "14:00", returned: false }] };
+  assert.equal(calculateBankDay(input).debit, 60);
+  assert.equal(calculateBankDay({ ...input, intervals: [{ start: "08:00", end: "16:00", returned: false }] }).credit, 0);
+  assert.throws(() => calculateBankDay({ ...input, intervals: [] }));
+  assert.throws(() => calculateBankDay({ ...input, justifiedMinutes: 481 }));
+});

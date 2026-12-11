@@ -40,27 +40,28 @@ async function main() {
     await page.getByText("Importar ficheiros iTIME", { exact: true }).click();
     const header = ["DATA", "ENTRADA", "SAÍDA", "ENTRADA", "SAÍDA", "ENTRADA", "SAÍDA", "ENTRADA", "SAÍDA", "EFETIVO", "FALTAS JUST.", "FALTAS INJUST.", "AUSÊNCIAS.", "EXTRAS", "OBS."];
     const workbook = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(workbook, XLSX.utils.aoa_to_sheet([[code + " - " + member.name], header,
-      ["05-12-2026", "08:00", "08:05"], ["07-12-2026", "08:00", "12:00", "12:30", "16:40"], ["09-12-2026", "08:00", "12:00"], ["10-12-2026", "08:00", "12:00", "12:30", "16:30", "19:00", "19:05"]]), "Sheet1");
+      ["05-12-2026", "08:00", "08:05"], ["07-12-2026", "08:00", "12:00", "12:30", "16:40"], ["09-12-2026", "08:00", "12:00"], ["10-12-2026", "08:00", "12:00", "12:30", "16:30", "19:00", "19:05"], ["11-12-2026", "08:00", "14:00", null, null, null, null, null, null, null, "01:00"]]), "Sheet1");
     await action("preview").locator('[name="files"]').setInputFiles({ name: "attendance-test.xlsx", mimeType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", buffer: XLSX.write(workbook, { type: "buffer", bookType: "xlsx" }) });
     await action("preview").getByRole("button", { name: "Pré-visualizar importação", exact: true }).click();
-    await page.getByRole("heading", { name: "Pré-visualização · 4 dias", exact: true }).waitFor();
+    await page.getByRole("heading", { name: "Pré-visualização · 5 dias", exact: true }).waitFor();
     await action("confirm").locator('[name="confirmed"]').check();
     await action("confirm").getByRole("button", { name: "Importar para revisão", exact: true }).click();
-    await page.getByText(/4 dia\(s\) importado\(s\) para revisão/).waitFor();
+    await page.getByText(/5 dia\(s\) importado\(s\) para revisão/).waitFor();
     assert.equal(await db.timeBankMovement.count({ where: { userId: member.id } }), 0);
-    for (const day of ["2026-12-05", "2026-12-07", "2026-12-09", "2026-12-10"]) {
+    for (const day of ["2026-12-05", "2026-12-07", "2026-12-09", "2026-12-10", "2026-12-11"]) {
       const row = page.getByTestId("bank-day-" + day);
       await row.getByText("Rever / corrigir dia", { exact: true }).click();
-      if (day === "2026-12-09") await row.locator('[name="morningOnly"]').check();
+      if (day === "2026-12-09" || day === "2026-12-11") await row.locator('[name="morningOnly"]').check();
+      if (day === "2026-12-11") assert.equal(await row.locator('[name="justified"]').inputValue(), "01:00");
       if (day === "2026-12-10") await row.locator('[name="returned2"]').check();
       await row.getByRole("button", { name: "Guardar revisão do dia", exact: true }).click();
       await row.getByText("Por aprovar", { exact: true }).waitFor();
     }
-    for (const day of ["2026-12-05", "2026-12-07", "2026-12-09", "2026-12-10"]) await page.getByRole("checkbox", { name: "Aprovar " + day, exact: true }).check();
+    for (const day of ["2026-12-05", "2026-12-07", "2026-12-09", "2026-12-10", "2026-12-11"]) await page.getByRole("checkbox", { name: "Aprovar " + day, exact: true }).check();
     await action("approve").locator('[name="confirmed"]').check();
     await action("approve").getByRole("button", { name: "Aprovar dias selecionados", exact: true }).click();
     await page.getByTestId("bank-day-2026-12-07").getByText("Aprovado", { exact: true }).waitFor();
-    assert.equal((await db.timeBankMovement.aggregate({ where: { userId: member.id }, _sum: { minutes: true } }))._sum.minutes, -220);
+    assert.equal((await db.timeBankMovement.aggregate({ where: { userId: member.id }, _sum: { minutes: true } }))._sum.minutes, -280);
     await page.getByTestId("bank-available").filter({ hasText: "Por apurar" }).waitFor();
     const adminContext = await login(admin.id), adminPage = await adminContext.newPage();
     adminPage.on("pageerror", (e: Error) => errors.push(e.message));
@@ -68,15 +69,15 @@ async function main() {
     const opening = adminPage.locator("form").filter({ has: adminPage.locator('input[name="command"][value="opening"]') });
     await opening.locator('[name="amount"]').fill("05:00"); await opening.locator('[name="through"]').fill("2026-12-04"); await opening.locator('[name="reason"]').fill("QA initial balance"); await opening.locator('[name="confirmed"]').check();
     await opening.getByRole("button", { name: "Guardar saldo anterior", exact: true }).click();
-    await adminPage.getByTestId("bank-available").filter({ hasText: "1h 20m" }).waitFor();
+    await adminPage.getByTestId("bank-available").filter({ hasText: "0h 20m" }).waitFor();
     await page.goto(base + url); await page.getByText("Configuração e ajustes", { exact: true }).click();
     await action("adjust").locator('[name="amount"]').fill("-00:20"); await action("adjust").locator('[name="reason"]').fill("QA compensation"); await action("adjust").locator('[name="confirmed"]').check();
     await action("adjust").getByRole("button", { name: "Aprovar ajuste", exact: true }).click();
-    await page.getByTestId("bank-available").filter({ hasText: "1h 00m" }).waitFor();
+    await page.getByTestId("bank-available").filter({ hasText: "0h 00m" }).waitFor();
     const memberContext = await login(member.id), personal = await memberContext.newPage();
     personal.on("pageerror", (e: Error) => errors.push(e.message));
     await personal.goto(base + "/banco-horas?pessoa=" + foreign.id);
-    await personal.getByTestId("bank-available").filter({ hasText: "1h 00m" }).waitFor();
+    await personal.getByTestId("bank-available").filter({ hasText: "0h 00m" }).waitFor();
     assert(!await personal.getByText("Configuração e ajustes", { exact: true }).count());
     assert(!(await personal.content()).includes(foreign.name));
     await personal.goto(base + "/acessos"); assert(!personal.url().includes("/acessos"));

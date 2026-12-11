@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import { attendanceCode } from "@/lib/departments";
 import { TimeBankError, validBankDate, type ClockInterval, type DayKind } from "@/lib/time-bank";
 
-export type ImportedDay = { code: string; name: string; day: string; intervals: ClockInterval[]; kind: DayKind; notes: string; rawHash: string; raw: { punches: string[]; observation: string; justified: string; unjustified: string; absences: string; effective: string; sourceExtras: string; sheet: string; row: number; annotation: boolean }; sourceName: string };
+export type ImportedDay = { code: string; name: string; day: string; intervals: ClockInterval[]; kind: DayKind; justifiedMinutes: number | null; notes: string; rawHash: string; raw: { punches: string[]; observation: string; justified: string; unjustified: string; absences: string; effective: string; sourceExtras: string; sheet: string; row: number; annotation: boolean }; sourceName: string };
 const clean = (v: unknown) => String(v ?? "").replace(/\u00a0/g, " ").trim();
 const normalize = (v: unknown) => clean(v).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
 function dateValue(value: unknown, date1904 = false) {
@@ -52,6 +52,7 @@ export function parseAttendance(buffer: Uint8Array, sourceName: string): Importe
       if (normalize(row[0]) === "DATA") {
         header = row.map(normalize);
         if (header.filter(x => x === "ENTRADA").length !== 4 || header.filter(x => x === "SAIDA").length !== 4 || !header.slice(1, 9).every((h, i) => h === (i % 2 ? "SAIDA" : "ENTRADA"))) throw new TimeBankError(`Formato de picagens não reconhecido em ${sheet}.`);
+        if (!["EFETIVO", "EXTRAS", "FALTAS JUST.", "FALTAS INJUST."].every(h => header!.includes(h)) || !header.some(h => h.startsWith("AUSENCIAS")) || !header.some(h => h.startsWith("OBS"))) throw new TimeBankError(`Faltam colunas de ausências/observações do iTIME em ${sheet}.`);
         continue;
       }
       const day = dateValue(row[0], date1904);
@@ -72,10 +73,11 @@ export function parseAttendance(buffer: Uint8Array, sourceName: string): Importe
       if (observation.length > 2000 || punches.some(p => p.length > 80) || Object.values(source).some(v => v.length > 80)) throw new TimeBankError(`Campos demasiado longos em ${sheet}, linha ${r + 1}.`);
       const note = normalize(observation);
       const justified = /^\d{1,3}:[0-5]\d$/.test(source.justified) && source.justified !== "00:00";
+      const justifiedMinutes = justified ? Number(source.justified.split(":")[0]) * 60 + Number(source.justified.split(":")[1]) : null;
       const kind: DayKind = note.includes("FERIADO") ? "HOLIDAY" : justified || /FERIAS|BAIXA|JUSTIFICAD/.test(note) && !/INJUSTIFICAD/.test(note) ? "EXEMPT" : [0, 6].includes(new Date(day + "T12:00:00Z").getUTCDay()) ? "REST" : "NORMAL";
       const raw = { punches, observation, ...source, sheet, row: r + 1, annotation };
       const rawHash = createHash("sha256").update(JSON.stringify({ code: identity.code, day, punches, observation, ...source })).digest("hex");
-      result.push({ ...identity, day, intervals, kind, notes: observation, rawHash, raw, sourceName });
+      result.push({ ...identity, day, intervals, kind, justifiedMinutes, notes: observation, rawHash, raw, sourceName });
       if (result.length > 4000) throw new TimeBankError("Máximo de 4000 dias por importação.");
     }
   }
