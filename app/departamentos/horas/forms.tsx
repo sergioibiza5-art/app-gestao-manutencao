@@ -4,15 +4,15 @@ import { startTransition, useActionState, useEffect, useRef, useState, type Reac
 import { useRouter } from "next/navigation";
 import { Save, Upload, CheckCheck } from "lucide-react";
 import { timeBankAction, type BankResult } from "./actions";
-import type { BankPreview } from "@/lib/time-bank-service";
+import type { BankPreview, PositiveBankPreview } from "@/lib/time-bank-service";
 import { bankTime, calculateBankDay, dayKinds, isJanuaryBankLunch, signedBankMinutes, type BankDayInput, type ClockInterval } from "@/lib/time-bank";
 import { buttonClass, inputClass, textareaClass } from "@/app/components/ui";
 
-export function BankActionForm({ command, children, label = "Guardar", id, onPreview, onSuccess, onEdit }: { command: string; children: ReactNode; label?: string; id?: string; onPreview?: (preview: BankPreview) => void; onSuccess?: (message: string) => void; onEdit?: () => void }) {
+export function BankActionForm({ command, children, label = "Guardar", id, onPreview, onPositivePreview, onSuccess, onEdit }: { command: string; children: ReactNode; label?: string; id?: string; onPreview?: (preview: BankPreview) => void; onPositivePreview?: (preview: PositiveBankPreview) => void; onSuccess?: (message: string) => void; onEdit?: () => void }) {
   const router = useRouter(), ref = useRef<HTMLFormElement>(null);
   const [changed, setChanged] = useState(false);
   const [state, action, pending] = useActionState(async (previous: BankResult, form: FormData) => {
-    try { const result = await timeBankAction(previous, form); if (result.preview) onPreview?.(result.preview); if (result.success) { setChanged(false); onSuccess?.(result.success); } return result; }
+    try { const result = await timeBankAction(previous, form); if (result.preview) onPreview?.(result.preview); if (result.positivePreview) onPositivePreview?.(result.positivePreview); if (result.success) { setChanged(false); onSuccess?.(result.success); } return result; }
     catch { return { error: "A ligação falhou. Os campos foram mantidos; tenta novamente." }; }
   }, {});
   useEffect(() => {
@@ -23,10 +23,29 @@ export function BankActionForm({ command, children, label = "Guardar", id, onPre
     event.preventDefault(); const data = new FormData(event.currentTarget); onEdit?.(); startTransition(() => action(data));
   }}>
     <input type="hidden" name="command" value={command} />
-    <fieldset disabled={pending} className="min-w-0 space-y-3 disabled:opacity-60">{children}<button className={buttonClass}>{command === "preview" ? <Upload size={17} /> : command === "approve" ? <CheckCheck size={17} /> : <Save size={17} />}{pending ? "A processar…" : label}</button></fieldset>
+    <fieldset disabled={pending} className="min-w-0 space-y-3 disabled:opacity-60">{children}<button className={buttonClass}>{command === "preview" ? <Upload size={17} /> : command.includes("approve") || command === "positive-preview" ? <CheckCheck size={17} /> : <Save size={17} />}{pending ? "A processar…" : label}</button></fieldset>
     {state.error && <p role="alert" tabIndex={-1} className="text-sm text-rose-700">{state.error}</p>}
     {state.success && !changed && <p role="status" className="text-sm text-teal-700">{state.success}</p>}
   </form>;
+}
+
+export function PositiveApprovalPanel() {
+  const [preview, setPreview] = useState<PositiveBankPreview | null>(null);
+  const [message, setMessage] = useState("");
+  return <section aria-label="Aprovação de horas positivas" className="space-y-3 border-b border-zinc-800 py-4">
+    <BankActionForm command="positive-preview" label={preview ? "Atualizar lista de horas positivas" : "Aprovar todas as positivas"} onPositivePreview={value => { setPreview(value); setMessage(""); }}><></></BankActionForm>
+    {preview && (preview.count ? <div className="space-y-3">
+      <h2 className="text-lg font-semibold">Confirmar aprovação de {preview.count} dias · {bankTime(preview.minutes)}</h2>
+      <p className="text-sm text-zinc-500">Todos os colaboradores dos departamentos que podes gerir, de {preview.from.split("-").reverse().join("/")} a {preview.to.split("-").reverse().join("/")}, independentemente dos filtros abaixo. Apenas créditos positivos; dias com horas em falta, erros ou pausa por definir ficam de fora.</p>
+      <ul className="divide-y divide-zinc-200 border-y border-zinc-200">{preview.people.map(p => <li key={p.id} className="grid gap-2 py-3 text-sm sm:grid-cols-[minmax(0,1fr)_auto]">
+        <div className="min-w-0"><p className="break-words font-semibold">{p.name}</p><p className="break-words text-zinc-500">{p.department}</p></div>
+        <p className="self-center tabular-nums sm:text-right">{p.count} dias · <strong>{bankTime(p.minutes)}</strong> de crédito</p>
+      </li>)}</ul>
+      <BankActionForm key={preview.id} command="positive-approve" label="Confirmar aprovação das positivas" onSuccess={result => { setMessage(result); setPreview(null); }}><input type="hidden" name="previewId" value={preview.id} /><label className="flex min-h-11 items-center gap-3 text-sm"><input type="checkbox" name="confirmed" value="true" required className="size-4 shrink-0" />Confirmo os colaboradores e os créditos apresentados.</label></BankActionForm>
+      <button type="button" className="min-h-11 text-sm text-zinc-500 underline" onClick={() => setPreview(null)}>Cancelar</button>
+    </div> : <p role="status" className="text-sm text-zinc-500">Sem horas positivas por aprovar.</p>)}
+    {message && <p role="status" className="text-sm text-teal-700">{message}</p>}
+  </section>;
 }
 
 export function AttendanceImportPanel({ from, to, today }: { from: string; to: string; today: string }) {

@@ -2,10 +2,10 @@
 
 import { revalidatePath } from "next/cache";
 import { requireUser } from "@/lib/auth";
-import { previewAttendance, confirmAttendance, reviewBankDay, approveBankDays, rejectBankDay, configureBank, adjustBank, recordBankPayment, type BankPreview } from "@/lib/time-bank-service";
-import { signedBankMinutes, TimeBankError } from "@/lib/time-bank";
+import { previewPositiveBankDays, approvePositiveBankDays, previewAttendance, confirmAttendance, reviewBankDay, approveBankDays, rejectBankDay, configureBank, adjustBank, recordBankPayment, type BankPreview, type PositiveBankPreview } from "@/lib/time-bank-service";
+import { bankTime, signedBankMinutes, TimeBankError } from "@/lib/time-bank";
 
-export type BankResult = { error?: string; success?: string; preview?: BankPreview };
+export type BankResult = { error?: string; success?: string; preview?: BankPreview; positivePreview?: PositiveBankPreview };
 const value = (f: FormData, key: string) => String(f.get(key) ?? "").trim();
 const number = (f: FormData, key: string) => { const v = value(f, key); if (!/^\d{1,8}$/.test(v)) throw new TimeBankError("Valor numérico inválido."); return Number(v); };
 export async function timeBankAction(_previous: BankResult, form: FormData): Promise<BankResult> {
@@ -13,7 +13,13 @@ export async function timeBankAction(_previous: BankResult, form: FormData): Pro
   try {
     const command = value(form, "command");
     let success = "Guardado.";
-    if (command === "preview") {
+    if (command === "positive-preview") {
+      return { positivePreview: await previewPositiveBankDays(actor) };
+    } else if (command === "positive-approve") {
+      if (value(form, "confirmed") !== "true") throw new TimeBankError("Confirma a aprovação das horas positivas apresentadas.");
+      const result = await approvePositiveBankDays(actor, value(form, "previewId"));
+      success = `${result.count} dia(s) ${result.repeated ? "já estavam aprovados" : "aprovado(s)"} · ${bankTime(result.minutes)} de crédito. Banco de horas atualizado.`;
+    } else if (command === "preview") {
       const files = form.getAll("files").filter((f): f is File => f instanceof File && f.size > 0);
       if (files.length > 10 || files.reduce((n, f) => n + f.size, 0) > 4_000_000) throw new TimeBankError("Máximo de 10 ficheiros e 4 MB por envio.");
       const contents = [];

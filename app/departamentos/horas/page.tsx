@@ -7,7 +7,7 @@ import { bankPeriod, bankStatement, bankTeam } from "@/lib/time-bank-data";
 import { bankTime } from "@/lib/time-bank";
 import { AppShell } from "@/app/components/app-shell";
 import { buttonClass, inputClass } from "@/app/components/ui";
-import { AttendanceImportPanel } from "./forms";
+import { AttendanceImportPanel, PositiveApprovalPanel } from "./forms";
 import { BankStatement } from "./statement";
 
 export const dynamic = "force-dynamic";
@@ -29,6 +29,7 @@ export default async function DepartmentHoursPage({ searchParams }: { searchPara
   const viewUrl = (vista: string) => "/departamentos/horas?" + new URLSearchParams({ pessoa: selected || "", from: period.from, to: period.to, vista });
   return <AppShell activeHref="/departamentos">
     <header className="space-y-3 border-b border-zinc-800 pb-4"><Link className="inline-flex min-h-11 items-center gap-2 text-sm text-teal-700" href="/departamentos"><ArrowLeft size={17} />Departamentos</Link><h1 className="flex items-center gap-3 text-2xl font-semibold"><Clock3 className="shrink-0 text-teal-700" />Banco de horas da equipa</h1></header>
+    <PositiveApprovalPanel />
     <AttendanceImportPanel from={period.from} to={period.to} today={period.today} />
     {!!team.length && <nav aria-label="Vista dos dias" className="flex flex-wrap gap-4 border-b border-zinc-800">{[{ value: "pendentes", label: "Por validar" }, { value: "configurar", label: "Pausa por definir" }, { value: "todos", label: "Todos os dias" }].map(item => <Link key={item.value} aria-current={view === item.value ? "page" : undefined} className={`inline-flex min-h-11 items-center border-b-2 px-2 text-sm ${view === item.value ? "border-teal-700 font-semibold text-teal-700" : "border-transparent text-zinc-500"}`} href={viewUrl(item.value)}>{item.label}</Link>)}</nav>}
     <section className="space-y-3"><h2 className="text-lg font-semibold">Resumo por colaborador</h2><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr>{["Colaborador", "Departamento", "Almoço desde fev. 2026", "Disponível", "Por validar"].map(h => <th key={h} className="p-2">{h}</th>)}</tr></thead><tbody>{team.map(p => <tr key={p.id} className="border-t border-zinc-800"><td className="p-2"><Link className="inline-flex min-h-11 items-center font-medium text-teal-700" href={"/departamentos/horas?" + new URLSearchParams({ pessoa: p.id, from: period.from, to: period.to, vista: view }) + "#bank-lunch"}>{p.name}</Link></td><td className="p-2">{p.department?.name}</td><td className="whitespace-nowrap p-2">{p.timeBankProfile?.lunchMinutes ? `${p.timeBankProfile.lunchMinutes} min` : "Por definir"}</td><td className="whitespace-nowrap p-2 font-semibold tabular-nums">{p.available === null ? "Saldo anterior em falta" : bankTime(p.available)}</td><td className="p-2">{p._count.attendanceDays}</td></tr>)}</tbody></table></div>{!team.length && <p className="text-sm text-zinc-500">Sem colaboradores atribuídos aos teus departamentos.</p>}</section>

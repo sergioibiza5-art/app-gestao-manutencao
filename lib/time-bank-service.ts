@@ -57,6 +57,69 @@ async function saveAutomaticRecords(tx: Tx, movements: Prisma.TimeBankMovementCr
 type MappedDay = ImportedDay & { userId: string; departmentId: string; expectedRevision: number };
 export type BankPreview = { id: string; people: { name: string; code: string; days: number; newDays: number; changedDays: number; sameDays: number }[]; from: string; to: string; count: number; ignored?: { codes: string[]; days: number } };
 
+export type PositiveBankPreview = { id: string; count: number; minutes: number; from: string; to: string; people: { id: string; name: string; department: string; count: number; minutes: number }[] };
+type PositiveSnapshot = { id: string; userId: string; departmentId: string; revision: number; minutes: number; previous: number };
+type PositiveDay = Prisma.AttendanceDayGetPayload<{ include: { user: { select: { departmentId: true; name: true; department: true } } } }>;
+function positiveCredit(row: PositiveDay) {
+  if (!["PENDING", "READY"].includes(row.status) || !row.user.departmentId || row.day > lisbonDay(new Date())) return null;
+  if (isJanuaryBankLunch(row.day) && row.lunchMinutes !== 60) return null;
+  try {
+    const result = assessBankDay({ ...row, intervals: readIntervals(row.intervals) });
+    if ("error" in result.calculation || result.calculation.reviewReason || result.configurationRequired || result.calculation.debit > 0) return null;
+    const proposed = result.proposedMinutes;
+    return proposed !== null && proposed > 0 && proposed === row.proposedMinutes && proposed > row.approvedMinutes ? proposed - row.approvedMinutes : null;
+  } catch { return null; }
+}
+async function requireBankManager(tx: Pick<Tx, "department">, actor: BankActor) {
+  if (!canAdminDepartments(actor) && !await tx.department.count({ where: { responsibleId: actor.id } })) throw new TimeBankError("Sem autorização para aprovar horas da equipa.");
+}
+export async function previewPositiveBankDays(actor: BankActor): Promise<PositiveBankPreview> {
+  const db = getPrisma();
+  await requireBankManager(db, actor);
+  const rows = await db.attendanceDay.findMany({ where: { status: { in: ["PENDING", "READY"] }, proposedMinutes: { gt: 0 }, user: bankManageScope(actor) }, include: { user: { select: { departmentId: true, name: true, department: true } } }, orderBy: [{ day: "asc" }, { id: "asc" }], take: 4001 });
+  if (rows.length > 4000) throw new TimeBankError("Existem mais de 4000 dias positivos. Aprova alguns dias antes de continuar.");
+  const selected: PositiveSnapshot[] = [], people = new Map<string, PositiveBankPreview["people"][number]>();
+  let minutes = 0, from = "", to = "";
+  for (const row of rows) {
+    const credit = positiveCredit(row); if (credit === null) continue;
+    selected.push({ id: row.id, userId: row.userId, departmentId: row.user.departmentId!, revision: row.revision, minutes: row.proposedMinutes!, previous: row.approvedMinutes });
+    const p = people.get(row.userId) ?? { id: row.userId, name: row.user.name, department: row.user.department!.name, count: 0, minutes: 0 };
+    p.count++; p.minutes += credit; people.set(row.userId, p); minutes += credit;
+    if (!from) from = row.day; to = row.day;
+  }
+  const summary = { count: selected.length, minutes, from, to, people: [...people.values()].sort((a, b) => a.name.localeCompare(b.name, "pt")) };
+  if (!selected.length) return { id: "", ...summary };
+  const upload = await db.attendanceUpload.create({ data: { actorId: actor.id, actorName: actor.name, status: "POSITIVE_PREVIEW", payload: json(selected), summary: json(summary) } });
+  return { id: upload.id, ...summary };
+}
+export async function approvePositiveBankDays(actor: BankActor, previewId: string) {
+  return getPrisma().$transaction(async tx => {
+    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext('department-configuration'))`;
+    await requireBankManager(tx, actor);
+    const upload = await tx.attendanceUpload.findFirst({ where: { id: previewId, actorId: actor.id, status: { in: ["POSITIVE_PREVIEW", "POSITIVE_APPROVED"] } } });
+    if (!upload || Date.now() - upload.createdAt.getTime() > 86400000) throw new TimeBankError("Pré-visualização expirada. Atualiza a lista de horas positivas.");
+    const selected = upload.payload as unknown as PositiveSnapshot[];
+    const snapshot = new Map(selected.map(row => [row.id, row]));
+    const ids = selected.map(r => r.id);
+    for (const id of [...new Set(selected.map(r => r.userId))].sort()) { await lockPerson(tx, id); await person(tx, actor, id); }
+    const rows = await tx.attendanceDay.findMany({ where: { id: { in: ids }, user: bankManageScope(actor) }, include: { user: { select: { departmentId: true, name: true, department: true } } } });
+    if (rows.length !== selected.length || rows.some(r => r.userId !== snapshot.get(r.id)?.userId || r.user.departmentId !== snapshot.get(r.id)?.departmentId)) throw new TimeBankError("As atribuições da equipa mudaram. Atualiza a lista de horas positivas.");
+    const minutes = selected.reduce((n, r) => n + r.minutes - r.previous, 0);
+    if (upload.status === "POSITIVE_APPROVED") return { count: rows.length, minutes, repeated: true };
+    for (const row of rows) {
+      const old = snapshot.get(row.id)!;
+      if (row.revision !== old.revision || row.approvedMinutes !== old.previous || row.proposedMinutes !== old.minutes || positiveCredit(row) === null) throw new TimeBankError("Há dias alterados desde a pré-visualização. Atualiza a lista de horas positivas antes de aprovar.");
+    }
+    const now = new Date(), why = "Aprovação em conjunto das horas extras positivas";
+    const groups = new Map<number, string[]>();
+    for (const row of rows) groups.set(row.proposedMinutes!, [...(groups.get(row.proposedMinutes!) ?? []), row.id]);
+    for (const [amount, groupIds] of groups) await tx.attendanceDay.updateMany({ where: { id: { in: groupIds } }, data: { approvedMinutes: amount, approvedAt: now, approvedById: actor.id, approvedByName: actor.name, status: "APPROVED", revision: { increment: 1 } } });
+    await saveAutomaticRecords(tx, rows.map(row => ({ userId: row.userId, dayId: row.id, day: row.day, minutes: row.proposedMinutes! - row.approvedMinutes, kind: "DAY", reason: why, actorId: actor.id, actorName: actor.name })), rows.map(row => ({ userId: row.userId, dayId: row.id, action: "Horas positivas aprovadas em conjunto", reason: why, actorId: actor.id, actorName: actor.name, before: json(row), after: json({ previewId, approvedMinutes: row.proposedMinutes, status: "APPROVED", revision: row.revision + 1 }) })));
+    await tx.attendanceUpload.update({ where: { id: upload.id }, data: { status: "POSITIVE_APPROVED", importedAt: now } });
+    return { count: rows.length, minutes, repeated: false };
+  }, { timeout: 60000 });
+}
+
 export async function previewAttendance(actor: BankActor, files: { name: string; bytes: Uint8Array }[], from: string, to: string): Promise<BankPreview> {
   date(from); date(to);
   if (from > to || Date.parse(to) - Date.parse(from) > 366 * 86400000) throw new TimeBankError("Seleciona um período de até um ano.");
@@ -99,7 +162,7 @@ export async function confirmAttendance(actor: BankActor, uploadId: string) {
   return getPrisma().$transaction(async tx => {
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext('attendance-upload'), hashtext(${uploadId}))`;
     const upload = await tx.attendanceUpload.findFirst({ where: { id: uploadId, actorId: actor.id } });
-    if (!upload || Date.now() - upload.createdAt.getTime() > 86400000) throw new TimeBankError("Pré-visualização expirada. Volta a selecionar os ficheiros.");
+    if (!upload || !["PREVIEW", "IMPORTED"].includes(upload.status) || Date.now() - upload.createdAt.getTime() > 86400000) throw new TimeBankError("Pré-visualização expirada. Volta a selecionar os ficheiros.");
     const rows = upload.payload as unknown as MappedDay[];
     if (rows.some(row => !("justifiedMinutes" in row))) throw new TimeBankError("O formato de revisão foi atualizado. Volta a pré-visualizar os ficheiros.");
     const ids = [...new Set(rows.map(r => r.userId))].sort();
