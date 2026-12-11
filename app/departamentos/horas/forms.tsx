@@ -1,0 +1,62 @@
+"use client";
+
+import { startTransition, useActionState, useEffect, useRef, useState, type ReactNode } from "react";
+import { useRouter } from "next/navigation";
+import { Save, Upload, CheckCheck } from "lucide-react";
+import { timeBankAction, type BankResult } from "./actions";
+import type { BankPreview } from "@/lib/time-bank-service";
+import { bankTime, calculateBankDay, dayKinds, type BankDayInput, type ClockInterval } from "@/lib/time-bank";
+import { buttonClass, inputClass, textareaClass } from "@/app/components/ui";
+
+export function BankActionForm({ command, children, label = "Guardar", id, onPreview, onSuccess }: { command: string; children: ReactNode; label?: string; id?: string; onPreview?: (preview: BankPreview) => void; onSuccess?: (message: string) => void }) {
+  const router = useRouter(), ref = useRef<HTMLFormElement>(null);
+  const [changed, setChanged] = useState(false);
+  const [state, action, pending] = useActionState(async (previous: BankResult, form: FormData) => {
+    try { const result = await timeBankAction(previous, form); if (result.preview) onPreview?.(result.preview); if (result.success) { setChanged(false); onSuccess?.(result.success); } return result; }
+    catch { return { error: "A ligação falhou. Os campos foram mantidos; tenta novamente." }; }
+  }, {});
+  useEffect(() => {
+    if (state.success) router.refresh();
+    if (state.error) ref.current?.querySelector<HTMLElement>('[role="alert"]')?.focus();
+  }, [state, router]);
+  return <form id={id} ref={ref} className="space-y-3" onChange={() => setChanged(true)} onSubmit={event => {
+    event.preventDefault(); const data = new FormData(event.currentTarget); startTransition(() => action(data));
+  }}>
+    <input type="hidden" name="command" value={command} />
+    <fieldset disabled={pending} className="min-w-0 space-y-3 disabled:opacity-60">{children}<button className={buttonClass}>{command === "preview" ? <Upload size={17} /> : command === "approve" ? <CheckCheck size={17} /> : <Save size={17} />}{pending ? "A processar…" : label}</button></fieldset>
+    {state.error && <p role="alert" tabIndex={-1} className="text-sm text-rose-700">{state.error}</p>}
+    {state.success && !changed && <p role="status" className="text-sm text-teal-700">{state.success}</p>}
+  </form>;
+}
+
+export function AttendanceImportPanel({ from, to, today }: { from: string; to: string; today: string }) {
+  const [preview, setPreview] = useState<BankPreview | null>(null);
+  const [message, setMessage] = useState("");
+  return <details className="space-y-4 border-y border-zinc-800 py-3"><summary className="min-h-11 cursor-pointer py-2 font-semibold text-teal-700">Importar ficheiros iTIME</summary>
+    <BankActionForm command="preview" label="Pré-visualizar importação" onPreview={value => { setMessage(""); setPreview(value); }}>
+      <label className="grid gap-1 text-sm"><span>Ficheiros XLSX</span><input type="file" name="files" multiple accept=".xlsx" required className={inputClass} /></label>
+      <div className="grid gap-3 sm:grid-cols-2"><label className="grid min-w-0 gap-1 text-sm"><span>Importar desde</span><input type="date" name="from" defaultValue={from} max={today} required className={inputClass} /></label><label className="grid min-w-0 gap-1 text-sm"><span>Importar até</span><input type="date" name="to" defaultValue={to} max={today} required className={inputClass} /></label></div>
+    </BankActionForm>
+    {preview && <section className="space-y-3 border-t border-zinc-800 pt-4"><h3 className="font-semibold">Pré-visualização · {preview.count} dias</h3><p className="text-sm text-zinc-500">{preview.from} a {preview.to} · Sem alterações no saldo.</p><div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr>{["Colaborador", "N.º iTIME", "Novos", "Alterados", "Iguais"].map(h => <th key={h} className="p-2">{h}</th>)}</tr></thead><tbody>{preview.people.map(p => <tr key={p.code} className="border-t border-zinc-800"><td className="p-2">{p.name}</td><td className="p-2">{p.code}</td><td className="p-2">{p.newDays}</td><td className="p-2">{p.changedDays}</td><td className="p-2">{p.sameDays}</td></tr>)}</tbody></table></div>
+      <BankActionForm key={preview.id} command="confirm" label="Importar para revisão" onSuccess={result => { setMessage(result); setPreview(null); }}><input type="hidden" name="uploadId" value={preview.id} /><label className="flex min-h-11 items-center gap-3 text-sm"><input type="checkbox" name="confirmed" value="true" required className="size-4 shrink-0" />Confirmo os colaboradores e o período desta importação.</label></BankActionForm>
+    </section>}
+    {message && <p role="status" className="text-sm text-teal-700">{message}</p>}
+  </details>;
+}
+
+export function DayReviewForm({ id, revision, input, notes }: { id: string; revision: number; input: BankDayInput; notes: string }) {
+  const [intervals, setIntervals] = useState<ClockInterval[]>(() => Array.from({ length: 4 }, (_, i) => input.intervals[i] || { start: "", end: "", returned: false }));
+  const [kind, setKind] = useState(input.kind), [morning, setMorning] = useState(input.morningOnly);
+  const [lunch, setLunch] = useState(String(input.lunchMinutes || "")), [after, setAfter] = useState(input.lunchAfter === null ? "" : String(input.lunchAfter));
+  let calculation: ReturnType<typeof calculateBankDay> | undefined, error = "";
+  try { calculation = calculateBankDay({ day: input.day, intervals, kind, morningOnly: morning, lunchMinutes: lunch ? Number(lunch) : null, lunchAfter: after === "" ? null : Number(after) }); }
+  catch (e) { error = e instanceof Error ? e.message : "Dia por rever."; }
+  function change(index: number, patch: Partial<ClockInterval>) { setIntervals(previous => previous.map((item, i) => i === index ? { ...item, ...patch } : item)); }
+  return <BankActionForm command="review" label="Guardar revisão do dia"><input type="hidden" name="dayId" value={id} /><input type="hidden" name="revision" value={revision} />
+    <div className="grid gap-3 sm:grid-cols-2"><label className="grid min-w-0 gap-1 text-sm"><span>Tipo de dia</span><select name="kind" value={kind} onChange={e => setKind(e.target.value)} className={inputClass}>{Object.entries(dayKinds).map(([v, label]) => <option key={v} value={v}>{label}</option>)}</select></label><label className="flex min-h-11 items-center gap-3 self-end text-sm"><input type="checkbox" name="morningOnly" value="true" checked={morning} onChange={e => setMorning(e.target.checked)} className="size-4 shrink-0" />Apenas manhã · sem desconto de almoço</label></div>
+    <fieldset className="space-y-3"><legend className="mb-2 text-sm font-semibold">Períodos de trabalho</legend>{intervals.map((interval, i) => <div key={i} className="grid gap-2 border-b border-zinc-800 pb-3 sm:grid-cols-[1fr_1fr_minmax(0,1.5fr)]"><label className="grid min-w-0 gap-1 text-sm"><span>Entrada {i + 1}</span><input type="time" name={`start${i}`} value={interval.start} onChange={e => change(i, { start: e.target.value })} className={inputClass} /></label><label className="grid min-w-0 gap-1 text-sm"><span>Saída {i + 1}</span><input type="time" name={`end${i}`} value={interval.end} onChange={e => change(i, { end: e.target.value })} className={inputClass} /></label><label className="flex min-h-11 items-center gap-3 self-end text-sm"><input type="checkbox" name={`returned${i}`} value="true" checked={interval.returned} onChange={e => change(i, { returned: e.target.checked })} className="size-4 shrink-0" />Regresso após saída</label></div>)}</fieldset>
+    <div className="grid gap-3 sm:grid-cols-2"><label className="grid min-w-0 gap-1 text-sm"><span>Pausa de almoço prevista</span><select name="lunchMinutes" value={lunch} onChange={e => setLunch(e.target.value)} className={inputClass}><option value="">Por definir</option><option value="30">30 minutos</option><option value="60">1 hora</option></select></label><label className="grid min-w-0 gap-1 text-sm"><span>Pausa de almoço registada</span><select name="lunchAfter" value={after} onChange={e => setAfter(e.target.value)} className={inputClass}><option value="">Sem pausa registada</option>{[0, 1, 2].map(i => <option key={i} value={i}>Entre períodos normais {i + 1} e {i + 2}</option>)}</select></label></div>
+    {calculation ? <dl className="grid grid-cols-2 gap-3 border-y border-zinc-800 py-3 text-sm sm:grid-cols-4">{[["Tempo efetivo", calculation.effective], ["Crédito proposto", calculation.credit], ["Débito proposto", calculation.debit], ["Saldo do dia", calculation.delta]].map(([label, amount]) => <div key={String(label)}><dt className="text-zinc-500">{label}</dt><dd className="mt-1 font-semibold tabular-nums">{bankTime(Number(amount))}</dd></div>)}{calculation.ignored > 0 && <p className="col-span-full text-zinc-500">{bankTime(calculation.ignored)} abaixo da tolerância de 10 minutos.</p>}</dl> : <p role="status" className="text-sm text-amber-700">{error}</p>}
+    <label className="grid gap-1 text-sm"><span>Observações do dia</span><textarea name="notes" maxLength={2000} defaultValue={notes} className={textareaClass} /></label><label className="grid gap-1 text-sm"><span>Motivo da revisão / correção</span><input name="reason" required maxLength={2000} defaultValue="Validação das picagens e das regras do dia" className={inputClass} /></label>
+  </BankActionForm>;
+}

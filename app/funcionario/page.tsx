@@ -55,7 +55,7 @@ export default async function EmployeeDayPage({ searchParams }: { searchParams: 
   return <AppShell activeHref="/funcionario">
     <header className="flex flex-wrap items-start justify-between gap-4 border-b border-zinc-800 pb-4">
       <div><h1 className="text-2xl font-semibold">{self ? "O meu dia" : "Dia do colaborador"}</h1><p className="mt-1 text-zinc-300">{data.person.name}{!data.person.active && " · Inativo"}</p><p className="mt-1 text-sm text-zinc-500">{new Intl.DateTimeFormat("pt-PT", { dateStyle: "full", timeZone: "Europe/Lisbon" }).format(employeeDayWindow(day).start)}</p></div>
-      <div className="flex flex-wrap items-center gap-2">{user.productionCoordinator && <Link href={`/funcionario/equipa?dia=${day}`} className={secondary}><Users size={17} />O dia da equipa</Link>}<DayRefresh live={live} /></div>
+      <div className="flex flex-wrap items-center gap-2">{self && <Link href="/banco-horas" className={secondary}>O meu banco de horas</Link>}{user.productionCoordinator && <Link href={`/funcionario/equipa?dia=${day}`} className={secondary}><Users size={17} />O dia da equipa</Link>}<DayRefresh live={live} /></div>
     </header>
     <form className="flex flex-wrap items-end gap-2" action="/funcionario">
       <Link href={url(shiftDay(day, -1))} title="Dia anterior" aria-label="Dia anterior" className={secondary}><ArrowLeft size={18} /></Link>

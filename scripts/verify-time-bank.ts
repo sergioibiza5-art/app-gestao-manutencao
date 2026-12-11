@@ -1,0 +1,96 @@
+import { loadEnvConfig } from "@next/env";
+import { randomBytes, randomUUID } from "node:crypto";
+import { readFileSync } from "node:fs";
+import assert from "node:assert/strict";
+import * as XLSX from "xlsx";
+import { getPrisma } from "@/lib/prisma";
+import { previewAttendance, confirmAttendance, reviewBankDay, approveBankDays, rejectBankDay, configureBank, adjustBank } from "@/lib/time-bank-service";
+import { bankStatement } from "@/lib/time-bank-data";
+import { calculateBankDay, readIntervals } from "@/lib/time-bank";
+import { parseAttendance } from "@/lib/attendance-import";
+
+loadEnvConfig(process.cwd());
+const header = ["DATA", "ENTRADA", "SAÍDA", "ENTRADA", "SAÍDA", "ENTRADA", "SAÍDA", "ENTRADA", "SAÍDA", "EFETIVO", "FALTAS JUST.", "FALTAS INJUST.", "AUSÊNCIAS.", "EXTRAS", "OBS."];
+async function main() {
+  const db = getPrisma(), tag = "bank-qa-" + randomBytes(5).toString("hex"), ids: string[] = [], departmentIds: string[] = [];
+  try {
+    async function user(suffix: string, role: "ADMIN" | "TICKET" | "BASIC") { const u = await db.user.create({ data: { name: tag + suffix, role, email: "", password: randomBytes(32).toString("hex") } }); ids.push(u.id); return u; }
+    const admin = await user("admin", "ADMIN"), head = await user("head", "TICKET"), member = await user("member", "BASIC"), outsider = await user("outsider", "TICKET");
+    const a = await db.department.create({ data: { name: tag + " A", nameKey: tag + " a", responsibleId: head.id } }); departmentIds.push(a.id);
+    const b = await db.department.create({ data: { name: tag + " B", nameKey: tag + " b", responsibleId: outsider.id } }); departmentIds.push(b.id);
+    const code = "QA" + randomBytes(5).toString("hex").toUpperCase();
+    await db.user.update({ where: { id: member.id }, data: { departmentId: a.id, attendanceCode: code } });
+    const from = "2026-12-05", to = "2026-12-11";
+    function file(end = "16:40") {
+      const w = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(w, XLSX.utils.aoa_to_sheet([
+        [code + " - " + member.name], header,
+        ["05-12-2026", "08:00", "08:05"],
+        ["07-12-2026", "08:00", "12:00", "12:30", end],
+        ["08-12-2026", "08:00", "08:03", null, null, null, null, null, null, null, null, null, null, "99:00", "Feriado"],
+        ["09-12-2026", "08:00", "12:00"],
+        ["10-12-2026", "08:00", "12:00", "12:30", "16:30", "19:00", "19:05"],
+        ["11-12-2026", null, null, null, null, null, null, null, null, null, null, null, null, null, "Férias"],
+      ]), "Sheet1"); return [{ name: "itime-test.xlsx", bytes: XLSX.write(w, { type: "buffer", bookType: "xlsx" }) as Uint8Array }];
+    }
+    await configureBank(head, member.id, 0, "lunch", { lunchMinutes: 30, reason: "QA lunch" });
+    const preview = await previewAttendance(head, file(), from, to);
+    assert.equal(preview.count, 6);
+    assert.equal((await confirmAttendance(head, preview.id)).changed, 6);
+    assert.equal((await confirmAttendance(head, preview.id)).changed, 0);
+    assert.equal(await db.timeBankMovement.count({ where: { userId: member.id } }), 0);
+    assert.equal((await bankStatement(member, member.id, false, { from, to })).available, null);
+    await assert.rejects(() => previewAttendance(outsider, file(), from, to), /não associado/);
+    async function review(day: string, patch: { morningOnly?: boolean; markReturn?: boolean } = {}) {
+      const row = await db.attendanceDay.findUniqueOrThrow({ where: { userId_day: { userId: member.id, day } } });
+      const intervals = readIntervals(row.intervals); if (patch.markReturn) intervals[2].returned = true;
+      await reviewBankDay(head, row.id, row.revision, { intervals, kind: row.kind, morningOnly: patch.morningOnly || false, lunchMinutes: row.lunchMinutes, lunchAfter: row.lunchAfter, notes: row.notes, reason: "QA validation" });
+      return db.attendanceDay.findUniqueOrThrow({ where: { id: row.id } });
+    }
+    let normal = await review("2026-12-07"); assert.equal(normal.proposedMinutes, 10);
+    await assert.rejects(() => approveBankDays(member, [{ id: normal.id, revision: normal.revision }]), /fora do teu departamento/);
+    const concurrent = await Promise.allSettled([approveBankDays(head, [{ id: normal.id, revision: normal.revision }]), approveBankDays(head, [{ id: normal.id, revision: normal.revision }])]);
+    assert.equal(concurrent.filter(x => x.status === "fulfilled").length, 1);
+    assert.equal((await db.timeBankMovement.aggregate({ where: { userId: member.id }, _sum: { minutes: true } }))._sum.minutes, 10);
+    const weekend = await review("2026-12-05"), holiday = await review("2026-12-08"), negative = await review("2026-12-09", { morningOnly: true }), returned = await review("2026-12-10", { markReturn: true }), exempt = await review("2026-12-11");
+    assert.equal(weekend.proposedMinutes, 5); assert.equal(holiday.proposedMinutes, 3); assert.equal(negative.proposedMinutes, -240); assert.equal(returned.proposedMinutes, 5); assert.equal(exempt.proposedMinutes, 0);
+    await approveBankDays(head, [weekend, holiday, negative, returned, exempt].map(d => ({ id: d.id, revision: d.revision })));
+    assert.equal((await bankStatement(member, member.id, false, { from, to })).approved, -217);
+    const same = await previewAttendance(head, file(), from, to); assert.equal((await confirmAttendance(head, same.id)).same, 6);
+    const modified = await previewAttendance(head, file("16:50"), from, to); assert.equal((await confirmAttendance(head, modified.id)).changed, 1);
+    assert.equal((await bankStatement(member, member.id, false, { from, to })).approved, -217);
+    normal = await review("2026-12-07"); await approveBankDays(head, [{ id: normal.id, revision: normal.revision }]);
+    assert.equal((await bankStatement(member, member.id, false, { from, to })).approved, -207);
+    normal = await review("2026-12-07"); await rejectBankDay(head, normal.id, normal.revision, "QA rejected revision");
+    assert.equal((await bankStatement(member, member.id, false, { from, to })).approved, -207);
+    const stale = await previewAttendance(head, file("17:00"), from, to); await review("2026-12-07");
+    await assert.rejects(() => confirmAttendance(head, stale.id), /pré-visualização/);
+    const profile = await db.timeBankProfile.findUniqueOrThrow({ where: { userId: member.id } });
+    await assert.rejects(() => configureBank(head, member.id, profile.revision, "opening", { through: "2026-12-08", amount: "01:00", reason: "QA opening" }), /administrador/);
+    await configureBank(admin, member.id, profile.revision, "opening", { through: "2026-12-08", amount: "01:00", reason: "QA opening" });
+    assert.equal((await bankStatement(member, member.id, false, { from, to })).available, -175);
+    const requestId = randomUUID(); await adjustBank(head, member.id, "2026-12-11", "01:00", "QA adjustment", requestId); await adjustBank(head, member.id, "2026-12-11", "01:00", "QA adjustment", requestId);
+    assert.equal((await bankStatement(member, member.id, false, { from, to })).available, -115);
+    await assert.rejects(() => adjustBank(head, member.id, "2026-12-07", "01:00", "QA bad date", randomUUID()), /posterior/);
+    await assert.rejects(() => bankStatement(outsider, member.id, false, { from, to }), /teu banco/);
+    const sourcePath = "C:/Users/OAS-MANUTENCAO1/Downloads/iTIMEweb_25_-_Sergio_Cardoso_20261211T071514209Z.xlsx";
+    if (process.argv.includes("--source")) {
+      const source = parseAttendance(readFileSync(sourcePath), "itime-source.xlsx");
+      assert.equal(source.length, 343);
+      const sample = source.find(r => r.day === "2026-01-05")!;
+      assert.equal(calculateBankDay({ ...sample, morningOnly: false, lunchMinutes: 60, lunchAfter: 0 }).delta, -11);
+      console.log("PASS: actual supplied workbook parsed read-only; sample reconciles to punches, not exported EXTRAS. No actual attendance saved.");
+    }
+    console.log("PASS: import preview/confirmation, idempotency, scoped permissions, pending balances, concurrent approval, negatives, returns, holidays, reimports, revisions, rejection, opening cutoff, adjustment replay and immutable history. Only fixtures changed.");
+  } finally {
+    await db.timeBankEvent.deleteMany({ where: { userId: { in: ids } } });
+    await db.timeBankMovement.deleteMany({ where: { userId: { in: ids } } });
+    await db.attendanceDay.deleteMany({ where: { userId: { in: ids } } });
+    await db.attendanceUpload.deleteMany({ where: { actorId: { in: ids } } });
+    await db.timeBankProfile.deleteMany({ where: { userId: { in: ids } } });
+    await db.user.updateMany({ where: { id: { in: ids } }, data: { departmentId: null } });
+    await db.department.deleteMany({ where: { id: { in: departmentIds } } });
+    await db.user.deleteMany({ where: { id: { in: ids } } });
+    await db.$disconnect();
+  }
+}
+main().catch(e => { console.error(e); process.exitCode = 1; });

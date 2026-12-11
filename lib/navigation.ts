@@ -21,6 +21,7 @@ import {
   UserRound,
   MessagesSquare,
   Building2,
+  Clock3,
 } from "lucide-react";
 
 export const navigation = [
@@ -47,5 +48,6 @@ export const navigation = [
   { name: "Documentos", href: "/documentos", meta: "Garantias e contratos", icon: FileText, color: "bg-rose-400/15 text-rose-200" },
   { name: "Acessos", href: "/acessos", meta: "Perfis e permissões", icon: UserCog, color: "bg-violet-400/15 text-violet-200" },
   { name: "Departamentos", href: "/departamentos", meta: "Equipa e responsáveis", icon: Building2, color: "bg-sky-400/15 text-sky-200" },
+  { name: "Banco de horas", href: "/banco-horas", meta: "Saldo e movimentos", icon: Clock3, color: "bg-emerald-400/15 text-emerald-200" },
 ];
 

@@ -1,0 +1,76 @@
+import { parseLisbonDateTimeInput } from "@/lib/lisbon-time";
+
+export class TimeBankError extends Error {}
+export const personalBankPath = "/banco-horas";
+export const dayKinds = { NORMAL: "Dia normal", EXEMPT: "Férias / baixa / ausência justificada", REST: "Descanso", HOLIDAY: "Feriado", COMPENSATION: "Dia completo por compensação" } as const;
+export type DayKind = keyof typeof dayKinds;
+export type ClockInterval = { start: string; end: string; returned: boolean };
+export type BankDayInput = { day: string; intervals: ClockInterval[]; kind: string; morningOnly: boolean; lunchMinutes: number | null; lunchAfter: number | null };
+export function validBankDate(day: string) {
+  return /^20\d{2}-\d{2}-\d{2}$/.test(day) && !Number.isNaN(Date.parse(day)) && new Date(day + "T12:00:00Z").toISOString().slice(0, 10) === day;
+}
+export function clockMinutes(clock: string) {
+  if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(clock)) throw new TimeBankError("Corrige as entradas e saídas incompletas ou inválidas.");
+  const [h, m] = clock.split(":").map(Number); return h * 60 + m;
+}
+export function signedBankMinutes(value: string) {
+  const match = value.trim().match(/^([+-]?)(\d{1,5}):([0-5]\d)$/);
+  if (!match) throw new TimeBankError("Indica horas e minutos, por exemplo 12:30 ou -01:00.");
+  return (match[1] === "-" ? -1 : 1) * (Number(match[2]) * 60 + Number(match[3]));
+}
+export function bankTime(minutes: number) {
+  return `${minutes < 0 ? "-" : ""}${Math.floor(Math.abs(minutes) / 60)}h ${String(Math.abs(minutes) % 60).padStart(2, "0")}m`;
+}
+export function readIntervals(json: unknown): ClockInterval[] {
+  if (!Array.isArray(json) || json.length > 4) throw new TimeBankError("Máximo de quatro períodos de trabalho por dia.");
+  return json.map(row => {
+    if (!row || typeof row !== "object" || typeof row.start !== "string" || typeof row.end !== "string" || typeof row.returned !== "boolean") throw new TimeBankError("Períodos de trabalho inválidos.");
+    return { start: row.start, end: row.end, returned: row.returned };
+  });
+}
+export function calculateBankDay(input: BankDayInput) {
+  if (!validBankDate(input.day) || !Object.hasOwn(dayKinds, input.kind)) throw new TimeBankError("Data ou tipo de dia inválido.");
+  const intervals = readIntervals(input.intervals).filter(i => i.start || i.end);
+  let end = -1, returnedSeen = false;
+  const next = new Date(input.day + "T12:00:00Z"); next.setUTCDate(next.getUTCDate() + 1);
+  const midnight = parseLisbonDateTimeInput(input.day + "T00:00")!;
+  const nextMidnight = parseLisbonDateTimeInput(next.toISOString().slice(0, 10) + "T00:00")!;
+  const clockChange = nextMidnight.getTime() - midnight.getTime() !== 86400000;
+  const normal: { start: number; end: number }[] = [];
+  let returnedMinutes = 0, worked = 0;
+  for (const interval of intervals) {
+    const start = clockMinutes(interval.start), finish = clockMinutes(interval.end);
+    if (clockChange && start < 180) throw new TimeBankError("Picagens de madrugada num dia de mudança da hora exigem apuramento manual confirmado.");
+    if (finish <= start) throw new TimeBankError("Saída anterior à entrada: turnos noturnos precisam de correção antes do apuramento.");
+    if (start < end) throw new TimeBankError("Existem períodos sobrepostos ou fora de ordem.");
+    if (returnedSeen && !interval.returned) throw new TimeBankError("Os regressos após a saída devem ser os últimos períodos do dia.");
+    worked += finish - start;
+    if (interval.returned) { returnedSeen = true; returnedMinutes += finish - start; }
+    else normal.push({ start, end: finish });
+    end = finish;
+  }
+  const weekend = [0, 6].includes(new Date(input.day + "T12:00:00Z").getUTCDay());
+  const allExtra = weekend || ["REST", "HOLIDAY"].includes(input.kind);
+  if (allExtra) return { rule: "time-bank-v1", worked, lunchActual: 0, lunchDeduction: 0, effective: worked, credit: worked, debit: 0, ignored: 0, returnedMinutes, delta: worked };
+  if (!normal.length && input.kind === "NORMAL") throw new TimeBankError("Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar.");
+  let lunchActual = 0, lunchDeduction = 0;
+  if (normal.length && !input.morningOnly) {
+    if (![30, 60].includes(input.lunchMinutes ?? -1)) throw new TimeBankError("Define a pausa de almoço de 30 ou 60 minutos.");
+    if (normal.length > 1) {
+      if (input.lunchAfter === null || input.lunchAfter < 0 || input.lunchAfter >= normal.length - 1) throw new TimeBankError("Seleciona a pausa que corresponde ao almoço.");
+      lunchActual = normal[input.lunchAfter + 1].start - normal[input.lunchAfter].end;
+    }
+    // Recorded gaps are already excluded from worked minutes. Only subtract the shortfall.
+    lunchDeduction = Math.max(0, input.lunchMinutes! - lunchActual);
+  }
+  const regularEffective = Math.max(0, worked - returnedMinutes - lunchDeduction);
+  const extra = Math.max(0, regularEffective - 480);
+  const ignored = extra > 0 && extra < 10 ? extra : 0;
+  const debit = input.kind === "EXEMPT" ? 0 : Math.max(0, 480 - regularEffective);
+  const credit = extra - ignored + returnedMinutes;
+  return { rule: "time-bank-v1", worked, lunchActual, lunchDeduction, effective: regularEffective + returnedMinutes, credit, debit, ignored, returnedMinutes, delta: credit - debit };
+}
+export function bankBalance(opening: { openingThrough: string | null; openingMinutes: number | null } | null, movements: { day: string; minutes: number }[]) {
+  const sinceOpening = movements.filter(m => !opening?.openingThrough || m.day > opening.openingThrough).reduce((sum, m) => sum + m.minutes, 0);
+  return { available: opening?.openingMinutes == null || !opening.openingThrough ? null : opening.openingMinutes + sinceOpening, approved: sinceOpening };
+}

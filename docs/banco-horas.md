@@ -1,0 +1,47 @@
+# Banco de horas
+
+## Regras fornecidas pelo utilizador
+
+- 480 minutos previstos por dia util, sem horario fixo de entrada/saida.
+- Extra normal positivo inferior a 10 minutos e ignorado. Exatamente 10 minutos e acima conta por inteiro, sem arredondamento a blocos. Debitos nao usam essa tolerancia.
+- Sabados, domingos e dias marcados como feriado/descanso: todo o tempo efetivamente trabalhado conta, sem tolerancia nem desconto artificial de almoco.
+- Os periodos assinalados como regresso apos saida contam integralmente. Mostram credito separado do debito normal do mesmo dia; o saldo e o valor liquido.
+- Almoco por pessoa: 30 ou 60 minutos. As picagens excluem os intervalos; apenas o tempo em falta face a pausa prevista e descontado adicionalmente. Pausas maiores nunca sao descontadas duas vezes.
+- O responsavel confirma por dia qual e a pausa de almoco e se trabalhou apenas de manha (nesse caso, sem desconto de almoco). Nao se infere um horario de manha fixo.
+- Ferias, baixa e ausencia justificada nao geram debito. Trabalho alem das oito horas ou em regresso continua elegivel.
+- Sem picagens num dia normal: nao inventar falta nem debito; identificar ausencia, dia por compensacao ou corrigir picagens. Um dia completo explicitamente marcado por compensacao propoe -480 minutos.
+- Todo o credito e debito exige revisao e aprovacao do responsavel/admin antes de alterar o banco. Nao ha pagamentos nem expiracao anual.
+
+## Fluxo e acessos
+
+1. Em Departamentos, atribuir colaboradores e numeros iTIME unicos.
+2. Em Banco de horas da equipa, definir a pausa de cada pessoa. Mudar a pausa so afeta novas importacoes; dias existentes mantem a sua configuracao ate revisao explicita.
+3. Selecionar ficheiros e periodo; pre-visualizar os colaboradores/dias novos, alterados e iguais. Confirmar grava apenas dias pendentes.
+4. Rever cada dia: tipo, picagens corrigidas, regresso, pausa e indicador apenas-manha. O calculo no servidor repete a validacao do calculo apresentado.
+5. Selecionar ate 50 dias revistos e confirmar os creditos/debitos. A aprovacao e atomica e revista no servidor, incluindo revisoes e pertença atual ao departamento.
+6. O admin introduz posteriormente saldo anterior e data ate a qual esse saldo ja contabiliza horas, inclusive. Movimentos ate essa data sao preservados mas excluidos do novo total para nao duplicar o saldo. Sem esse dado, mostrar "Por apurar", nunca inventar um saldo inicial zero.
+7. Colaboradores de todos os perfis veem apenas a sua conta em `/banco-horas`; o parametro de outra pessoa e ignorado. Responsaveis so gerem as suas equipas atuais, e admin todas as pessoas atribuidas. Outros modulos continuam restritos.
+
+## Integridade
+
+- Fonte iTIME preservada por dia, mais hash e metadados dos ficheiros. EFETIVO e EXTRAS sao retidos apenas como origem, nunca usados para calcular.
+- O codigo externo faz a associacao; nunca inferir por nome nem criar contas automaticamente. Ficheiros com codigos desconhecidos/fora de escopo sao recusados sem importacao parcial.
+- Uma linha por pessoa/dia; importacoes identicas nao modificam revisoes, aprovacoes ou movimentos.
+- Fonte alterada volta a pendente e mantem o ultimo valor aprovado ate nova aprovacao. Uma retificacao aprovada acrescenta so a diferenca, sem apagar movimentos anteriores. Rejeitar uma nova revisao nao retira valores ja aprovados.
+- Bloqueios por pessoa, revisoes e idempotencia da confirmacao e dos ajustes manuais evitam duplicacao e sobreposicao. Uma pre-visualizacao desatualizada nao substitui dias entretanto alterados.
+- Ajustes manuais exigem confirmacao, motivo, data e autor. Configuracoes e alteracoes de saldo anterior tem historico de antes/depois. Ajustes anteriores ao corte do saldo inicial sao recusados.
+- Dias de feriado/ausencia sao sugeridos das observacoes e faltas justificadas do ficheiro; o responsavel confirma ou corrige, incluindo feriados locais. Nao assumir que todas as ausencias sem classificacao sao justificadas.
+
+## Limites explicitos
+
+- XLSX iTIME com quatro pares de picagens por dia; ate dez ficheiros, 2 MB cada e 4 MB por envio; ate 4000 dias e 30 folhas por ficheiro. Pre-visualizacoes expiram apos 24 horas.
+- Conteudo ZIP limitado a 20 MB expandidos e 1000 entradas. Formatos/datas/codigos ambiguos, periodos sobrepostos, picagens incompletas e segundos que exijam arredondamento ficam por corrigir.
+- Turnos que atravessem a meia-noite e picagens de madrugada em dias de mudanca da hora nao sao apurados automaticamente nesta versao. O responsavel pode rejeitar o dia e registar um ajuste manual fundamentado apos apuramento.
+- Alteracoes de mais de 500 dias existentes devem ser divididas por meses. O livro original fornecido e os dados reais nao sao alterados pelos testes.
+- Extrato: 50 dias por pagina, ultimos 100 movimentos do periodo e 50 eventos. O saldo usa todos os movimentos aplicaveis, independentemente do periodo consultado.
+
+## Verificacao
+
+`lib/time-bank.test.ts`, `lib/attendance-import.test.ts`, `scripts/verify-time-bank-migration.ts`, `scripts/verify-time-bank.ts --source`, `scripts/verify-time-bank-browser.ts`.
+
+Testes usam exclusivamente contas, departamentos e dados temporarios proprios. O teste opcional de origem le o XLSX fornecido sem o importar para contas reais. `TIME_BANK_TEST_URL` permite verificar o servidor publicado.

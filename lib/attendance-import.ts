@@ -1,0 +1,84 @@
+import * as XLSX from "xlsx";
+import { unzipSync } from "fflate";
+import { createHash } from "node:crypto";
+import { attendanceCode } from "@/lib/departments";
+import { TimeBankError, validBankDate, type ClockInterval, type DayKind } from "@/lib/time-bank";
+
+export type ImportedDay = { code: string; name: string; day: string; intervals: ClockInterval[]; kind: DayKind; notes: string; rawHash: string; raw: { punches: string[]; observation: string; justified: string; unjustified: string; absences: string; effective: string; sourceExtras: string; sheet: string; row: number; annotation: boolean }; sourceName: string };
+const clean = (v: unknown) => String(v ?? "").replace(/\u00a0/g, " ").trim();
+const normalize = (v: unknown) => clean(v).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
+function dateValue(value: unknown, date1904 = false) {
+  if (value instanceof Date) return value.toISOString().slice(0, 10);
+  if (typeof value === "number") { const d = XLSX.SSF.parse_date_code(value, { date1904 }); return d ? `${d.y}-${String(d.m).padStart(2, "0")}-${String(d.d).padStart(2, "0")}` : ""; }
+  const m = clean(value).match(/^(\d{2})[-/](\d{2})[-/](20\d{2})$/);
+  return m ? `${m[3]}-${m[2]}-${m[1]}` : "";
+}
+function clockValue(value: unknown) {
+  if (value instanceof Date) return value.toISOString().slice(11, value.getUTCSeconds() ? 19 : 16);
+  if (typeof value === "number" && value >= 0 && value < 1) {
+    const n = Math.round(value * 1440);
+    if (Math.abs(value * 1440 - n) > 0.000001) return XLSX.SSF.format("hh:mm:ss", value);
+    return `${String(Math.floor(n / 60)).padStart(2, "0")}:${String(n % 60).padStart(2, "0")}`;
+  }
+  return clean(value);
+}
+export function parseAttendance(buffer: Uint8Array, sourceName: string): ImportedDay[] {
+  if (!sourceName.toLowerCase().endsWith(".xlsx") || buffer.length > 2_000_000) throw new TimeBankError("Usa ficheiros XLSX até 2 MB cada.");
+  let size = 0, entries = 0, workbookFound = false;
+  try {
+    unzipSync(buffer, { filter: file => {
+      size += file.originalSize; entries++;
+      if (size > 20_000_000 || entries > 1000) throw new TimeBankError("O ficheiro excede o limite de conteúdo Excel.");
+      if (file.name === "xl/workbook.xml") workbookFound = true;
+      return false;
+    } });
+  } catch (error) { if (error instanceof TimeBankError) throw error; throw new TimeBankError("Ficheiro XLSX inválido."); }
+  if (!workbookFound) throw new TimeBankError("Não foi encontrado um livro Excel válido.");
+  const book = XLSX.read(buffer, { type: "array", cellDates: false, sheetRows: 4002 });
+  const date1904 = !!book.Workbook?.WBProps?.date1904;
+  if (book.SheetNames.length > 30) throw new TimeBankError("Máximo de 30 folhas por ficheiro.");
+  const result: ImportedDay[] = [], keys = new Set<string>();
+  for (const sheet of book.SheetNames) {
+    const fullRange = book.Sheets[sheet]["!fullref"] || book.Sheets[sheet]["!ref"];
+    if (fullRange && XLSX.utils.decode_range(fullRange).e.r > 4001) throw new TimeBankError("A folha excede 4000 linhas de dados.");
+    const rows = XLSX.utils.sheet_to_json<unknown[]>(book.Sheets[sheet], { header: 1, raw: true, defval: null });
+    let identity: { code: string; name: string } | null = null, header: string[] | null = null;
+    for (let r = 0; r < rows.length; r++) {
+      const row = rows[r], title = clean(row[0]).match(/^([A-Za-z0-9._]+)\s*-\s*(.+)$/);
+      if (title && !dateValue(row[0], date1904)) {
+        if (title[2].length > 180) throw new TimeBankError("Nome de colaborador demasiado longo no ficheiro.");
+        identity = { code: attendanceCode(title[1])!, name: title[2] }; header = null; continue;
+      }
+      if (normalize(row[0]) === "DATA") {
+        header = row.map(normalize);
+        if (header.filter(x => x === "ENTRADA").length !== 4 || header.filter(x => x === "SAIDA").length !== 4 || !header.slice(1, 9).every((h, i) => h === (i % 2 ? "SAIDA" : "ENTRADA"))) throw new TimeBankError(`Formato de picagens não reconhecido em ${sheet}.`);
+        continue;
+      }
+      const day = dateValue(row[0], date1904);
+      if (!day) continue;
+      if (!identity || !header || !validBankDate(day)) throw new TimeBankError(`Data ou colaborador inválido em ${sheet}, linha ${r + 1}.`);
+      const key = identity.code + ":" + day;
+      if (keys.has(key)) throw new TimeBankError(`Data repetida para o código ${identity.code}: ${day}.`);
+      keys.add(key);
+      const punches = header.flatMap((name, i) => ["ENTRADA", "SAIDA"].includes(name) ? [clockValue(row[i])] : []);
+      let annotation = false;
+      const clocks = punches.map(p => { const m = p.match(/^(\d{1,2}:\d{2})([./\s]*)$/); if (!m) return p; if (m[2]) annotation = true; return m[1].padStart(5, "0"); });
+      const intervals = Array.from({ length: 4 }, (_, i) => ({ start: clocks[i * 2], end: clocks[i * 2 + 1], returned: false })).filter(i => i.start || i.end);
+      const observation = clean(row[header.findIndex(x => x.startsWith("OBS"))]);
+      const source = {
+        justified: clean(row[header.indexOf("FALTAS JUST.")]), unjustified: clean(row[header.indexOf("FALTAS INJUST.")]),
+        absences: clean(row[header.findIndex(x => x.startsWith("AUSENCIAS"))]), effective: clean(row[header.indexOf("EFETIVO")]), sourceExtras: clean(row[header.indexOf("EXTRAS")]),
+      };
+      if (observation.length > 2000 || punches.some(p => p.length > 80) || Object.values(source).some(v => v.length > 80)) throw new TimeBankError(`Campos demasiado longos em ${sheet}, linha ${r + 1}.`);
+      const note = normalize(observation);
+      const justified = /^\d{1,3}:[0-5]\d$/.test(source.justified) && source.justified !== "00:00";
+      const kind: DayKind = note.includes("FERIADO") ? "HOLIDAY" : justified || /FERIAS|BAIXA|JUSTIFICAD/.test(note) && !/INJUSTIFICAD/.test(note) ? "EXEMPT" : [0, 6].includes(new Date(day + "T12:00:00Z").getUTCDay()) ? "REST" : "NORMAL";
+      const raw = { punches, observation, ...source, sheet, row: r + 1, annotation };
+      const rawHash = createHash("sha256").update(JSON.stringify({ code: identity.code, day, punches, observation, ...source })).digest("hex");
+      result.push({ ...identity, day, intervals, kind, notes: observation, rawHash, raw, sourceName });
+      if (result.length > 4000) throw new TimeBankError("Máximo de 4000 dias por importação.");
+    }
+  }
+  if (!result.length) throw new TimeBankError("Não foram encontrados registos iTIME no ficheiro.");
+  return result;
+}

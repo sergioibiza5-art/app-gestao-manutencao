@@ -16,9 +16,9 @@
 
 O ficheiro iTIME fornecido identifica Sergio Cardoso pelo numero 25. As restantes identidades de ponto terao de ser preenchidas pelo administrador.
 
-## Calculo pendente
+## Banco de horas
 
-O utilizador escolheu recalcular pelas picagens, nao somar a coluna EXTRAS do iTIME. As regras de horario, pausas, tolerancias, arredondamentos e dias especiais ainda nao foram fornecidas. Esta fase nao importa horas, calcula horas extra, altera a folha de ponto nem gera valores para pagamento.
+O banco de horas esta implementado em `/departamentos/horas`, com consulta pessoal em `/banco-horas`. Recalcula pelas picagens, sem somar EXTRAS do iTIME. Importacao, revisao e aprovacao sao passos separados. Consultar `docs/banco-horas.md` para regras, saldos anteriores, auditoria, permissoes e limites.
 
 ## Verificacao
 

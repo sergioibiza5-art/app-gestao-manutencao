@@ -1,0 +1,61 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { calculateBankDay, bankBalance, signedBankMinutes, type BankDayInput } from "./time-bank";
+const base: BankDayInput = { day: "2026-12-11", kind: "NORMAL", morningOnly: false, lunchMinutes: 30, lunchAfter: 0, intervals: [{ start: "08:00", end: "12:00", returned: false }, { start: "12:30", end: "16:30", returned: false }] };
+test("daily threshold: nine ignored, ten and eleven fully credited", () => {
+  for (const [extra, expected] of [[9, 0], [10, 10], [11, 11]]) {
+    const input = structuredClone(base); input.intervals[1].end = `16:${30 + extra}`;
+    assert.equal(calculateBankDay(input).delta, expected);
+  }
+});
+test("short lunch never earns time; excessive lunch is not deducted twice", () => {
+  let input = structuredClone(base); input.intervals[1].start = "12:20";
+  assert.equal(calculateBankDay(input).delta, 0);
+  assert.equal(calculateBankDay(input).lunchDeduction, 10);
+  input = structuredClone(base); input.intervals[1].start = "12:45";
+  assert.equal(calculateBankDay(input).delta, -15);
+  input.lunchMinutes = 60;
+  assert.equal(calculateBankDay(input).delta, -30);
+});
+test("weekends and holidays count every worked minute without forced lunch", () => {
+  const input = { ...base, intervals: [{ start: "08:00", end: "08:05", returned: false }], lunchMinutes: null, lunchAfter: null };
+  for (const day of ["2026-12-12", "2026-12-13"]) assert.equal(calculateBankDay({ ...input, day }).delta, 5);
+  assert.equal(calculateBankDay({ ...input, day: "2026-12-08", kind: "HOLIDAY" }).delta, 5);
+});
+test("return visits are fully credited independently from ordinary threshold and debt", () => {
+  const input = structuredClone(base); input.intervals.push({ start: "19:00", end: "19:05", returned: true });
+  assert.equal(calculateBankDay(input).credit, 5);
+  input.intervals[1].end = "16:39";
+  assert.equal(calculateBankDay(input).credit, 5);
+  input.intervals[1].end = "15:30";
+  const result = calculateBankDay(input); assert.equal(result.credit, 5); assert.equal(result.debit, 60); assert.equal(result.delta, -55);
+});
+test("morning-only requires explicit confirmation, exempt absences do not generate debt", () => {
+  const input = { ...base, intervals: [{ start: "08:00", end: "12:00", returned: false }], morningOnly: true, lunchAfter: null };
+  assert.equal(calculateBankDay(input).delta, -240);
+  assert.equal(calculateBankDay({ ...input, kind: "EXEMPT" }).delta, 0);
+  assert.equal(calculateBankDay({ ...base, intervals: [], kind: "EXEMPT" }).delta, 0);
+  assert.equal(calculateBankDay({ ...base, intervals: [], kind: "COMPENSATION" }).delta, -480);
+  assert.throws(() => calculateBankDay({ ...base, intervals: [] }));
+});
+test("missing punches, unknown lunches, overlap and overnight are never fabricated", () => {
+  assert.throws(() => calculateBankDay({ ...base, lunchMinutes: null }));
+  assert.throws(() => calculateBankDay({ ...base, intervals: [{ start: "08:00", end: "", returned: false }] }));
+  assert.throws(() => calculateBankDay({ ...base, intervals: [{ start: "22:00", end: "06:00", returned: false }] }));
+  assert.throws(() => calculateBankDay({ ...base, intervals: [...base.intervals, { start: "12:00", end: "14:00", returned: true }] }));
+  assert.throws(() => calculateBankDay({ ...base, day: "2026-02-30" }));
+  assert.throws(() => calculateBankDay({ ...base, kind: "toString" }));
+});
+test("approved movements offset negatives, opening cutoff prevents double counting and never expires", () => {
+  const movements = [{ day: "2025-12-31", minutes: 90 }, { day: "2026-01-02", minutes: -60 }, { day: "2027-01-02", minutes: 60 }];
+  assert.equal(bankBalance(null, movements).available, null);
+  assert.equal(bankBalance({ openingThrough: "2025-12-31", openingMinutes: 120 }, movements).available, 120);
+  assert.equal(signedBankMinutes("-01:05"), -65);
+  assert.throws(() => signedBankMinutes("1:99"));
+});
+test("clock-change ambiguities are flagged, ordinary daytime work is unaffected", () => {
+  for (const day of ["2026-03-29", "2026-10-25"]) {
+    assert.throws(() => calculateBankDay({ ...base, day, intervals: [{ start: "01:00", end: "03:00", returned: false }] }), /mudança da hora/);
+    assert.equal(calculateBankDay({ ...base, day, intervals: [{ start: "08:00", end: "08:05", returned: false }] }).delta, 5);
+  }
+});

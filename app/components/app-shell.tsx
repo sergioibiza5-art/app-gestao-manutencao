@@ -16,6 +16,7 @@ import { CommunicationPopup } from "@/app/components/communication-popup";
 import { isCommunicationOnlyRole } from "@/lib/communication-tickets";
 import { canAccessDepartments } from "@/lib/department-data";
 import { departmentPath } from "@/lib/departments";
+import { personalBankPath } from "@/lib/time-bank";
 
 type AppShellProps = {
   activeHref?: string;
@@ -25,7 +26,7 @@ type AppShellProps = {
 export async function AppShell({ activeHref = "/", children }: AppShellProps) {
   const user = await requireUser();
   const departmentsAccess = await canAccessDepartments(user);
-  const departmentArea = activeHref === departmentPath && departmentsAccess;
+  const departmentArea = activeHref === personalBankPath || activeHref === departmentPath && departmentsAccess;
   const communication = activeHref === "/imagem-comunicacao";
   if (isCommunicationOnlyRole(user.role) && !communication && !departmentArea) redirect("/imagem-comunicacao");
   if (user.productionCoordinator && !departmentArea && !coordinatorModules.some(href => activeHref === href || activeHref.startsWith(`${href}/`))) redirect("/funcionario");
@@ -55,8 +56,9 @@ export async function AppShell({ activeHref = "/", children }: AppShellProps) {
     ? navigation.filter(item => item.href !== "/hsa" || user.role === "ADMIN")
     : navigation.filter((item) => item.href !== "/ferias" && item.href !== "/hsa");
   const visibleNavigation = [
-    ...profileNavigation.filter(item => item.href !== departmentPath),
+    ...profileNavigation.filter(item => item.href !== departmentPath && item.href !== personalBankPath),
     ...(departmentsAccess ? navigation.filter(item => item.href === departmentPath) : []),
+    ...navigation.filter(item => item.href === personalBankPath),
   ];
   const homeHref = employeeHome(user.role, user.productionCoordinator);
   const activeModule = visibleNavigation.find((item) => item.href === activeHref);

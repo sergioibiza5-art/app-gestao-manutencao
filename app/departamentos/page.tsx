@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import Link from "next/link";
 import { Building2 } from "lucide-react";
 import { requireUser } from "@/lib/auth";
 import { canAdminDepartments } from "@/lib/departments";
@@ -15,7 +16,7 @@ export default async function DepartmentsPage() {
   const admin = canAdminDepartments(user), departments = await getDepartments(user);
   const people = admin ? await getPrisma().user.findMany({ select: departmentMemberSelect, orderBy: [{ name: "asc" }, { id: "asc" }] }) : [];
   return <AppShell activeHref="/departamentos">
-    <header className="flex items-center gap-3 border-b border-zinc-800 pb-4"><Building2 size={24} className="shrink-0 text-teal-700" /><h1 className="text-2xl font-semibold">Departamentos</h1></header>
+    <header className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800 pb-4"><h1 className="flex items-center gap-3 text-2xl font-semibold"><Building2 size={24} className="shrink-0 text-teal-700" />Departamentos</h1><Link className="inline-flex min-h-11 items-center rounded-lg border border-zinc-700 px-3 text-sm font-medium text-teal-700" href="/departamentos/horas">Banco de horas da equipa</Link></header>
     {admin && <details className="border-b border-zinc-800 pb-4"><summary className="min-h-11 cursor-pointer py-3 font-semibold text-teal-700">Novo departamento</summary><div className="max-w-2xl py-3"><DepartmentForm label="Criar departamento"><input type="hidden" name="command" value="department" /><label className="grid gap-1 text-sm"><span>Nome do departamento</span><input name="name" required maxLength={120} className={inputClass} /></label><label className="grid gap-1 text-sm"><span>Responsável do novo departamento</span><select name="responsibleId" className={inputClass}><option value="">Por designar</option>{people.filter(p => p.active).map(p => <option key={p.id} value={p.id}>{p.name}</option>)}</select></label></DepartmentForm></div></details>}
     <section className="space-y-5"><h2 className="text-lg font-semibold">{admin ? "Departamentos e responsáveis" : "Os meus departamentos"}</h2>
       {!departments.length && <p className="py-4 text-sm text-zinc-500">Sem departamentos criados.</p>}
