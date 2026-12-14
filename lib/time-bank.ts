@@ -56,6 +56,15 @@ export function readIntervals(json: unknown): ClockInterval[] {
     return { start: row.start, end: row.end, returned: row.returned };
   });
 }
+export function bankLunchBreaks(intervals: ClockInterval[]) {
+  const normal = intervals.map((interval, index) => ({ ...interval, period: index + 1 })).filter(i => !i.returned && (i.start || i.end));
+  return normal.slice(0, -1).map((interval, after) => ({ after, fromPeriod: interval.period, toPeriod: normal[after + 1].period, start: interval.end, end: normal[after + 1].start }));
+}
+export function remapBankLunchAfter(previous: ClockInterval[], next: ClockInterval[], after: number | null) {
+  const selected = bankLunchBreaks(previous).find(b => b.after === after);
+  if (!selected) return null;
+  return bankLunchBreaks(next).find(b => b.fromPeriod === selected.fromPeriod && b.toPeriod === selected.toPeriod)?.after ?? null;
+}
 export function calculateBankDay(input: BankDayInput) {
   if (!validBankDate(input.day) || !Object.hasOwn(dayKinds, input.kind)) throw new TimeBankError("Data ou tipo de dia inválido.");
   if (input.justifiedMinutes != null && (!Number.isInteger(input.justifiedMinutes) || input.justifiedMinutes < 0 || input.justifiedMinutes > 480)) throw new TimeBankError("A ausência justificada deve ter entre 00:00 e 08:00.");
