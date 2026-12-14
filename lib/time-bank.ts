@@ -60,7 +60,7 @@ export function calculateBankDay(input: BankDayInput) {
   if (!validBankDate(input.day) || !Object.hasOwn(dayKinds, input.kind)) throw new TimeBankError("Data ou tipo de dia inválido.");
   if (input.justifiedMinutes != null && (!Number.isInteger(input.justifiedMinutes) || input.justifiedMinutes < 0 || input.justifiedMinutes > 480)) throw new TimeBankError("A ausência justificada deve ter entre 00:00 e 08:00.");
   const intervals = readIntervals(input.intervals).filter(i => i.start || i.end);
-  let end = -1, returnedSeen = false;
+  let end = -1, normalSeen = false, trailingExtraSeen = false;
   const next = new Date(input.day + "T12:00:00Z"); next.setUTCDate(next.getUTCDate() + 1);
   const midnight = parseLisbonDateTimeInput(input.day + "T00:00")!;
   const nextMidnight = parseLisbonDateTimeInput(next.toISOString().slice(0, 10) + "T00:00")!;
@@ -72,10 +72,13 @@ export function calculateBankDay(input: BankDayInput) {
     if (clockChange && start < 180) throw new TimeBankError("Picagens de madrugada num dia de mudança da hora exigem apuramento manual confirmado.");
     if (finish <= start) throw new TimeBankError("Saída anterior à entrada: turnos noturnos precisam de correção antes do apuramento.");
     if (start < end) throw new TimeBankError("Existem períodos sobrepostos ou fora de ordem.");
-    if (returnedSeen && !interval.returned) throw new TimeBankError("Os regressos após a saída devem ser os últimos períodos do dia.");
     worked += finish - start;
-    if (interval.returned) { returnedSeen = true; returnedMinutes += finish - start; }
-    else normal.push({ start, end: finish });
+    // The legacy returned flag identifies separate extras before or after the ordinary shift.
+    if (interval.returned) { if (normalSeen) trailingExtraSeen = true; returnedMinutes += finish - start; }
+    else {
+      if (trailingExtraSeen) throw new TimeBankError("Os extras separados devem ficar antes ou depois dos períodos normais, não entre eles.");
+      normalSeen = true; normal.push({ start, end: finish });
+    }
     end = finish;
   }
   const weekend = [0, 6].includes(new Date(input.day + "T12:00:00Z").getUTCDay());

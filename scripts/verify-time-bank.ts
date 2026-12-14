@@ -43,7 +43,7 @@ async function main() {
     async function review(day: string, patch: { morningOnly?: boolean; markReturn?: boolean } = {}) {
       const row = await db.attendanceDay.findUniqueOrThrow({ where: { userId_day: { userId: member.id, day } } });
       const intervals = readIntervals(row.intervals); if (patch.markReturn) intervals[2].returned = true;
-      await reviewBankDay(head, row.id, row.revision, { intervals, kind: row.kind, morningOnly: patch.morningOnly || false, lunchMinutes: row.lunchMinutes, lunchAfter: row.lunchAfter, notes: row.notes, reason: "QA validation" });
+      await reviewBankDay(head, row.id, row.revision, { intervals, kind: row.kind, morningOnly: patch.morningOnly || false, lunchMinutes: row.lunchMinutes, lunchAfter: patch.markReturn ? 0 : row.lunchAfter, notes: row.notes, reason: "QA validation" });
       return db.attendanceDay.findUniqueOrThrow({ where: { id: row.id } });
     }
     let normal = await review("2026-12-07"); assert.equal(normal.proposedMinutes, 40);
@@ -80,7 +80,15 @@ async function main() {
       assert.equal(calculateBankDay({ ...sample, morningOnly: false, lunchMinutes: 60, lunchAfter: 0 }).delta, -11);
       console.log("PASS: actual supplied workbook parsed read-only; sample reconciles to punches, not exported EXTRAS. No actual attendance saved.");
     }
-    console.log("PASS: import preview/confirmation, idempotency, scoped permissions, pending balances, concurrent approval, negatives, returns, holidays, reimports, revisions, rejection, opening cutoff, adjustment replay and immutable history. Only fixtures changed.");
+    const earlyIntervals = [{ start: "06:47", end: "07:03", returned: true }, { start: "08:14", end: "12:05", returned: false }, { start: "12:51", end: "17:11", returned: false }];
+    const early = await db.attendanceDay.create({ data: { userId: member.id, day: "2026-01-22", raw: { punches: ["06:47", "07:03", "08:14", "12:05", "12:51", "17:11", "", ""] }, rawHash: tag, sourceName: "QA early extra", importId: preview.id, intervals: earlyIntervals, lunchMinutes: 60, lunchAfter: 0, scheduleStart: "08:30", scheduleEnd: "17:30" } });
+    await reviewBankDay(head, early.id, early.revision, { intervals: earlyIntervals, kind: "NORMAL", morningOnly: false, lunchMinutes: 60, lunchAfter: 0, notes: "QA early extra", reason: "QA early separate extra and ordinary work" });
+    const readyEarly = await db.attendanceDay.findUniqueOrThrow({ where: { id: early.id } });
+    assert.equal(readyEarly.proposedMinutes, 13); assert.equal(readyEarly.status, "READY");
+    await approveBankDays(head, [{ id: early.id, revision: readyEarly.revision }]);
+    const approvedEarly = await db.attendanceDay.findUniqueOrThrow({ where: { id: early.id } });
+    assert.equal(approvedEarly.approvedMinutes, 13); assert.deepEqual(approvedEarly.intervals, earlyIntervals); assert.deepEqual(approvedEarly.raw, early.raw);
+    console.log("PASS: import preview/confirmation, idempotency, scoped permissions, pending balances, concurrent approval, negatives, separate early/late extras, holidays, reimports, revisions, rejection, opening cutoff, adjustment replay and immutable history. Only fixtures changed.");
   } finally {
     await db.timeBankEvent.deleteMany({ where: { userId: { in: ids } } });
     await db.timeBankMovement.deleteMany({ where: { userId: { in: ids } } });
