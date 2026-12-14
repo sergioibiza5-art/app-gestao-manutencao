@@ -1,0 +1,6565 @@
+{
+  "at": "2026-12-14T11:34:37.541Z",
+  "summary": {
+    "trackedPeople": 17,
+    "productionPeople": 15,
+    "totalPending": 160,
+    "productionPending": 153,
+    "productionCategories": {
+      "Horas em falta": 72,
+      "Sem picagens": 64,
+      "Picagens incompletas": 3,
+      "Justificação por confirmar": 10,
+      "Erro / pausa por corrigir": 4
+    },
+    "allCategories": {
+      "Horas em falta": 74,
+      "Sem picagens": 65,
+      "Picagens incompletas": 3,
+      "Justificação por confirmar": 13,
+      "Erro / pausa por corrigir": 5
+    },
+    "missingOpenings": [],
+    "unusualApprovedLunches": 14
+  },
+  "people": [
+    {
+      "name": "Ana Esteves",
+      "code": "91",
+      "department": "Esterilização",
+      "pending": 4,
+      "opening": 0,
+      "openingThrough": "2025-12-31",
+      "balanceThroughNovember": 730,
+      "postNovemberMovements": 0
+    },
+    {
+      "name": "Ana Maria Sousa",
+      "code": "1001",
+      "department": "Produção",
+      "pending": 11,
+      "opening": 25,
+      "openingThrough": "2025-12-31",
+      "balanceThroughNovember": 767,
+      "postNovemberMovements": 0
+    },
+    {
+      "name": "Catarina Magalhães",
+      "code": "88",
+      "department": "Produção",
+      "pending": 1,
+      "opening": 0,
+      "openingThrough": "2025-12-31",
+      "balanceThroughNovember": 676,
+      "postNovemberMovements": 0
+    },
+    {
+      "name": "Catarina Moreira",
+      "code": "1030",
+      "department": "Produção",
+      "pending": 20,
+      "opening": 0,
+      "openingThrough": "2025-12-31",
+      "balanceThroughNovember": 0,
+      "postNovemberMovements": 0
+    },
+    {
+      "name": "Célia Ribeiro",
+      "code": "1021",
+      "department": "Produção",
+      "pending": 1,
+      "opening": 0,
+      "openingThrough": "2025-12-31",
+      "balanceThroughNovember": -574,
+      "postNovemberMovements": 0
+    },
+    {
+      "name": "Ermelinda Sousa",
+      "code": "60",
+      "department": "Produção",
+      "pending": 7,
+      "opening": -240,
+      "openingThrough": "2025-12-31",
+      "balanceThroughNovember": 720,
+      "postNovemberMovements": 0
+    },
+    {
+      "name": "Eugénia Rocha",
+      "code": "1005",
+      "department": "Produção",
+      "pending": 5,
+      "opening": -69,
+      "openingThrough": "2025-12-31",
+      "balanceThroughNovember": 1043,
+      "postNovemberMovements": 0
+    },
+    {
+      "name": "Ezequiel Silva",
+      "code": "67",
+      "department": "Produção",
+      "pending": 37,
+      "opening": 261,
+      "openingThrough": "2025-12-31",
+      "balanceThroughNovember": 587,
+      "postNovemberMovements": 0
+    },
+    {
+      "name": "Luisa Moreira",
+      "code": "1017",
+      "department": "Produção",
+      "pending": 4,
+      "opening": 0,
+      "openingThrough": "2025-12-31",
+      "balanceThroughNovember": 670,
+      "postNovemberMovements": 0
+    },
+    {
+      "name": "Mafalda Costa",
+      "code": "50",
+      "department": "Produção",
+      "pending": 30,
+      "opening": 2975,
+      "openingThrough": "2025-12-31",
+      "balanceThroughNovember": 2014,
+      "postNovemberMovements": 0
+    },
+    {
+      "name": "Marta Pinto",
+      "code": "65",
+      "department": "Produção",
+      "pending": 1,
+      "opening": 326,
+      "openingThrough": "2025-12-31",
+      "balanceThroughNovember": 2159,
+      "postNovemberMovements": 0
+    },
+    {
+      "name": "Nilza Cruz",
+      "code": "1016",
+      "department": "Produção",
+      "pending": 20,
+      "opening": 0,
+      "openingThrough": "2025-12-31",
+      "balanceThroughNovember": 1580,
+      "postNovemberMovements": 0
+    },
+    {
+      "name": "Pedro Rodrigues",
+      "code": "89",
+      "department": "Esterilização",
+      "pending": 3,
+      "opening": 0,
+      "openingThrough": "2025-12-31",
+      "balanceThroughNovember": 547,
+      "postNovemberMovements": 0
+    },
+    {
+      "name": "Sandra Monteiro",
+      "code": "1027",
+      "department": "Produção",
+      "pending": 3,
+      "opening": 0,
+      "openingThrough": "2025-12-31",
+      "balanceThroughNovember": 152,
+      "postNovemberMovements": 0
+    },
+    {
+      "name": "Sara Ribeiro",
+      "code": "1018",
+      "department": "Produção",
+      "pending": 5,
+      "opening": 0,
+      "openingThrough": "2025-12-31",
+      "balanceThroughNovember": 664,
+      "postNovemberMovements": 0
+    },
+    {
+      "name": "Susana Pereira",
+      "code": "1002",
+      "department": "Produção",
+      "pending": 8,
+      "opening": 16,
+      "openingThrough": "2025-12-31",
+      "balanceThroughNovember": 935,
+      "postNovemberMovements": 0
+    },
+    {
+      "name": "Vitor Leitão",
+      "code": "1025",
+      "department": "Produção",
+      "pending": 0,
+      "opening": 0,
+      "openingThrough": "2025-12-31",
+      "balanceThroughNovember": 70,
+      "postNovemberMovements": 0
+    }
+  ],
+  "pending": [
+    {
+      "id": "39ccb1f3-a6c3-4b79-b670-8a705326f92c",
+      "name": "Mafalda Costa",
+      "code": "50",
+      "department": "Produção",
+      "day": "2026-01-09",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -35,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 35,
+        "delta": -35,
+        "credit": 0,
+        "worked": 445,
+        "ignored": 0,
+        "effective": 445,
+        "lunchActual": 71,
+        "lunchDeduction": 0,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": false,
+        "scheduleAdjustment": 0,
+        "consideredIntervals": [
+          {
+            "end": "12:40",
+            "start": "09:04",
+            "returned": false
+          },
+          {
+            "end": "17:40",
+            "start": "13:51",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "09:04",
+          "end": "12:40",
+          "returned": false
+        },
+        {
+          "start": "13:51",
+          "end": "17:40",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "57ddef5a-2f78-4194-8f83-e9775bc83b65",
+      "name": "Mafalda Costa",
+      "code": "50",
+      "department": "Produção",
+      "day": "2026-01-16",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -22,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 22,
+        "delta": -22,
+        "credit": 0,
+        "worked": 458,
+        "ignored": 0,
+        "effective": 458,
+        "lunchActual": 66,
+        "lunchDeduction": 0,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": false,
+        "scheduleAdjustment": 0,
+        "consideredIntervals": [
+          {
+            "end": "12:34",
+            "start": "08:34",
+            "returned": false
+          },
+          {
+            "end": "17:18",
+            "start": "13:40",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "08:34",
+          "end": "12:34",
+          "returned": false
+        },
+        {
+          "start": "13:40",
+          "end": "17:18",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "4b2a8e4a-c0fa-4378-8177-47ebaa1fda37",
+      "name": "Ezequiel Silva",
+      "code": "67",
+      "department": "Produção",
+      "day": "2026-01-19",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "-",
+      "notes": "-",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "3234725e-d219-4db1-b93f-02bd46eaf6f0",
+      "name": "Mafalda Costa",
+      "code": "50",
+      "department": "Produção",
+      "day": "2026-01-23",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -23,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 23,
+        "delta": -23,
+        "credit": 0,
+        "worked": 457,
+        "ignored": 0,
+        "effective": 457,
+        "lunchActual": 60,
+        "lunchDeduction": 0,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": false,
+        "scheduleAdjustment": 0,
+        "consideredIntervals": [
+          {
+            "end": "12:01",
+            "start": "08:37",
+            "returned": false
+          },
+          {
+            "end": "17:14",
+            "start": "13:01",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "08:37",
+          "end": "12:01",
+          "returned": false
+        },
+        {
+          "start": "13:01",
+          "end": "17:14",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "26cc1067-b542-42f0-837c-4f817cd03273",
+      "name": "Mafalda Costa",
+      "code": "50",
+      "department": "Produção",
+      "day": "2026-02-06",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -13,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 13,
+        "delta": -13,
+        "credit": 0,
+        "worked": 467,
+        "ignored": 0,
+        "effective": 467,
+        "lunchActual": 61,
+        "lunchDeduction": 0,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": false,
+        "scheduleAdjustment": 0,
+        "consideredIntervals": [
+          {
+            "end": "12:47",
+            "start": "08:34",
+            "returned": false
+          },
+          {
+            "end": "17:22",
+            "start": "13:48",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "08:34",
+          "end": "12:47",
+          "returned": false
+        },
+        {
+          "start": "13:48",
+          "end": "17:22",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "f9f2ed5e-7239-4654-8edc-1ef8c9e196a0",
+      "name": "Ermelinda Sousa",
+      "code": "60",
+      "department": "Produção",
+      "day": "2026-02-10",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -15,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 15,
+        "delta": -15,
+        "credit": 0,
+        "worked": 476,
+        "ignored": 0,
+        "effective": 465,
+        "lunchActual": 19,
+        "lunchDeduction": 11,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": false,
+        "scheduleAdjustment": 0,
+        "consideredIntervals": [
+          {
+            "end": "11:33",
+            "start": "06:46",
+            "returned": false
+          },
+          {
+            "end": "15:01",
+            "start": "11:52",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "06:46",
+          "end": "11:33",
+          "returned": false
+        },
+        {
+          "start": "11:52",
+          "end": "15:01",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "2e0a989e-75c5-4208-83b2-f91b476f637b",
+      "name": "Eugénia Rocha",
+      "code": "1005",
+      "department": "Produção",
+      "day": "2026-02-10",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -228,
+      "approved": 0,
+      "observation": "Declaração de Presença/Outros",
+      "notes": "Declaração de Presença/Outros",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 228,
+        "delta": -228,
+        "credit": 0,
+        "worked": 265,
+        "ignored": 0,
+        "effective": 252,
+        "lunchActual": 25,
+        "lunchDeduction": 5,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -8,
+        "consideredIntervals": [
+          {
+            "end": "12:00",
+            "start": "09:00",
+            "returned": false
+          },
+          {
+            "end": "13:42",
+            "start": "12:25",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "08:52",
+          "end": "12:00",
+          "returned": false
+        },
+        {
+          "start": "12:25",
+          "end": "13:42",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "72d483ac-a26f-4278-8f37-c1aaca22b0ea",
+      "name": "Ezequiel Silva",
+      "code": "67",
+      "department": "Produção",
+      "day": "2026-02-12",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "Lic. Parental",
+      "notes": "Lic. Parental",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "1ef87007-4c39-48df-8275-8c1a2aed618f",
+      "name": "Ezequiel Silva",
+      "code": "67",
+      "department": "Produção",
+      "day": "2026-02-13",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "Lic. Parental",
+      "notes": "Lic. Parental",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "b83938b7-a7a3-4fb4-8cd4-8dac4e040009",
+      "name": "Mafalda Costa",
+      "code": "50",
+      "department": "Produção",
+      "day": "2026-02-13",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -22,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 22,
+        "delta": -22,
+        "credit": 0,
+        "worked": 460,
+        "ignored": 0,
+        "effective": 458,
+        "lunchActual": 58,
+        "lunchDeduction": 2,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": false,
+        "scheduleAdjustment": 0,
+        "consideredIntervals": [
+          {
+            "end": "12:37",
+            "start": "08:41",
+            "returned": false
+          },
+          {
+            "end": "17:19",
+            "start": "13:35",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "08:41",
+          "end": "12:37",
+          "returned": false
+        },
+        {
+          "start": "13:35",
+          "end": "17:19",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "19d606ed-ec27-4a0a-b2f1-ddedb114889c",
+      "name": "Ezequiel Silva",
+      "code": "67",
+      "department": "Produção",
+      "day": "2026-02-16",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "Lic. Parental",
+      "notes": "Lic. Parental",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "497735b1-8db0-4b4a-9e33-21f13297d057",
+      "name": "Ezequiel Silva",
+      "code": "67",
+      "department": "Produção",
+      "day": "2026-02-17",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "Lic. Parental",
+      "notes": "Lic. Parental",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "1d5f829c-6864-4877-8713-14371eca7919",
+      "name": "Ezequiel Silva",
+      "code": "67",
+      "department": "Produção",
+      "day": "2026-02-18",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "Lic. Parental",
+      "notes": "Lic. Parental",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "3030a8a8-a173-4eda-bc5c-c5264ffd85ea",
+      "name": "Ezequiel Silva",
+      "code": "67",
+      "department": "Produção",
+      "day": "2026-02-19",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "Lic. Parental",
+      "notes": "Lic. Parental",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "628b52d3-0900-4b80-a384-1f285e10c4e7",
+      "name": "Mafalda Costa",
+      "code": "50",
+      "department": "Produção",
+      "day": "2026-02-20",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -23,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 23,
+        "delta": -23,
+        "credit": 0,
+        "worked": 462,
+        "ignored": 0,
+        "effective": 457,
+        "lunchActual": 55,
+        "lunchDeduction": 5,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": false,
+        "scheduleAdjustment": 0,
+        "consideredIntervals": [
+          {
+            "end": "12:47",
+            "start": "08:34",
+            "returned": false
+          },
+          {
+            "end": "17:11",
+            "start": "13:42",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "08:34",
+          "end": "12:47",
+          "returned": false
+        },
+        {
+          "start": "13:42",
+          "end": "17:11",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "26c1eecb-8953-44d9-84f0-1b6d61248d99",
+      "name": "Ezequiel Silva",
+      "code": "67",
+      "department": "Produção",
+      "day": "2026-02-20",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "Lic. Parental",
+      "notes": "Lic. Parental",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "c1c08b0b-165c-49a5-ba8a-960d4fcddd44",
+      "name": "Ezequiel Silva",
+      "code": "67",
+      "department": "Produção",
+      "day": "2026-02-23",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "Lic. Parental",
+      "notes": "Lic. Parental",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "9c99e9d6-c2cd-4428-bf60-61da170dcc09",
+      "name": "Ezequiel Silva",
+      "code": "67",
+      "department": "Produção",
+      "day": "2026-02-24",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "Lic. Parental",
+      "notes": "Lic. Parental",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "c1efdb7d-3894-4a6e-b504-a4ced73ba77e",
+      "name": "Mafalda Costa",
+      "code": "50",
+      "department": "Produção",
+      "day": "2026-02-25",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -11,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 11,
+        "delta": -11,
+        "credit": 0,
+        "worked": 510,
+        "ignored": 0,
+        "effective": 469,
+        "lunchActual": 19,
+        "lunchDeduction": 41,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": false,
+        "scheduleAdjustment": 0,
+        "consideredIntervals": [
+          {
+            "end": "07:14",
+            "start": "06:57",
+            "returned": false
+          },
+          {
+            "end": "07:44",
+            "start": "07:33",
+            "returned": false
+          },
+          {
+            "end": "12:34",
+            "start": "08:07",
+            "returned": false
+          },
+          {
+            "end": "17:11",
+            "start": "13:36",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "06:57",
+          "end": "07:14",
+          "returned": false
+        },
+        {
+          "start": "07:33",
+          "end": "07:44",
+          "returned": false
+        },
+        {
+          "start": "08:07",
+          "end": "12:34",
+          "returned": false
+        },
+        {
+          "start": "13:36",
+          "end": "17:11",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "79d007d0-0b64-4fcc-820b-1e3634fc4944",
+      "name": "Ezequiel Silva",
+      "code": "67",
+      "department": "Produção",
+      "day": "2026-02-25",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "Lic. Parental",
+      "notes": "Lic. Parental",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "52bb4aae-a27d-4661-adac-5c91182d55e2",
+      "name": "Ezequiel Silva",
+      "code": "67",
+      "department": "Produção",
+      "day": "2026-02-26",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "Lic. Parental",
+      "notes": "Lic. Parental",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "ac9a71ae-234e-46b9-a85f-4cda4fce301e",
+      "name": "Ezequiel Silva",
+      "code": "67",
+      "department": "Produção",
+      "day": "2026-02-27",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "Lic. Parental",
+      "notes": "Lic. Parental",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "c753d419-508b-464d-a21b-92fa747e04fd",
+      "name": "Ezequiel Silva",
+      "code": "67",
+      "department": "Produção",
+      "day": "2026-03-02",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "Lic. Parental",
+      "notes": "Lic. Parental",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "ffe24410-3941-4a09-8335-17efd92451d3",
+      "name": "Ezequiel Silva",
+      "code": "67",
+      "department": "Produção",
+      "day": "2026-03-03",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "Lic. Parental",
+      "notes": "Lic. Parental",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "f84edfa5-ce27-49ce-9f99-74ac80f59cb6",
+      "name": "Susana Pereira",
+      "code": "1002",
+      "department": "Produção",
+      "day": "2026-03-03",
+      "status": "PENDING",
+      "category": "Picagens incompletas",
+      "kind": "EXEMPT",
+      "proposed": null,
+      "approved": 0,
+      "observation": "Meio Dia de Férias",
+      "notes": "Meio Dia de Férias",
+      "calculation": {
+        "error": "Corrige as entradas e saídas incompletas ou inválidas."
+      },
+      "intervals": [
+        {
+          "start": "08:52",
+          "end": "12:20",
+          "returned": false
+        },
+        {
+          "start": "12:44",
+          "end": "",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "885ca791-b53f-422b-bb0f-2fa678d71e1d",
+      "name": "Ezequiel Silva",
+      "code": "67",
+      "department": "Produção",
+      "day": "2026-03-04",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "Lic. Parental",
+      "notes": "Lic. Parental",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "75038ed1-66c7-4e55-8a48-5599c967ac27",
+      "name": "Ana Maria Sousa",
+      "code": "1001",
+      "department": "Produção",
+      "day": "2026-03-05",
+      "status": "PENDING",
+      "category": "Justificação por confirmar",
+      "kind": "EXEMPT",
+      "proposed": 0,
+      "approved": 0,
+      "observation": "Meio Dia de Férias",
+      "notes": "Meio Dia de Férias",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 0,
+        "delta": 0,
+        "credit": 0,
+        "worked": 190,
+        "ignored": 0,
+        "effective": 152,
+        "lunchActual": 0,
+        "reviewReason": "Ausência justificada com picagens: falta confirmar a duração da ausência.",
+        "lunchDeduction": 30,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -8,
+        "consideredIntervals": [
+          {
+            "end": "12:02",
+            "start": "09:00",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "08:52",
+          "end": "12:02",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "0737b786-cd86-487f-aa94-ee5e92a8c7d9",
+      "name": "Ezequiel Silva",
+      "code": "67",
+      "department": "Produção",
+      "day": "2026-03-05",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "Lic. Parental",
+      "notes": "Lic. Parental",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "9008f575-b5b5-4ff5-ad9f-d86f6ad7fdf2",
+      "name": "Ezequiel Silva",
+      "code": "67",
+      "department": "Produção",
+      "day": "2026-03-06",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "Lic. Parental",
+      "notes": "Lic. Parental",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "bab65c15-38ed-485f-8cd8-1d41a8ac0be1",
+      "name": "Mafalda Costa",
+      "code": "50",
+      "department": "Produção",
+      "day": "2026-03-06",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -41,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 41,
+        "delta": -41,
+        "credit": 0,
+        "worked": 454,
+        "ignored": 0,
+        "effective": 439,
+        "lunchActual": 54,
+        "lunchDeduction": 6,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -9,
+        "consideredIntervals": [
+          {
+            "end": "13:03",
+            "start": "08:41",
+            "returned": false
+          },
+          {
+            "end": "17:00",
+            "start": "13:57",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "08:41",
+          "end": "13:03",
+          "returned": false
+        },
+        {
+          "start": "13:57",
+          "end": "17:09",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "98a5ab3f-47b4-44e4-a0ef-dfa5b659fd61",
+      "name": "Marta Pinto",
+      "code": "65",
+      "department": "Produção",
+      "day": "2026-03-06",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -162,
+      "approved": 0,
+      "observation": "Declaração de Presença/Outros",
+      "notes": "Declaração de Presença/Outros",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 162,
+        "delta": -162,
+        "credit": 0,
+        "worked": 351,
+        "ignored": 0,
+        "effective": 318,
+        "lunchActual": 0,
+        "lunchDeduction": 30,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -3,
+        "consideredIntervals": [
+          {
+            "end": "17:30",
+            "start": "11:42",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "11:42",
+          "end": "17:33",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "95f6805a-080c-4470-8532-9bf4e8b15eb2",
+      "name": "Ezequiel Silva",
+      "code": "67",
+      "department": "Produção",
+      "day": "2026-03-09",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "Lic. Parental",
+      "notes": "Lic. Parental",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "6ddafcc0-f5d2-4d07-ac58-6f89c4d0b9f0",
+      "name": "Ezequiel Silva",
+      "code": "67",
+      "department": "Produção",
+      "day": "2026-03-10",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "Lic. Parental",
+      "notes": "Lic. Parental",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "071c2ca0-c772-4437-baee-fe8de8bee9fb",
+      "name": "Ermelinda Sousa",
+      "code": "60",
+      "department": "Produção",
+      "day": "2026-03-11",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -13,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 13,
+        "delta": -13,
+        "credit": 0,
+        "worked": 488,
+        "ignored": 0,
+        "effective": 467,
+        "lunchActual": 18,
+        "lunchDeduction": 12,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -9,
+        "consideredIntervals": [
+          {
+            "end": "11:37",
+            "start": "07:13",
+            "returned": false
+          },
+          {
+            "end": "15:30",
+            "start": "11:55",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "07:13",
+          "end": "11:37",
+          "returned": false
+        },
+        {
+          "start": "11:55",
+          "end": "15:39",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "61385dcc-aee4-442c-b58a-e5e396806a79",
+      "name": "Ezequiel Silva",
+      "code": "67",
+      "department": "Produção",
+      "day": "2026-03-11",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "Lic. Parental",
+      "notes": "Lic. Parental",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "158c930e-7734-4fbd-8c0b-c0ceb4a4a90a",
+      "name": "Ezequiel Silva",
+      "code": "67",
+      "department": "Produção",
+      "day": "2026-03-12",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "Lic. Parental",
+      "notes": "Lic. Parental",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "95c5ce60-7601-4420-aab6-e26a0eacfb61",
+      "name": "Mafalda Costa",
+      "code": "50",
+      "department": "Produção",
+      "day": "2026-03-13",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -21,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 21,
+        "delta": -21,
+        "credit": 0,
+        "worked": 459,
+        "ignored": 0,
+        "effective": 459,
+        "lunchActual": 62,
+        "lunchDeduction": 0,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": false,
+        "scheduleAdjustment": 0,
+        "consideredIntervals": [
+          {
+            "end": "12:36",
+            "start": "08:36",
+            "returned": false
+          },
+          {
+            "end": "17:17",
+            "start": "13:38",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "08:36",
+          "end": "12:36",
+          "returned": false
+        },
+        {
+          "start": "13:38",
+          "end": "17:17",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "5bffb823-ab62-4fce-913c-74ee3ee56095",
+      "name": "Ezequiel Silva",
+      "code": "67",
+      "department": "Produção",
+      "day": "2026-03-13",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "Lic. Parental",
+      "notes": "Lic. Parental",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "aedba430-7b7a-4569-95f2-31be663e0deb",
+      "name": "Mafalda Costa",
+      "code": "50",
+      "department": "Produção",
+      "day": "2026-03-18",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -249,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 249,
+        "delta": -249,
+        "credit": 0,
+        "worked": 286,
+        "ignored": 0,
+        "effective": 231,
+        "lunchActual": 0,
+        "lunchDeduction": 60,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": 5,
+        "consideredIntervals": [
+          {
+            "end": "12:51",
+            "start": "08:00",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "08:05",
+          "end": "12:51",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "cc5673ce-a57f-4795-ad53-db2a0c426610",
+      "name": "Susana Pereira",
+      "code": "1002",
+      "department": "Produção",
+      "day": "2026-03-19",
+      "status": "PENDING",
+      "category": "Justificação por confirmar",
+      "kind": "EXEMPT",
+      "proposed": 0,
+      "approved": 0,
+      "observation": "Meio Dia de Férias",
+      "notes": "Meio Dia de Férias",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 0,
+        "delta": 0,
+        "credit": 0,
+        "worked": 188,
+        "ignored": 0,
+        "effective": 152,
+        "lunchActual": 0,
+        "reviewReason": "Ausência justificada com picagens: falta confirmar a duração da ausência.",
+        "lunchDeduction": 30,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -6,
+        "consideredIntervals": [
+          {
+            "end": "12:02",
+            "start": "09:00",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "08:54",
+          "end": "12:02",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "7c78fdd2-ea7c-4f13-a606-2af98aa04d53",
+      "name": "Ana Maria Sousa",
+      "code": "1001",
+      "department": "Produção",
+      "day": "2026-03-20",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -42,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 42,
+        "delta": -42,
+        "credit": 0,
+        "worked": 449,
+        "ignored": 0,
+        "effective": 438,
+        "lunchActual": 19,
+        "lunchDeduction": 11,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": false,
+        "scheduleAdjustment": 0,
+        "consideredIntervals": [
+          {
+            "end": "11:41",
+            "start": "07:52",
+            "returned": false
+          },
+          {
+            "end": "15:40",
+            "start": "12:00",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "07:52",
+          "end": "11:41",
+          "returned": false
+        },
+        {
+          "start": "12:00",
+          "end": "15:40",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "9503f346-9a31-4a58-b9d5-9e57072648c5",
+      "name": "Mafalda Costa",
+      "code": "50",
+      "department": "Produção",
+      "day": "2026-03-27",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -35,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 35,
+        "delta": -35,
+        "credit": 0,
+        "worked": 454,
+        "ignored": 0,
+        "effective": 445,
+        "lunchActual": 65,
+        "lunchDeduction": 0,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -9,
+        "consideredIntervals": [
+          {
+            "end": "12:29",
+            "start": "08:30",
+            "returned": false
+          },
+          {
+            "end": "17:00",
+            "start": "13:34",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "08:30",
+          "end": "12:29",
+          "returned": false
+        },
+        {
+          "start": "13:34",
+          "end": "17:09",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "ffe06130-7a60-46fb-aa5f-6205177d6d11",
+      "name": "Ana Maria Sousa",
+      "code": "1001",
+      "department": "Produção",
+      "day": "2026-03-30",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -57,
+      "approved": 0,
+      "observation": "Declaração de Presença/Outros",
+      "notes": "Declaração de Presença/Outros",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 57,
+        "delta": -57,
+        "credit": 0,
+        "worked": 444,
+        "ignored": 0,
+        "effective": 423,
+        "lunchActual": 15,
+        "lunchDeduction": 15,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -6,
+        "consideredIntervals": [
+          {
+            "end": "12:02",
+            "start": "09:00",
+            "returned": false
+          },
+          {
+            "end": "16:33",
+            "start": "12:17",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "08:54",
+          "end": "12:02",
+          "returned": false
+        },
+        {
+          "start": "12:17",
+          "end": "16:33",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "e1359e50-2c70-46e5-a8c8-b5b9af115049",
+      "name": "Mafalda Costa",
+      "code": "50",
+      "department": "Produção",
+      "day": "2026-04-07",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -18,
+      "approved": 0,
+      "observation": "Declaração de Presença/Outros",
+      "notes": "Declaração de Presença/Outros",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 18,
+        "delta": -18,
+        "credit": 0,
+        "worked": 462,
+        "ignored": 0,
+        "effective": 462,
+        "lunchActual": 81,
+        "lunchDeduction": 0,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": false,
+        "scheduleAdjustment": 0,
+        "consideredIntervals": [
+          {
+            "end": "06:42",
+            "start": "06:11",
+            "returned": false
+          },
+          {
+            "end": "12:54",
+            "start": "08:03",
+            "returned": false
+          },
+          {
+            "end": "16:14",
+            "start": "13:54",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "06:11",
+          "end": "06:42",
+          "returned": false
+        },
+        {
+          "start": "08:03",
+          "end": "12:54",
+          "returned": false
+        },
+        {
+          "start": "13:54",
+          "end": "16:14",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "f40e406f-4d17-422b-9d73-2c3f80ae55fb",
+      "name": "Eugénia Rocha",
+      "code": "1005",
+      "department": "Produção",
+      "day": "2026-04-13",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -212,
+      "approved": 0,
+      "observation": "Declaração de Presença/Outros",
+      "notes": "Declaração de Presença/Outros",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 212,
+        "delta": -212,
+        "credit": 0,
+        "worked": 298,
+        "ignored": 0,
+        "effective": 268,
+        "lunchActual": 0,
+        "lunchDeduction": 30,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": false,
+        "scheduleAdjustment": 0,
+        "consideredIntervals": [
+          {
+            "end": "17:30",
+            "start": "12:32",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "12:32",
+          "end": "17:30",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "64fba095-f440-4e8d-8909-1c67f9d3af56",
+      "name": "Mafalda Costa",
+      "code": "50",
+      "department": "Produção",
+      "day": "2026-04-17",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -18,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 18,
+        "delta": -18,
+        "credit": 0,
+        "worked": 463,
+        "ignored": 0,
+        "effective": 462,
+        "lunchActual": 59,
+        "lunchDeduction": 1,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": false,
+        "scheduleAdjustment": 0,
+        "consideredIntervals": [
+          {
+            "end": "12:42",
+            "start": "08:33",
+            "returned": false
+          },
+          {
+            "end": "17:15",
+            "start": "13:41",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "08:33",
+          "end": "12:42",
+          "returned": false
+        },
+        {
+          "start": "13:41",
+          "end": "17:15",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "83260e5c-a65c-4cc4-828b-797730464655",
+      "name": "Ezequiel Silva",
+      "code": "67",
+      "department": "Produção",
+      "day": "2026-04-23",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -20,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 20,
+        "delta": -20,
+        "credit": 0,
+        "worked": 470,
+        "ignored": 0,
+        "effective": 460,
+        "lunchActual": 50,
+        "lunchDeduction": 0,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -10,
+        "consideredIntervals": [
+          {
+            "end": "11:58",
+            "start": "09:00",
+            "returned": false
+          },
+          {
+            "end": "17:30",
+            "start": "12:48",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "08:52",
+          "end": "11:58",
+          "returned": false
+        },
+        {
+          "start": "12:48",
+          "end": "17:32",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "3e7a9da4-c12c-4168-bb7b-9b662fa15006",
+      "name": "Mafalda Costa",
+      "code": "50",
+      "department": "Produção",
+      "day": "2026-04-24",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -22,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 22,
+        "delta": -22,
+        "credit": 0,
+        "worked": 475,
+        "ignored": 0,
+        "effective": 458,
+        "lunchActual": 43,
+        "lunchDeduction": 17,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": false,
+        "scheduleAdjustment": 0,
+        "consideredIntervals": [
+          {
+            "end": "12:16",
+            "start": "08:39",
+            "returned": false
+          },
+          {
+            "end": "17:17",
+            "start": "12:59",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "08:39",
+          "end": "12:16",
+          "returned": false
+        },
+        {
+          "start": "12:59",
+          "end": "17:17",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "39ee0c27-262b-405d-8a0f-550eb344b9be",
+      "name": "Nilza Cruz",
+      "code": "1016",
+      "department": "Produção",
+      "day": "2026-05-04",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "a59d6c67-6f91-4152-b4d4-b7bec9694878",
+      "name": "Nilza Cruz",
+      "code": "1016",
+      "department": "Produção",
+      "day": "2026-05-05",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "976beb99-24da-42a4-865e-d9ae1ab8d727",
+      "name": "Nilza Cruz",
+      "code": "1016",
+      "department": "Produção",
+      "day": "2026-05-06",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "a0d7eaef-4777-41fa-a28b-60d743aa3eb4",
+      "name": "Nilza Cruz",
+      "code": "1016",
+      "department": "Produção",
+      "day": "2026-05-07",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "e7bd0c7c-389e-4c07-be42-4c7d55d593c8",
+      "name": "Nilza Cruz",
+      "code": "1016",
+      "department": "Produção",
+      "day": "2026-05-08",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "8ff38c84-8b74-41d4-b32a-f461644ee15a",
+      "name": "Nilza Cruz",
+      "code": "1016",
+      "department": "Produção",
+      "day": "2026-05-11",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "7651748f-ded9-49f3-8551-dd0598df3b03",
+      "name": "Nilza Cruz",
+      "code": "1016",
+      "department": "Produção",
+      "day": "2026-05-12",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "eeb6eedd-a157-40fa-8038-79533279a8d2",
+      "name": "Nilza Cruz",
+      "code": "1016",
+      "department": "Produção",
+      "day": "2026-05-13",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "28b458e1-61fa-4090-893e-bbe1d7d62afa",
+      "name": "Nilza Cruz",
+      "code": "1016",
+      "department": "Produção",
+      "day": "2026-05-14",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "184c2ba8-9760-4b9f-ba0a-c8982dab4309",
+      "name": "Ana Maria Sousa",
+      "code": "1001",
+      "department": "Produção",
+      "day": "2026-05-14",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -57,
+      "approved": 0,
+      "observation": "Declaração de Presença/Outros",
+      "notes": "Declaração de Presença/Outros",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 57,
+        "delta": -57,
+        "credit": 0,
+        "worked": 426,
+        "ignored": 0,
+        "effective": 423,
+        "lunchActual": 27,
+        "lunchDeduction": 3,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": false,
+        "scheduleAdjustment": 0,
+        "consideredIntervals": [
+          {
+            "end": "12:00",
+            "start": "09:57",
+            "returned": false
+          },
+          {
+            "end": "17:30",
+            "start": "12:27",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "09:57",
+          "end": "12:00",
+          "returned": false
+        },
+        {
+          "start": "12:27",
+          "end": "17:30",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "885e3790-c020-4e9c-9232-cfe07e9d4e5c",
+      "name": "Nilza Cruz",
+      "code": "1016",
+      "department": "Produção",
+      "day": "2026-05-15",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "4c31c096-13e8-443f-b857-2e8fcee0f8a2",
+      "name": "Nilza Cruz",
+      "code": "1016",
+      "department": "Produção",
+      "day": "2026-05-18",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "5097a610-be93-471f-8be4-2236b8fae85f",
+      "name": "Nilza Cruz",
+      "code": "1016",
+      "department": "Produção",
+      "day": "2026-05-19",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "f0f717ed-880a-47ad-af54-eaf91adfc398",
+      "name": "Ana Maria Sousa",
+      "code": "1001",
+      "department": "Produção",
+      "day": "2026-05-20",
+      "status": "PENDING",
+      "category": "Picagens incompletas",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "Declaração de Presença/Outros",
+      "notes": "Declaração de Presença/Outros",
+      "calculation": {
+        "error": "Corrige as entradas e saídas incompletas ou inválidas."
+      },
+      "intervals": [
+        {
+          "start": "08:54",
+          "end": "10:02",
+          "returned": false
+        },
+        {
+          "start": "11:41",
+          "end": "12:06",
+          "returned": false
+        },
+        {
+          "start": "17:32",
+          "end": "",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "3ef9e33d-edd7-4b6b-9665-f8ceb18a1986",
+      "name": "Nilza Cruz",
+      "code": "1016",
+      "department": "Produção",
+      "day": "2026-05-27",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -120,
+      "approved": 0,
+      "observation": "Declaração de Presença/Outros",
+      "notes": "Declaração de Presença/Outros",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 120,
+        "delta": -120,
+        "credit": 0,
+        "worked": 371,
+        "ignored": 0,
+        "effective": 360,
+        "lunchActual": 28,
+        "lunchDeduction": 2,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -9,
+        "consideredIntervals": [
+          {
+            "end": "12:01",
+            "start": "10:30",
+            "returned": false
+          },
+          {
+            "end": "17:00",
+            "start": "12:29",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "10:30",
+          "end": "12:01",
+          "returned": false
+        },
+        {
+          "start": "12:29",
+          "end": "17:09",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "a4c3c343-4f40-454d-ae3c-61a8c836a3d0",
+      "name": "Ermelinda Sousa",
+      "code": "60",
+      "department": "Produção",
+      "day": "2026-05-29",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -89,
+      "approved": 0,
+      "observation": "Declaração de Presença/Outros",
+      "notes": "Declaração de Presença/Outros",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 89,
+        "delta": -89,
+        "credit": 0,
+        "worked": 400,
+        "ignored": 0,
+        "effective": 391,
+        "lunchActual": 21,
+        "lunchDeduction": 9,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": false,
+        "scheduleAdjustment": 0,
+        "consideredIntervals": [
+          {
+            "end": "11:31",
+            "start": "09:02",
+            "returned": false
+          },
+          {
+            "end": "16:03",
+            "start": "11:52",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "09:02",
+          "end": "11:31",
+          "returned": false
+        },
+        {
+          "start": "11:52",
+          "end": "16:03",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "b129bf30-274f-4fd6-95b4-889854e53261",
+      "name": "Ezequiel Silva",
+      "code": "67",
+      "department": "Produção",
+      "day": "2026-06-01",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -119,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 119,
+        "delta": -119,
+        "credit": 0,
+        "worked": 369,
+        "ignored": 0,
+        "effective": 361,
+        "lunchActual": 25,
+        "lunchDeduction": 5,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -3,
+        "consideredIntervals": [
+          {
+            "end": "12:04",
+            "start": "08:00",
+            "returned": false
+          },
+          {
+            "end": "14:31",
+            "start": "12:29",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "07:57",
+          "end": "12:04",
+          "returned": false
+        },
+        {
+          "start": "12:29",
+          "end": "14:31",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "f784ab1b-6f13-4d79-850a-273f3100f139",
+      "name": "Ezequiel Silva",
+      "code": "67",
+      "department": "Produção",
+      "day": "2026-06-17",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -50,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 50,
+        "delta": -50,
+        "credit": 0,
+        "worked": 441,
+        "ignored": 0,
+        "effective": 430,
+        "lunchActual": 25,
+        "lunchDeduction": 5,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -6,
+        "consideredIntervals": [
+          {
+            "end": "12:02",
+            "start": "08:00",
+            "returned": false
+          },
+          {
+            "end": "15:40",
+            "start": "12:27",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "07:54",
+          "end": "12:02",
+          "returned": false
+        },
+        {
+          "start": "12:27",
+          "end": "15:40",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "b75c8284-e36e-46db-bfba-458e28844e63",
+      "name": "Sara Ribeiro",
+      "code": "1018",
+      "department": "Produção",
+      "day": "2026-06-22",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -200,
+      "approved": 0,
+      "observation": "Declaração de Presença/Outros",
+      "notes": "Declaração de Presença/Outros",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 200,
+        "delta": -200,
+        "credit": 0,
+        "worked": 310,
+        "ignored": 0,
+        "effective": 280,
+        "lunchActual": 0,
+        "lunchDeduction": 30,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": false,
+        "scheduleAdjustment": 0,
+        "consideredIntervals": [
+          {
+            "end": "12:01",
+            "start": "06:51",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "06:51",
+          "end": "12:01",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "dc8ad41d-a921-4aa2-bf95-4e9d09a1dbd5",
+      "name": "Ezequiel Silva",
+      "code": "67",
+      "department": "Produção",
+      "day": "2026-06-24",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -12,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 12,
+        "delta": -12,
+        "credit": 0,
+        "worked": 476,
+        "ignored": 0,
+        "effective": 468,
+        "lunchActual": 22,
+        "lunchDeduction": 8,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": false,
+        "scheduleAdjustment": 0,
+        "consideredIntervals": [
+          {
+            "end": "11:38",
+            "start": "07:20",
+            "returned": false
+          },
+          {
+            "end": "15:38",
+            "start": "12:00",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "07:20",
+          "end": "11:38",
+          "returned": false
+        },
+        {
+          "start": "12:00",
+          "end": "15:38",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "6800fd22-657d-4cad-b4e9-acb9a045dbf5",
+      "name": "Ana Maria Sousa",
+      "code": "1001",
+      "department": "Produção",
+      "day": "2026-06-25",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -108,
+      "approved": 0,
+      "observation": "Declaração de Presença/Outros",
+      "notes": "Declaração de Presença/Outros",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 108,
+        "delta": -108,
+        "credit": 0,
+        "worked": 386,
+        "ignored": 0,
+        "effective": 372,
+        "lunchActual": 18,
+        "lunchDeduction": 12,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -2,
+        "consideredIntervals": [
+          {
+            "end": "11:59",
+            "start": "10:18",
+            "returned": false
+          },
+          {
+            "end": "17:00",
+            "start": "12:17",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "10:18",
+          "end": "11:59",
+          "returned": false
+        },
+        {
+          "start": "12:17",
+          "end": "17:02",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "47a9e3a4-8291-48ed-955a-a51a393148ac",
+      "name": "Mafalda Costa",
+      "code": "50",
+      "department": "Produção",
+      "day": "2026-06-25",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -4,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 4,
+        "delta": -4,
+        "credit": 0,
+        "worked": 476,
+        "ignored": 0,
+        "effective": 476,
+        "lunchActual": 64,
+        "lunchDeduction": 0,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": false,
+        "scheduleAdjustment": 0,
+        "consideredIntervals": [
+          {
+            "end": "13:06",
+            "start": "08:12",
+            "returned": false
+          },
+          {
+            "end": "17:12",
+            "start": "14:10",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "08:12",
+          "end": "13:06",
+          "returned": false
+        },
+        {
+          "start": "14:10",
+          "end": "17:12",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "dea533b5-d583-40c9-bdd0-ac729e19fdac",
+      "name": "Nilza Cruz",
+      "code": "1016",
+      "department": "Produção",
+      "day": "2026-06-26",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -136,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 136,
+        "delta": -136,
+        "credit": 0,
+        "worked": 354,
+        "ignored": 0,
+        "effective": 344,
+        "lunchActual": 20,
+        "lunchDeduction": 10,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": false,
+        "scheduleAdjustment": 0,
+        "consideredIntervals": [
+          {
+            "end": "12:07",
+            "start": "06:47",
+            "returned": false
+          },
+          {
+            "end": "13:01",
+            "start": "12:27",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "06:47",
+          "end": "12:07",
+          "returned": false
+        },
+        {
+          "start": "12:27",
+          "end": "13:01",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "9b1666ee-f43c-49f2-bde0-eabf54b82ad5",
+      "name": "Mafalda Costa",
+      "code": "50",
+      "department": "Produção",
+      "day": "2026-06-29",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -2,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 2,
+        "delta": -2,
+        "credit": 0,
+        "worked": 478,
+        "ignored": 0,
+        "effective": 478,
+        "lunchActual": 62,
+        "lunchDeduction": 0,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": 0,
+        "consideredIntervals": [
+          {
+            "end": "12:38",
+            "start": "08:00",
+            "returned": false
+          },
+          {
+            "end": "17:00",
+            "start": "13:40",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "08:07",
+          "end": "12:38",
+          "returned": false
+        },
+        {
+          "start": "13:40",
+          "end": "17:07",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "3200a7b6-cfa6-41a9-9df3-49de6c5a7524",
+      "name": "Ezequiel Silva",
+      "code": "67",
+      "department": "Produção",
+      "day": "2026-07-01",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -15,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 15,
+        "delta": -15,
+        "credit": 0,
+        "worked": 467,
+        "ignored": 0,
+        "effective": 465,
+        "lunchActual": 28,
+        "lunchDeduction": 2,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": false,
+        "scheduleAdjustment": 0,
+        "consideredIntervals": [
+          {
+            "end": "12:01",
+            "start": "07:23",
+            "returned": false
+          },
+          {
+            "end": "15:38",
+            "start": "12:29",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "07:23",
+          "end": "12:01",
+          "returned": false
+        },
+        {
+          "start": "12:29",
+          "end": "15:38",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "a7c13446-ce90-4d14-9f97-ab43d5220323",
+      "name": "Mafalda Costa",
+      "code": "50",
+      "department": "Produção",
+      "day": "2026-07-02",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -4,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 4,
+        "delta": -4,
+        "credit": 0,
+        "worked": 467,
+        "ignored": 0,
+        "effective": 476,
+        "lunchActual": 75,
+        "lunchDeduction": 0,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": 9,
+        "consideredIntervals": [
+          {
+            "end": "13:00",
+            "start": "08:00",
+            "returned": false
+          },
+          {
+            "end": "17:11",
+            "start": "14:15",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "08:09",
+          "end": "13:00",
+          "returned": false
+        },
+        {
+          "start": "14:15",
+          "end": "17:11",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "4117ddcf-f50e-48e6-91f5-62cc2c013670",
+      "name": "Susana Pereira",
+      "code": "1002",
+      "department": "Produção",
+      "day": "2026-07-02",
+      "status": "PENDING",
+      "category": "Justificação por confirmar",
+      "kind": "NORMAL",
+      "proposed": -101,
+      "approved": 0,
+      "observation": "Declaração de Presença/Outros",
+      "notes": "Declaração de Presença/Outros\n02/07/2026: fotografia indica horário 08:30-17:00 e entrada às 10:31; validar. Picagens originais preservadas.",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 101,
+        "delta": -101,
+        "credit": 0,
+        "worked": 384,
+        "ignored": 0,
+        "effective": 379,
+        "lunchActual": 25,
+        "reviewReason": "02/07/2026: fotografia indica horário 08:30-17:00 e entrada às 10:31; validar. Picagens originais preservadas.",
+        "lunchDeduction": 5,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": false,
+        "scheduleAdjustment": 0,
+        "consideredIntervals": [
+          {
+            "end": "12:01",
+            "start": "10:31",
+            "returned": false
+          },
+          {
+            "end": "17:20",
+            "start": "12:26",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "10:31",
+          "end": "12:01",
+          "returned": false
+        },
+        {
+          "start": "12:26",
+          "end": "17:20",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "022a3cd3-ea52-45e4-aecc-dfe8d4b27b1f",
+      "name": "Nilza Cruz",
+      "code": "1016",
+      "department": "Produção",
+      "day": "2026-07-07",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -189,
+      "approved": 0,
+      "observation": "Declaração de Presença/Outros",
+      "notes": "Declaração de Presença/Outros",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 189,
+        "delta": -189,
+        "credit": 0,
+        "worked": 295,
+        "ignored": 0,
+        "effective": 291,
+        "lunchActual": 26,
+        "lunchDeduction": 4,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": false,
+        "scheduleAdjustment": 0,
+        "consideredIntervals": [
+          {
+            "end": "12:00",
+            "start": "08:18",
+            "returned": false
+          },
+          {
+            "end": "13:39",
+            "start": "12:26",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "08:18",
+          "end": "12:00",
+          "returned": false
+        },
+        {
+          "start": "12:26",
+          "end": "13:39",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "569c4521-4b3e-4d4d-a96e-117e229a3cf9",
+      "name": "Ezequiel Silva",
+      "code": "67",
+      "department": "Produção",
+      "day": "2026-07-13",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -55,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 55,
+        "delta": -55,
+        "credit": 0,
+        "worked": 434,
+        "ignored": 0,
+        "effective": 425,
+        "lunchActual": 26,
+        "lunchDeduction": 4,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -5,
+        "consideredIntervals": [
+          {
+            "end": "12:01",
+            "start": "08:00",
+            "returned": false
+          },
+          {
+            "end": "15:35",
+            "start": "12:27",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "07:55",
+          "end": "12:01",
+          "returned": false
+        },
+        {
+          "start": "12:27",
+          "end": "15:35",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "b804663a-8c76-4764-944b-cc415c710f50",
+      "name": "Ezequiel Silva",
+      "code": "67",
+      "department": "Produção",
+      "day": "2026-07-15",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -51,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 51,
+        "delta": -51,
+        "credit": 0,
+        "worked": 438,
+        "ignored": 0,
+        "effective": 429,
+        "lunchActual": 27,
+        "lunchDeduction": 3,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -6,
+        "consideredIntervals": [
+          {
+            "end": "12:01",
+            "start": "08:00",
+            "returned": false
+          },
+          {
+            "end": "15:39",
+            "start": "12:28",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "07:54",
+          "end": "12:01",
+          "returned": false
+        },
+        {
+          "start": "12:28",
+          "end": "15:39",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "8b2d9104-ca38-4862-a3cc-057969abc029",
+      "name": "Eugénia Rocha",
+      "code": "1005",
+      "department": "Produção",
+      "day": "2026-07-20",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -46,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 46,
+        "delta": -46,
+        "credit": 0,
+        "worked": 447,
+        "ignored": 0,
+        "effective": 434,
+        "lunchActual": 22,
+        "lunchDeduction": 8,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -5,
+        "consideredIntervals": [
+          {
+            "end": "11:30",
+            "start": "07:46",
+            "returned": false
+          },
+          {
+            "end": "15:30",
+            "start": "11:52",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "07:46",
+          "end": "11:30",
+          "returned": false
+        },
+        {
+          "start": "11:52",
+          "end": "15:35",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "d591c5fc-5ee6-4c4c-a29a-d6e707e57e50",
+      "name": "Ezequiel Silva",
+      "code": "67",
+      "department": "Produção",
+      "day": "2026-07-21",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -83,
+      "approved": 0,
+      "observation": "Luto",
+      "notes": "Luto",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 83,
+        "delta": -83,
+        "credit": 0,
+        "worked": 408,
+        "ignored": 0,
+        "effective": 397,
+        "lunchActual": 26,
+        "lunchDeduction": 4,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -7,
+        "consideredIntervals": [
+          {
+            "end": "12:01",
+            "start": "08:00",
+            "returned": false
+          },
+          {
+            "end": "15:07",
+            "start": "12:27",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "07:53",
+          "end": "12:01",
+          "returned": false
+        },
+        {
+          "start": "12:27",
+          "end": "15:07",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "82fe7fa2-cf81-4618-9e72-a3072ce56587",
+      "name": "Pedro Rodrigues",
+      "code": "89",
+      "department": "Esterilização",
+      "day": "2026-07-22",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -42,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 42,
+        "delta": -42,
+        "credit": 0,
+        "worked": 448,
+        "ignored": 0,
+        "effective": 438,
+        "lunchActual": 102,
+        "lunchDeduction": 0,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -10,
+        "consideredIntervals": [
+          {
+            "end": "12:23",
+            "start": "08:30",
+            "returned": false
+          },
+          {
+            "end": "17:30",
+            "start": "14:05",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "08:29",
+          "end": "12:23",
+          "returned": false
+        },
+        {
+          "start": "14:05",
+          "end": "17:39",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "ffc55e28-3d0a-4fdd-828d-47c2e92f2456",
+      "name": "Susana Pereira",
+      "code": "1002",
+      "department": "Produção",
+      "day": "2026-07-22",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -81,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 81,
+        "delta": -81,
+        "credit": 0,
+        "worked": 407,
+        "ignored": 0,
+        "effective": 399,
+        "lunchActual": 53,
+        "lunchDeduction": 0,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -8,
+        "consideredIntervals": [
+          {
+            "end": "12:01",
+            "start": "08:00",
+            "returned": false
+          },
+          {
+            "end": "15:32",
+            "start": "12:54",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "07:52",
+          "end": "12:01",
+          "returned": false
+        },
+        {
+          "start": "12:54",
+          "end": "15:32",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "7298f275-f114-4431-9d77-6dc30bafeef9",
+      "name": "Luisa Moreira",
+      "code": "1017",
+      "department": "Produção",
+      "day": "2026-07-22",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -33,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 33,
+        "delta": -33,
+        "credit": 0,
+        "worked": 447,
+        "ignored": 0,
+        "effective": 447,
+        "lunchActual": 48,
+        "lunchDeduction": 0,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": false,
+        "scheduleAdjustment": 0,
+        "consideredIntervals": [
+          {
+            "end": "12:02",
+            "start": "07:48",
+            "returned": false
+          },
+          {
+            "end": "16:03",
+            "start": "12:50",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "07:48",
+          "end": "12:02",
+          "returned": false
+        },
+        {
+          "start": "12:50",
+          "end": "16:03",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "90d1e80c-dfa2-4d95-9cac-b3167b68ef86",
+      "name": "Sara Ribeiro",
+      "code": "1018",
+      "department": "Produção",
+      "day": "2026-07-22",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -36,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 36,
+        "delta": -36,
+        "credit": 0,
+        "worked": 444,
+        "ignored": 0,
+        "effective": 444,
+        "lunchActual": 48,
+        "lunchDeduction": 0,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": false,
+        "scheduleAdjustment": 0,
+        "consideredIntervals": [
+          {
+            "end": "12:02",
+            "start": "07:51",
+            "returned": false
+          },
+          {
+            "end": "16:03",
+            "start": "12:50",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "07:51",
+          "end": "12:02",
+          "returned": false
+        },
+        {
+          "start": "12:50",
+          "end": "16:03",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "e23a03e6-13f1-4223-9af4-7281662b3d52",
+      "name": "Célia Ribeiro",
+      "code": "1021",
+      "department": "Produção",
+      "day": "2026-07-22",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -48,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 48,
+        "delta": -48,
+        "credit": 0,
+        "worked": 432,
+        "ignored": 0,
+        "effective": 432,
+        "lunchActual": 56,
+        "lunchDeduction": 0,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": false,
+        "scheduleAdjustment": 0,
+        "consideredIntervals": [
+          {
+            "end": "12:00",
+            "start": "07:54",
+            "returned": false
+          },
+          {
+            "end": "16:02",
+            "start": "12:56",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "07:54",
+          "end": "12:00",
+          "returned": false
+        },
+        {
+          "start": "12:56",
+          "end": "16:02",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "dfef008b-9f76-44dd-81ec-c14ea3908e48",
+      "name": "Ezequiel Silva",
+      "code": "67",
+      "department": "Produção",
+      "day": "2026-07-22",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -81,
+      "approved": 0,
+      "observation": "Luto",
+      "notes": "Luto",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 81,
+        "delta": -81,
+        "credit": 0,
+        "worked": 407,
+        "ignored": 0,
+        "effective": 399,
+        "lunchActual": 54,
+        "lunchDeduction": 0,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -8,
+        "consideredIntervals": [
+          {
+            "end": "12:01",
+            "start": "08:00",
+            "returned": false
+          },
+          {
+            "end": "15:33",
+            "start": "12:55",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "07:52",
+          "end": "12:01",
+          "returned": false
+        },
+        {
+          "start": "12:55",
+          "end": "15:33",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "02b3b905-7449-4bd3-aafd-2181bfd19b4a",
+      "name": "Ana Maria Sousa",
+      "code": "1001",
+      "department": "Produção",
+      "day": "2026-07-22",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -43,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 43,
+        "delta": -43,
+        "credit": 0,
+        "worked": 437,
+        "ignored": 0,
+        "effective": 437,
+        "lunchActual": 53,
+        "lunchDeduction": 0,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": false,
+        "scheduleAdjustment": 0,
+        "consideredIntervals": [
+          {
+            "end": "12:01",
+            "start": "07:53",
+            "returned": false
+          },
+          {
+            "end": "16:03",
+            "start": "12:54",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "07:53",
+          "end": "12:01",
+          "returned": false
+        },
+        {
+          "start": "12:54",
+          "end": "16:03",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "39380168-4989-4328-8af1-9d9702d6b86e",
+      "name": "Nilza Cruz",
+      "code": "1016",
+      "department": "Produção",
+      "day": "2026-07-22",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -39,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 39,
+        "delta": -39,
+        "credit": 0,
+        "worked": 441,
+        "ignored": 0,
+        "effective": 441,
+        "lunchActual": 53,
+        "lunchDeduction": 0,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": false,
+        "scheduleAdjustment": 0,
+        "consideredIntervals": [
+          {
+            "end": "12:01",
+            "start": "07:48",
+            "returned": false
+          },
+          {
+            "end": "16:02",
+            "start": "12:54",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "07:48",
+          "end": "12:01",
+          "returned": false
+        },
+        {
+          "start": "12:54",
+          "end": "16:02",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "849799f6-082e-4565-9d13-a607159249af",
+      "name": "Mafalda Costa",
+      "code": "50",
+      "department": "Produção",
+      "day": "2026-07-22",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -30,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 30,
+        "delta": -30,
+        "credit": 0,
+        "worked": 450,
+        "ignored": 0,
+        "effective": 450,
+        "lunchActual": 100,
+        "lunchDeduction": 0,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": false,
+        "scheduleAdjustment": 0,
+        "consideredIntervals": [
+          {
+            "end": "12:24",
+            "start": "08:12",
+            "returned": false
+          },
+          {
+            "end": "17:22",
+            "start": "14:04",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "08:12",
+          "end": "12:24",
+          "returned": false
+        },
+        {
+          "start": "14:04",
+          "end": "17:22",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "2083cadf-26c5-47ae-930d-2726fabda99f",
+      "name": "Mafalda Costa",
+      "code": "50",
+      "department": "Produção",
+      "day": "2026-07-27",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -13,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 13,
+        "delta": -13,
+        "credit": 0,
+        "worked": 473,
+        "ignored": 0,
+        "effective": 467,
+        "lunchActual": 73,
+        "lunchDeduction": 0,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -6,
+        "consideredIntervals": [
+          {
+            "end": "12:32",
+            "start": "08:00",
+            "returned": false
+          },
+          {
+            "end": "17:00",
+            "start": "13:45",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "08:02",
+          "end": "12:32",
+          "returned": false
+        },
+        {
+          "start": "13:45",
+          "end": "17:08",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "3f0cba37-8da3-494e-99dd-0713060f1a4b",
+      "name": "Ezequiel Silva",
+      "code": "67",
+      "department": "Produção",
+      "day": "2026-07-29",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -56,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 56,
+        "delta": -56,
+        "credit": 0,
+        "worked": 436,
+        "ignored": 0,
+        "effective": 424,
+        "lunchActual": 25,
+        "lunchDeduction": 5,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -7,
+        "consideredIntervals": [
+          {
+            "end": "12:03",
+            "start": "08:00",
+            "returned": false
+          },
+          {
+            "end": "15:34",
+            "start": "12:28",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "07:53",
+          "end": "12:03",
+          "returned": false
+        },
+        {
+          "start": "12:28",
+          "end": "15:34",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "8b8e9b52-ca9b-4d57-ace9-775c184700f8",
+      "name": "Eugénia Rocha",
+      "code": "1005",
+      "department": "Produção",
+      "day": "2026-07-29",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -44,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 44,
+        "delta": -44,
+        "credit": 0,
+        "worked": 443,
+        "ignored": 0,
+        "effective": 436,
+        "lunchActual": 27,
+        "lunchDeduction": 3,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -4,
+        "consideredIntervals": [
+          {
+            "end": "11:43",
+            "start": "07:44",
+            "returned": false
+          },
+          {
+            "end": "15:30",
+            "start": "12:10",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "07:44",
+          "end": "11:43",
+          "returned": false
+        },
+        {
+          "start": "12:10",
+          "end": "15:34",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "123a35df-44c1-45f1-a8d9-fbf2bf9102a0",
+      "name": "Ezequiel Silva",
+      "code": "67",
+      "department": "Produção",
+      "day": "2026-08-03",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -55,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 55,
+        "delta": -55,
+        "credit": 0,
+        "worked": 430,
+        "ignored": 0,
+        "effective": 425,
+        "lunchActual": 28,
+        "lunchDeduction": 2,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -3,
+        "consideredIntervals": [
+          {
+            "end": "12:01",
+            "start": "08:00",
+            "returned": false
+          },
+          {
+            "end": "15:35",
+            "start": "12:29",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "07:57",
+          "end": "12:01",
+          "returned": false
+        },
+        {
+          "start": "12:29",
+          "end": "15:35",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "82c7b0a4-9ac7-4ba6-bad3-74fa46b78fd8",
+      "name": "Susana Pereira",
+      "code": "1002",
+      "department": "Produção",
+      "day": "2026-08-10",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -40,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 40,
+        "delta": -40,
+        "credit": 0,
+        "worked": 443,
+        "ignored": 0,
+        "effective": 440,
+        "lunchActual": 27,
+        "lunchDeduction": 3,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": false,
+        "scheduleAdjustment": 0,
+        "consideredIntervals": [
+          {
+            "end": "12:00",
+            "start": "09:24",
+            "returned": false
+          },
+          {
+            "end": "17:14",
+            "start": "12:27",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "09:24",
+          "end": "12:00",
+          "returned": false
+        },
+        {
+          "start": "12:27",
+          "end": "17:14",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "cc0b583f-31a6-4053-b14a-093b688587ce",
+      "name": "Nilza Cruz",
+      "code": "1016",
+      "department": "Produção",
+      "day": "2026-08-21",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -161,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 161,
+        "delta": -161,
+        "credit": 0,
+        "worked": 321,
+        "ignored": 0,
+        "effective": 319,
+        "lunchActual": 28,
+        "lunchDeduction": 2,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": false,
+        "scheduleAdjustment": 0,
+        "consideredIntervals": [
+          {
+            "end": "13:00",
+            "start": "09:11",
+            "returned": false
+          },
+          {
+            "end": "15:00",
+            "start": "13:28",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "09:11",
+          "end": "13:00",
+          "returned": false
+        },
+        {
+          "start": "13:28",
+          "end": "15:00",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "f49d8fa9-0c63-4573-a6d6-52d9bddac53b",
+      "name": "Luisa Moreira",
+      "code": "1017",
+      "department": "Produção",
+      "day": "2026-08-21",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "EXEMPT",
+      "proposed": -3,
+      "approved": 0,
+      "observation": "Horas cedidas pela empresa",
+      "notes": "Horas cedidas pela empresa",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 3,
+        "delta": -3,
+        "credit": 0,
+        "worked": 311,
+        "ignored": 0,
+        "effective": 308,
+        "lunchActual": 27,
+        "lunchDeduction": 3,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": false,
+        "scheduleAdjustment": 0,
+        "consideredIntervals": [
+          {
+            "end": "13:00",
+            "start": "09:22",
+            "returned": false
+          },
+          {
+            "end": "15:00",
+            "start": "13:27",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "09:22",
+          "end": "13:00",
+          "returned": false
+        },
+        {
+          "start": "13:27",
+          "end": "15:00",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "2038e590-c1bc-41b1-83ac-c1db93d7ad40",
+      "name": "Sara Ribeiro",
+      "code": "1018",
+      "department": "Produção",
+      "day": "2026-08-21",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "EXEMPT",
+      "proposed": -4,
+      "approved": 0,
+      "observation": "Horas cedidas pela empresa",
+      "notes": "Horas cedidas pela empresa",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 4,
+        "delta": -4,
+        "credit": 0,
+        "worked": 312,
+        "ignored": 0,
+        "effective": 308,
+        "lunchActual": 26,
+        "lunchDeduction": 4,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": false,
+        "scheduleAdjustment": 0,
+        "consideredIntervals": [
+          {
+            "end": "13:00",
+            "start": "09:22",
+            "returned": false
+          },
+          {
+            "end": "15:00",
+            "start": "13:26",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "09:22",
+          "end": "13:00",
+          "returned": false
+        },
+        {
+          "start": "13:26",
+          "end": "15:00",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "a9215eeb-7b34-4456-8e75-7736b760c9db",
+      "name": "Ana Maria Sousa",
+      "code": "1001",
+      "department": "Produção",
+      "day": "2026-08-25",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -22,
+      "approved": 0,
+      "observation": "Declaração de Presença/Outros",
+      "notes": "Declaração de Presença/Outros",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 22,
+        "delta": -22,
+        "credit": 0,
+        "worked": 461,
+        "ignored": 0,
+        "effective": 458,
+        "lunchActual": 27,
+        "lunchDeduction": 3,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": false,
+        "scheduleAdjustment": 0,
+        "consideredIntervals": [
+          {
+            "end": "12:00",
+            "start": "06:55",
+            "returned": false
+          },
+          {
+            "end": "15:03",
+            "start": "12:27",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "06:55",
+          "end": "12:00",
+          "returned": false
+        },
+        {
+          "start": "12:27",
+          "end": "15:03",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "feb4cf55-5400-4269-9e08-b6e4f3be6d38",
+      "name": "Mafalda Costa",
+      "code": "50",
+      "department": "Produção",
+      "day": "2026-08-26",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -36,
+      "approved": 0,
+      "observation": "Declaração de Presença/Outros",
+      "notes": "Declaração de Presença/Outros",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 36,
+        "delta": -36,
+        "credit": 0,
+        "worked": 438,
+        "ignored": 0,
+        "effective": 444,
+        "lunchActual": 61,
+        "lunchDeduction": 0,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": 6,
+        "consideredIntervals": [
+          {
+            "end": "13:00",
+            "start": "08:35",
+            "returned": false
+          },
+          {
+            "end": "17:00",
+            "start": "14:01",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "08:35",
+          "end": "13:00",
+          "returned": false
+        },
+        {
+          "start": "14:01",
+          "end": "16:54",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "687e52bb-c9ab-4c21-93d5-cb80412f621b",
+      "name": "Mafalda Costa",
+      "code": "50",
+      "department": "Produção",
+      "day": "2026-09-01",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -6,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 6,
+        "delta": -6,
+        "credit": 0,
+        "worked": 479,
+        "ignored": 0,
+        "effective": 474,
+        "lunchActual": 94,
+        "lunchDeduction": 0,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -5,
+        "consideredIntervals": [
+          {
+            "end": "12:59",
+            "start": "08:00",
+            "returned": false
+          },
+          {
+            "end": "17:28",
+            "start": "14:33",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "07:55",
+          "end": "12:59",
+          "returned": false
+        },
+        {
+          "start": "14:33",
+          "end": "17:28",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "f8fc40c1-5c52-44dd-a420-1f58264ad96f",
+      "name": "Ana Maria Sousa",
+      "code": "1001",
+      "department": "Produção",
+      "day": "2026-09-03",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -73,
+      "approved": 0,
+      "observation": "Declaração de Presença/Outros",
+      "notes": "Declaração de Presença/Outros",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 73,
+        "delta": -73,
+        "credit": 0,
+        "worked": 412,
+        "ignored": 0,
+        "effective": 407,
+        "lunchActual": 76,
+        "lunchDeduction": 0,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -5,
+        "consideredIntervals": [
+          {
+            "end": "10:00",
+            "start": "08:30",
+            "returned": false
+          },
+          {
+            "end": "12:19",
+            "start": "11:16",
+            "returned": false
+          },
+          {
+            "end": "17:00",
+            "start": "12:46",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "08:25",
+          "end": "10:00",
+          "returned": false
+        },
+        {
+          "start": "11:16",
+          "end": "12:19",
+          "returned": false
+        },
+        {
+          "start": "12:46",
+          "end": "17:00",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "bc43fcd2-5022-42dd-856d-880b56c7af8b",
+      "name": "Susana Pereira",
+      "code": "1002",
+      "department": "Produção",
+      "day": "2026-09-11",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -128,
+      "approved": 0,
+      "observation": "Declaração de Presença/Outros",
+      "notes": "Declaração de Presença/Outros",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 128,
+        "delta": -128,
+        "credit": 0,
+        "worked": 369,
+        "ignored": 0,
+        "effective": 352,
+        "lunchActual": 25,
+        "lunchDeduction": 5,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -12,
+        "consideredIntervals": [
+          {
+            "end": "12:03",
+            "start": "08:30",
+            "returned": false
+          },
+          {
+            "end": "13:19",
+            "start": "12:28",
+            "returned": false
+          },
+          {
+            "end": "17:00",
+            "start": "15:27",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "08:25",
+          "end": "12:03",
+          "returned": false
+        },
+        {
+          "start": "12:28",
+          "end": "13:19",
+          "returned": false
+        },
+        {
+          "start": "15:27",
+          "end": "17:07",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "5bb157ca-ec46-465f-b5b9-f59e69da01b0",
+      "name": "Ermelinda Sousa",
+      "code": "60",
+      "department": "Produção",
+      "day": "2026-09-25",
+      "status": "PENDING",
+      "category": "Picagens incompletas",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "Acid. Trabalho",
+      "notes": "Acid. Trabalho",
+      "calculation": {
+        "error": "Corrige as entradas e saídas incompletas ou inválidas."
+      },
+      "intervals": [
+        {
+          "start": "06:52",
+          "end": "",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "65858256-2ea1-432a-8576-6689b92fb58c",
+      "name": "Ermelinda Sousa",
+      "code": "60",
+      "department": "Produção",
+      "day": "2026-09-28",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "Acid. Trabalho",
+      "notes": "Acid. Trabalho",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "4b41acc7-af36-4632-b386-6407e58fb8ba",
+      "name": "Susana Pereira",
+      "code": "1002",
+      "department": "Produção",
+      "day": "2026-09-28",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -82,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 82,
+        "delta": -82,
+        "credit": 0,
+        "worked": 403,
+        "ignored": 0,
+        "effective": 398,
+        "lunchActual": 25,
+        "lunchDeduction": 5,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": false,
+        "scheduleAdjustment": 0,
+        "consideredIntervals": [
+          {
+            "end": "12:01",
+            "start": "06:56",
+            "returned": false
+          },
+          {
+            "end": "14:04",
+            "start": "12:26",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "06:56",
+          "end": "12:01",
+          "returned": false
+        },
+        {
+          "start": "12:26",
+          "end": "14:04",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "04c93d05-e63e-41ef-905a-2930ec9e1745",
+      "name": "Ermelinda Sousa",
+      "code": "60",
+      "department": "Produção",
+      "day": "2026-09-29",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "Acid. Trabalho",
+      "notes": "Acid. Trabalho",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "0691b9b4-0781-45ed-99ab-bcdc9635fb3a",
+      "name": "Ermelinda Sousa",
+      "code": "60",
+      "department": "Produção",
+      "day": "2026-09-30",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "Acid. Trabalho",
+      "notes": "Acid. Trabalho",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "5b3178c0-03aa-4bec-b4be-ecd2696c2f2a",
+      "name": "Nilza Cruz",
+      "code": "1016",
+      "department": "Produção",
+      "day": "2026-10-06",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "c356e719-f714-46f7-86dc-9f002349a42a",
+      "name": "Luisa Moreira",
+      "code": "1017",
+      "department": "Produção",
+      "day": "2026-10-06",
+      "status": "PENDING",
+      "category": "Justificação por confirmar",
+      "kind": "EXEMPT",
+      "proposed": 0,
+      "approved": 0,
+      "observation": "Baixa",
+      "notes": "Baixa",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 0,
+        "delta": 0,
+        "credit": 0,
+        "worked": 374,
+        "ignored": 0,
+        "effective": 370,
+        "lunchActual": 26,
+        "reviewReason": "Ausência justificada com picagens: falta confirmar a duração da ausência.",
+        "lunchDeduction": 4,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": false,
+        "scheduleAdjustment": 0,
+        "consideredIntervals": [
+          {
+            "end": "12:00",
+            "start": "10:20",
+            "returned": false
+          },
+          {
+            "end": "17:00",
+            "start": "12:26",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "10:20",
+          "end": "12:00",
+          "returned": false
+        },
+        {
+          "start": "12:26",
+          "end": "17:00",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "55ddfc29-1bcc-4b02-9cc9-5bd65d5da505",
+      "name": "Mafalda Costa",
+      "code": "50",
+      "department": "Produção",
+      "day": "2026-10-06",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -6,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 6,
+        "delta": -6,
+        "credit": 0,
+        "worked": 469,
+        "ignored": 0,
+        "effective": 474,
+        "lunchActual": 78,
+        "lunchDeduction": 0,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": 5,
+        "consideredIntervals": [
+          {
+            "end": "12:11",
+            "start": "08:00",
+            "returned": false
+          },
+          {
+            "end": "17:12",
+            "start": "13:29",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "08:05",
+          "end": "12:11",
+          "returned": false
+        },
+        {
+          "start": "13:29",
+          "end": "17:12",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "31d79e4a-c32c-439c-969f-f9730ede62b2",
+      "name": "Ana Esteves",
+      "code": "91",
+      "department": "Esterilização",
+      "day": "2026-10-08",
+      "status": "PENDING",
+      "category": "Justificação por confirmar",
+      "kind": "EXEMPT",
+      "proposed": 0,
+      "approved": 0,
+      "observation": "Baixa",
+      "notes": "Baixa",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 0,
+        "delta": 0,
+        "credit": 0,
+        "worked": 435,
+        "ignored": 0,
+        "effective": 436,
+        "lunchActual": 114,
+        "reviewReason": "Ausência justificada com picagens: falta confirmar a duração da ausência.",
+        "lunchDeduction": 0,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": 1,
+        "consideredIntervals": [
+          {
+            "end": "12:08",
+            "start": "08:20",
+            "returned": false
+          },
+          {
+            "end": "17:30",
+            "start": "14:02",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "08:20",
+          "end": "12:08",
+          "returned": false
+        },
+        {
+          "start": "14:02",
+          "end": "17:29",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "718a4bcc-3f8d-4bf8-bc09-1b4fa7623906",
+      "name": "Mafalda Costa",
+      "code": "50",
+      "department": "Produção",
+      "day": "2026-10-08",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -7,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 7,
+        "delta": -7,
+        "credit": 0,
+        "worked": 470,
+        "ignored": 0,
+        "effective": 473,
+        "lunchActual": 67,
+        "lunchDeduction": 0,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": 3,
+        "consideredIntervals": [
+          {
+            "end": "12:31",
+            "start": "08:00",
+            "returned": false
+          },
+          {
+            "end": "17:00",
+            "start": "13:38",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "08:06",
+          "end": "12:31",
+          "returned": false
+        },
+        {
+          "start": "13:38",
+          "end": "17:03",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "1accfcb5-356f-4746-a65d-b059fce0e393",
+      "name": "Catarina Magalhães",
+      "code": "88",
+      "department": "Produção",
+      "day": "2026-10-09",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "cacaa2a8-41fa-43a9-a46a-8ad9e40609cd",
+      "name": "Susana Pereira",
+      "code": "1002",
+      "department": "Produção",
+      "day": "2026-10-09",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -170,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 170,
+        "delta": -170,
+        "credit": 0,
+        "worked": 340,
+        "ignored": 0,
+        "effective": 310,
+        "lunchActual": 0,
+        "lunchDeduction": 30,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": false,
+        "scheduleAdjustment": 0,
+        "consideredIntervals": [
+          {
+            "end": "12:36",
+            "start": "06:56",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "06:56",
+          "end": "12:36",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "7f494cc4-77ec-4285-a3d7-f2721b6e5a32",
+      "name": "Eugénia Rocha",
+      "code": "1005",
+      "department": "Produção",
+      "day": "2026-10-13",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -211,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 211,
+        "delta": -211,
+        "credit": 0,
+        "worked": 284,
+        "ignored": 0,
+        "effective": 269,
+        "lunchActual": 19,
+        "lunchDeduction": 11,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -4,
+        "consideredIntervals": [
+          {
+            "end": "11:59",
+            "start": "07:30",
+            "returned": false
+          },
+          {
+            "end": "12:29",
+            "start": "12:18",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "07:26",
+          "end": "11:59",
+          "returned": false
+        },
+        {
+          "start": "12:18",
+          "end": "12:29",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "9a1c652a-b1d6-4aa1-aaf4-abd33746c88b",
+      "name": "Nilza Cruz",
+      "code": "1016",
+      "department": "Produção",
+      "day": "2026-10-13",
+      "status": "PENDING",
+      "category": "Justificação por confirmar",
+      "kind": "EXEMPT",
+      "proposed": 0,
+      "approved": 0,
+      "observation": "Baixa",
+      "notes": "Baixa",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 0,
+        "delta": 0,
+        "credit": 0,
+        "worked": 445,
+        "ignored": 0,
+        "effective": 440,
+        "lunchActual": 25,
+        "reviewReason": "Ausência justificada com picagens: falta confirmar a duração da ausência.",
+        "lunchDeduction": 5,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": false,
+        "scheduleAdjustment": 0,
+        "consideredIntervals": [
+          {
+            "end": "12:01",
+            "start": "06:41",
+            "returned": false
+          },
+          {
+            "end": "14:31",
+            "start": "12:26",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "06:41",
+          "end": "12:01",
+          "returned": false
+        },
+        {
+          "start": "12:26",
+          "end": "14:31",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "6bf5f638-9573-4a6f-b48b-2a625d2e3e92",
+      "name": "Mafalda Costa",
+      "code": "50",
+      "department": "Produção",
+      "day": "2026-10-14",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -3,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 3,
+        "delta": -3,
+        "credit": 0,
+        "worked": 485,
+        "ignored": 0,
+        "effective": 477,
+        "lunchActual": 52,
+        "lunchDeduction": 8,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": false,
+        "scheduleAdjustment": 0,
+        "consideredIntervals": [
+          {
+            "end": "13:01",
+            "start": "07:32",
+            "returned": false
+          },
+          {
+            "end": "16:29",
+            "start": "13:53",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "07:32",
+          "end": "13:01",
+          "returned": false
+        },
+        {
+          "start": "13:53",
+          "end": "16:29",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "3562a43a-631b-4cbd-b836-36fc96e815e4",
+      "name": "Ana Esteves",
+      "code": "91",
+      "department": "Esterilização",
+      "day": "2026-10-14",
+      "status": "PENDING",
+      "category": "Justificação por confirmar",
+      "kind": "EXEMPT",
+      "proposed": 0,
+      "approved": 0,
+      "observation": "Baixa",
+      "notes": "Baixa",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 0,
+        "delta": 0,
+        "credit": 0,
+        "worked": 305,
+        "ignored": 0,
+        "effective": 305,
+        "lunchActual": 61,
+        "reviewReason": "Ausência justificada com picagens: falta confirmar a duração da ausência.",
+        "lunchDeduction": 0,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": false,
+        "scheduleAdjustment": 0,
+        "consideredIntervals": [
+          {
+            "end": "12:42",
+            "start": "08:20",
+            "returned": false
+          },
+          {
+            "end": "14:26",
+            "start": "13:43",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "08:20",
+          "end": "12:42",
+          "returned": false
+        },
+        {
+          "start": "13:43",
+          "end": "14:26",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "df24b2c9-18c8-49b0-b5d8-40d0f890dd5b",
+      "name": "Ana Maria Sousa",
+      "code": "1001",
+      "department": "Produção",
+      "day": "2026-10-15",
+      "status": "PENDING",
+      "category": "Justificação por confirmar",
+      "kind": "EXEMPT",
+      "proposed": 0,
+      "approved": 0,
+      "observation": "Baixa",
+      "notes": "Baixa",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 0,
+        "delta": 0,
+        "credit": 0,
+        "worked": 326,
+        "ignored": 0,
+        "effective": 322,
+        "lunchActual": 27,
+        "reviewReason": "Ausência justificada com picagens: falta confirmar a duração da ausência.",
+        "lunchDeduction": 3,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -1,
+        "consideredIntervals": [
+          {
+            "end": "12:31",
+            "start": "11:08",
+            "returned": false
+          },
+          {
+            "end": "17:00",
+            "start": "12:58",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "11:08",
+          "end": "12:31",
+          "returned": false
+        },
+        {
+          "start": "12:58",
+          "end": "17:01",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "23533070-6452-4a09-b48b-47a9078a2bd3",
+      "name": "Mafalda Costa",
+      "code": "50",
+      "department": "Produção",
+      "day": "2026-10-16",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -169,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 169,
+        "delta": -169,
+        "credit": 0,
+        "worked": 361,
+        "ignored": 0,
+        "effective": 311,
+        "lunchActual": 8,
+        "lunchDeduction": 52,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": 2,
+        "consideredIntervals": [
+          {
+            "end": "13:03",
+            "start": "08:00",
+            "returned": false
+          },
+          {
+            "end": "14:06",
+            "start": "13:11",
+            "returned": false
+          },
+          {
+            "end": "17:16",
+            "start": "17:11",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "08:02",
+          "end": "13:03",
+          "returned": false
+        },
+        {
+          "start": "13:11",
+          "end": "14:06",
+          "returned": false
+        },
+        {
+          "start": "17:11",
+          "end": "17:16",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "133dd4f6-be1c-40f7-91b9-acfee94f8529",
+      "name": "Ezequiel Silva",
+      "code": "67",
+      "department": "Produção",
+      "day": "2026-10-16",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -59,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 59,
+        "delta": -59,
+        "credit": 0,
+        "worked": 432,
+        "ignored": 0,
+        "effective": 421,
+        "lunchActual": 26,
+        "lunchDeduction": 4,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -7,
+        "consideredIntervals": [
+          {
+            "end": "12:00",
+            "start": "08:00",
+            "returned": false
+          },
+          {
+            "end": "15:31",
+            "start": "12:26",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "07:53",
+          "end": "12:00",
+          "returned": false
+        },
+        {
+          "start": "12:26",
+          "end": "15:31",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "3e27dc18-743b-4003-a332-f2011b06e0f3",
+      "name": "Ana Maria Sousa",
+      "code": "1001",
+      "department": "Produção",
+      "day": "2026-10-20",
+      "status": "PENDING",
+      "category": "Justificação por confirmar",
+      "kind": "EXEMPT",
+      "proposed": 0,
+      "approved": 0,
+      "observation": "Baixa",
+      "notes": "Baixa",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 0,
+        "delta": 0,
+        "credit": 0,
+        "worked": 373,
+        "ignored": 0,
+        "effective": 363,
+        "lunchActual": 27,
+        "reviewReason": "Ausência justificada com picagens: falta confirmar a duração da ausência.",
+        "lunchDeduction": 3,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -7,
+        "consideredIntervals": [
+          {
+            "end": "12:00",
+            "start": "08:30",
+            "returned": false
+          },
+          {
+            "end": "15:03",
+            "start": "12:27",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "08:23",
+          "end": "12:00",
+          "returned": false
+        },
+        {
+          "start": "12:27",
+          "end": "15:03",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "64dda023-f7c6-4a0e-89d8-e7b535a60aff",
+      "name": "Mafalda Costa",
+      "code": "50",
+      "department": "Produção",
+      "day": "2026-10-22",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -5,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 5,
+        "delta": -5,
+        "credit": 0,
+        "worked": 474,
+        "ignored": 0,
+        "effective": 475,
+        "lunchActual": 65,
+        "lunchDeduction": 0,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": 1,
+        "consideredIntervals": [
+          {
+            "end": "13:10",
+            "start": "08:00",
+            "returned": false
+          },
+          {
+            "end": "17:00",
+            "start": "14:15",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "08:06",
+          "end": "13:10",
+          "returned": false
+        },
+        {
+          "start": "14:15",
+          "end": "17:05",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "ebf80e90-aeea-4118-a035-6137245be8c5",
+      "name": "Ana Esteves",
+      "code": "91",
+      "department": "Esterilização",
+      "day": "2026-10-23",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -441,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 441,
+        "delta": -441,
+        "credit": 0,
+        "worked": 104,
+        "ignored": 0,
+        "effective": 39,
+        "lunchActual": 0,
+        "lunchDeduction": 60,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -5,
+        "consideredIntervals": [
+          {
+            "end": "10:09",
+            "start": "08:30",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "08:25",
+          "end": "10:09",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "4b89bc36-1fd9-4290-b2a3-0001d9232ad9",
+      "name": "Sandra Monteiro",
+      "code": "1027",
+      "department": "Produção",
+      "day": "2026-10-26",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "7b47dd3f-9eb0-4e20-b9a2-7a9c2275baf4",
+      "name": "Sara Ribeiro",
+      "code": "1018",
+      "department": "Produção",
+      "day": "2026-10-30",
+      "status": "PENDING",
+      "category": "Justificação por confirmar",
+      "kind": "EXEMPT",
+      "proposed": 0,
+      "approved": 0,
+      "observation": "Baixa",
+      "notes": "Baixa",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 0,
+        "delta": 0,
+        "credit": 0,
+        "worked": 219,
+        "ignored": 0,
+        "effective": 212,
+        "lunchActual": 0,
+        "reviewReason": "Ausência justificada com picagens: falta confirmar a duração da ausência.",
+        "lunchDeduction": 0,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -7,
+        "consideredIntervals": [
+          {
+            "end": "12:02",
+            "start": "08:30",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "08:23",
+          "end": "12:02",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "45ba5ea6-b6e8-4c28-9677-65c6804ee20d",
+      "name": "Mafalda Costa",
+      "code": "50",
+      "department": "Produção",
+      "day": "2026-11-02",
+      "status": "PENDING",
+      "category": "Erro / pausa por corrigir",
+      "kind": "EXEMPT",
+      "proposed": null,
+      "approved": 0,
+      "observation": "Baixa",
+      "notes": "Baixa",
+      "calculation": {
+        "error": "Seleciona a pausa que corresponde ao almoço."
+      },
+      "intervals": [
+        {
+          "start": "08:00",
+          "end": "08:38",
+          "returned": false
+        },
+        {
+          "start": "10:17",
+          "end": "13:33",
+          "returned": false
+        },
+        {
+          "start": "14:38",
+          "end": "17:10",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "3810e835-c92c-4775-8619-2190bcd9e111",
+      "name": "Catarina Moreira",
+      "code": "1030",
+      "department": "Produção",
+      "day": "2026-11-02",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "c71a42d3-c544-4ece-849c-5a731e01258a",
+      "name": "Catarina Moreira",
+      "code": "1030",
+      "department": "Produção",
+      "day": "2026-11-03",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "56cf376b-161a-4c94-b078-5474c29c249c",
+      "name": "Catarina Moreira",
+      "code": "1030",
+      "department": "Produção",
+      "day": "2026-11-04",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "e29d98d1-c869-4521-83e2-639bddd972f8",
+      "name": "Sara Ribeiro",
+      "code": "1018",
+      "department": "Produção",
+      "day": "2026-11-05",
+      "status": "PENDING",
+      "category": "Justificação por confirmar",
+      "kind": "EXEMPT",
+      "proposed": 0,
+      "approved": 0,
+      "observation": "Baixa",
+      "notes": "Baixa",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 0,
+        "delta": 0,
+        "credit": 0,
+        "worked": 349,
+        "ignored": 0,
+        "effective": 338,
+        "lunchActual": 25,
+        "reviewReason": "Ausência justificada com picagens: falta confirmar a duração da ausência.",
+        "lunchDeduction": 5,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -6,
+        "consideredIntervals": [
+          {
+            "end": "12:00",
+            "start": "08:30",
+            "returned": false
+          },
+          {
+            "end": "14:38",
+            "start": "12:25",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "08:24",
+          "end": "12:00",
+          "returned": false
+        },
+        {
+          "start": "12:25",
+          "end": "14:38",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "001a2aa7-caa3-4574-8edb-1aedfae09f8d",
+      "name": "Catarina Moreira",
+      "code": "1030",
+      "department": "Produção",
+      "day": "2026-11-05",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "e3af8c19-2f03-4bfb-9b25-addba412ceac",
+      "name": "Catarina Moreira",
+      "code": "1030",
+      "department": "Produção",
+      "day": "2026-11-06",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "0d947dc2-b59c-4856-8656-8392389116a2",
+      "name": "Catarina Moreira",
+      "code": "1030",
+      "department": "Produção",
+      "day": "2026-11-09",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "72a31a50-80d5-4e95-b3f8-c0f8de97c197",
+      "name": "Mafalda Costa",
+      "code": "50",
+      "department": "Produção",
+      "day": "2026-11-10",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "b6845ebe-9c5d-4979-a232-bdf56f47b1db",
+      "name": "Catarina Moreira",
+      "code": "1030",
+      "department": "Produção",
+      "day": "2026-11-10",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "f6485319-d859-43f6-bc34-d3de507e62a5",
+      "name": "Catarina Moreira",
+      "code": "1030",
+      "department": "Produção",
+      "day": "2026-11-12",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "522df3a5-e53f-4852-acfe-b49fbd71eb48",
+      "name": "Catarina Moreira",
+      "code": "1030",
+      "department": "Produção",
+      "day": "2026-11-13",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "3a477834-fd06-4092-aca4-ef78200a76f8",
+      "name": "Catarina Moreira",
+      "code": "1030",
+      "department": "Produção",
+      "day": "2026-11-16",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "74523e9a-4207-4ecb-86e1-81d107230e97",
+      "name": "Mafalda Costa",
+      "code": "50",
+      "department": "Produção",
+      "day": "2026-11-16",
+      "status": "PENDING",
+      "category": "Erro / pausa por corrigir",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "error": "Seleciona a pausa que corresponde ao almoço."
+      },
+      "intervals": [
+        {
+          "start": "06:59",
+          "end": "07:06",
+          "returned": false
+        },
+        {
+          "start": "07:58",
+          "end": "13:15",
+          "returned": false
+        },
+        {
+          "start": "14:15",
+          "end": "17:14",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "69657b75-ee81-4b5a-81a1-97dcce1a10dc",
+      "name": "Pedro Rodrigues",
+      "code": "89",
+      "department": "Esterilização",
+      "day": "2026-11-16",
+      "status": "PENDING",
+      "category": "Justificação por confirmar",
+      "kind": "EXEMPT",
+      "proposed": 0,
+      "approved": 0,
+      "observation": "Baixa",
+      "notes": "Baixa",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 0,
+        "delta": 0,
+        "credit": 0,
+        "worked": 472,
+        "ignored": 0,
+        "effective": 451,
+        "lunchActual": 36,
+        "reviewReason": "Ausência justificada com picagens: falta confirmar a duração da ausência.",
+        "lunchDeduction": 24,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": 3,
+        "consideredIntervals": [
+          {
+            "end": "13:18",
+            "start": "08:30",
+            "returned": false
+          },
+          {
+            "end": "17:01",
+            "start": "13:54",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "08:33",
+          "end": "13:18",
+          "returned": false
+        },
+        {
+          "start": "13:54",
+          "end": "17:01",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "1f09791b-224b-4e94-ad83-b766ce92a5a9",
+      "name": "Mafalda Costa",
+      "code": "50",
+      "department": "Produção",
+      "day": "2026-11-17",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -4,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 4,
+        "delta": -4,
+        "credit": 0,
+        "worked": 475,
+        "ignored": 0,
+        "effective": 476,
+        "lunchActual": 64,
+        "lunchDeduction": 0,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": 1,
+        "consideredIntervals": [
+          {
+            "end": "13:07",
+            "start": "08:00",
+            "returned": false
+          },
+          {
+            "end": "17:00",
+            "start": "14:11",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "08:04",
+          "end": "13:07",
+          "returned": false
+        },
+        {
+          "start": "14:11",
+          "end": "17:03",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "93be4059-7578-4c53-b73c-b8547dc083c4",
+      "name": "Catarina Moreira",
+      "code": "1030",
+      "department": "Produção",
+      "day": "2026-11-17",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "2525b6ee-d043-42aa-90b9-82b621830a4b",
+      "name": "Catarina Moreira",
+      "code": "1030",
+      "department": "Produção",
+      "day": "2026-11-18",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "430fcc82-3f72-4b62-ba73-0333d51a31a8",
+      "name": "Catarina Moreira",
+      "code": "1030",
+      "department": "Produção",
+      "day": "2026-11-19",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "ce73d4e8-cf2b-4ea8-a0a1-90bc80bcb189",
+      "name": "Sandra Monteiro",
+      "code": "1027",
+      "department": "Produção",
+      "day": "2026-11-19",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "118c0ebd-4193-4d44-ac8b-9b6d33824dac",
+      "name": "Catarina Moreira",
+      "code": "1030",
+      "department": "Produção",
+      "day": "2026-11-20",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "dd769cd4-3521-48ad-bb97-441373d73857",
+      "name": "Luisa Moreira",
+      "code": "1017",
+      "department": "Produção",
+      "day": "2026-11-20",
+      "status": "PENDING",
+      "category": "Justificação por confirmar",
+      "kind": "EXEMPT",
+      "proposed": 0,
+      "approved": 0,
+      "observation": "Baixa",
+      "notes": "Baixa",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 0,
+        "delta": 0,
+        "credit": 0,
+        "worked": 318,
+        "ignored": 0,
+        "effective": 309,
+        "lunchActual": 201,
+        "reviewReason": "Ausência justificada com picagens: falta confirmar a duração da ausência.",
+        "lunchDeduction": 0,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -9,
+        "consideredIntervals": [
+          {
+            "end": "10:30",
+            "start": "08:30",
+            "returned": false
+          },
+          {
+            "end": "17:00",
+            "start": "13:51",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "08:24",
+          "end": "10:30",
+          "returned": false
+        },
+        {
+          "start": "13:51",
+          "end": "17:03",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "4a024d3c-fa9d-43e0-a836-d754bd109972",
+      "name": "Nilza Cruz",
+      "code": "1016",
+      "department": "Produção",
+      "day": "2026-11-20",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "45efe369-822d-4224-881b-dc83c05195ec",
+      "name": "Ezequiel Silva",
+      "code": "67",
+      "department": "Produção",
+      "day": "2026-11-20",
+      "status": "PENDING",
+      "category": "Erro / pausa por corrigir",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "error": "Seleciona a pausa que corresponde ao almoço."
+      },
+      "intervals": [
+        {
+          "start": "07:57",
+          "end": "12:01",
+          "returned": false
+        },
+        {
+          "start": "12:26",
+          "end": "16:54",
+          "returned": false
+        },
+        {
+          "start": "21:53",
+          "end": "22:08",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "18a3055a-4384-45a5-8863-1ae6306ab6b4",
+      "name": "Sandra Monteiro",
+      "code": "1027",
+      "department": "Produção",
+      "day": "2026-11-23",
+      "status": "PENDING",
+      "category": "Horas em falta",
+      "kind": "NORMAL",
+      "proposed": -12,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 12,
+        "delta": -12,
+        "credit": 0,
+        "worked": 472,
+        "ignored": 0,
+        "effective": 468,
+        "lunchActual": 27,
+        "lunchDeduction": 3,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -1,
+        "consideredIntervals": [
+          {
+            "end": "12:02",
+            "start": "08:42",
+            "returned": false
+          },
+          {
+            "end": "17:00",
+            "start": "12:29",
+            "returned": false
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "start": "08:42",
+          "end": "12:02",
+          "returned": false
+        },
+        {
+          "start": "12:29",
+          "end": "17:01",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "9ec3007f-e722-4f0e-850e-e438733ebd1a",
+      "name": "Catarina Moreira",
+      "code": "1030",
+      "department": "Produção",
+      "day": "2026-11-23",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "a3e8ce8e-3344-4eea-a18f-b1551074e683",
+      "name": "Catarina Moreira",
+      "code": "1030",
+      "department": "Produção",
+      "day": "2026-11-24",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "552ca15f-e086-4d84-b724-c09c2acf2c27",
+      "name": "Catarina Moreira",
+      "code": "1030",
+      "department": "Produção",
+      "day": "2026-11-25",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "2a817217-1c35-44f1-aea1-596bb095a7ca",
+      "name": "Ana Esteves",
+      "code": "91",
+      "department": "Esterilização",
+      "day": "2026-11-25",
+      "status": "PENDING",
+      "category": "Erro / pausa por corrigir",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "error": "Seleciona a pausa que corresponde ao almoço."
+      },
+      "intervals": [
+        {
+          "start": "09:29",
+          "end": "13:01",
+          "returned": false
+        },
+        {
+          "start": "13:57",
+          "end": "19:35",
+          "returned": false
+        },
+        {
+          "start": "21:38",
+          "end": "22:16",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "78c8ef8a-cce8-4189-a22d-3d328e1b7052",
+      "name": "Pedro Rodrigues",
+      "code": "89",
+      "department": "Esterilização",
+      "day": "2026-11-25",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "7da98660-0508-4a27-89a3-25f596beb9b5",
+      "name": "Catarina Moreira",
+      "code": "1030",
+      "department": "Produção",
+      "day": "2026-11-26",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "e3ab9857-a298-4605-a06a-9d17ab23691d",
+      "name": "Catarina Moreira",
+      "code": "1030",
+      "department": "Produção",
+      "day": "2026-11-27",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    },
+    {
+      "id": "db49b2b4-5500-45a3-abdc-501f9ab7500f",
+      "name": "Ezequiel Silva",
+      "code": "67",
+      "department": "Produção",
+      "day": "2026-11-27",
+      "status": "PENDING",
+      "category": "Erro / pausa por corrigir",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "error": "Seleciona a pausa que corresponde ao almoço."
+      },
+      "intervals": [
+        {
+          "start": "07:57",
+          "end": "12:02",
+          "returned": false
+        },
+        {
+          "start": "12:28",
+          "end": "17:01",
+          "returned": false
+        },
+        {
+          "start": "17:04",
+          "end": "17:37",
+          "returned": false
+        },
+        {
+          "start": "20:48",
+          "end": "21:15",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "id": "497a74a0-06c6-450a-8f1b-d661a3f70519",
+      "name": "Catarina Moreira",
+      "code": "1030",
+      "department": "Produção",
+      "day": "2026-11-30",
+      "status": "PENDING",
+      "category": "Sem picagens",
+      "kind": "NORMAL",
+      "proposed": null,
+      "approved": 0,
+      "observation": "",
+      "notes": "",
+      "calculation": {
+        "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+      },
+      "intervals": []
+    }
+  ],
+  "unusualLunch": [
+    {
+      "name": "Mafalda Costa",
+      "day": "2026-01-20",
+      "approved": 45,
+      "selectedAfter": 0,
+      "intervals": [
+        {
+          "start": "05:58",
+          "end": "06:35",
+          "returned": false
+        },
+        {
+          "start": "08:05",
+          "end": "13:01",
+          "returned": false
+        },
+        {
+          "start": "14:00",
+          "end": "17:12",
+          "returned": false
+        }
+      ],
+      "alternatives": [
+        {
+          "after": 1,
+          "end": "13:01",
+          "next": "14:00"
+        }
+      ]
+    },
+    {
+      "name": "Mafalda Costa",
+      "day": "2026-01-30",
+      "approved": 10,
+      "selectedAfter": 0,
+      "intervals": [
+        {
+          "start": "06:46",
+          "end": "07:19",
+          "returned": false
+        },
+        {
+          "start": "08:36",
+          "end": "12:49",
+          "returned": false
+        },
+        {
+          "start": "13:53",
+          "end": "17:17",
+          "returned": false
+        }
+      ],
+      "alternatives": [
+        {
+          "after": 1,
+          "end": "12:49",
+          "next": "13:53"
+        }
+      ]
+    },
+    {
+      "name": "Mafalda Costa",
+      "day": "2026-02-12",
+      "approved": 71,
+      "selectedAfter": 0,
+      "intervals": [
+        {
+          "start": "06:08",
+          "end": "06:43",
+          "returned": false
+        },
+        {
+          "start": "08:35",
+          "end": "12:36",
+          "returned": false
+        },
+        {
+          "start": "13:30",
+          "end": "18:05",
+          "returned": false
+        }
+      ],
+      "alternatives": [
+        {
+          "after": 1,
+          "end": "12:36",
+          "next": "13:30"
+        }
+      ]
+    },
+    {
+      "name": "Mafalda Costa",
+      "day": "2026-02-17",
+      "approved": 27,
+      "selectedAfter": 0,
+      "intervals": [
+        {
+          "start": "05:41",
+          "end": "06:10",
+          "returned": false
+        },
+        {
+          "start": "07:58",
+          "end": "12:49",
+          "returned": false
+        },
+        {
+          "start": "13:53",
+          "end": "17:03",
+          "returned": false
+        }
+      ],
+      "alternatives": [
+        {
+          "after": 1,
+          "end": "12:49",
+          "next": "13:53"
+        }
+      ]
+    },
+    {
+      "name": "Mafalda Costa",
+      "day": "2026-03-05",
+      "approved": 58,
+      "selectedAfter": 0,
+      "intervals": [
+        {
+          "start": "05:42",
+          "end": "06:14",
+          "returned": false
+        },
+        {
+          "start": "08:36",
+          "end": "12:32",
+          "returned": false
+        },
+        {
+          "start": "13:35",
+          "end": "18:05",
+          "returned": false
+        }
+      ],
+      "alternatives": [
+        {
+          "after": 1,
+          "end": "12:32",
+          "next": "13:35"
+        }
+      ]
+    },
+    {
+      "name": "Mafalda Costa",
+      "day": "2026-03-26",
+      "approved": 60,
+      "selectedAfter": 0,
+      "intervals": [
+        {
+          "start": "06:13",
+          "end": "06:45",
+          "returned": false
+        },
+        {
+          "start": "08:39",
+          "end": "12:44",
+          "returned": false
+        },
+        {
+          "start": "13:38",
+          "end": "18:01",
+          "returned": false
+        }
+      ],
+      "alternatives": [
+        {
+          "after": 1,
+          "end": "12:44",
+          "next": "13:38"
+        }
+      ]
+    },
+    {
+      "name": "Mafalda Costa",
+      "day": "2026-03-31",
+      "approved": 55,
+      "selectedAfter": 0,
+      "intervals": [
+        {
+          "start": "06:07",
+          "end": "06:41",
+          "returned": false
+        },
+        {
+          "start": "08:01",
+          "end": "12:41",
+          "returned": false
+        },
+        {
+          "start": "13:35",
+          "end": "17:16",
+          "returned": false
+        }
+      ],
+      "alternatives": [
+        {
+          "after": 1,
+          "end": "12:41",
+          "next": "13:35"
+        }
+      ]
+    },
+    {
+      "name": "Mafalda Costa",
+      "day": "2026-04-14",
+      "approved": 33,
+      "selectedAfter": 0,
+      "intervals": [
+        {
+          "start": "06:28",
+          "end": "07:04",
+          "returned": false
+        },
+        {
+          "start": "08:36",
+          "end": "12:42",
+          "returned": false
+        },
+        {
+          "start": "13:42",
+          "end": "17:33",
+          "returned": false
+        }
+      ],
+      "alternatives": [
+        {
+          "after": 1,
+          "end": "12:42",
+          "next": "13:42"
+        }
+      ]
+    },
+    {
+      "name": "Mafalda Costa",
+      "day": "2026-04-16",
+      "approved": 78,
+      "selectedAfter": 0,
+      "intervals": [
+        {
+          "start": "06:01",
+          "end": "06:42",
+          "returned": false
+        },
+        {
+          "start": "08:36",
+          "end": "12:38",
+          "returned": false
+        },
+        {
+          "start": "13:38",
+          "end": "18:13",
+          "returned": false
+        }
+      ],
+      "alternatives": [
+        {
+          "after": 1,
+          "end": "12:38",
+          "next": "13:38"
+        }
+      ]
+    },
+    {
+      "name": "Mafalda Costa",
+      "day": "2026-04-23",
+      "approved": 0,
+      "selectedAfter": 0,
+      "intervals": [
+        {
+          "start": "07:58",
+          "end": "08:04",
+          "returned": false
+        },
+        {
+          "start": "08:31",
+          "end": "08:32",
+          "returned": false
+        },
+        {
+          "start": "08:36",
+          "end": "12:08",
+          "returned": false
+        },
+        {
+          "start": "13:02",
+          "end": "18:04",
+          "returned": false
+        }
+      ],
+      "alternatives": [
+        {
+          "after": 2,
+          "end": "12:08",
+          "next": "13:02"
+        }
+      ]
+    },
+    {
+      "name": "Mafalda Costa",
+      "day": "2026-05-04",
+      "approved": 39,
+      "selectedAfter": 0,
+      "intervals": [
+        {
+          "start": "05:55",
+          "end": "06:20",
+          "returned": false
+        },
+        {
+          "start": "07:56",
+          "end": "12:12",
+          "returned": false
+        },
+        {
+          "start": "13:02",
+          "end": "17:09",
+          "returned": false
+        }
+      ],
+      "alternatives": [
+        {
+          "after": 1,
+          "end": "12:12",
+          "next": "13:02"
+        }
+      ]
+    },
+    {
+      "name": "Mafalda Costa",
+      "day": "2026-05-14",
+      "approved": 47,
+      "selectedAfter": 0,
+      "intervals": [
+        {
+          "start": "06:07",
+          "end": "06:47",
+          "returned": false
+        },
+        {
+          "start": "08:06",
+          "end": "13:00",
+          "returned": false
+        },
+        {
+          "start": "13:57",
+          "end": "17:10",
+          "returned": false
+        }
+      ],
+      "alternatives": [
+        {
+          "after": 1,
+          "end": "13:00",
+          "next": "13:57"
+        }
+      ]
+    },
+    {
+      "name": "Mafalda Costa",
+      "day": "2026-05-19",
+      "approved": 42,
+      "selectedAfter": 0,
+      "intervals": [
+        {
+          "start": "06:26",
+          "end": "07:03",
+          "returned": false
+        },
+        {
+          "start": "08:07",
+          "end": "12:12",
+          "returned": false
+        },
+        {
+          "start": "13:14",
+          "end": "17:14",
+          "returned": false
+        }
+      ],
+      "alternatives": [
+        {
+          "after": 1,
+          "end": "12:12",
+          "next": "13:14"
+        }
+      ]
+    },
+    {
+      "name": "Mafalda Costa",
+      "day": "2026-05-21",
+      "approved": 65,
+      "selectedAfter": 0,
+      "intervals": [
+        {
+          "start": "06:06",
+          "end": "07:02",
+          "returned": false
+        },
+        {
+          "start": "08:09",
+          "end": "12:06",
+          "returned": false
+        },
+        {
+          "start": "13:00",
+          "end": "17:12",
+          "returned": false
+        }
+      ],
+      "alternatives": [
+        {
+          "after": 1,
+          "end": "12:06",
+          "next": "13:00"
+        }
+      ]
+    }
+  ]
+}

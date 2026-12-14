@@ -1,0 +1,38 @@
+{
+  "mode": "applied",
+  "at": "2026-12-14T10:52:45.278Z",
+  "early": {
+    "day": "2026-01-22",
+    "before": 27,
+    "credit": 16,
+    "debit": 3,
+    "after": 13,
+    "difference": -14
+  },
+  "evening": {
+    "day": "2026-05-06",
+    "before": 0,
+    "after": 20,
+    "difference": 20
+  },
+  "absence": {
+    "day": "2026-04-13",
+    "adjustment": -240
+  },
+  "beforeHash": "d28d8a4397a002731f0c6a8c07b1d3c3b1110bd003aa1c3036465060b98d6cc1",
+  "paymentsPreserved": 4,
+  "balances": [
+    {
+      "name": "Ezequiel Silva",
+      "before": 601,
+      "after": 587,
+      "afterText": "9h 47m"
+    },
+    {
+      "name": "Mafalda Costa",
+      "before": 2234,
+      "after": 2014,
+      "afterText": "33h 34m"
+    }
+  ]
+}
