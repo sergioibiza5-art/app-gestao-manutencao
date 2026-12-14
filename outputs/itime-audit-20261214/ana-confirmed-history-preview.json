@@ -1,0 +1,3210 @@
+{
+  "createdAt": "2026-12-14T09:00:07.533Z",
+  "mode": "history-saved-approved-days-preview-only",
+  "userId": "cmqgfx40q000u04l5pcmzagix",
+  "name": "Ana Maria Sousa",
+  "profileRevision": 7,
+  "schedules": [
+    {
+      "from": "2026-01-01",
+      "start": "08:30",
+      "end": "17:30"
+    },
+    {
+      "from": "2026-02-01",
+      "start": "09:00",
+      "end": "17:30"
+    },
+    {
+      "from": "2026-06-01",
+      "start": "08:30",
+      "end": "17:00"
+    },
+    {
+      "from": "2026-12-14",
+      "start": "08:30",
+      "end": "17:00"
+    }
+  ],
+  "approvedDays": 290,
+  "unchanged": 228,
+  "changes": [
+    {
+      "id": "1586026d-c8d1-4f54-94c1-e98932030c5d",
+      "day": "2026-01-05",
+      "revision": 3,
+      "before": 14,
+      "after": 0,
+      "difference": -14,
+      "schedule": {
+        "from": "2026-01-01",
+        "start": "08:30",
+        "end": "17:30"
+      },
+      "intervals": [
+        {
+          "end": "12:01",
+          "start": "08:23",
+          "returned": false
+        },
+        {
+          "end": "17:37",
+          "start": "12:53",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 502,
+        "lunchActual": 52,
+        "lunchDeduction": 8,
+        "effective": 480,
+        "credit": 0,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 0,
+        "scheduleAdjustment": -14,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "08:30",
+            "end": "12:01",
+            "returned": false
+          },
+          {
+            "start": "12:53",
+            "end": "17:30",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "0933b8ad-96b1-4dba-90f7-05a2f62ece3c",
+      "day": "2026-01-06",
+      "revision": 4,
+      "before": -1,
+      "after": 0,
+      "difference": 1,
+      "schedule": {
+        "from": "2026-01-01",
+        "start": "08:30",
+        "end": "17:30"
+      },
+      "intervals": [
+        {
+          "end": "12:01",
+          "start": "08:22",
+          "returned": false
+        },
+        {
+          "end": "17:21",
+          "start": "12:54",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 486,
+        "lunchActual": 53,
+        "lunchDeduction": 7,
+        "effective": 480,
+        "credit": 0,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 0,
+        "scheduleAdjustment": 1,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "08:30",
+            "end": "12:01",
+            "returned": false
+          },
+          {
+            "start": "12:54",
+            "end": "17:30",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "9b284a40-9b42-4f97-ba25-14837b92dbb5",
+      "day": "2026-01-09",
+      "revision": 3,
+      "before": 30,
+      "after": 29,
+      "difference": -1,
+      "schedule": {
+        "from": "2026-01-01",
+        "start": "08:30",
+        "end": "17:30"
+      },
+      "intervals": [
+        {
+          "end": "12:00",
+          "start": "08:29",
+          "returned": false
+        },
+        {
+          "end": "17:59",
+          "start": "12:53",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 517,
+        "lunchActual": 53,
+        "lunchDeduction": 7,
+        "effective": 509,
+        "credit": 29,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 29,
+        "scheduleAdjustment": -1,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "08:30",
+            "end": "12:00",
+            "returned": false
+          },
+          {
+            "start": "12:53",
+            "end": "17:59",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "b7b68a0b-4f08-43c3-a91b-1a93dfbbb8c8",
+      "day": "2026-01-22",
+      "revision": 4,
+      "before": -7,
+      "after": 0,
+      "difference": 7,
+      "schedule": {
+        "from": "2026-01-01",
+        "start": "08:30",
+        "end": "17:30"
+      },
+      "intervals": [
+        {
+          "end": "12:04",
+          "start": "08:36",
+          "returned": false
+        },
+        {
+          "end": "17:29",
+          "start": "12:54",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 483,
+        "lunchActual": 50,
+        "lunchDeduction": 10,
+        "effective": 480,
+        "credit": 0,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 0,
+        "scheduleAdjustment": 7,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "08:30",
+            "end": "12:04",
+            "returned": false
+          },
+          {
+            "start": "12:54",
+            "end": "17:30",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "6472819b-1ce4-4314-96dd-b521a0e25cea",
+      "day": "2026-02-04",
+      "revision": 3,
+      "before": 11,
+      "after": 0,
+      "difference": -11,
+      "schedule": {
+        "from": "2026-02-01",
+        "start": "09:00",
+        "end": "17:30"
+      },
+      "intervals": [
+        {
+          "end": "12:03",
+          "start": "08:53",
+          "returned": false
+        },
+        {
+          "end": "17:34",
+          "start": "12:20",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 504,
+        "lunchActual": 17,
+        "lunchDeduction": 13,
+        "effective": 480,
+        "credit": 0,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 0,
+        "scheduleAdjustment": -11,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "09:00",
+            "end": "12:03",
+            "returned": false
+          },
+          {
+            "start": "12:20",
+            "end": "17:30",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "20f2f214-4d61-4c66-810b-7ceaa7e5afb0",
+      "day": "2026-02-05",
+      "revision": 3,
+      "before": 19,
+      "after": 17,
+      "difference": -2,
+      "schedule": {
+        "from": "2026-02-01",
+        "start": "09:00",
+        "end": "17:30"
+      },
+      "intervals": [
+        {
+          "end": "12:02",
+          "start": "08:43",
+          "returned": false
+        },
+        {
+          "end": "17:32",
+          "start": "12:16",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 515,
+        "lunchActual": 14,
+        "lunchDeduction": 16,
+        "effective": 497,
+        "credit": 17,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 17,
+        "scheduleAdjustment": -2,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "08:43",
+            "end": "12:02",
+            "returned": false
+          },
+          {
+            "start": "12:16",
+            "end": "17:30",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "c90b0571-c9ce-4b1b-a4bd-86e31041d4bb",
+      "day": "2026-02-06",
+      "revision": 3,
+      "before": 18,
+      "after": 15,
+      "difference": -3,
+      "schedule": {
+        "from": "2026-02-01",
+        "start": "09:00",
+        "end": "17:30"
+      },
+      "intervals": [
+        {
+          "end": "12:00",
+          "start": "08:45",
+          "returned": false
+        },
+        {
+          "end": "17:33",
+          "start": "12:15",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 513,
+        "lunchActual": 15,
+        "lunchDeduction": 15,
+        "effective": 495,
+        "credit": 15,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 15,
+        "scheduleAdjustment": -3,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "08:45",
+            "end": "12:00",
+            "returned": false
+          },
+          {
+            "start": "12:15",
+            "end": "17:30",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "512be678-9668-4762-8322-1645254943c5",
+      "day": "2026-02-11",
+      "revision": 3,
+      "before": 10,
+      "after": 0,
+      "difference": -10,
+      "schedule": {
+        "from": "2026-02-01",
+        "start": "09:00",
+        "end": "17:30"
+      },
+      "intervals": [
+        {
+          "end": "12:00",
+          "start": "08:52",
+          "returned": false
+        },
+        {
+          "end": "17:32",
+          "start": "12:16",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 504,
+        "lunchActual": 16,
+        "lunchDeduction": 14,
+        "effective": 480,
+        "credit": 0,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 0,
+        "scheduleAdjustment": -10,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "09:00",
+            "end": "12:00",
+            "returned": false
+          },
+          {
+            "start": "12:16",
+            "end": "17:30",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "91b2b5b6-426f-4317-b8a7-b694f31a3128",
+      "day": "2026-02-12",
+      "revision": 3,
+      "before": 14,
+      "after": 13,
+      "difference": -1,
+      "schedule": {
+        "from": "2026-02-01",
+        "start": "09:00",
+        "end": "17:30"
+      },
+      "intervals": [
+        {
+          "end": "12:00",
+          "start": "08:47",
+          "returned": false
+        },
+        {
+          "end": "17:31",
+          "start": "12:16",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 508,
+        "lunchActual": 16,
+        "lunchDeduction": 14,
+        "effective": 493,
+        "credit": 13,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 13,
+        "scheduleAdjustment": -1,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "08:47",
+            "end": "12:00",
+            "returned": false
+          },
+          {
+            "start": "12:16",
+            "end": "17:30",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "f3c55eec-3d66-40a5-a225-7d75f0451128",
+      "day": "2026-02-16",
+      "revision": 4,
+      "before": 39,
+      "after": 30,
+      "difference": -9,
+      "schedule": {
+        "from": "2026-02-01",
+        "start": "09:00",
+        "end": "17:30"
+      },
+      "intervals": [
+        {
+          "end": "12:00",
+          "start": "08:51",
+          "returned": false
+        },
+        {
+          "end": "18:00",
+          "start": "12:20",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 529,
+        "lunchActual": 20,
+        "lunchDeduction": 10,
+        "effective": 510,
+        "credit": 30,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 30,
+        "scheduleAdjustment": -9,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "09:00",
+            "end": "12:00",
+            "returned": false
+          },
+          {
+            "start": "12:20",
+            "end": "18:00",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "1540c916-bb0f-4e33-8d80-54cd48407753",
+      "day": "2026-02-18",
+      "revision": 3,
+      "before": 14,
+      "after": 0,
+      "difference": -14,
+      "schedule": {
+        "from": "2026-02-01",
+        "start": "09:00",
+        "end": "17:30"
+      },
+      "intervals": [
+        {
+          "end": "12:01",
+          "start": "08:51",
+          "returned": false
+        },
+        {
+          "end": "17:35",
+          "start": "12:17",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 508,
+        "lunchActual": 16,
+        "lunchDeduction": 14,
+        "effective": 480,
+        "credit": 0,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 0,
+        "scheduleAdjustment": -14,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "09:00",
+            "end": "12:01",
+            "returned": false
+          },
+          {
+            "start": "12:17",
+            "end": "17:30",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "bb9d8b56-eb63-4ba0-a19a-70d76df1677e",
+      "day": "2026-02-20",
+      "revision": 3,
+      "before": 11,
+      "after": 0,
+      "difference": -11,
+      "schedule": {
+        "from": "2026-02-01",
+        "start": "09:00",
+        "end": "17:30"
+      },
+      "intervals": [
+        {
+          "end": "12:00",
+          "start": "08:53",
+          "returned": false
+        },
+        {
+          "end": "17:34",
+          "start": "12:16",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 505,
+        "lunchActual": 16,
+        "lunchDeduction": 14,
+        "effective": 480,
+        "credit": 0,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 0,
+        "scheduleAdjustment": -11,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "09:00",
+            "end": "12:00",
+            "returned": false
+          },
+          {
+            "start": "12:16",
+            "end": "17:30",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "fd5f3d98-bb9f-4a99-bde8-dd177405da52",
+      "day": "2026-02-24",
+      "revision": 3,
+      "before": 10,
+      "after": 0,
+      "difference": -10,
+      "schedule": {
+        "from": "2026-02-01",
+        "start": "09:00",
+        "end": "17:30"
+      },
+      "intervals": [
+        {
+          "end": "12:01",
+          "start": "08:51",
+          "returned": false
+        },
+        {
+          "end": "17:31",
+          "start": "12:18",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 503,
+        "lunchActual": 17,
+        "lunchDeduction": 13,
+        "effective": 480,
+        "credit": 0,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 0,
+        "scheduleAdjustment": -10,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "09:00",
+            "end": "12:01",
+            "returned": false
+          },
+          {
+            "start": "12:18",
+            "end": "17:30",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "d9ceeb06-3d18-4917-9937-5b8b65c35bf5",
+      "day": "2026-02-27",
+      "revision": 3,
+      "before": 14,
+      "after": 13,
+      "difference": -1,
+      "schedule": {
+        "from": "2026-02-01",
+        "start": "09:00",
+        "end": "17:30"
+      },
+      "intervals": [
+        {
+          "end": "12:02",
+          "start": "08:47",
+          "returned": false
+        },
+        {
+          "end": "17:31",
+          "start": "12:16",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 510,
+        "lunchActual": 14,
+        "lunchDeduction": 16,
+        "effective": 493,
+        "credit": 13,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 13,
+        "scheduleAdjustment": -1,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "08:47",
+            "end": "12:02",
+            "returned": false
+          },
+          {
+            "start": "12:16",
+            "end": "17:30",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "1c5fa444-9623-48fb-9f3f-e7ac7308df85",
+      "day": "2026-03-02",
+      "revision": 3,
+      "before": 11,
+      "after": 10,
+      "difference": -1,
+      "schedule": {
+        "from": "2026-02-01",
+        "start": "09:00",
+        "end": "17:30"
+      },
+      "intervals": [
+        {
+          "end": "12:00",
+          "start": "08:50",
+          "returned": false
+        },
+        {
+          "end": "17:31",
+          "start": "12:23",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 498,
+        "lunchActual": 23,
+        "lunchDeduction": 7,
+        "effective": 490,
+        "credit": 10,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 10,
+        "scheduleAdjustment": -1,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "08:50",
+            "end": "12:00",
+            "returned": false
+          },
+          {
+            "start": "12:23",
+            "end": "17:30",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "db3fe79a-788f-4ca8-9519-b94ef89fc486",
+      "day": "2026-03-04",
+      "revision": 3,
+      "before": 10,
+      "after": 0,
+      "difference": -10,
+      "schedule": {
+        "from": "2026-02-01",
+        "start": "09:00",
+        "end": "17:30"
+      },
+      "intervals": [
+        {
+          "end": "12:01",
+          "start": "08:51",
+          "returned": false
+        },
+        {
+          "end": "17:31",
+          "start": "12:26",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 495,
+        "lunchActual": 25,
+        "lunchDeduction": 5,
+        "effective": 480,
+        "credit": 0,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 0,
+        "scheduleAdjustment": -10,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "09:00",
+            "end": "12:01",
+            "returned": false
+          },
+          {
+            "start": "12:26",
+            "end": "17:30",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "7985c143-57be-4bfd-8233-2b74ceb227aa",
+      "day": "2026-03-06",
+      "revision": 3,
+      "before": 11,
+      "after": 0,
+      "difference": -11,
+      "schedule": {
+        "from": "2026-02-01",
+        "start": "09:00",
+        "end": "17:30"
+      },
+      "intervals": [
+        {
+          "end": "12:03",
+          "start": "08:52",
+          "returned": false
+        },
+        {
+          "end": "17:33",
+          "start": "12:26",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 498,
+        "lunchActual": 23,
+        "lunchDeduction": 7,
+        "effective": 480,
+        "credit": 0,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 0,
+        "scheduleAdjustment": -11,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "09:00",
+            "end": "12:03",
+            "returned": false
+          },
+          {
+            "start": "12:26",
+            "end": "17:30",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "fdf652d0-dacb-4843-9d93-1ff42fb2188d",
+      "day": "2026-03-17",
+      "revision": 3,
+      "before": 11,
+      "after": 10,
+      "difference": -1,
+      "schedule": {
+        "from": "2026-02-01",
+        "start": "09:00",
+        "end": "17:30"
+      },
+      "intervals": [
+        {
+          "end": "12:00",
+          "start": "08:50",
+          "returned": false
+        },
+        {
+          "end": "17:31",
+          "start": "12:18",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 503,
+        "lunchActual": 18,
+        "lunchDeduction": 12,
+        "effective": 490,
+        "credit": 10,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 10,
+        "scheduleAdjustment": -1,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "08:50",
+            "end": "12:00",
+            "returned": false
+          },
+          {
+            "start": "12:18",
+            "end": "17:30",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "a13758c1-936b-473c-9ab2-d7f4a42d3c0b",
+      "day": "2026-03-24",
+      "revision": 3,
+      "before": 13,
+      "after": 10,
+      "difference": -3,
+      "schedule": {
+        "from": "2026-02-01",
+        "start": "09:00",
+        "end": "17:30"
+      },
+      "intervals": [
+        {
+          "end": "12:01",
+          "start": "08:50",
+          "returned": false
+        },
+        {
+          "end": "17:33",
+          "start": "12:16",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 508,
+        "lunchActual": 15,
+        "lunchDeduction": 15,
+        "effective": 490,
+        "credit": 10,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 10,
+        "scheduleAdjustment": -3,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "08:50",
+            "end": "12:01",
+            "returned": false
+          },
+          {
+            "start": "12:16",
+            "end": "17:30",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "1067edd8-b0eb-4562-aab6-06f57417742b",
+      "day": "2026-03-31",
+      "revision": 3,
+      "before": 13,
+      "after": 0,
+      "difference": -13,
+      "schedule": {
+        "from": "2026-02-01",
+        "start": "09:00",
+        "end": "17:30"
+      },
+      "intervals": [
+        {
+          "end": "12:00",
+          "start": "08:51",
+          "returned": false
+        },
+        {
+          "end": "17:34",
+          "start": "12:17",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 506,
+        "lunchActual": 17,
+        "lunchDeduction": 13,
+        "effective": 480,
+        "credit": 0,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 0,
+        "scheduleAdjustment": -13,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "09:00",
+            "end": "12:00",
+            "returned": false
+          },
+          {
+            "start": "12:17",
+            "end": "17:30",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "dcc7c100-7626-482a-93e2-a3f479eff388",
+      "day": "2026-04-17",
+      "revision": 3,
+      "before": 10,
+      "after": 0,
+      "difference": -10,
+      "schedule": {
+        "from": "2026-02-01",
+        "start": "09:00",
+        "end": "17:30"
+      },
+      "intervals": [
+        {
+          "end": "12:00",
+          "start": "08:53",
+          "returned": false
+        },
+        {
+          "end": "17:33",
+          "start": "12:25",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 495,
+        "lunchActual": 25,
+        "lunchDeduction": 5,
+        "effective": 480,
+        "credit": 0,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 0,
+        "scheduleAdjustment": -10,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "09:00",
+            "end": "12:00",
+            "returned": false
+          },
+          {
+            "start": "12:25",
+            "end": "17:30",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "8ce2eab8-ea54-4946-8db9-ba1da0955776",
+      "day": "2026-04-27",
+      "revision": 3,
+      "before": 14,
+      "after": 10,
+      "difference": -4,
+      "schedule": {
+        "from": "2026-02-01",
+        "start": "09:00",
+        "end": "17:30"
+      },
+      "intervals": [
+        {
+          "end": "12:00",
+          "start": "08:56",
+          "returned": false
+        },
+        {
+          "end": "17:40",
+          "start": "12:22",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 502,
+        "lunchActual": 22,
+        "lunchDeduction": 8,
+        "effective": 490,
+        "credit": 10,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 10,
+        "scheduleAdjustment": -4,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "09:00",
+            "end": "12:00",
+            "returned": false
+          },
+          {
+            "start": "12:22",
+            "end": "17:40",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "d9615841-87b5-4747-811a-4b694cd40ae5",
+      "day": "2026-04-30",
+      "revision": 3,
+      "before": 14,
+      "after": 11,
+      "difference": -3,
+      "schedule": {
+        "from": "2026-02-01",
+        "start": "09:00",
+        "end": "17:30"
+      },
+      "intervals": [
+        {
+          "end": "12:02",
+          "start": "08:49",
+          "returned": false
+        },
+        {
+          "end": "17:33",
+          "start": "12:18",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 508,
+        "lunchActual": 16,
+        "lunchDeduction": 14,
+        "effective": 491,
+        "credit": 11,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 11,
+        "scheduleAdjustment": -3,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "08:49",
+            "end": "12:02",
+            "returned": false
+          },
+          {
+            "start": "12:18",
+            "end": "17:30",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "e55f9a91-ae1b-476d-ad62-8521a49dbf89",
+      "day": "2026-05-05",
+      "revision": 3,
+      "before": 10,
+      "after": 0,
+      "difference": -10,
+      "schedule": {
+        "from": "2026-02-01",
+        "start": "09:00",
+        "end": "17:30"
+      },
+      "intervals": [
+        {
+          "end": "12:00",
+          "start": "08:52",
+          "returned": false
+        },
+        {
+          "end": "17:32",
+          "start": "12:21",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 499,
+        "lunchActual": 21,
+        "lunchDeduction": 9,
+        "effective": 480,
+        "credit": 0,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 0,
+        "scheduleAdjustment": -10,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "09:00",
+            "end": "12:00",
+            "returned": false
+          },
+          {
+            "start": "12:21",
+            "end": "17:30",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "60f9db6b-dd22-4d1b-81cb-ef43d353ddb7",
+      "day": "2026-05-06",
+      "revision": 3,
+      "before": 10,
+      "after": 0,
+      "difference": -10,
+      "schedule": {
+        "from": "2026-02-01",
+        "start": "09:00",
+        "end": "17:30"
+      },
+      "intervals": [
+        {
+          "end": "12:00",
+          "start": "08:52",
+          "returned": false
+        },
+        {
+          "end": "17:32",
+          "start": "12:26",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 494,
+        "lunchActual": 26,
+        "lunchDeduction": 4,
+        "effective": 480,
+        "credit": 0,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 0,
+        "scheduleAdjustment": -10,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "09:00",
+            "end": "12:00",
+            "returned": false
+          },
+          {
+            "start": "12:26",
+            "end": "17:30",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "9ff52d07-20db-4894-9c08-b496b8ae284f",
+      "day": "2026-05-07",
+      "revision": 4,
+      "before": 64,
+      "after": 60,
+      "difference": -4,
+      "schedule": {
+        "from": "2026-02-01",
+        "start": "09:00",
+        "end": "17:30"
+      },
+      "intervals": [
+        {
+          "end": "12:00",
+          "start": "08:56",
+          "returned": false
+        },
+        {
+          "end": "18:30",
+          "start": "12:20",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 554,
+        "lunchActual": 20,
+        "lunchDeduction": 10,
+        "effective": 540,
+        "credit": 60,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 60,
+        "scheduleAdjustment": -4,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "09:00",
+            "end": "12:00",
+            "returned": false
+          },
+          {
+            "start": "12:20",
+            "end": "18:30",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "52689321-dd5f-44ae-9de4-bfea944ed29b",
+      "day": "2026-05-08",
+      "revision": 4,
+      "before": 67,
+      "after": 61,
+      "difference": -6,
+      "schedule": {
+        "from": "2026-02-01",
+        "start": "09:00",
+        "end": "17:30"
+      },
+      "intervals": [
+        {
+          "end": "12:00",
+          "start": "08:54",
+          "returned": false
+        },
+        {
+          "end": "18:31",
+          "start": "12:18",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 559,
+        "lunchActual": 18,
+        "lunchDeduction": 12,
+        "effective": 541,
+        "credit": 61,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 61,
+        "scheduleAdjustment": -6,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "09:00",
+            "end": "12:00",
+            "returned": false
+          },
+          {
+            "start": "12:18",
+            "end": "18:31",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "4b3cdd10-777f-4d10-aea7-4f5f59bd2e46",
+      "day": "2026-05-13",
+      "revision": 4,
+      "before": 42,
+      "after": 41,
+      "difference": -1,
+      "schedule": {
+        "from": "2026-02-01",
+        "start": "09:00",
+        "end": "17:30"
+      },
+      "intervals": [
+        {
+          "end": "12:00",
+          "start": "08:19",
+          "returned": false
+        },
+        {
+          "end": "17:31",
+          "start": "12:27",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 525,
+        "lunchActual": 27,
+        "lunchDeduction": 3,
+        "effective": 521,
+        "credit": 41,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 41,
+        "scheduleAdjustment": -1,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "08:19",
+            "end": "12:00",
+            "returned": false
+          },
+          {
+            "start": "12:27",
+            "end": "17:30",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "42bc1ead-d882-418c-8c5c-43b0f762cd1e",
+      "day": "2026-05-15",
+      "revision": 4,
+      "before": 42,
+      "after": 35,
+      "difference": -7,
+      "schedule": {
+        "from": "2026-02-01",
+        "start": "09:00",
+        "end": "17:30"
+      },
+      "intervals": [
+        {
+          "end": "12:00",
+          "start": "08:25",
+          "returned": false
+        },
+        {
+          "end": "17:37",
+          "start": "12:26",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 526,
+        "lunchActual": 26,
+        "lunchDeduction": 4,
+        "effective": 515,
+        "credit": 35,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 35,
+        "scheduleAdjustment": -7,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "08:25",
+            "end": "12:00",
+            "returned": false
+          },
+          {
+            "start": "12:26",
+            "end": "17:30",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "51670117-d35c-486e-821b-408e0ef95aaf",
+      "day": "2026-05-22",
+      "revision": 3,
+      "before": 10,
+      "after": 0,
+      "difference": -10,
+      "schedule": {
+        "from": "2026-02-01",
+        "start": "09:00",
+        "end": "17:30"
+      },
+      "intervals": [
+        {
+          "end": "12:41",
+          "start": "08:51",
+          "returned": false
+        },
+        {
+          "end": "17:31",
+          "start": "13:07",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 494,
+        "lunchActual": 26,
+        "lunchDeduction": 4,
+        "effective": 480,
+        "credit": 0,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 0,
+        "scheduleAdjustment": -10,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "09:00",
+            "end": "12:41",
+            "returned": false
+          },
+          {
+            "start": "13:07",
+            "end": "17:30",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "36c9f7f6-85de-45a1-92be-d3fb33cdd55a",
+      "day": "2026-05-25",
+      "revision": 3,
+      "before": 12,
+      "after": 11,
+      "difference": -1,
+      "schedule": {
+        "from": "2026-02-01",
+        "start": "09:00",
+        "end": "17:30"
+      },
+      "intervals": [
+        {
+          "end": "12:00",
+          "start": "08:49",
+          "returned": false
+        },
+        {
+          "end": "17:31",
+          "start": "12:17",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 505,
+        "lunchActual": 17,
+        "lunchDeduction": 13,
+        "effective": 491,
+        "credit": 11,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 11,
+        "scheduleAdjustment": -1,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "08:49",
+            "end": "12:00",
+            "returned": false
+          },
+          {
+            "start": "12:17",
+            "end": "17:30",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "b2548a8b-4376-48a4-b02c-3f5aa9df9615",
+      "day": "2026-05-27",
+      "revision": 3,
+      "before": 15,
+      "after": 0,
+      "difference": -15,
+      "schedule": {
+        "from": "2026-02-01",
+        "start": "09:00",
+        "end": "17:30"
+      },
+      "intervals": [
+        {
+          "end": "12:14",
+          "start": "08:53",
+          "returned": false
+        },
+        {
+          "end": "17:38",
+          "start": "12:40",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 499,
+        "lunchActual": 26,
+        "lunchDeduction": 4,
+        "effective": 480,
+        "credit": 0,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 0,
+        "scheduleAdjustment": -15,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "09:00",
+            "end": "12:14",
+            "returned": false
+          },
+          {
+            "start": "12:40",
+            "end": "17:30",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "baed77a4-c38a-4eb7-8e84-f56c7524d3cb",
+      "day": "2026-06-18",
+      "revision": 5,
+      "before": -3,
+      "after": 0,
+      "difference": 3,
+      "schedule": {
+        "from": "2026-06-01",
+        "start": "08:30",
+        "end": "17:00"
+      },
+      "intervals": [
+        {
+          "end": "12:00",
+          "start": "08:33",
+          "returned": false
+        },
+        {
+          "end": "17:00",
+          "start": "12:19",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 488,
+        "lunchActual": 19,
+        "lunchDeduction": 11,
+        "effective": 480,
+        "credit": 0,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 0,
+        "scheduleAdjustment": 3,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "08:30",
+            "end": "12:00",
+            "returned": false
+          },
+          {
+            "start": "12:19",
+            "end": "17:00",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "65ba6dd6-db1b-4f24-9e7f-cc5d7a68cc2c",
+      "day": "2026-06-26",
+      "revision": 3,
+      "before": 13,
+      "after": 12,
+      "difference": -1,
+      "schedule": {
+        "from": "2026-06-01",
+        "start": "08:30",
+        "end": "17:00"
+      },
+      "intervals": [
+        {
+          "end": "12:01",
+          "start": "08:29",
+          "returned": false
+        },
+        {
+          "end": "17:12",
+          "start": "12:26",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 498,
+        "lunchActual": 25,
+        "lunchDeduction": 5,
+        "effective": 492,
+        "credit": 12,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 12,
+        "scheduleAdjustment": -1,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "08:30",
+            "end": "12:01",
+            "returned": false
+          },
+          {
+            "start": "12:26",
+            "end": "17:12",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "f7ed4afd-bce2-4b41-aa57-4c981f828948",
+      "day": "2026-07-03",
+      "revision": 3,
+      "before": 17,
+      "after": 13,
+      "difference": -4,
+      "schedule": {
+        "from": "2026-06-01",
+        "start": "08:30",
+        "end": "17:00"
+      },
+      "intervals": [
+        {
+          "end": "12:00",
+          "start": "08:26",
+          "returned": false
+        },
+        {
+          "end": "17:13",
+          "start": "12:17",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 510,
+        "lunchActual": 17,
+        "lunchDeduction": 13,
+        "effective": 493,
+        "credit": 13,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 13,
+        "scheduleAdjustment": -4,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "08:30",
+            "end": "12:00",
+            "returned": false
+          },
+          {
+            "start": "12:17",
+            "end": "17:13",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "3dd23a3f-22f9-4643-b580-589b2cef727a",
+      "day": "2026-07-24",
+      "revision": 4,
+      "before": 32,
+      "after": 24,
+      "difference": -8,
+      "schedule": {
+        "from": "2026-06-01",
+        "start": "08:30",
+        "end": "17:00"
+      },
+      "intervals": [
+        {
+          "end": "12:01",
+          "start": "08:22",
+          "returned": false
+        },
+        {
+          "end": "17:24",
+          "start": "12:20",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 523,
+        "lunchActual": 19,
+        "lunchDeduction": 11,
+        "effective": 504,
+        "credit": 24,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 24,
+        "scheduleAdjustment": -8,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "08:30",
+            "end": "12:01",
+            "returned": false
+          },
+          {
+            "start": "12:20",
+            "end": "17:24",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "a0baacd3-6787-4b21-851f-1779d8a8668a",
+      "day": "2026-07-31",
+      "revision": 4,
+      "before": 45,
+      "after": 37,
+      "difference": -8,
+      "schedule": {
+        "from": "2026-06-01",
+        "start": "08:30",
+        "end": "17:00"
+      },
+      "intervals": [
+        {
+          "end": "12:01",
+          "start": "07:53",
+          "returned": false
+        },
+        {
+          "end": "17:08",
+          "start": "12:28",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 528,
+        "lunchActual": 27,
+        "lunchDeduction": 3,
+        "effective": 517,
+        "credit": 37,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 37,
+        "scheduleAdjustment": -8,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "07:53",
+            "end": "12:01",
+            "returned": false
+          },
+          {
+            "start": "12:28",
+            "end": "17:00",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "abada1b4-d4e0-4d81-b759-1458e8524270",
+      "day": "2026-08-28",
+      "revision": 4,
+      "before": 78,
+      "after": 74,
+      "difference": -4,
+      "schedule": {
+        "from": "2026-06-01",
+        "start": "08:30",
+        "end": "17:00"
+      },
+      "intervals": [
+        {
+          "end": "12:00",
+          "start": "08:26",
+          "returned": false
+        },
+        {
+          "end": "18:14",
+          "start": "12:26",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 562,
+        "lunchActual": 26,
+        "lunchDeduction": 4,
+        "effective": 554,
+        "credit": 74,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 74,
+        "scheduleAdjustment": -4,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "08:30",
+            "end": "12:00",
+            "returned": false
+          },
+          {
+            "start": "12:26",
+            "end": "18:14",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "cf34a483-abb9-4e0e-b5e4-0f6a38401954",
+      "day": "2026-08-31",
+      "revision": 3,
+      "before": 10,
+      "after": 0,
+      "difference": -10,
+      "schedule": {
+        "from": "2026-06-01",
+        "start": "08:30",
+        "end": "17:00"
+      },
+      "intervals": [
+        {
+          "end": "12:00",
+          "start": "08:22",
+          "returned": false
+        },
+        {
+          "end": "17:02",
+          "start": "12:27",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 493,
+        "lunchActual": 27,
+        "lunchDeduction": 3,
+        "effective": 480,
+        "credit": 0,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 0,
+        "scheduleAdjustment": -10,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "08:30",
+            "end": "12:00",
+            "returned": false
+          },
+          {
+            "start": "12:27",
+            "end": "17:00",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "d1c1afb4-c18b-4cfc-b9cb-7284979ac0db",
+      "day": "2026-09-01",
+      "revision": 3,
+      "before": 15,
+      "after": 0,
+      "difference": -15,
+      "schedule": {
+        "from": "2026-06-01",
+        "start": "08:30",
+        "end": "17:00"
+      },
+      "intervals": [
+        {
+          "end": "12:00",
+          "start": "08:24",
+          "returned": false
+        },
+        {
+          "end": "17:09",
+          "start": "12:26",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 499,
+        "lunchActual": 26,
+        "lunchDeduction": 4,
+        "effective": 480,
+        "credit": 0,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 0,
+        "scheduleAdjustment": -15,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "08:30",
+            "end": "12:00",
+            "returned": false
+          },
+          {
+            "start": "12:26",
+            "end": "17:00",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "e53f6ea3-9e18-42bb-b3ab-249658694c08",
+      "day": "2026-09-04",
+      "revision": 4,
+      "before": -15,
+      "after": -16,
+      "difference": -1,
+      "schedule": {
+        "from": "2026-06-01",
+        "start": "08:30",
+        "end": "17:00"
+      },
+      "intervals": [
+        {
+          "end": "12:00",
+          "start": "08:46",
+          "returned": false
+        },
+        {
+          "end": "17:01",
+          "start": "12:28",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 467,
+        "lunchActual": 28,
+        "lunchDeduction": 2,
+        "effective": 464,
+        "credit": 0,
+        "debit": 16,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": -16,
+        "scheduleAdjustment": -1,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "08:46",
+            "end": "12:00",
+            "returned": false
+          },
+          {
+            "start": "12:28",
+            "end": "17:00",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "7c78e68f-b15f-4e10-9662-e9a78b76edac",
+      "day": "2026-09-07",
+      "revision": 3,
+      "before": 14,
+      "after": 12,
+      "difference": -2,
+      "schedule": {
+        "from": "2026-06-01",
+        "start": "08:30",
+        "end": "17:00"
+      },
+      "intervals": [
+        {
+          "end": "12:00",
+          "start": "08:28",
+          "returned": false
+        },
+        {
+          "end": "17:12",
+          "start": "12:28",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 496,
+        "lunchActual": 28,
+        "lunchDeduction": 2,
+        "effective": 492,
+        "credit": 12,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 12,
+        "scheduleAdjustment": -2,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "08:30",
+            "end": "12:00",
+            "returned": false
+          },
+          {
+            "start": "12:28",
+            "end": "17:12",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "408512e3-000c-4918-ac4b-8d89c909f376",
+      "day": "2026-09-08",
+      "revision": 4,
+      "before": 80,
+      "after": 74,
+      "difference": -6,
+      "schedule": {
+        "from": "2026-06-01",
+        "start": "08:30",
+        "end": "17:00"
+      },
+      "intervals": [
+        {
+          "end": "12:01",
+          "start": "08:24",
+          "returned": false
+        },
+        {
+          "end": "18:14",
+          "start": "12:25",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 566,
+        "lunchActual": 24,
+        "lunchDeduction": 6,
+        "effective": 554,
+        "credit": 74,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 74,
+        "scheduleAdjustment": -6,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "08:30",
+            "end": "12:01",
+            "returned": false
+          },
+          {
+            "start": "12:25",
+            "end": "18:14",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "8dd543c2-3374-4b45-9185-b90ce78c9156",
+      "day": "2026-09-10",
+      "revision": 4,
+      "before": 35,
+      "after": 34,
+      "difference": -1,
+      "schedule": {
+        "from": "2026-06-01",
+        "start": "08:30",
+        "end": "17:00"
+      },
+      "intervals": [
+        {
+          "end": "12:00",
+          "start": "08:29",
+          "returned": false
+        },
+        {
+          "end": "17:34",
+          "start": "12:27",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 518,
+        "lunchActual": 27,
+        "lunchDeduction": 3,
+        "effective": 514,
+        "credit": 34,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 34,
+        "scheduleAdjustment": -1,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "08:30",
+            "end": "12:00",
+            "returned": false
+          },
+          {
+            "start": "12:27",
+            "end": "17:34",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "d05d2e17-d85b-47c1-a534-473137e0d8a2",
+      "day": "2026-09-11",
+      "revision": 3,
+      "before": 11,
+      "after": 0,
+      "difference": -11,
+      "schedule": {
+        "from": "2026-06-01",
+        "start": "08:30",
+        "end": "17:00"
+      },
+      "intervals": [
+        {
+          "end": "12:05",
+          "start": "08:25",
+          "returned": false
+        },
+        {
+          "end": "17:06",
+          "start": "12:28",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 498,
+        "lunchActual": 23,
+        "lunchDeduction": 7,
+        "effective": 480,
+        "credit": 0,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 0,
+        "scheduleAdjustment": -11,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "08:30",
+            "end": "12:05",
+            "returned": false
+          },
+          {
+            "start": "12:28",
+            "end": "17:00",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "e5b8d5ed-54ce-49f2-abbc-9e9b0c67fca2",
+      "day": "2026-09-15",
+      "revision": 5,
+      "before": 65,
+      "after": 61,
+      "difference": -4,
+      "schedule": {
+        "from": "2026-06-01",
+        "start": "08:30",
+        "end": "17:00"
+      },
+      "intervals": [
+        {
+          "end": "12:00",
+          "start": "08:26",
+          "returned": false
+        },
+        {
+          "end": "18:01",
+          "start": "12:27",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 548,
+        "lunchActual": 27,
+        "lunchDeduction": 3,
+        "effective": 541,
+        "credit": 61,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 61,
+        "scheduleAdjustment": -4,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "08:30",
+            "end": "12:00",
+            "returned": false
+          },
+          {
+            "start": "12:27",
+            "end": "18:01",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "1f055cdb-c72a-48e7-ba11-0c32b9657682",
+      "day": "2026-09-23",
+      "revision": 4,
+      "before": 62,
+      "after": 63,
+      "difference": 1,
+      "schedule": {
+        "from": "2026-06-01",
+        "start": "08:30",
+        "end": "17:00"
+      },
+      "intervals": [
+        {
+          "end": "12:02",
+          "start": "08:31",
+          "returned": false
+        },
+        {
+          "end": "18:03",
+          "start": "12:27",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 547,
+        "lunchActual": 25,
+        "lunchDeduction": 5,
+        "effective": 543,
+        "credit": 63,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 63,
+        "scheduleAdjustment": 1,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "08:30",
+            "end": "12:02",
+            "returned": false
+          },
+          {
+            "start": "12:27",
+            "end": "18:03",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "073f87de-71f6-45e0-8326-5bad84d65433",
+      "day": "2026-09-24",
+      "revision": 4,
+      "before": 126,
+      "after": 120,
+      "difference": -6,
+      "schedule": {
+        "from": "2026-06-01",
+        "start": "08:30",
+        "end": "17:00"
+      },
+      "intervals": [
+        {
+          "end": "12:00",
+          "start": "08:24",
+          "returned": false
+        },
+        {
+          "end": "19:00",
+          "start": "12:28",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 608,
+        "lunchActual": 28,
+        "lunchDeduction": 2,
+        "effective": 600,
+        "credit": 120,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 120,
+        "scheduleAdjustment": -6,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "08:30",
+            "end": "12:00",
+            "returned": false
+          },
+          {
+            "start": "12:28",
+            "end": "19:00",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "9096c483-bdf7-406f-a01c-08490e209896",
+      "day": "2026-10-02",
+      "revision": 4,
+      "before": -3,
+      "after": 0,
+      "difference": 3,
+      "schedule": {
+        "from": "2026-06-01",
+        "start": "08:30",
+        "end": "17:00"
+      },
+      "intervals": [
+        {
+          "end": "12:31",
+          "start": "08:33",
+          "returned": false
+        },
+        {
+          "end": "17:00",
+          "start": "12:59",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 479,
+        "lunchActual": 28,
+        "lunchDeduction": 2,
+        "effective": 480,
+        "credit": 0,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 0,
+        "scheduleAdjustment": 3,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "08:30",
+            "end": "12:31",
+            "returned": false
+          },
+          {
+            "start": "12:59",
+            "end": "17:00",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "8bc3fa4b-6273-4a21-bdcb-feef80fa0607",
+      "day": "2026-10-06",
+      "revision": 3,
+      "before": 24,
+      "after": 18,
+      "difference": -6,
+      "schedule": {
+        "from": "2026-06-01",
+        "start": "08:30",
+        "end": "17:00"
+      },
+      "intervals": [
+        {
+          "end": "12:31",
+          "start": "08:24",
+          "returned": false
+        },
+        {
+          "end": "17:18",
+          "start": "12:58",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 507,
+        "lunchActual": 27,
+        "lunchDeduction": 3,
+        "effective": 498,
+        "credit": 18,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 18,
+        "scheduleAdjustment": -6,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "08:30",
+            "end": "12:31",
+            "returned": false
+          },
+          {
+            "start": "12:58",
+            "end": "17:18",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "6e185bf2-ec51-4d94-8ebf-9c5696378d19",
+      "day": "2026-10-07",
+      "revision": 3,
+      "before": 11,
+      "after": 0,
+      "difference": -11,
+      "schedule": {
+        "from": "2026-06-01",
+        "start": "08:30",
+        "end": "17:00"
+      },
+      "intervals": [
+        {
+          "end": "12:30",
+          "start": "08:24",
+          "returned": false
+        },
+        {
+          "end": "17:05",
+          "start": "12:59",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 492,
+        "lunchActual": 29,
+        "lunchDeduction": 1,
+        "effective": 480,
+        "credit": 0,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 0,
+        "scheduleAdjustment": -11,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "08:30",
+            "end": "12:30",
+            "returned": false
+          },
+          {
+            "start": "12:59",
+            "end": "17:00",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "63d698aa-16fa-4d0f-ac1c-9207bff58daf",
+      "day": "2026-10-09",
+      "revision": 3,
+      "before": 20,
+      "after": 12,
+      "difference": -8,
+      "schedule": {
+        "from": "2026-06-01",
+        "start": "08:30",
+        "end": "17:00"
+      },
+      "intervals": [
+        {
+          "end": "12:33",
+          "start": "08:22",
+          "returned": false
+        },
+        {
+          "end": "17:12",
+          "start": "12:58",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 505,
+        "lunchActual": 25,
+        "lunchDeduction": 5,
+        "effective": 492,
+        "credit": 12,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 12,
+        "scheduleAdjustment": -8,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "08:30",
+            "end": "12:33",
+            "returned": false
+          },
+          {
+            "start": "12:58",
+            "end": "17:12",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "99f7cc5f-34a9-4f64-bd6a-ad284655f30f",
+      "day": "2026-10-12",
+      "revision": 3,
+      "before": 10,
+      "after": 0,
+      "difference": -10,
+      "schedule": {
+        "from": "2026-06-01",
+        "start": "08:30",
+        "end": "17:00"
+      },
+      "intervals": [
+        {
+          "end": "12:30",
+          "start": "08:24",
+          "returned": false
+        },
+        {
+          "end": "17:04",
+          "start": "12:57",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 493,
+        "lunchActual": 27,
+        "lunchDeduction": 3,
+        "effective": 480,
+        "credit": 0,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 0,
+        "scheduleAdjustment": -10,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "08:30",
+            "end": "12:30",
+            "returned": false
+          },
+          {
+            "start": "12:57",
+            "end": "17:00",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "b7ebd8c5-0d2e-4b03-b991-73bd01c9d3ab",
+      "day": "2026-10-13",
+      "revision": 6,
+      "before": -1,
+      "after": 0,
+      "difference": 1,
+      "schedule": {
+        "from": "2026-06-01",
+        "start": "08:30",
+        "end": "17:00"
+      },
+      "intervals": [
+        {
+          "end": "12:30",
+          "start": "08:32",
+          "returned": false
+        },
+        {
+          "end": "17:01",
+          "start": "12:57",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 482,
+        "lunchActual": 27,
+        "lunchDeduction": 3,
+        "effective": 480,
+        "credit": 0,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 0,
+        "scheduleAdjustment": 1,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "08:30",
+            "end": "12:30",
+            "returned": false
+          },
+          {
+            "start": "12:57",
+            "end": "17:00",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "e516e092-014b-470c-8266-426fc071dc54",
+      "day": "2026-10-14",
+      "revision": 3,
+      "before": 12,
+      "after": 0,
+      "difference": -12,
+      "schedule": {
+        "from": "2026-06-01",
+        "start": "08:30",
+        "end": "17:00"
+      },
+      "intervals": [
+        {
+          "end": "12:30",
+          "start": "08:21",
+          "returned": false
+        },
+        {
+          "end": "17:03",
+          "start": "12:59",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 493,
+        "lunchActual": 29,
+        "lunchDeduction": 1,
+        "effective": 480,
+        "credit": 0,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 0,
+        "scheduleAdjustment": -12,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "08:30",
+            "end": "12:30",
+            "returned": false
+          },
+          {
+            "start": "12:59",
+            "end": "17:00",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "45a9f043-7bcf-42f1-96c4-45906d95b495",
+      "day": "2026-10-16",
+      "revision": 4,
+      "before": 42,
+      "after": 34,
+      "difference": -8,
+      "schedule": {
+        "from": "2026-06-01",
+        "start": "08:30",
+        "end": "17:00"
+      },
+      "intervals": [
+        {
+          "end": "12:31",
+          "start": "08:22",
+          "returned": false
+        },
+        {
+          "end": "17:34",
+          "start": "12:57",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 526,
+        "lunchActual": 26,
+        "lunchDeduction": 4,
+        "effective": 514,
+        "credit": 34,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 34,
+        "scheduleAdjustment": -8,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "08:30",
+            "end": "12:31",
+            "returned": false
+          },
+          {
+            "start": "12:57",
+            "end": "17:34",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "c9e00895-d697-49bf-bb55-0ed5248e3728",
+      "day": "2026-10-19",
+      "revision": 3,
+      "before": 10,
+      "after": 0,
+      "difference": -10,
+      "schedule": {
+        "from": "2026-06-01",
+        "start": "08:30",
+        "end": "17:00"
+      },
+      "intervals": [
+        {
+          "end": "12:31",
+          "start": "08:22",
+          "returned": false
+        },
+        {
+          "end": "17:02",
+          "start": "12:56",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 495,
+        "lunchActual": 25,
+        "lunchDeduction": 5,
+        "effective": 480,
+        "credit": 0,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 0,
+        "scheduleAdjustment": -10,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "08:30",
+            "end": "12:31",
+            "returned": false
+          },
+          {
+            "start": "12:56",
+            "end": "17:00",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "4f0824d8-164f-45a3-85e6-c71b578babdc",
+      "day": "2026-10-23",
+      "revision": 3,
+      "before": 10,
+      "after": 0,
+      "difference": -10,
+      "schedule": {
+        "from": "2026-06-01",
+        "start": "08:30",
+        "end": "17:00"
+      },
+      "intervals": [
+        {
+          "end": "12:30",
+          "start": "08:24",
+          "returned": false
+        },
+        {
+          "end": "17:04",
+          "start": "12:58",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 492,
+        "lunchActual": 28,
+        "lunchDeduction": 2,
+        "effective": 480,
+        "credit": 0,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 0,
+        "scheduleAdjustment": -10,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "08:30",
+            "end": "12:30",
+            "returned": false
+          },
+          {
+            "start": "12:58",
+            "end": "17:00",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "9294fb3f-55ff-43cc-a260-522ffde80a95",
+      "day": "2026-10-26",
+      "revision": 3,
+      "before": 14,
+      "after": 0,
+      "difference": -14,
+      "schedule": {
+        "from": "2026-06-01",
+        "start": "08:30",
+        "end": "17:00"
+      },
+      "intervals": [
+        {
+          "end": "12:30",
+          "start": "08:23",
+          "returned": false
+        },
+        {
+          "end": "17:07",
+          "start": "12:59",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 495,
+        "lunchActual": 29,
+        "lunchDeduction": 1,
+        "effective": 480,
+        "credit": 0,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 0,
+        "scheduleAdjustment": -14,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "08:30",
+            "end": "12:30",
+            "returned": false
+          },
+          {
+            "start": "12:59",
+            "end": "17:00",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "b01f3186-29a4-4f37-b6e2-4ae63c0af28a",
+      "day": "2026-10-27",
+      "revision": 3,
+      "before": 11,
+      "after": 0,
+      "difference": -11,
+      "schedule": {
+        "from": "2026-06-01",
+        "start": "08:30",
+        "end": "17:00"
+      },
+      "intervals": [
+        {
+          "end": "12:31",
+          "start": "08:21",
+          "returned": false
+        },
+        {
+          "end": "17:02",
+          "start": "12:58",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 494,
+        "lunchActual": 27,
+        "lunchDeduction": 3,
+        "effective": 480,
+        "credit": 0,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 0,
+        "scheduleAdjustment": -11,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "08:30",
+            "end": "12:31",
+            "returned": false
+          },
+          {
+            "start": "12:58",
+            "end": "17:00",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "07ca8b80-21cd-474e-89e4-66585523e45a",
+      "day": "2026-10-28",
+      "revision": 3,
+      "before": 21,
+      "after": 18,
+      "difference": -3,
+      "schedule": {
+        "from": "2026-06-01",
+        "start": "08:30",
+        "end": "17:00"
+      },
+      "intervals": [
+        {
+          "end": "12:30",
+          "start": "08:27",
+          "returned": false
+        },
+        {
+          "end": "17:18",
+          "start": "12:59",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 502,
+        "lunchActual": 29,
+        "lunchDeduction": 1,
+        "effective": 498,
+        "credit": 18,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 18,
+        "scheduleAdjustment": -3,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "08:30",
+            "end": "12:30",
+            "returned": false
+          },
+          {
+            "start": "12:59",
+            "end": "17:18",
+            "returned": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "2b95ceb9-d635-4ab7-b690-6d00dab45506",
+      "day": "2026-10-30",
+      "revision": 3,
+      "before": 10,
+      "after": 11,
+      "difference": 1,
+      "schedule": {
+        "from": "2026-06-01",
+        "start": "08:30",
+        "end": "17:00"
+      },
+      "intervals": [
+        {
+          "end": "13:10",
+          "start": "08:31",
+          "returned": false
+        },
+        {
+          "end": "17:11",
+          "start": "13:39",
+          "returned": false
+        }
+      ],
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "worked": 491,
+        "lunchActual": 29,
+        "lunchDeduction": 1,
+        "effective": 491,
+        "credit": 11,
+        "debit": 0,
+        "ignored": 0,
+        "returnedMinutes": 0,
+        "delta": 11,
+        "scheduleAdjustment": 1,
+        "scheduleAdjusted": true,
+        "consideredIntervals": [
+          {
+            "start": "08:30",
+            "end": "13:10",
+            "returned": false
+          },
+          {
+            "start": "13:39",
+            "end": "17:11",
+            "returned": false
+          }
+        ]
+      }
+    }
+  ],
+  "excluded": [],
+  "current": 1114,
+  "proposed": 740,
+  "difference": -374,
+  "currentText": "18h 34m",
+  "proposedText": "12h 20m",
+  "differenceText": "-6h 14m",
+  "pendingDays": 11,
+  "novemberDays": 0,
+  "recalculated": {
+    "changed": 5,
+    "automatic": 0
+  },
+  "paymentsPreserved": 3,
+  "snapshotHash": "5b1a1488ec1ea45bd93239149c9d8b24c776d7fca53f1af1d20eaaf1c219e14c"
+}

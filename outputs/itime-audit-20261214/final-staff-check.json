@@ -1,0 +1,854 @@
+{
+  "checkedAt": "2026-12-14T10:20:50.043Z",
+  "checkedDays": 3638,
+  "sourceRows": 6726,
+  "rawDifferences": 0,
+  "dailyLedgerDifferences": 0,
+  "protectedMovements": 1260,
+  "protectedPayments": 22,
+  "namedCompensations": [
+    {
+      "name": "Mafalda Costa",
+      "day": "2026-02-26",
+      "kind": "COMPENSATION",
+      "approved": -480,
+      "raw": {
+        "row": 29,
+        "sheet": "HTM 50",
+        "report": {
+          "night": "",
+          "extras": {
+            "NAO AUTORIZADO": "",
+            "AGUARDA AUTORIZACAO": ""
+          },
+          "format": "HTM",
+          "present": "",
+          "rawDate": "* 26/02/2026 (qui.)",
+          "sourceRow": 29,
+          "tolerance": "",
+          "dateMarked": true,
+          "department": "Produção",
+          "mealAllowance": "",
+          "currentBalance": "",
+          "authorizedExtras": {
+            "FDS": "",
+            "1ªH": "",
+            "2ªH": "",
+            "NOITE": "",
+            "FERIADOS": ""
+          }
+        },
+        "punches": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "absences": "",
+        "effective": "",
+        "justified": "08:00",
+        "annotation": true,
+        "observation": "Folga extraordinaria",
+        "unjustified": "",
+        "sourceExtras": ""
+      },
+      "intervals": [],
+      "status": "APPROVED"
+    },
+    {
+      "name": "Mafalda Costa",
+      "day": "2026-02-10",
+      "kind": "COMPENSATION",
+      "approved": -480,
+      "raw": {
+        "row": 13,
+        "sheet": "HTM 50",
+        "report": {
+          "night": "",
+          "extras": {
+            "NAO AUTORIZADO": "",
+            "AGUARDA AUTORIZACAO": ""
+          },
+          "format": "HTM",
+          "present": "",
+          "rawDate": "* 10/02/2026 (ter.)",
+          "sourceRow": 13,
+          "tolerance": "",
+          "dateMarked": true,
+          "department": "Produção",
+          "mealAllowance": "",
+          "currentBalance": "",
+          "authorizedExtras": {
+            "FDS": "",
+            "1ªH": "",
+            "2ªH": "",
+            "NOITE": "",
+            "FERIADOS": ""
+          }
+        },
+        "punches": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "absences": "",
+        "effective": "",
+        "justified": "08:00",
+        "annotation": true,
+        "observation": "Folga extraordinaria",
+        "unjustified": "",
+        "sourceExtras": ""
+      },
+      "intervals": [],
+      "status": "APPROVED"
+    },
+    {
+      "name": "Mafalda Costa",
+      "day": "2026-02-27",
+      "kind": "COMPENSATION",
+      "approved": -480,
+      "raw": {
+        "row": 30,
+        "sheet": "HTM 50",
+        "report": {
+          "night": "",
+          "extras": {
+            "NAO AUTORIZADO": "",
+            "AGUARDA AUTORIZACAO": ""
+          },
+          "format": "HTM",
+          "present": "",
+          "rawDate": "* 27/02/2026 (sex.)",
+          "sourceRow": 30,
+          "tolerance": "",
+          "dateMarked": true,
+          "department": "Produção",
+          "mealAllowance": "",
+          "currentBalance": "",
+          "authorizedExtras": {
+            "FDS": "",
+            "1ªH": "",
+            "2ªH": "",
+            "NOITE": "",
+            "FERIADOS": ""
+          }
+        },
+        "punches": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "absences": "",
+        "effective": "",
+        "justified": "08:00",
+        "annotation": true,
+        "observation": "Folga extraordinaria",
+        "unjustified": "",
+        "sourceExtras": ""
+      },
+      "intervals": [],
+      "status": "APPROVED"
+    },
+    {
+      "name": "Mafalda Costa",
+      "day": "2026-03-02",
+      "kind": "COMPENSATION",
+      "approved": -480,
+      "raw": {
+        "row": 5,
+        "sheet": "HTM 50",
+        "report": {
+          "night": "",
+          "extras": {
+            "NAO AUTORIZADO": "",
+            "AGUARDA AUTORIZACAO": ""
+          },
+          "format": "HTM",
+          "present": "",
+          "rawDate": "* 02/03/2026 (seg.)",
+          "sourceRow": 5,
+          "tolerance": "",
+          "dateMarked": true,
+          "department": "Produção",
+          "mealAllowance": "",
+          "currentBalance": "",
+          "authorizedExtras": {
+            "FDS": "",
+            "1ªH": "",
+            "2ªH": "",
+            "NOITE": "",
+            "FERIADOS": ""
+          }
+        },
+        "punches": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "absences": "",
+        "effective": "",
+        "justified": "08:00",
+        "annotation": true,
+        "observation": "Folga extra",
+        "unjustified": "",
+        "sourceExtras": ""
+      },
+      "intervals": [],
+      "status": "APPROVED"
+    },
+    {
+      "name": "Mafalda Costa",
+      "day": "2026-04-10",
+      "kind": "COMPENSATION",
+      "approved": -480,
+      "raw": {
+        "row": 13,
+        "sheet": "HTM 50",
+        "report": {
+          "night": "",
+          "extras": {
+            "NAO AUTORIZADO": "",
+            "AGUARDA AUTORIZACAO": ""
+          },
+          "format": "HTM",
+          "present": "",
+          "rawDate": "* 10/04/2026 (sex.)",
+          "sourceRow": 13,
+          "tolerance": "",
+          "dateMarked": true,
+          "department": "Produção",
+          "mealAllowance": "",
+          "currentBalance": "",
+          "authorizedExtras": {
+            "FDS": "",
+            "1ªH": "",
+            "2ªH": "",
+            "NOITE": "",
+            "FERIADOS": ""
+          }
+        },
+        "punches": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "absences": "",
+        "effective": "",
+        "justified": "08:00",
+        "annotation": true,
+        "observation": "Folga extra",
+        "unjustified": "",
+        "sourceExtras": ""
+      },
+      "intervals": [],
+      "status": "APPROVED"
+    },
+    {
+      "name": "Mafalda Costa",
+      "day": "2026-04-09",
+      "kind": "COMPENSATION",
+      "approved": -480,
+      "raw": {
+        "row": 12,
+        "sheet": "HTM 50",
+        "report": {
+          "night": "",
+          "extras": {
+            "NAO AUTORIZADO": "",
+            "AGUARDA AUTORIZACAO": ""
+          },
+          "format": "HTM",
+          "present": "",
+          "rawDate": "* 09/04/2026 (qui.)",
+          "sourceRow": 12,
+          "tolerance": "",
+          "dateMarked": true,
+          "department": "Produção",
+          "mealAllowance": "",
+          "currentBalance": "",
+          "authorizedExtras": {
+            "FDS": "",
+            "1ªH": "",
+            "2ªH": "",
+            "NOITE": "",
+            "FERIADOS": ""
+          }
+        },
+        "punches": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "absences": "",
+        "effective": "",
+        "justified": "08:00",
+        "annotation": true,
+        "observation": "Folga extra",
+        "unjustified": "",
+        "sourceExtras": ""
+      },
+      "intervals": [],
+      "status": "APPROVED"
+    },
+    {
+      "name": "Mafalda Costa",
+      "day": "2026-02-09",
+      "kind": "COMPENSATION",
+      "approved": -480,
+      "raw": {
+        "row": 12,
+        "sheet": "HTM 50",
+        "report": {
+          "night": "",
+          "extras": {
+            "NAO AUTORIZADO": "",
+            "AGUARDA AUTORIZACAO": ""
+          },
+          "format": "HTM",
+          "present": "",
+          "rawDate": "* 09/02/2026 (seg.)",
+          "sourceRow": 12,
+          "tolerance": "",
+          "dateMarked": true,
+          "department": "Produção",
+          "mealAllowance": "",
+          "currentBalance": "",
+          "authorizedExtras": {
+            "FDS": "",
+            "1ªH": "",
+            "2ªH": "",
+            "NOITE": "",
+            "FERIADOS": ""
+          }
+        },
+        "punches": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "absences": "",
+        "effective": "",
+        "justified": "08:00",
+        "annotation": true,
+        "observation": "Folga extraordinaria",
+        "unjustified": "",
+        "sourceExtras": ""
+      },
+      "intervals": [],
+      "status": "APPROVED"
+    },
+    {
+      "name": "Catarina Magalhães",
+      "day": "2026-09-04",
+      "kind": "COMPENSATION",
+      "approved": -480,
+      "raw": {
+        "row": 7,
+        "sheet": "HTM 88",
+        "report": {
+          "night": "",
+          "extras": {
+            "NAO AUTORIZADO": "",
+            "AGUARDA AUTORIZACAO": ""
+          },
+          "format": "HTM",
+          "present": "",
+          "rawDate": "* 04/09/2026 (sex.)",
+          "sourceRow": 7,
+          "tolerance": "",
+          "dateMarked": true,
+          "department": "Produção",
+          "mealAllowance": "",
+          "currentBalance": "",
+          "authorizedExtras": {
+            "FDS": "",
+            "1ªH": "",
+            "2ªH": "",
+            "NOITE": "",
+            "FERIADOS": ""
+          }
+        },
+        "punches": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "absences": "",
+        "effective": "",
+        "justified": "08:00",
+        "annotation": true,
+        "observation": "Horas compensadas e autorizadas",
+        "unjustified": "",
+        "sourceExtras": ""
+      },
+      "intervals": [],
+      "status": "APPROVED"
+    },
+    {
+      "name": "Catarina Magalhães",
+      "day": "2026-09-07",
+      "kind": "COMPENSATION",
+      "approved": -480,
+      "raw": {
+        "row": 10,
+        "sheet": "HTM 88",
+        "report": {
+          "night": "",
+          "extras": {
+            "NAO AUTORIZADO": "",
+            "AGUARDA AUTORIZACAO": ""
+          },
+          "format": "HTM",
+          "present": "",
+          "rawDate": "* 07/09/2026 (seg.)",
+          "sourceRow": 10,
+          "tolerance": "",
+          "dateMarked": true,
+          "department": "Produção",
+          "mealAllowance": "",
+          "currentBalance": "",
+          "authorizedExtras": {
+            "FDS": "",
+            "1ªH": "",
+            "2ªH": "",
+            "NOITE": "",
+            "FERIADOS": ""
+          }
+        },
+        "punches": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "absences": "",
+        "effective": "",
+        "justified": "08:00",
+        "annotation": true,
+        "observation": "Horas autorizadas e compensadas",
+        "unjustified": "",
+        "sourceExtras": ""
+      },
+      "intervals": [],
+      "status": "APPROVED"
+    },
+    {
+      "name": "Mafalda Costa",
+      "day": "2026-04-13",
+      "kind": "EXEMPT",
+      "approved": 0,
+      "raw": {
+        "row": 16,
+        "sheet": "HTM 50",
+        "report": {
+          "night": "",
+          "extras": {
+            "NAO AUTORIZADO": "",
+            "AGUARDA AUTORIZACAO": ""
+          },
+          "format": "HTM",
+          "present": "04:53",
+          "rawDate": "* 13/04/2026 (seg.)",
+          "sourceRow": 16,
+          "tolerance": "",
+          "dateMarked": true,
+          "department": "Produção",
+          "mealAllowance": "",
+          "currentBalance": "",
+          "authorizedExtras": {
+            "FDS": "",
+            "1ªH": "",
+            "2ªH": "",
+            "NOITE": "",
+            "FERIADOS": ""
+          }
+        },
+        "punches": [
+          "13:29",
+          "17:41",
+          "19:52",
+          "20:33",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "absences": "",
+        "effective": "04:53",
+        "justified": "03:07",
+        "annotation": true,
+        "observation": "Folga extra",
+        "unjustified": "",
+        "sourceExtras": ""
+      },
+      "intervals": [
+        {
+          "end": "17:41",
+          "start": "13:29",
+          "returned": false
+        },
+        {
+          "end": "20:33",
+          "start": "19:52",
+          "returned": false
+        }
+      ],
+      "status": "APPROVED"
+    },
+    {
+      "name": "Mafalda Costa",
+      "day": "2026-06-23",
+      "kind": "COMPENSATION",
+      "approved": -480,
+      "raw": {
+        "row": 26,
+        "sheet": "HTM 50",
+        "report": {
+          "night": "",
+          "extras": {
+            "NAO AUTORIZADO": "",
+            "AGUARDA AUTORIZACAO": ""
+          },
+          "format": "HTM",
+          "present": "",
+          "rawDate": "* 23/06/2026 (ter.)",
+          "sourceRow": 26,
+          "tolerance": "",
+          "dateMarked": true,
+          "department": "Produção",
+          "mealAllowance": "",
+          "currentBalance": "",
+          "authorizedExtras": {
+            "FDS": "",
+            "1ªH": "",
+            "2ªH": "",
+            "NOITE": "",
+            "FERIADOS": ""
+          }
+        },
+        "punches": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "absences": "",
+        "effective": "",
+        "justified": "08:00",
+        "annotation": true,
+        "observation": "Folga Extraordinária",
+        "unjustified": "",
+        "sourceExtras": ""
+      },
+      "intervals": [],
+      "status": "APPROVED"
+    },
+    {
+      "name": "Catarina Magalhães",
+      "day": "2026-09-03",
+      "kind": "COMPENSATION",
+      "approved": -480,
+      "raw": {
+        "row": 6,
+        "sheet": "HTM 88",
+        "report": {
+          "night": "",
+          "extras": {
+            "NAO AUTORIZADO": "",
+            "AGUARDA AUTORIZACAO": ""
+          },
+          "format": "HTM",
+          "present": "",
+          "rawDate": "* 03/09/2026 (qui.)",
+          "sourceRow": 6,
+          "tolerance": "",
+          "dateMarked": true,
+          "department": "Produção",
+          "mealAllowance": "",
+          "currentBalance": "",
+          "authorizedExtras": {
+            "FDS": "",
+            "1ªH": "",
+            "2ªH": "",
+            "NOITE": "",
+            "FERIADOS": ""
+          }
+        },
+        "punches": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "absences": "",
+        "effective": "",
+        "justified": "08:00",
+        "annotation": true,
+        "observation": "Horas compensadas e autorizadas",
+        "unjustified": "",
+        "sourceExtras": ""
+      },
+      "intervals": [],
+      "status": "APPROVED"
+    },
+    {
+      "name": "Marta Pinto",
+      "day": "2026-03-23",
+      "kind": "COMPENSATION",
+      "approved": -480,
+      "raw": {
+        "row": 26,
+        "sheet": "HTM 65",
+        "report": {
+          "night": "",
+          "extras": {
+            "NAO AUTORIZADO": "",
+            "AGUARDA AUTORIZACAO": ""
+          },
+          "format": "HTM",
+          "present": "",
+          "rawDate": "* 23/03/2026 (seg.)",
+          "sourceRow": 26,
+          "tolerance": "",
+          "dateMarked": true,
+          "department": "Produção",
+          "mealAllowance": "",
+          "currentBalance": "",
+          "authorizedExtras": {
+            "FDS": "",
+            "1ªH": "",
+            "2ªH": "",
+            "NOITE": "",
+            "FERIADOS": ""
+          }
+        },
+        "punches": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "absences": "",
+        "effective": "",
+        "justified": "08:00",
+        "annotation": true,
+        "observation": "Folga extra",
+        "unjustified": "",
+        "sourceExtras": ""
+      },
+      "intervals": [],
+      "status": "APPROVED"
+    },
+    {
+      "name": "Ezequiel Silva",
+      "day": "2026-03-23",
+      "kind": "COMPENSATION",
+      "approved": -480,
+      "raw": {
+        "row": 26,
+        "sheet": "HTM 67",
+        "report": {
+          "night": "",
+          "extras": {
+            "NAO AUTORIZADO": "",
+            "AGUARDA AUTORIZACAO": ""
+          },
+          "format": "HTM",
+          "present": "",
+          "rawDate": "* 23/03/2026 (seg.)",
+          "sourceRow": 26,
+          "tolerance": "",
+          "dateMarked": true,
+          "department": "Produção",
+          "mealAllowance": "",
+          "currentBalance": "",
+          "authorizedExtras": {
+            "FDS": "",
+            "1ªH": "",
+            "2ªH": "",
+            "NOITE": "",
+            "FERIADOS": ""
+          }
+        },
+        "punches": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "absences": "",
+        "effective": "",
+        "justified": "08:00",
+        "annotation": true,
+        "observation": "Folga extra",
+        "unjustified": "",
+        "sourceExtras": ""
+      },
+      "intervals": [],
+      "status": "APPROVED"
+    },
+    {
+      "name": "Ermelinda Sousa",
+      "day": "2026-03-23",
+      "kind": "COMPENSATION",
+      "approved": -480,
+      "raw": {
+        "row": 26,
+        "sheet": "HTM 60",
+        "report": {
+          "night": "",
+          "extras": {
+            "NAO AUTORIZADO": "",
+            "AGUARDA AUTORIZACAO": ""
+          },
+          "format": "HTM",
+          "present": "",
+          "rawDate": "* 23/03/2026 (seg.)",
+          "sourceRow": 26,
+          "tolerance": "",
+          "dateMarked": true,
+          "department": "Produção",
+          "mealAllowance": "",
+          "currentBalance": "",
+          "authorizedExtras": {
+            "FDS": "",
+            "1ªH": "",
+            "2ªH": "",
+            "NOITE": "",
+            "FERIADOS": ""
+          }
+        },
+        "punches": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "absences": "",
+        "effective": "",
+        "justified": "08:00",
+        "annotation": true,
+        "observation": "Folga extra",
+        "unjustified": "",
+        "sourceExtras": ""
+      },
+      "intervals": [],
+      "status": "APPROVED"
+    },
+    {
+      "name": "Susana Pereira",
+      "day": "2026-06-09",
+      "kind": "COMPENSATION",
+      "approved": -480,
+      "raw": {
+        "row": 12,
+        "sheet": "HTM 1002",
+        "report": {
+          "night": "",
+          "extras": {
+            "NAO AUTORIZADO": "",
+            "AGUARDA AUTORIZACAO": ""
+          },
+          "format": "HTM",
+          "present": "",
+          "rawDate": "* 09/06/2026 (ter.)",
+          "sourceRow": 12,
+          "tolerance": "",
+          "dateMarked": true,
+          "department": "Produção",
+          "mealAllowance": "",
+          "currentBalance": "",
+          "authorizedExtras": {
+            "FDS": "",
+            "1ªH": "",
+            "2ªH": "",
+            "NOITE": "",
+            "FERIADOS": ""
+          }
+        },
+        "punches": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "absences": "",
+        "effective": "",
+        "justified": "08:00",
+        "annotation": true,
+        "observation": "Ok, horas compensadas",
+        "unjustified": "",
+        "sourceExtras": ""
+      },
+      "intervals": [],
+      "status": "APPROVED"
+    }
+  ]
+}

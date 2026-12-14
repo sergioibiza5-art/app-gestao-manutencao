@@ -1,0 +1,425 @@
+{
+  "presentChecked": 3432,
+  "sourcePresentDifferences": [],
+  "errorStatuses": {
+    "PENDING": 45
+  },
+  "errors": [
+    {
+      "name": "Ermelinda Sousa",
+      "day": "2026-09-29",
+      "status": "PENDING",
+      "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+    },
+    {
+      "name": "Ermelinda Sousa",
+      "day": "2026-09-30",
+      "status": "PENDING",
+      "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+    },
+    {
+      "name": "Ermelinda Sousa",
+      "day": "2026-09-25",
+      "status": "PENDING",
+      "error": "Corrige as entradas e saídas incompletas ou inválidas."
+    },
+    {
+      "name": "Ermelinda Sousa",
+      "day": "2026-09-28",
+      "status": "PENDING",
+      "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+    },
+    {
+      "name": "Ana Maria Sousa",
+      "day": "2026-05-20",
+      "status": "PENDING",
+      "error": "Corrige as entradas e saídas incompletas ou inválidas."
+    },
+    {
+      "name": "Nilza Cruz",
+      "day": "2026-05-07",
+      "status": "PENDING",
+      "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+    },
+    {
+      "name": "Nilza Cruz",
+      "day": "2026-05-08",
+      "status": "PENDING",
+      "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+    },
+    {
+      "name": "Nilza Cruz",
+      "day": "2026-05-11",
+      "status": "PENDING",
+      "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+    },
+    {
+      "name": "Nilza Cruz",
+      "day": "2026-05-12",
+      "status": "PENDING",
+      "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+    },
+    {
+      "name": "Nilza Cruz",
+      "day": "2026-05-13",
+      "status": "PENDING",
+      "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+    },
+    {
+      "name": "Nilza Cruz",
+      "day": "2026-05-14",
+      "status": "PENDING",
+      "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+    },
+    {
+      "name": "Nilza Cruz",
+      "day": "2026-05-18",
+      "status": "PENDING",
+      "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+    },
+    {
+      "name": "Nilza Cruz",
+      "day": "2026-05-19",
+      "status": "PENDING",
+      "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+    },
+    {
+      "name": "Nilza Cruz",
+      "day": "2026-05-04",
+      "status": "PENDING",
+      "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+    },
+    {
+      "name": "Nilza Cruz",
+      "day": "2026-05-05",
+      "status": "PENDING",
+      "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+    },
+    {
+      "name": "Nilza Cruz",
+      "day": "2026-05-06",
+      "status": "PENDING",
+      "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+    },
+    {
+      "name": "Nilza Cruz",
+      "day": "2026-05-15",
+      "status": "PENDING",
+      "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+    },
+    {
+      "name": "Susana Pereira",
+      "day": "2026-03-03",
+      "status": "PENDING",
+      "error": "Corrige as entradas e saídas incompletas ou inválidas."
+    },
+    {
+      "name": "Ezequiel Silva",
+      "day": "2026-02-18",
+      "status": "PENDING",
+      "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+    },
+    {
+      "name": "Ezequiel Silva",
+      "day": "2026-02-17",
+      "status": "PENDING",
+      "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+    },
+    {
+      "name": "Ezequiel Silva",
+      "day": "2026-02-12",
+      "status": "PENDING",
+      "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+    },
+    {
+      "name": "Ezequiel Silva",
+      "day": "2026-02-13",
+      "status": "PENDING",
+      "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+    },
+    {
+      "name": "Ezequiel Silva",
+      "day": "2026-02-16",
+      "status": "PENDING",
+      "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+    },
+    {
+      "name": "Ezequiel Silva",
+      "day": "2026-02-19",
+      "status": "PENDING",
+      "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+    },
+    {
+      "name": "Ezequiel Silva",
+      "day": "2026-02-20",
+      "status": "PENDING",
+      "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+    },
+    {
+      "name": "Ezequiel Silva",
+      "day": "2026-02-23",
+      "status": "PENDING",
+      "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+    },
+    {
+      "name": "Ezequiel Silva",
+      "day": "2026-02-24",
+      "status": "PENDING",
+      "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+    },
+    {
+      "name": "Ezequiel Silva",
+      "day": "2026-02-25",
+      "status": "PENDING",
+      "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+    },
+    {
+      "name": "Ezequiel Silva",
+      "day": "2026-02-26",
+      "status": "PENDING",
+      "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+    },
+    {
+      "name": "Ezequiel Silva",
+      "day": "2026-02-27",
+      "status": "PENDING",
+      "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+    },
+    {
+      "name": "Ezequiel Silva",
+      "day": "2026-03-02",
+      "status": "PENDING",
+      "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+    },
+    {
+      "name": "Ezequiel Silva",
+      "day": "2026-03-03",
+      "status": "PENDING",
+      "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+    },
+    {
+      "name": "Ezequiel Silva",
+      "day": "2026-03-04",
+      "status": "PENDING",
+      "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+    },
+    {
+      "name": "Ezequiel Silva",
+      "day": "2026-03-05",
+      "status": "PENDING",
+      "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+    },
+    {
+      "name": "Ezequiel Silva",
+      "day": "2026-03-06",
+      "status": "PENDING",
+      "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+    },
+    {
+      "name": "Ezequiel Silva",
+      "day": "2026-03-09",
+      "status": "PENDING",
+      "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+    },
+    {
+      "name": "Ezequiel Silva",
+      "day": "2026-03-10",
+      "status": "PENDING",
+      "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+    },
+    {
+      "name": "Ezequiel Silva",
+      "day": "2026-03-11",
+      "status": "PENDING",
+      "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+    },
+    {
+      "name": "Ezequiel Silva",
+      "day": "2026-03-12",
+      "status": "PENDING",
+      "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+    },
+    {
+      "name": "Ezequiel Silva",
+      "day": "2026-03-13",
+      "status": "PENDING",
+      "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+    },
+    {
+      "name": "Catarina Magalhães",
+      "day": "2026-10-09",
+      "status": "PENDING",
+      "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+    },
+    {
+      "name": "Susana Pereira",
+      "day": "2026-10-22",
+      "status": "PENDING",
+      "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+    },
+    {
+      "name": "Nilza Cruz",
+      "day": "2026-10-06",
+      "status": "PENDING",
+      "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+    },
+    {
+      "name": "Sandra Monteiro",
+      "day": "2026-10-26",
+      "status": "PENDING",
+      "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+    },
+    {
+      "name": "Ezequiel Silva",
+      "day": "2026-01-19",
+      "status": "PENDING",
+      "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+    }
+  ],
+  "returnImpacts": [
+    {
+      "name": "Mafalda Costa",
+      "day": "2026-04-22",
+      "status": "APPROVED",
+      "before": 37,
+      "after": 37,
+      "difference": 0
+    },
+    {
+      "name": "Mafalda Costa",
+      "day": "2026-01-19",
+      "status": "APPROVED",
+      "before": 37,
+      "after": 33,
+      "difference": -4
+    },
+    {
+      "name": "Mafalda Costa",
+      "day": "2026-03-25",
+      "status": "APPROVED",
+      "before": 15,
+      "after": 10,
+      "difference": -5
+    },
+    {
+      "name": "Mafalda Costa",
+      "day": "2026-06-17",
+      "status": "APPROVED",
+      "before": 16,
+      "after": 16,
+      "difference": 0
+    },
+    {
+      "name": "Mafalda Costa",
+      "day": "2026-10-16",
+      "status": "PENDING",
+      "before": -171,
+      "after": -171,
+      "difference": 0
+    },
+    {
+      "name": "Mafalda Costa",
+      "day": "2026-03-30",
+      "status": "APPROVED",
+      "before": 38,
+      "after": 38,
+      "difference": 0
+    },
+    {
+      "name": "Mafalda Costa",
+      "day": "2026-04-15",
+      "status": "APPROVED",
+      "before": 38,
+      "after": 34,
+      "difference": -4
+    },
+    {
+      "name": "Mafalda Costa",
+      "day": "2026-04-06",
+      "status": "APPROVED",
+      "before": 39,
+      "after": 39,
+      "difference": 0
+    },
+    {
+      "name": "Mafalda Costa",
+      "day": "2026-06-01",
+      "status": "APPROVED",
+      "before": 35,
+      "after": 32,
+      "difference": -3
+    },
+    {
+      "name": "Ezequiel Silva",
+      "day": "2026-05-04",
+      "status": "APPROVED",
+      "before": 83,
+      "after": 83,
+      "difference": 0
+    },
+    {
+      "name": "Mafalda Costa",
+      "day": "2026-07-15",
+      "status": "APPROVED",
+      "before": 57,
+      "after": 52,
+      "difference": -5
+    },
+    {
+      "name": "Mafalda Costa",
+      "day": "2026-05-05",
+      "status": "APPROVED",
+      "before": 75,
+      "after": 74,
+      "difference": -1
+    },
+    {
+      "name": "Mafalda Costa",
+      "day": "2026-02-11",
+      "status": "APPROVED",
+      "before": 53,
+      "after": 53,
+      "difference": 0
+    },
+    {
+      "name": "Mafalda Costa",
+      "day": "2026-02-16",
+      "status": "APPROVED",
+      "before": 89,
+      "after": 89,
+      "difference": 0
+    },
+    {
+      "name": "Mafalda Costa",
+      "day": "2026-02-24",
+      "status": "APPROVED",
+      "before": 45,
+      "after": 38,
+      "difference": -7
+    },
+    {
+      "name": "Mafalda Costa",
+      "day": "2026-03-04",
+      "status": "APPROVED",
+      "before": 31,
+      "after": 31,
+      "difference": 0
+    },
+    {
+      "name": "Mafalda Costa",
+      "day": "2026-05-13",
+      "status": "APPROVED",
+      "before": 31,
+      "after": 31,
+      "difference": 0
+    },
+    {
+      "name": "Mafalda Costa",
+      "day": "2026-01-29",
+      "status": "APPROVED",
+      "before": 62,
+      "after": 62,
+      "difference": 0
+    }
+  ]
+}

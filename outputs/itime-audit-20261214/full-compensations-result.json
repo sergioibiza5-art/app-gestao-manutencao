@@ -1,0 +1,189 @@
+{
+  "createdAt": "2026-12-14T09:21:29.845Z",
+  "changed": 20,
+  "minutes": -9600,
+  "additionalChanges": 6,
+  "paymentsPreserved": 10,
+  "days": [
+    {
+      "name": "Ermelinda Sousa",
+      "code": "60",
+      "day": "2026-03-23",
+      "minutes": -480,
+      "file": "C:/OneDrive/OneDrive - Oasipor - Medicalwear/9. Produção/4. RH/2. Horas extra/Horas extra-Compensação Produção 2026..xlsx",
+      "sheet": "Ermelinda",
+      "cell": "C5"
+    },
+    {
+      "name": "Marta Pinto",
+      "code": "65",
+      "day": "2026-03-23",
+      "minutes": -480,
+      "file": "C:/OneDrive/OneDrive - Oasipor - Medicalwear/9. Produção/4. RH/2. Horas extra/Horas extra-Compensação Produção 2026..xlsx",
+      "sheet": "Marta",
+      "cell": "C3"
+    },
+    {
+      "name": "Mafalda Costa",
+      "code": "50",
+      "day": "2026-02-09",
+      "minutes": -480,
+      "file": "C:/OneDrive/OneDrive - Oasipor - Medicalwear/9. Produção/4. RH/2. Horas extra/Horas extra-Compensação Produção 2026..xlsx",
+      "sheet": "Mafalda",
+      "cell": "C3"
+    },
+    {
+      "name": "Mafalda Costa",
+      "code": "50",
+      "day": "2026-02-10",
+      "minutes": -480,
+      "file": "C:/OneDrive/OneDrive - Oasipor - Medicalwear/9. Produção/4. RH/2. Horas extra/Horas extra-Compensação Produção 2026..xlsx",
+      "sheet": "Mafalda",
+      "cell": "C4"
+    },
+    {
+      "name": "Mafalda Costa",
+      "code": "50",
+      "day": "2026-02-26",
+      "minutes": -480,
+      "file": "C:/OneDrive/OneDrive - Oasipor - Medicalwear/9. Produção/4. RH/2. Horas extra/Horas extra-Compensação Produção 2026..xlsx",
+      "sheet": "Mafalda",
+      "cell": "C5"
+    },
+    {
+      "name": "Mafalda Costa",
+      "code": "50",
+      "day": "2026-02-27",
+      "minutes": -480,
+      "file": "C:/OneDrive/OneDrive - Oasipor - Medicalwear/9. Produção/4. RH/2. Horas extra/Horas extra-Compensação Produção 2026..xlsx",
+      "sheet": "Mafalda",
+      "cell": "C6"
+    },
+    {
+      "name": "Mafalda Costa",
+      "code": "50",
+      "day": "2026-03-02",
+      "minutes": -480,
+      "file": "C:/OneDrive/OneDrive - Oasipor - Medicalwear/9. Produção/4. RH/2. Horas extra/Horas extra-Compensação Produção 2026..xlsx",
+      "sheet": "Mafalda",
+      "cell": "C7"
+    },
+    {
+      "name": "Mafalda Costa",
+      "code": "50",
+      "day": "2026-04-09",
+      "minutes": -480,
+      "file": "C:/OneDrive/OneDrive - Oasipor - Medicalwear/9. Produção/4. RH/2. Horas extra/Horas extra-Compensação Produção 2026..xlsx",
+      "sheet": "Mafalda",
+      "cell": "C8"
+    },
+    {
+      "name": "Mafalda Costa",
+      "code": "50",
+      "day": "2026-04-10",
+      "minutes": -480,
+      "file": "C:/OneDrive/OneDrive - Oasipor - Medicalwear/9. Produção/4. RH/2. Horas extra/Horas extra-Compensação Produção 2026..xlsx",
+      "sheet": "Mafalda",
+      "cell": "C9"
+    },
+    {
+      "name": "Susana Pereira",
+      "code": "1002",
+      "day": "2026-10-22",
+      "minutes": -480,
+      "file": "C:/OneDrive/OneDrive - Oasipor - Medicalwear/9. Produção/4. RH/2. Horas extra/HORAS RH_Produção_10.2026.xlsx",
+      "sheet": "Folha1",
+      "cell": "K17"
+    },
+    {
+      "name": "Susana Pereira",
+      "code": "1002",
+      "day": "2026-11-06",
+      "minutes": -480,
+      "file": "C:/OneDrive/OneDrive - Oasipor - Medicalwear/9. Produção/4. RH/2. Horas extra/HORAS RH_Produção_10.2026.xlsx",
+      "sheet": "Folha1",
+      "cell": "L17"
+    },
+    {
+      "name": "Pedro Rodrigues",
+      "code": "89",
+      "day": "2026-11-26",
+      "minutes": -480,
+      "file": "C:/OneDrive/OneDrive - Oasipor - Medicalwear/9. Produção/4. RH/2. Horas extra/HORAS RH_Produção_10.2026.xlsx",
+      "sheet": "Folha1",
+      "cell": "K14:M14"
+    },
+    {
+      "name": "Pedro Rodrigues",
+      "code": "89",
+      "day": "2026-11-27",
+      "minutes": -480,
+      "file": "C:/OneDrive/OneDrive - Oasipor - Medicalwear/9. Produção/4. RH/2. Horas extra/HORAS RH_Produção_10.2026.xlsx",
+      "sheet": "Folha1",
+      "cell": "K14:M14"
+    },
+    {
+      "name": "Pedro Rodrigues",
+      "code": "89",
+      "day": "2026-11-30",
+      "minutes": -480,
+      "file": "C:/OneDrive/OneDrive - Oasipor - Medicalwear/9. Produção/4. RH/2. Horas extra/HORAS RH_Produção_10.2026.xlsx",
+      "sheet": "Folha1",
+      "cell": "K14:M14"
+    },
+    {
+      "name": "Catarina Magalhães",
+      "code": "88",
+      "day": "2026-09-03",
+      "minutes": -480,
+      "file": "C:/OneDrive/OneDrive - Oasipor - Medicalwear/9. Produção/4. RH/Ponto iTime/Ponto_Set2026/Ponto_Prod_set2026.htm",
+      "sheet": "HTM 88",
+      "cell": "linha 6"
+    },
+    {
+      "name": "Catarina Magalhães",
+      "code": "88",
+      "day": "2026-09-04",
+      "minutes": -480,
+      "file": "C:/OneDrive/OneDrive - Oasipor - Medicalwear/9. Produção/4. RH/Ponto iTime/Ponto_Set2026/Ponto_Prod_set2026.htm",
+      "sheet": "HTM 88",
+      "cell": "linha 7"
+    },
+    {
+      "name": "Catarina Magalhães",
+      "code": "88",
+      "day": "2026-09-07",
+      "minutes": -480,
+      "file": "C:/OneDrive/OneDrive - Oasipor - Medicalwear/9. Produção/4. RH/Ponto iTime/Ponto_Set2026/Ponto_Prod_set2026.htm",
+      "sheet": "HTM 88",
+      "cell": "linha 10"
+    },
+    {
+      "name": "Mafalda Costa",
+      "code": "50",
+      "day": "2026-06-23",
+      "minutes": -480,
+      "file": "C:/OneDrive/OneDrive - Oasipor - Medicalwear/9. Produção/4. RH/Ponto iTime/Ponto_Jun2026/Ponto_Produção_jun.2026.htm",
+      "sheet": "HTM 50",
+      "cell": "linha 26"
+    },
+    {
+      "name": "Susana Pereira",
+      "code": "1002",
+      "day": "2026-06-09",
+      "minutes": -480,
+      "file": "C:/OneDrive/OneDrive - Oasipor - Medicalwear/9. Produção/4. RH/Ponto iTime/Ponto_Jun2026/Ponto_Produção_jun.2026.htm",
+      "sheet": "HTM 1002",
+      "cell": "linha 12"
+    },
+    {
+      "name": "Ezequiel Silva",
+      "code": "67",
+      "day": "2026-03-23",
+      "minutes": -480,
+      "file": "C:/OneDrive/OneDrive - Oasipor - Medicalwear/9. Produção/4. RH/Ponto iTime/Ponto_Março2026/Ponto_producao_mar.2026.htm",
+      "sheet": "HTM 67",
+      "cell": "linha 26"
+    }
+  ]
+}

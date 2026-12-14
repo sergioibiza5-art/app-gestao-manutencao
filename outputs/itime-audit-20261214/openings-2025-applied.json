@@ -1,0 +1,182 @@
+{
+  "at": "2026-12-14T10:20:31.573Z",
+  "source": "C:/Users/OAS-MANUTENCAO1/Desktop/Horas extra-Compensação Produção 2026..xlsx",
+  "sha": "4c350bd869a317bb1bbb9b162fd9ce14c02f413a6052d0e43f0c8cb945e89e22",
+  "changed": 10,
+  "matchedWith2025": 7,
+  "zero": 10,
+  "ignoredTabs": [
+    "Caio",
+    "Fátima",
+    "Inês",
+    "Márcia",
+    "Pedro",
+    "Núria",
+    "Rafael",
+    "Joana"
+  ],
+  "protectedPayments": 22,
+  "reopened2026": {
+    "people": [
+      "Ana Esteves"
+    ],
+    "recalculated": 31,
+    "corrected": 11,
+    "difference": -83
+  },
+  "people": [
+    {
+      "name": "Vitor Leitão",
+      "code": "1025",
+      "sheet": null,
+      "opening": 0,
+      "openingText": "0h 00m",
+      "changed": true,
+      "available": 70
+    },
+    {
+      "name": "Eugénia Rocha",
+      "code": "1005",
+      "sheet": "Eugénia - 1005",
+      "opening": -69,
+      "openingText": "-1h 09m",
+      "changed": false,
+      "available": 1043
+    },
+    {
+      "name": "Célia Ribeiro",
+      "code": "1021",
+      "sheet": null,
+      "opening": 0,
+      "openingText": "0h 00m",
+      "changed": true,
+      "available": -574
+    },
+    {
+      "name": "Catarina Moreira",
+      "code": "1030",
+      "sheet": null,
+      "opening": 0,
+      "openingText": "0h 00m",
+      "changed": true,
+      "available": 0
+    },
+    {
+      "name": "Ana Maria Sousa",
+      "code": "1001",
+      "sheet": "Ana Maria - 1001",
+      "opening": 25,
+      "openingText": "0h 25m",
+      "changed": false,
+      "available": 767
+    },
+    {
+      "name": "Ezequiel Silva",
+      "code": "67",
+      "sheet": "Ezequiel - 67",
+      "opening": 261,
+      "openingText": "4h 21m",
+      "changed": false,
+      "available": 343
+    },
+    {
+      "name": "Marta Pinto",
+      "code": "65",
+      "sheet": "Marta - 65",
+      "opening": 326,
+      "openingText": "5h 26m",
+      "changed": false,
+      "available": 2126
+    },
+    {
+      "name": "Ermelinda Sousa",
+      "code": "60",
+      "sheet": "Ermelinda - 60",
+      "opening": -240,
+      "openingText": "-4h 00m",
+      "changed": false,
+      "available": 681
+    },
+    {
+      "name": "Susana Pereira",
+      "code": "1002",
+      "sheet": "Susana - 1002",
+      "opening": 16,
+      "openingText": "0h 16m",
+      "changed": false,
+      "available": 935
+    },
+    {
+      "name": "Sara Ribeiro",
+      "code": "1018",
+      "sheet": null,
+      "opening": 0,
+      "openingText": "0h 00m",
+      "changed": true,
+      "available": 664
+    },
+    {
+      "name": "Luisa Moreira",
+      "code": "1017",
+      "sheet": null,
+      "opening": 0,
+      "openingText": "0h 00m",
+      "changed": true,
+      "available": 636
+    },
+    {
+      "name": "Nilza Cruz",
+      "code": "1016",
+      "sheet": null,
+      "opening": 0,
+      "openingText": "0h 00m",
+      "changed": true,
+      "available": 1097
+    },
+    {
+      "name": "Sandra Monteiro",
+      "code": "1027",
+      "sheet": null,
+      "opening": 0,
+      "openingText": "0h 00m",
+      "changed": true,
+      "available": 152
+    },
+    {
+      "name": "Pedro Rodrigues",
+      "code": "89",
+      "sheet": null,
+      "opening": 0,
+      "openingText": "0h 00m",
+      "changed": true,
+      "available": 423
+    },
+    {
+      "name": "Ana Esteves",
+      "code": "91",
+      "sheet": null,
+      "opening": 0,
+      "openingText": "0h 00m",
+      "changed": true,
+      "available": 392
+    },
+    {
+      "name": "Mafalda Costa",
+      "code": "50",
+      "sheet": "Mafalda - 50",
+      "opening": 2975,
+      "openingText": "49h 35m",
+      "changed": false,
+      "available": 2234
+    },
+    {
+      "name": "Catarina Magalhães",
+      "code": "88",
+      "sheet": null,
+      "opening": 0,
+      "openingText": "0h 00m",
+      "changed": true,
+      "available": 473
+    }
+  ]
+}

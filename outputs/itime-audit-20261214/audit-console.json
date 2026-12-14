@@ -1,0 +1,1468 @@
+{
+  "timestamp": "2026-12-14T08:32:37.499Z",
+  "readOnly": true,
+  "root": "C:/OneDrive/OneDrive - Oasipor - Medicalwear/9. Produção/4. RH/Ponto iTime",
+  "files": [
+    {
+      "path": "Ponto_produçao_abr2026.htm",
+      "rows": 540,
+      "codes": 20,
+      "from": "2026-04-01",
+      "to": "2026-04-30"
+    },
+    {
+      "path": "Ponto_Prod_ago2026.htm",
+      "rows": 696,
+      "codes": 23,
+      "from": "2026-08-01",
+      "to": "2026-08-31"
+    },
+    {
+      "path": "Ponto_produção_fev2026.htm",
+      "rows": 476,
+      "codes": 17,
+      "from": "2026-02-01",
+      "to": "2026-02-28"
+    },
+    {
+      "path": "Ponto_producao_jan2026.htm",
+      "rows": 527,
+      "codes": 17,
+      "from": "2026-01-01",
+      "to": "2026-01-31"
+    },
+    {
+      "path": "Ponto_Prod_jul.2026.htm",
+      "rows": 700,
+      "codes": 25,
+      "from": "2026-07-01",
+      "to": "2026-07-31"
+    },
+    {
+      "path": "Ponto_Produção_jun.2026.htm",
+      "rows": 597,
+      "codes": 21,
+      "from": "2026-06-01",
+      "to": "2026-06-30"
+    },
+    {
+      "path": "Ponto_Producao_maio.2026.htm",
+      "rows": 580,
+      "codes": 20,
+      "from": "2026-05-01",
+      "to": "2026-05-31"
+    },
+    {
+      "path": "Ponto_producao_mar.2026.htm",
+      "rows": 527,
+      "codes": 17,
+      "from": "2026-03-01",
+      "to": "2026-03-31"
+    },
+    {
+      "path": "iTIMEweb_20261211T091019677Z.xlsx",
+      "rows": 690,
+      "codes": 23,
+      "from": "2026-11-01",
+      "to": "2026-11-30"
+    },
+    {
+      "path": "iTIMEweb_20261211T090940750Z.xlsx",
+      "rows": 713,
+      "codes": 23,
+      "from": "2026-10-01",
+      "to": "2026-10-31"
+    },
+    {
+      "path": "Ponto_Prod_set2026.htm",
+      "rows": 680,
+      "codes": 25,
+      "from": "2026-09-01",
+      "to": "2026-09-30"
+    }
+  ],
+  "counts": {
+    "sourceRows": 6726,
+    "sourceCodes": 38,
+    "mappedPeople": 17,
+    "mappedSourceRows": 3638,
+    "matched": 3128,
+    "missing": 510,
+    "ignoredRows": 3088,
+    "storedDays": 3128
+  },
+  "months": [
+    {
+      "month": "2026-01",
+      "source": 527,
+      "mapped": 217,
+      "matched": 217,
+      "missing": 0
+    },
+    {
+      "month": "2026-02",
+      "source": 476,
+      "mapped": 196,
+      "matched": 196,
+      "missing": 0
+    },
+    {
+      "month": "2026-03",
+      "source": 527,
+      "mapped": 217,
+      "matched": 217,
+      "missing": 0
+    },
+    {
+      "month": "2026-04",
+      "source": 540,
+      "mapped": 210,
+      "matched": 210,
+      "missing": 0
+    },
+    {
+      "month": "2026-05",
+      "source": 580,
+      "mapped": 245,
+      "matched": 245,
+      "missing": 0
+    },
+    {
+      "month": "2026-06",
+      "source": 597,
+      "mapped": 305,
+      "matched": 305,
+      "missing": 0
+    },
+    {
+      "month": "2026-07",
+      "source": 700,
+      "mapped": 388,
+      "matched": 388,
+      "missing": 0
+    },
+    {
+      "month": "2026-08",
+      "source": 696,
+      "mapped": 391,
+      "matched": 391,
+      "missing": 0
+    },
+    {
+      "month": "2026-09",
+      "source": 680,
+      "mapped": 432,
+      "matched": 432,
+      "missing": 0
+    },
+    {
+      "month": "2026-10",
+      "source": 713,
+      "mapped": 527,
+      "matched": 527,
+      "missing": 0
+    },
+    {
+      "month": "2026-11",
+      "source": 690,
+      "mapped": 510,
+      "matched": 0,
+      "missing": 510
+    }
+  ],
+  "people": [
+    {
+      "name": "Catarina Moreira",
+      "code": "1030",
+      "active": true,
+      "department": "Produção",
+      "lunch": 30,
+      "schedules": [],
+      "days": 31,
+      "statuses": {
+        "APPROVED": 31
+      },
+      "available": null
+    },
+    {
+      "name": "Vitor Leitão",
+      "code": "1025",
+      "active": true,
+      "department": "Produção",
+      "lunch": 30,
+      "schedules": [],
+      "days": 55,
+      "statuses": {
+        "APPROVED": 55
+      },
+      "available": null
+    },
+    {
+      "name": "Catarina Magalhães",
+      "code": "88",
+      "active": true,
+      "department": "Produção",
+      "lunch": 60,
+      "schedules": [],
+      "days": 130,
+      "statuses": {
+        "APPROVED": 129,
+        "PENDING": 1
+      },
+      "available": null
+    },
+    {
+      "name": "Ana Esteves",
+      "code": "91",
+      "active": true,
+      "department": "Esterilização",
+      "lunch": 60,
+      "schedules": [],
+      "days": 31,
+      "statuses": {
+        "APPROVED": 28,
+        "PENDING": 3
+      },
+      "available": 0
+    },
+    {
+      "name": "Ezequiel Silva",
+      "code": "67",
+      "active": true,
+      "department": "Produção",
+      "lunch": 30,
+      "schedules": [],
+      "days": 300,
+      "statuses": {
+        "APPROVED": 265,
+        "PENDING": 35
+      },
+      "available": 1505
+    },
+    {
+      "name": "Marta Pinto",
+      "code": "65",
+      "active": true,
+      "department": "Produção",
+      "lunch": 30,
+      "schedules": [],
+      "days": 302,
+      "statuses": {
+        "APPROVED": 301,
+        "PENDING": 1
+      },
+      "available": 3295
+    },
+    {
+      "name": "Ermelinda Sousa",
+      "code": "60",
+      "active": true,
+      "department": "Produção",
+      "lunch": 30,
+      "schedules": [],
+      "days": 304,
+      "statuses": {
+        "APPROVED": 297,
+        "PENDING": 7
+      },
+      "available": 1823
+    },
+    {
+      "name": "Susana Pereira",
+      "code": "1002",
+      "active": true,
+      "department": "Produção",
+      "lunch": 30,
+      "schedules": [],
+      "days": 304,
+      "statuses": {
+        "APPROVED": 295,
+        "PENDING": 9
+      },
+      "available": 3159
+    },
+    {
+      "name": "Eugénia Rocha",
+      "code": "1005",
+      "active": true,
+      "department": "Produção",
+      "lunch": 30,
+      "schedules": [],
+      "days": 302,
+      "statuses": {
+        "APPROVED": 296,
+        "PENDING": 6
+      },
+      "available": 1411
+    },
+    {
+      "name": "Célia Ribeiro",
+      "code": "1021",
+      "active": true,
+      "department": "Produção",
+      "lunch": 30,
+      "schedules": [],
+      "days": 116,
+      "statuses": {
+        "APPROVED": 115,
+        "PENDING": 1
+      },
+      "available": null
+    },
+    {
+      "name": "Ana Maria Sousa",
+      "code": "1001",
+      "active": true,
+      "department": "Produção",
+      "lunch": 30,
+      "schedules": [
+        {
+          "from": "2026-01-01",
+          "start": "08:30",
+          "end": "17:00"
+        },
+        {
+          "from": "2026-12-14",
+          "start": "08:30",
+          "end": "17:00"
+        }
+      ],
+      "days": 301,
+      "statuses": {
+        "APPROVED": 290,
+        "PENDING": 11
+      },
+      "available": 1114
+    },
+    {
+      "name": "Sara Ribeiro",
+      "code": "1018",
+      "active": true,
+      "department": "Produção",
+      "lunch": 30,
+      "schedules": [],
+      "days": 151,
+      "statuses": {
+        "APPROVED": 148,
+        "PENDING": 3
+      },
+      "available": null
+    },
+    {
+      "name": "Luisa Moreira",
+      "code": "1017",
+      "active": true,
+      "department": "Produção",
+      "lunch": 30,
+      "schedules": [],
+      "days": 153,
+      "statuses": {
+        "APPROVED": 150,
+        "PENDING": 3
+      },
+      "available": null
+    },
+    {
+      "name": "Nilza Cruz",
+      "code": "1016",
+      "active": true,
+      "department": "Produção",
+      "lunch": 30,
+      "schedules": [],
+      "days": 179,
+      "statuses": {
+        "APPROVED": 160,
+        "PENDING": 19
+      },
+      "available": null
+    },
+    {
+      "name": "Sandra Monteiro",
+      "code": "1027",
+      "active": true,
+      "department": "Produção",
+      "lunch": 30,
+      "schedules": [],
+      "days": 55,
+      "statuses": {
+        "APPROVED": 53,
+        "PENDING": 2
+      },
+      "available": null
+    },
+    {
+      "name": "Pedro Rodrigues",
+      "code": "89",
+      "active": true,
+      "department": "Esterilização",
+      "lunch": 60,
+      "schedules": [],
+      "days": 115,
+      "statuses": {
+        "APPROVED": 114,
+        "PENDING": 1
+      },
+      "available": null
+    },
+    {
+      "name": "Mafalda Costa",
+      "code": "50",
+      "active": true,
+      "department": "Produção",
+      "lunch": 60,
+      "schedules": [],
+      "days": 299,
+      "statuses": {
+        "APPROVED": 266,
+        "PENDING": 33
+      },
+      "available": 5676
+    }
+  ],
+  "ignoredCodes": [
+    "47",
+    "49",
+    "61",
+    "62",
+    "66",
+    "79",
+    "80",
+    "85",
+    "1004",
+    "1007",
+    "1008",
+    "1012",
+    "1014",
+    "59",
+    "1019",
+    "1020",
+    "1023",
+    "1024",
+    "1013",
+    "93",
+    "1026"
+  ],
+  "duplicates": [],
+  "sourceDifferences": [],
+  "reviewedIntervals": [],
+  "engineDifferences": [],
+  "proposedDrift": [],
+  "approvedDrift": [],
+  "ledgerDrift": [],
+  "calculationErrors": {
+    "Corrige as entradas e saídas incompletas ou inválidas.": 3,
+    "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar.": 42
+  },
+  "scheduleMissing": {
+    "Ana Esteves": 21,
+    "Catarina Magalhães": 88,
+    "Célia Ribeiro": 78,
+    "Ermelinda Sousa": 105,
+    "Eugénia Rocha": 191,
+    "Ezequiel Silva": 160,
+    "Luisa Moreira": 100,
+    "Mafalda Costa": 185,
+    "Marta Pinto": 189,
+    "Nilza Cruz": 104,
+    "Pedro Rodrigues": 81,
+    "Sandra Monteiro": 35,
+    "Sara Ribeiro": 97,
+    "Susana Pereira": 183,
+    "Vitor Leitão": 39
+  },
+  "scheduleStale": {
+    "count": 177,
+    "changed": 36,
+    "impact": -202
+  },
+  "lunchMissing": {},
+  "lunchMismatch": [],
+  "ambiguousLunch": [
+    {
+      "name": "Ana Maria Sousa",
+      "day": "2026-09-03",
+      "status": "PENDING",
+      "selected": 0,
+      "candidate": 1,
+      "gaps": [
+        {
+          "index": 0,
+          "from": "10:00",
+          "to": "11:16",
+          "minutes": 76
+        },
+        {
+          "index": 1,
+          "from": "12:19",
+          "to": "12:46",
+          "minutes": 27
+        }
+      ],
+      "current": -73,
+      "candidateDelta": -76,
+      "reviewed": false
+    },
+    {
+      "name": "Ezequiel Silva",
+      "day": "2026-01-22",
+      "status": "APPROVED",
+      "selected": 0,
+      "candidate": 1,
+      "gaps": [
+        {
+          "index": 0,
+          "from": "07:03",
+          "to": "08:14",
+          "minutes": 71
+        },
+        {
+          "index": 1,
+          "from": "12:05",
+          "to": "12:51",
+          "minutes": 46
+        }
+      ],
+      "current": 27,
+      "candidateDelta": 13,
+      "reviewed": false
+    },
+    {
+      "name": "Mafalda Costa",
+      "day": "2026-01-20",
+      "status": "APPROVED",
+      "selected": 0,
+      "candidate": 1,
+      "gaps": [
+        {
+          "index": 0,
+          "from": "06:35",
+          "to": "08:05",
+          "minutes": 90
+        },
+        {
+          "index": 1,
+          "from": "13:01",
+          "to": "14:00",
+          "minutes": 59
+        }
+      ],
+      "current": 45,
+      "candidateDelta": 44,
+      "reviewed": true
+    },
+    {
+      "name": "Mafalda Costa",
+      "day": "2026-01-30",
+      "status": "APPROVED",
+      "selected": 0,
+      "candidate": 1,
+      "gaps": [
+        {
+          "index": 0,
+          "from": "07:19",
+          "to": "08:36",
+          "minutes": 77
+        },
+        {
+          "index": 1,
+          "from": "12:49",
+          "to": "13:53",
+          "minutes": 64
+        }
+      ],
+      "current": 10,
+      "candidateDelta": 10,
+      "reviewed": false
+    },
+    {
+      "name": "Mafalda Costa",
+      "day": "2026-02-12",
+      "status": "APPROVED",
+      "selected": 0,
+      "candidate": 1,
+      "gaps": [
+        {
+          "index": 0,
+          "from": "06:43",
+          "to": "08:35",
+          "minutes": 112
+        },
+        {
+          "index": 1,
+          "from": "12:36",
+          "to": "13:30",
+          "minutes": 54
+        }
+      ],
+      "current": 71,
+      "candidateDelta": 65,
+      "reviewed": false
+    },
+    {
+      "name": "Mafalda Costa",
+      "day": "2026-02-17",
+      "status": "APPROVED",
+      "selected": 0,
+      "candidate": 1,
+      "gaps": [
+        {
+          "index": 0,
+          "from": "06:10",
+          "to": "07:58",
+          "minutes": 108
+        },
+        {
+          "index": 1,
+          "from": "12:49",
+          "to": "13:53",
+          "minutes": 64
+        }
+      ],
+      "current": 30,
+      "candidateDelta": 30,
+      "reviewed": false
+    },
+    {
+      "name": "Mafalda Costa",
+      "day": "2026-02-25",
+      "status": "PENDING",
+      "selected": 0,
+      "candidate": 2,
+      "gaps": [
+        {
+          "index": 0,
+          "from": "07:14",
+          "to": "07:33",
+          "minutes": 19
+        },
+        {
+          "index": 1,
+          "from": "07:44",
+          "to": "08:07",
+          "minutes": 23
+        },
+        {
+          "index": 2,
+          "from": "12:34",
+          "to": "13:36",
+          "minutes": 62
+        }
+      ],
+      "current": -11,
+      "candidateDelta": 30,
+      "reviewed": false
+    },
+    {
+      "name": "Mafalda Costa",
+      "day": "2026-03-05",
+      "status": "APPROVED",
+      "selected": 0,
+      "candidate": 1,
+      "gaps": [
+        {
+          "index": 0,
+          "from": "06:14",
+          "to": "08:36",
+          "minutes": 142
+        },
+        {
+          "index": 1,
+          "from": "12:32",
+          "to": "13:35",
+          "minutes": 63
+        }
+      ],
+      "current": 58,
+      "candidateDelta": 58,
+      "reviewed": false
+    }
+  ],
+  "returnCandidates": [
+    {
+      "name": "Ezequiel Silva",
+      "day": "2026-05-04",
+      "status": "APPROVED",
+      "intervals": [
+        {
+          "start": "07:57",
+          "end": "12:01",
+          "returned": false
+        },
+        {
+          "start": "12:28",
+          "end": "17:14",
+          "returned": false
+        },
+        {
+          "start": "18:52",
+          "end": "19:28",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "name": "Mafalda Costa",
+      "day": "2026-01-19",
+      "status": "APPROVED",
+      "intervals": [
+        {
+          "start": "08:01",
+          "end": "12:35",
+          "returned": false
+        },
+        {
+          "start": "13:34",
+          "end": "17:05",
+          "returned": false
+        },
+        {
+          "start": "19:27",
+          "end": "20:00",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "name": "Mafalda Costa",
+      "day": "2026-01-29",
+      "status": "APPROVED",
+      "intervals": [
+        {
+          "start": "08:36",
+          "end": "12:34",
+          "returned": false
+        },
+        {
+          "start": "13:38",
+          "end": "18:08",
+          "returned": false
+        },
+        {
+          "start": "20:22",
+          "end": "20:56",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "name": "Mafalda Costa",
+      "day": "2026-02-11",
+      "status": "APPROVED",
+      "intervals": [
+        {
+          "start": "08:10",
+          "end": "12:38",
+          "returned": false
+        },
+        {
+          "start": "13:34",
+          "end": "17:22",
+          "returned": false
+        },
+        {
+          "start": "19:40",
+          "end": "20:21",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "name": "Mafalda Costa",
+      "day": "2026-02-16",
+      "status": "APPROVED",
+      "intervals": [
+        {
+          "start": "07:54",
+          "end": "12:55",
+          "returned": false
+        },
+        {
+          "start": "13:55",
+          "end": "17:08",
+          "returned": false
+        },
+        {
+          "start": "18:40",
+          "end": "19:55",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "name": "Mafalda Costa",
+      "day": "2026-02-24",
+      "status": "APPROVED",
+      "intervals": [
+        {
+          "start": "08:06",
+          "end": "12:36",
+          "returned": false
+        },
+        {
+          "start": "13:30",
+          "end": "17:13",
+          "returned": false
+        },
+        {
+          "start": "20:28",
+          "end": "21:06",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "name": "Mafalda Costa",
+      "day": "2026-03-04",
+      "status": "APPROVED",
+      "intervals": [
+        {
+          "start": "08:25",
+          "end": "12:40",
+          "returned": false
+        },
+        {
+          "start": "13:42",
+          "end": "17:23",
+          "returned": false
+        },
+        {
+          "start": "19:09",
+          "end": "19:44",
+          "returned": false
+        }
+      ]
+    },
+    {
+      "name": "Mafalda Costa",
+      "day": "2026-03-25",
+      "status": "APPROVED",
+      "intervals": [
+        {
+          "start": "08:09",
+          "end": "12:31",
+          "returned": false
+        },
+        {
+          "start": "13:33",
+          "end": "17:16",
+          "returned": false
+        },
+        {
+          "start": "20:07",
+          "end": "20:17",
+          "returned": false
+        }
+      ]
+    }
+  ],
+  "morningCandidates": {
+    "count": 6,
+    "sample": [
+      {
+        "name": "Ana Maria Sousa",
+        "day": "2026-03-05",
+        "kind": "EXEMPT",
+        "status": "PENDING",
+        "intervals": [
+          {
+            "start": "08:52",
+            "end": "12:02",
+            "returned": false
+          }
+        ]
+      },
+      {
+        "name": "Susana Pereira",
+        "day": "2026-03-19",
+        "kind": "EXEMPT",
+        "status": "PENDING",
+        "intervals": [
+          {
+            "start": "08:54",
+            "end": "12:02",
+            "returned": false
+          }
+        ]
+      },
+      {
+        "name": "Susana Pereira",
+        "day": "2026-10-09",
+        "kind": "NORMAL",
+        "status": "PENDING",
+        "intervals": [
+          {
+            "start": "06:56",
+            "end": "12:36",
+            "returned": false
+          }
+        ]
+      },
+      {
+        "name": "Sara Ribeiro",
+        "day": "2026-06-22",
+        "kind": "NORMAL",
+        "status": "PENDING",
+        "intervals": [
+          {
+            "start": "06:51",
+            "end": "12:01",
+            "returned": false
+          }
+        ]
+      },
+      {
+        "name": "Ana Esteves",
+        "day": "2026-10-23",
+        "kind": "NORMAL",
+        "status": "PENDING",
+        "intervals": [
+          {
+            "start": "08:25",
+            "end": "10:09",
+            "returned": false
+          }
+        ]
+      }
+    ]
+  },
+  "anaMonths": [
+    {
+      "month": "2026-01",
+      "days": 20,
+      "regularDays": 20,
+      "medianStart": "08:26",
+      "medianEnd": "17:31",
+      "medianLunch": 52,
+      "halfHourStartClusters": {
+        "08:30": 20
+      },
+      "halfHourEndClusters": {
+        "17:30": 19,
+        "18:00": 1
+      },
+      "examples": [
+        {
+          "day": "2026-01-05",
+          "punches": [
+            "08:23",
+            "12:01",
+            "12:53",
+            "17:37",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "effective": "08:00"
+        },
+        {
+          "day": "2026-01-06",
+          "punches": [
+            "08:22",
+            "12:01",
+            "12:54",
+            "17:21",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "effective": "07:51"
+        }
+      ]
+    },
+    {
+      "month": "2026-02",
+      "days": 19,
+      "regularDays": 19,
+      "medianStart": "08:51",
+      "medianEnd": "17:31",
+      "medianLunch": 16,
+      "halfHourStartClusters": {
+        "08:00": 1,
+        "08:30": 1,
+        "09:00": 17
+      },
+      "halfHourEndClusters": {
+        "16:30": 1,
+        "17:30": 17,
+        "18:00": 1
+      },
+      "examples": [
+        {
+          "day": "2026-02-02",
+          "punches": [
+            "08:55",
+            "12:01",
+            "12:23",
+            "17:32",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "effective": "08:00"
+        },
+        {
+          "day": "2026-02-03",
+          "punches": [
+            "08:51",
+            "12:01",
+            "12:17",
+            "17:30",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "effective": "08:00"
+        }
+      ]
+    },
+    {
+      "month": "2026-03",
+      "days": 20,
+      "regularDays": 19,
+      "medianStart": "08:53",
+      "medianEnd": "17:31",
+      "medianLunch": 20,
+      "halfHourStartClusters": {
+        "09:00": 19
+      },
+      "halfHourEndClusters": {
+        "16:30": 1,
+        "17:30": 18
+      },
+      "examples": [
+        {
+          "day": "2026-03-02",
+          "punches": [
+            "08:50",
+            "12:00",
+            "12:23",
+            "17:31",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "effective": "08:00"
+        },
+        {
+          "day": "2026-03-03",
+          "punches": [
+            "08:52",
+            "12:20",
+            "12:35",
+            "17:31",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "effective": "08:00"
+        }
+      ]
+    },
+    {
+      "month": "2026-04",
+      "days": 20,
+      "regularDays": 19,
+      "medianStart": "08:54",
+      "medianEnd": "17:31",
+      "medianLunch": 22,
+      "halfHourStartClusters": {
+        "09:00": 19
+      },
+      "halfHourEndClusters": {
+        "17:30": 19
+      },
+      "examples": [
+        {
+          "day": "2026-04-01",
+          "punches": [
+            "08:55",
+            "12:00",
+            "12:20",
+            "17:33",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "effective": "08:00"
+        },
+        {
+          "day": "2026-04-06",
+          "punches": [
+            "08:49",
+            "12:00",
+            "12:25",
+            "17:30",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "effective": "08:00"
+        }
+      ]
+    },
+    {
+      "month": "2026-05",
+      "days": 18,
+      "regularDays": 17,
+      "medianStart": "08:52",
+      "medianEnd": "17:31",
+      "medianLunch": 25,
+      "halfHourStartClusters": {
+        "08:00": 1,
+        "08:30": 3,
+        "09:00": 12,
+        "10:00": 1
+      },
+      "halfHourEndClusters": {
+        "17:00": 1,
+        "17:30": 15,
+        "18:30": 1
+      },
+      "examples": [
+        {
+          "day": "2026-05-05",
+          "punches": [
+            "08:52",
+            "12:00",
+            "12:21",
+            "17:32",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "effective": "08:00"
+        },
+        {
+          "day": "2026-05-06",
+          "punches": [
+            "08:52",
+            "12:00",
+            "12:26",
+            "17:32",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "effective": "08:00"
+        }
+      ]
+    },
+    {
+      "month": "2026-06",
+      "days": 17,
+      "regularDays": 16,
+      "medianStart": "08:27",
+      "medianEnd": "17:01",
+      "medianLunch": 20,
+      "halfHourStartClusters": {
+        "08:30": 16
+      },
+      "halfHourEndClusters": {
+        "17:00": 16
+      },
+      "examples": [
+        {
+          "day": "2026-06-01",
+          "punches": [
+            "08:27",
+            "12:03",
+            "12:23",
+            "17:00",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "effective": "08:00"
+        },
+        {
+          "day": "2026-06-02",
+          "punches": [
+            "08:24",
+            "12:01",
+            "12:25",
+            "17:01",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "effective": "08:00"
+        }
+      ]
+    },
+    {
+      "month": "2026-07",
+      "days": 22,
+      "regularDays": 21,
+      "medianStart": "08:27",
+      "medianEnd": "17:02",
+      "medianLunch": 20,
+      "halfHourStartClusters": {
+        "08:00": 1,
+        "08:30": 20
+      },
+      "halfHourEndClusters": {
+        "17:00": 19,
+        "17:30": 1,
+        "18:00": 1
+      },
+      "examples": [
+        {
+          "day": "2026-07-01",
+          "punches": [
+            "08:27",
+            "12:00",
+            "12:20",
+            "17:00",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "effective": "08:00"
+        },
+        {
+          "day": "2026-07-02",
+          "punches": [
+            "08:27",
+            "12:00",
+            "12:20",
+            "17:04",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "effective": "08:00"
+        }
+      ]
+    },
+    {
+      "month": "2026-08",
+      "days": 10,
+      "regularDays": 9,
+      "medianStart": "08:26",
+      "medianEnd": "17:02",
+      "medianLunch": 27,
+      "halfHourStartClusters": {
+        "08:00": 1,
+        "08:30": 8
+      },
+      "halfHourEndClusters": {
+        "17:00": 7,
+        "17:30": 1,
+        "18:00": 1
+      },
+      "examples": [
+        {
+          "day": "2026-08-03",
+          "punches": [
+            "08:30",
+            "12:00",
+            "12:27",
+            "17:00",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "effective": "08:00"
+        },
+        {
+          "day": "2026-08-04",
+          "punches": [
+            "08:27",
+            "12:00",
+            "12:27",
+            "17:01",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "effective": "08:00"
+        }
+      ]
+    },
+    {
+      "month": "2026-09",
+      "days": 18,
+      "regularDays": 17,
+      "medianStart": "08:28",
+      "medianEnd": "17:09",
+      "medianLunch": 27,
+      "halfHourStartClusters": {
+        "08:30": 16,
+        "09:00": 1
+      },
+      "halfHourEndClusters": {
+        "17:00": 10,
+        "17:30": 1,
+        "18:00": 6
+      },
+      "examples": [
+        {
+          "day": "2026-09-01",
+          "punches": [
+            "08:24",
+            "12:00",
+            "12:26",
+            "17:09",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "effective": "08:00"
+        },
+        {
+          "day": "2026-09-02",
+          "punches": [
+            "08:25",
+            "12:03",
+            "12:27",
+            "17:00",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "effective": "08:00"
+        }
+      ]
+    },
+    {
+      "month": "2026-10",
+      "days": 19,
+      "regularDays": 19,
+      "medianStart": "08:24",
+      "medianEnd": "17:04",
+      "medianLunch": 27,
+      "halfHourStartClusters": {
+        "08:30": 19
+      },
+      "halfHourEndClusters": {
+        "17:00": 16,
+        "17:30": 3
+      },
+      "examples": [
+        {
+          "day": "2026-10-01",
+          "punches": [
+            "08:23",
+            "12:30",
+            "12:58",
+            "17:02",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "effective": "08:11"
+        },
+        {
+          "day": "2026-10-02",
+          "punches": [
+            "08:33",
+            "12:31",
+            "12:59",
+            "17:00",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "effective": "07:59"
+        }
+      ]
+    },
+    {
+      "month": "2026-11",
+      "days": 20,
+      "regularDays": 20,
+      "medianStart": "08:27",
+      "medianEnd": "17:02",
+      "medianLunch": 28,
+      "halfHourStartClusters": {
+        "08:30": 20
+      },
+      "halfHourEndClusters": {
+        "17:00": 18,
+        "17:30": 2
+      },
+      "examples": [
+        {
+          "day": "2026-11-02",
+          "punches": [
+            "08:23",
+            "12:30",
+            "12:58",
+            "17:01",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "effective": "08:10"
+        },
+        {
+          "day": "2026-11-03",
+          "punches": [
+            "08:24",
+            "12:31",
+            "12:59",
+            "17:09",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "effective": "08:17"
+        }
+      ]
+    }
+  ],
+  "missing": [
+    {
+      "name": "Mafalda Costa",
+      "code": "50",
+      "day": "2026-11-01",
+      "file": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\9. Produção\\4. RH\\Ponto iTime\\Ponto_Nov2026\\iTIMEweb_20261211T091019677Z.xlsx"
+    },
+    {
+      "name": "Mafalda Costa",
+      "code": "50",
+      "day": "2026-11-02",
+      "file": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\9. Produção\\4. RH\\Ponto iTime\\Ponto_Nov2026\\iTIMEweb_20261211T091019677Z.xlsx"
+    },
+    {
+      "name": "Mafalda Costa",
+      "code": "50",
+      "day": "2026-11-03",
+      "file": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\9. Produção\\4. RH\\Ponto iTime\\Ponto_Nov2026\\iTIMEweb_20261211T091019677Z.xlsx"
+    },
+    {
+      "name": "Mafalda Costa",
+      "code": "50",
+      "day": "2026-11-04",
+      "file": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\9. Produção\\4. RH\\Ponto iTime\\Ponto_Nov2026\\iTIMEweb_20261211T091019677Z.xlsx"
+    },
+    {
+      "name": "Mafalda Costa",
+      "code": "50",
+      "day": "2026-11-05",
+      "file": "C:\\OneDrive\\OneDrive - Oasipor - Medicalwear\\9. Produção\\4. RH\\Ponto iTime\\Ponto_Nov2026\\iTIMEweb_20261211T091019677Z.xlsx"
+    }
+  ]
+}

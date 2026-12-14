@@ -1,0 +1,292 @@
+{
+  "createdAt": "2026-12-14T10:20:06.452Z",
+  "source": "C:/Users/OAS-MANUTENCAO1/Desktop/Horas extra-Compensação Produção 2026..xlsx",
+  "sha": "4c350bd869a317bb1bbb9b162fd9ce14c02f413a6052d0e43f0c8cb945e89e22",
+  "ignored": [
+    "Caio",
+    "Fátima",
+    "Inês",
+    "Márcia",
+    "Pedro",
+    "Núria",
+    "Rafael",
+    "Joana"
+  ],
+  "summary": [
+    {
+      "name": "Vitor Leitão",
+      "code": "1025",
+      "sheet": null,
+      "minutes": 0,
+      "text": "0h 00m",
+      "previousMinutes": null,
+      "previousThrough": null,
+      "changed": true,
+      "components": []
+    },
+    {
+      "name": "Eugénia Rocha",
+      "code": "1005",
+      "sheet": "Eugénia - 1005",
+      "minutes": -69,
+      "text": "-1h 09m",
+      "previousMinutes": -69,
+      "previousThrough": "2025-12-31",
+      "changed": false,
+      "components": [
+        {
+          "sheet": "Eugénia - 1005",
+          "dateCell": "A3",
+          "hoursCell": "C3",
+          "label": "2025",
+          "minutes": -69,
+          "side": "debit"
+        }
+      ]
+    },
+    {
+      "name": "Célia Ribeiro",
+      "code": "1021",
+      "sheet": null,
+      "minutes": 0,
+      "text": "0h 00m",
+      "previousMinutes": null,
+      "previousThrough": null,
+      "changed": true,
+      "components": []
+    },
+    {
+      "name": "Catarina Moreira",
+      "code": "1030",
+      "sheet": null,
+      "minutes": 0,
+      "text": "0h 00m",
+      "previousMinutes": null,
+      "previousThrough": null,
+      "changed": true,
+      "components": []
+    },
+    {
+      "name": "Ana Maria Sousa",
+      "code": "1001",
+      "sheet": "Ana Maria - 1001",
+      "minutes": 25,
+      "text": "0h 25m",
+      "previousMinutes": 25,
+      "previousThrough": "2025-12-31",
+      "changed": false,
+      "components": [
+        {
+          "sheet": "Ana Maria - 1001",
+          "dateCell": "E3",
+          "hoursCell": "G3",
+          "label": "2025",
+          "minutes": 25,
+          "side": "extra"
+        }
+      ]
+    },
+    {
+      "name": "Ezequiel Silva",
+      "code": "67",
+      "sheet": "Ezequiel - 67",
+      "minutes": 261,
+      "text": "4h 21m",
+      "previousMinutes": 261,
+      "previousThrough": "2025-12-31",
+      "changed": false,
+      "components": [
+        {
+          "sheet": "Ezequiel - 67",
+          "dateCell": "A3",
+          "hoursCell": "C3",
+          "label": 2025,
+          "minutes": -5,
+          "side": "debit"
+        },
+        {
+          "sheet": "Ezequiel - 67",
+          "dateCell": "E3",
+          "hoursCell": "G3",
+          "label": "2025",
+          "minutes": 266,
+          "side": "extra"
+        }
+      ]
+    },
+    {
+      "name": "Marta Pinto",
+      "code": "65",
+      "sheet": "Marta - 65",
+      "minutes": 326,
+      "text": "5h 26m",
+      "previousMinutes": 326,
+      "previousThrough": "2025-12-31",
+      "changed": false,
+      "components": [
+        {
+          "sheet": "Marta - 65",
+          "dateCell": "E3",
+          "hoursCell": "G3",
+          "label": "2025",
+          "minutes": 326,
+          "side": "extra"
+        }
+      ]
+    },
+    {
+      "name": "Ermelinda Sousa",
+      "code": "60",
+      "sheet": "Ermelinda - 60",
+      "minutes": -240,
+      "text": "-4h 00m",
+      "previousMinutes": -240,
+      "previousThrough": "2025-12-31",
+      "changed": false,
+      "components": [
+        {
+          "sheet": "Ermelinda - 60",
+          "dateCell": "A3",
+          "hoursCell": "C3",
+          "label": 2025,
+          "minutes": -240,
+          "side": "debit"
+        }
+      ]
+    },
+    {
+      "name": "Susana Pereira",
+      "code": "1002",
+      "sheet": "Susana - 1002",
+      "minutes": 16,
+      "text": "0h 16m",
+      "previousMinutes": 16,
+      "previousThrough": "2025-12-31",
+      "changed": false,
+      "components": [
+        {
+          "sheet": "Susana - 1002",
+          "dateCell": "E3",
+          "hoursCell": "G3",
+          "label": 2025,
+          "minutes": 16,
+          "side": "extra"
+        }
+      ]
+    },
+    {
+      "name": "Sara Ribeiro",
+      "code": "1018",
+      "sheet": null,
+      "minutes": 0,
+      "text": "0h 00m",
+      "previousMinutes": null,
+      "previousThrough": null,
+      "changed": true,
+      "components": []
+    },
+    {
+      "name": "Luisa Moreira",
+      "code": "1017",
+      "sheet": null,
+      "minutes": 0,
+      "text": "0h 00m",
+      "previousMinutes": null,
+      "previousThrough": null,
+      "changed": true,
+      "components": []
+    },
+    {
+      "name": "Nilza Cruz",
+      "code": "1016",
+      "sheet": null,
+      "minutes": 0,
+      "text": "0h 00m",
+      "previousMinutes": null,
+      "previousThrough": null,
+      "changed": true,
+      "components": []
+    },
+    {
+      "name": "Sandra Monteiro",
+      "code": "1027",
+      "sheet": null,
+      "minutes": 0,
+      "text": "0h 00m",
+      "previousMinutes": null,
+      "previousThrough": null,
+      "changed": true,
+      "components": []
+    },
+    {
+      "name": "Pedro Rodrigues",
+      "code": "89",
+      "sheet": null,
+      "minutes": 0,
+      "text": "0h 00m",
+      "previousMinutes": null,
+      "previousThrough": null,
+      "changed": true,
+      "components": []
+    },
+    {
+      "name": "Ana Esteves",
+      "code": "91",
+      "sheet": null,
+      "minutes": 0,
+      "text": "0h 00m",
+      "previousMinutes": 0,
+      "previousThrough": "2026-10-31",
+      "changed": true,
+      "components": []
+    },
+    {
+      "name": "Mafalda Costa",
+      "code": "50",
+      "sheet": "Mafalda - 50",
+      "minutes": 2975,
+      "text": "49h 35m",
+      "previousMinutes": 2975,
+      "previousThrough": "2025-12-31",
+      "changed": false,
+      "components": [
+        {
+          "sheet": "Mafalda - 50",
+          "dateCell": "E3",
+          "hoursCell": "G3",
+          "label": "2025 (até nov 25)\r\n(em falta 12/2025)",
+          "minutes": 2880,
+          "side": "extra"
+        },
+        {
+          "sheet": "Mafalda - 50",
+          "dateCell": "E4",
+          "hoursCell": "G4",
+          "label": 46004,
+          "minutes": 56,
+          "side": "extra"
+        },
+        {
+          "sheet": "Mafalda - 50",
+          "dateCell": "E5",
+          "hoursCell": "G5",
+          "label": 46005,
+          "minutes": 39,
+          "side": "extra"
+        }
+      ]
+    },
+    {
+      "name": "Catarina Magalhães",
+      "code": "88",
+      "sheet": null,
+      "minutes": 0,
+      "text": "0h 00m",
+      "previousMinutes": null,
+      "previousThrough": null,
+      "changed": true,
+      "components": []
+    }
+  ],
+  "beforeHash": "bafec6f89bbbd25858337b867b51384cb8365dff7ba5e229dd0090bfbd130057"
+}

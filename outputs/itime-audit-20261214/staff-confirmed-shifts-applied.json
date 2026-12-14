@@ -1,0 +1,225 @@
+{
+  "batch": "staff-confirmed-20261214-susana-photos-v1",
+  "createdAt": "2026-12-14T10:06:08.995Z",
+  "images": [
+    {
+      "path": "C:/Users/OAS-MANUTENCAO1/Downloads/WhatsApp Unknown 2026-12-14 at 10.00.53/WhatsApp Image 2026-12-14 at 10.00.39.jpeg",
+      "sha256": "69301337785b6bd525ba0f8d44be8750999491ea725b38f18c5111eb2ecea47b"
+    },
+    {
+      "path": "C:/Users/OAS-MANUTENCAO1/Downloads/WhatsApp Unknown 2026-12-14 at 10.00.53/WhatsApp Image 2026-12-14 at 10.00.39 (1).jpeg",
+      "sha256": "e40770fd8a5ea4818f0fa2e6261b2f1731f638562ae30ccc3534b33da9ff5fb6"
+    },
+    {
+      "path": "C:/Users/OAS-MANUTENCAO1/Downloads/WhatsApp Unknown 2026-12-14 at 10.00.53/WhatsApp Image 2026-12-14 at 10.00.39 (2).jpeg",
+      "sha256": "da02a3b64e73a8753725a5c998acf79f19500c5bb847f1e15963d6b41fc70539"
+    }
+  ],
+  "completed": [
+    {
+      "code": "1025",
+      "days": 85,
+      "held": [],
+      "mode": "already-applied",
+      "name": "Vitor Leitão",
+      "pending": 0,
+      "available": null,
+      "difference": -227,
+      "newAutomatic": 0,
+      "availableText": null,
+      "approvedChanged": 22
+    },
+    {
+      "code": "1005",
+      "days": 332,
+      "held": [],
+      "mode": "already-applied",
+      "name": "Eugénia Rocha",
+      "pending": 5,
+      "available": 1043,
+      "difference": -532,
+      "newAutomatic": 1,
+      "availableText": "17h 23m",
+      "approvedChanged": 93
+    },
+    {
+      "code": "1021",
+      "days": 146,
+      "held": [],
+      "mode": "already-applied",
+      "name": "Célia Ribeiro",
+      "pending": 1,
+      "available": null,
+      "difference": -250,
+      "newAutomatic": 0,
+      "availableText": null,
+      "approvedChanged": 24
+    },
+    {
+      "name": "Catarina Moreira",
+      "mode": "preserved"
+    },
+    {
+      "name": "Ana Maria Sousa",
+      "mode": "preserved"
+    },
+    {
+      "code": "67",
+      "days": 330,
+      "held": [],
+      "mode": "already-applied",
+      "name": "Ezequiel Silva",
+      "pending": 41,
+      "available": 343,
+      "difference": -831,
+      "newAutomatic": 0,
+      "availableText": "5h 43m",
+      "approvedChanged": 101
+    },
+    {
+      "code": "65",
+      "days": 332,
+      "held": [],
+      "mode": "already-applied",
+      "name": "Marta Pinto",
+      "pending": 2,
+      "available": 2126,
+      "difference": -963,
+      "newAutomatic": 0,
+      "availableText": "35h 26m",
+      "approvedChanged": 180
+    },
+    {
+      "code": "60",
+      "days": 334,
+      "held": [],
+      "mode": "already-applied",
+      "name": "Ermelinda Sousa",
+      "pending": 8,
+      "available": 681,
+      "difference": -943,
+      "newAutomatic": 0,
+      "availableText": "11h 21m",
+      "approvedChanged": 105
+    },
+    {
+      "code": "1002",
+      "days": 334,
+      "held": [
+        "2026-07-02"
+      ],
+      "mode": "already-applied",
+      "name": "Susana Pereira",
+      "pending": 8,
+      "available": 935,
+      "difference": -840,
+      "newAutomatic": 0,
+      "availableText": "15h 35m",
+      "approvedChanged": 112
+    },
+    {
+      "code": "1018",
+      "days": 181,
+      "held": [],
+      "mode": "already-applied",
+      "name": "Sara Ribeiro",
+      "pending": 5,
+      "available": null,
+      "difference": -389,
+      "newAutomatic": 0,
+      "availableText": null,
+      "approvedChanged": 54
+    },
+    {
+      "code": "1017",
+      "days": 183,
+      "held": [],
+      "mode": "already-applied",
+      "name": "Luisa Moreira",
+      "pending": 5,
+      "available": null,
+      "difference": -405,
+      "newAutomatic": 0,
+      "availableText": null,
+      "approvedChanged": 59
+    },
+    {
+      "code": "1016",
+      "days": 193,
+      "held": [],
+      "mode": "already-applied",
+      "name": "Nilza Cruz",
+      "pending": 26,
+      "available": null,
+      "difference": -500,
+      "newAutomatic": 0,
+      "availableText": null,
+      "approvedChanged": 72
+    },
+    {
+      "code": "1027",
+      "days": 85,
+      "held": [],
+      "mode": "already-applied",
+      "name": "Sandra Monteiro",
+      "pending": 3,
+      "available": null,
+      "difference": -112,
+      "newAutomatic": 1,
+      "availableText": null,
+      "approvedChanged": 18
+    },
+    {
+      "code": "89",
+      "days": 145,
+      "held": [],
+      "mode": "already-applied",
+      "name": "Pedro Rodrigues",
+      "pending": 6,
+      "available": null,
+      "difference": -157,
+      "newAutomatic": 0,
+      "availableText": null,
+      "approvedChanged": 56
+    },
+    {
+      "name": "Ana Esteves",
+      "code": "91",
+      "mode": "applied",
+      "days": 30,
+      "approvedChanged": 9,
+      "newAutomatic": 0,
+      "difference": -61,
+      "available": 132,
+      "availableText": "2h 12m",
+      "pending": 10,
+      "held": []
+    },
+    {
+      "name": "Mafalda Costa",
+      "code": "50",
+      "mode": "applied",
+      "days": 329,
+      "approvedChanged": 94,
+      "newAutomatic": 10,
+      "difference": 348,
+      "available": 2234,
+      "availableText": "37h 14m",
+      "pending": 30,
+      "held": []
+    },
+    {
+      "name": "Catarina Magalhães",
+      "code": "88",
+      "mode": "applied",
+      "days": 160,
+      "approvedChanged": 50,
+      "newAutomatic": 3,
+      "difference": -175,
+      "available": null,
+      "availableText": null,
+      "pending": 6,
+      "held": []
+    }
+  ]
+}

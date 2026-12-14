@@ -1,0 +1,595 @@
+{
+  "summary": {
+    "at": "2026-12-14T10:08:18.312Z",
+    "people": 17,
+    "profilesApplied": 15,
+    "recalculatedDays": 3199,
+    "approvedDaysCorrected": 1049,
+    "newAutomatic": 15,
+    "difference": -6037,
+    "protectedPayments": 22,
+    "originalMovementsPreserved": 1420,
+    "rawUnchanged": 3638,
+    "susanaExceptions": 19,
+    "pending": 187,
+    "missingOpenings": [
+      "Catarina Magalhães",
+      "Catarina Moreira",
+      "Célia Ribeiro",
+      "Luisa Moreira",
+      "Nilza Cruz",
+      "Pedro Rodrigues",
+      "Sandra Monteiro",
+      "Sara Ribeiro",
+      "Vitor Leitão"
+    ],
+    "missingSchedules": [
+      "Catarina Moreira"
+    ]
+  },
+  "people": [
+    {
+      "name": "Ana Esteves",
+      "code": "91",
+      "available": 132,
+      "pending": 10,
+      "schedules": [
+        {
+          "from": "2026-10-01",
+          "start": "08:30",
+          "end": "17:30"
+        }
+      ],
+      "opening": 0,
+      "openingThrough": "2026-10-31"
+    },
+    {
+      "name": "Ana Maria Sousa",
+      "code": "1001",
+      "available": 767,
+      "pending": 11,
+      "schedules": [
+        {
+          "from": "2026-01-01",
+          "start": "08:30",
+          "end": "17:30"
+        },
+        {
+          "from": "2026-02-01",
+          "start": "09:00",
+          "end": "17:30"
+        },
+        {
+          "from": "2026-06-01",
+          "start": "08:30",
+          "end": "17:00"
+        },
+        {
+          "from": "2026-12-14",
+          "start": "08:30",
+          "end": "17:00"
+        }
+      ],
+      "opening": 25,
+      "openingThrough": "2025-12-31"
+    },
+    {
+      "name": "Catarina Magalhães",
+      "code": "88",
+      "available": null,
+      "pending": 6,
+      "schedules": [
+        {
+          "from": "2026-06-24",
+          "start": "09:00",
+          "end": "18:00"
+        },
+        {
+          "from": "2026-07-09",
+          "start": "08:30",
+          "end": "17:30"
+        }
+      ],
+      "opening": null,
+      "openingThrough": null
+    },
+    {
+      "name": "Catarina Moreira",
+      "code": "1030",
+      "available": null,
+      "pending": 20,
+      "schedules": [],
+      "opening": null,
+      "openingThrough": null
+    },
+    {
+      "name": "Célia Ribeiro",
+      "code": "1021",
+      "available": null,
+      "pending": 1,
+      "schedules": [
+        {
+          "from": "2026-07-06",
+          "start": "08:00",
+          "end": "16:30"
+        },
+        {
+          "from": "2026-07-13",
+          "start": "08:30",
+          "end": "17:00"
+        }
+      ],
+      "opening": null,
+      "openingThrough": null
+    },
+    {
+      "name": "Ermelinda Sousa",
+      "code": "60",
+      "available": 681,
+      "pending": 8,
+      "schedules": [
+        {
+          "from": "2026-01-01",
+          "start": "08:30",
+          "end": "17:30"
+        },
+        {
+          "from": "2026-02-01",
+          "start": "07:00",
+          "end": "15:30"
+        }
+      ],
+      "opening": -240,
+      "openingThrough": "2025-12-31"
+    },
+    {
+      "name": "Eugénia Rocha",
+      "code": "1005",
+      "available": 1043,
+      "pending": 5,
+      "schedules": [
+        {
+          "from": "2026-01-01",
+          "start": "08:30",
+          "end": "17:30"
+        },
+        {
+          "from": "2026-02-01",
+          "start": "09:00",
+          "end": "17:30"
+        },
+        {
+          "from": "2026-05-01",
+          "start": "08:30",
+          "end": "17:00"
+        },
+        {
+          "from": "2026-06-01",
+          "start": "07:00",
+          "end": "15:30"
+        },
+        {
+          "from": "2026-09-01",
+          "start": "07:30",
+          "end": "16:00"
+        }
+      ],
+      "opening": -69,
+      "openingThrough": "2025-12-31"
+    },
+    {
+      "name": "Ezequiel Silva",
+      "code": "67",
+      "available": 343,
+      "pending": 41,
+      "schedules": [
+        {
+          "from": "2026-01-01",
+          "start": "08:30",
+          "end": "17:30"
+        },
+        {
+          "from": "2026-02-01",
+          "start": "09:00",
+          "end": "17:30"
+        },
+        {
+          "from": "2026-04-27",
+          "start": "08:00",
+          "end": "16:30"
+        }
+      ],
+      "opening": 261,
+      "openingThrough": "2025-12-31"
+    },
+    {
+      "name": "Luisa Moreira",
+      "code": "1017",
+      "available": null,
+      "pending": 5,
+      "schedules": [
+        {
+          "from": "2026-06-01",
+          "start": "08:30",
+          "end": "17:00"
+        }
+      ],
+      "opening": null,
+      "openingThrough": null
+    },
+    {
+      "name": "Mafalda Costa",
+      "code": "50",
+      "available": 2234,
+      "pending": 30,
+      "schedules": [
+        {
+          "from": "2026-01-01",
+          "start": "08:00",
+          "end": "17:00"
+        }
+      ],
+      "opening": 2975,
+      "openingThrough": "2025-12-31"
+    },
+    {
+      "name": "Marta Pinto",
+      "code": "65",
+      "available": 2126,
+      "pending": 2,
+      "schedules": [
+        {
+          "from": "2026-01-01",
+          "start": "08:30",
+          "end": "17:30"
+        },
+        {
+          "from": "2026-02-01",
+          "start": "09:00",
+          "end": "17:30"
+        },
+        {
+          "from": "2026-03-18",
+          "start": "07:00",
+          "end": "15:30"
+        }
+      ],
+      "opening": 326,
+      "openingThrough": "2025-12-31"
+    },
+    {
+      "name": "Nilza Cruz",
+      "code": "1016",
+      "available": null,
+      "pending": 26,
+      "schedules": [
+        {
+          "from": "2026-05-20",
+          "start": "08:30",
+          "end": "17:00"
+        }
+      ],
+      "opening": null,
+      "openingThrough": null
+    },
+    {
+      "name": "Pedro Rodrigues",
+      "code": "89",
+      "available": null,
+      "pending": 6,
+      "schedules": [
+        {
+          "from": "2026-07-09",
+          "start": "08:30",
+          "end": "17:30"
+        }
+      ],
+      "opening": null,
+      "openingThrough": null
+    },
+    {
+      "name": "Sandra Monteiro",
+      "code": "1027",
+      "available": null,
+      "pending": 3,
+      "schedules": [
+        {
+          "from": "2026-09-01",
+          "start": "08:30",
+          "end": "17:00"
+        }
+      ],
+      "opening": null,
+      "openingThrough": null
+    },
+    {
+      "name": "Sara Ribeiro",
+      "code": "1018",
+      "available": null,
+      "pending": 5,
+      "schedules": [
+        {
+          "from": "2026-06-01",
+          "start": "08:30",
+          "end": "17:00"
+        }
+      ],
+      "opening": null,
+      "openingThrough": null
+    },
+    {
+      "name": "Susana Pereira",
+      "code": "1002",
+      "available": 935,
+      "pending": 8,
+      "schedules": [
+        {
+          "from": "2026-01-01",
+          "start": "08:30",
+          "end": "17:30"
+        },
+        {
+          "from": "2026-02-01",
+          "start": "09:00",
+          "end": "17:30"
+        },
+        {
+          "from": "2026-05-04",
+          "start": "08:30",
+          "end": "17:00"
+        },
+        {
+          "from": "2026-05-18",
+          "start": "09:00",
+          "end": "17:30"
+        },
+        {
+          "from": "2026-05-19",
+          "start": "08:00",
+          "end": "16:30"
+        },
+        {
+          "from": "2026-05-25",
+          "start": "09:00",
+          "end": "17:30"
+        },
+        {
+          "from": "2026-06-01",
+          "start": "08:30",
+          "end": "17:00"
+        },
+        {
+          "from": "2026-07-01",
+          "start": "08:00",
+          "end": "16:30"
+        },
+        {
+          "from": "2026-08-01",
+          "start": "08:30",
+          "end": "17:00"
+        }
+      ],
+      "opening": 16,
+      "openingThrough": "2025-12-31"
+    },
+    {
+      "name": "Vitor Leitão",
+      "code": "1025",
+      "available": null,
+      "pending": 0,
+      "schedules": [
+        {
+          "from": "2026-09-01",
+          "start": "08:30",
+          "end": "17:00"
+        }
+      ],
+      "opening": null,
+      "openingThrough": null
+    }
+  ],
+  "susanaExceptions": [
+    {
+      "day": "2026-07-29",
+      "start": "07:00",
+      "end": "15:30",
+      "status": "APPROVED",
+      "proposed": 0,
+      "approved": 0
+    },
+    {
+      "day": "2026-06-24",
+      "start": "07:00",
+      "end": "15:30",
+      "status": "APPROVED",
+      "proposed": 12,
+      "approved": 12
+    },
+    {
+      "day": "2026-05-06",
+      "start": "09:00",
+      "end": "17:30",
+      "status": "APPROVED",
+      "proposed": 67,
+      "approved": 67
+    },
+    {
+      "day": "2026-06-18",
+      "start": "08:00",
+      "end": "16:30",
+      "status": "APPROVED",
+      "proposed": 31,
+      "approved": 31
+    },
+    {
+      "day": "2026-07-02",
+      "start": "08:30",
+      "end": "17:00",
+      "status": "PENDING",
+      "proposed": -101,
+      "approved": 0
+    },
+    {
+      "day": "2026-06-30",
+      "start": "07:00",
+      "end": "15:30",
+      "status": "APPROVED",
+      "proposed": 92,
+      "approved": 92
+    },
+    {
+      "day": "2026-06-26",
+      "start": "07:00",
+      "end": "15:30",
+      "status": "APPROVED",
+      "proposed": 148,
+      "approved": 148
+    },
+    {
+      "day": "2026-06-17",
+      "start": "07:00",
+      "end": "15:30",
+      "status": "APPROVED",
+      "proposed": 11,
+      "approved": 11
+    },
+    {
+      "day": "2026-06-15",
+      "start": "07:00",
+      "end": "15:30",
+      "status": "APPROVED",
+      "proposed": 11,
+      "approved": 11
+    },
+    {
+      "day": "2026-07-23",
+      "start": "08:30",
+      "end": "17:00",
+      "status": "APPROVED",
+      "proposed": 21,
+      "approved": 21
+    },
+    {
+      "day": "2026-07-28",
+      "start": "08:30",
+      "end": "17:00",
+      "status": "APPROVED",
+      "proposed": 10,
+      "approved": 10
+    },
+    {
+      "day": "2026-06-29",
+      "start": "07:00",
+      "end": "15:30",
+      "status": "APPROVED",
+      "proposed": 23,
+      "approved": 23
+    },
+    {
+      "day": "2026-07-24",
+      "start": "08:30",
+      "end": "17:00",
+      "status": "APPROVED",
+      "proposed": 24,
+      "approved": 24
+    },
+    {
+      "day": "2026-07-27",
+      "start": "07:00",
+      "end": "15:30",
+      "status": "APPROVED",
+      "proposed": 0,
+      "approved": 0
+    },
+    {
+      "day": "2026-07-30",
+      "start": "08:30",
+      "end": "17:00",
+      "status": "APPROVED",
+      "proposed": 69,
+      "approved": 69
+    },
+    {
+      "day": "2026-07-21",
+      "start": "07:00",
+      "end": "15:30",
+      "status": "APPROVED",
+      "proposed": 0,
+      "approved": 0
+    },
+    {
+      "day": "2026-07-06",
+      "start": "08:30",
+      "end": "17:00",
+      "status": "APPROVED",
+      "proposed": 0,
+      "approved": 0
+    },
+    {
+      "day": "2026-07-01",
+      "start": "07:00",
+      "end": "15:30",
+      "status": "APPROVED",
+      "proposed": 0,
+      "approved": 0
+    },
+    {
+      "day": "2026-06-22",
+      "start": "07:00",
+      "end": "15:30",
+      "status": "APPROVED",
+      "proposed": 13,
+      "approved": 13
+    }
+  ],
+  "heldJuly2": {
+    "day": "2026-07-02",
+    "raw": {
+      "row": 5,
+      "sheet": "HTM 1002",
+      "report": {
+        "night": "",
+        "extras": {
+          "NAO AUTORIZADO": "",
+          "AGUARDA AUTORIZACAO": ""
+        },
+        "format": "HTM",
+        "present": "06:24",
+        "rawDate": "* 02/07/2026 (qui.)",
+        "sourceRow": 5,
+        "tolerance": "",
+        "dateMarked": true,
+        "department": "Produção",
+        "mealAllowance": "",
+        "currentBalance": "",
+        "authorizedExtras": {
+          "FDS": "",
+          "1ªH": "",
+          "2ªH": "",
+          "NOITE": "",
+          "FERIADOS": ""
+        }
+      },
+      "punches": [
+        "10:31",
+        "12:01",
+        "12:26",
+        "17:20",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "absences": "",
+      "effective": "",
+      "justified": "",
+      "annotation": true,
+      "observation": "Declaração de Presença/Outros",
+      "unjustified": "",
+      "sourceExtras": ""
+    },
+    "notes": "Declaração de Presença/Outros\n02/07/2026: fotografia indica horário 08:30-17:00 e entrada às 10:31; validar. Picagens originais preservadas.",
+    "proposed": -101,
+    "status": "PENDING"
+  }
+}

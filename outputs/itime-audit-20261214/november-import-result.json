@@ -1,0 +1,168 @@
+{
+  "createdAt": "2026-12-14T09:10:26.448Z",
+  "mode": "imported",
+  "result": {
+    "changed": 510,
+    "same": 0,
+    "automatic": 439,
+    "configuration": 0
+  },
+  "people": [
+    {
+      "name": "Catarina Moreira",
+      "code": "1030",
+      "days": 30,
+      "approved": 10,
+      "pending": 20,
+      "available": null,
+      "availableText": null
+    },
+    {
+      "name": "Vitor Leitão",
+      "code": "1025",
+      "days": 30,
+      "approved": 30,
+      "pending": 0,
+      "available": null,
+      "availableText": null
+    },
+    {
+      "name": "Catarina Magalhães",
+      "code": "88",
+      "days": 30,
+      "approved": 22,
+      "pending": 8,
+      "available": null,
+      "availableText": null
+    },
+    {
+      "name": "Ana Esteves",
+      "code": "91",
+      "days": 30,
+      "approved": 23,
+      "pending": 7,
+      "available": 193,
+      "availableText": "3h 13m"
+    },
+    {
+      "name": "Ezequiel Silva",
+      "code": "67",
+      "days": 30,
+      "approved": 24,
+      "pending": 6,
+      "available": 1654,
+      "availableText": "27h 34m"
+    },
+    {
+      "name": "Marta Pinto",
+      "code": "65",
+      "days": 30,
+      "approved": 29,
+      "pending": 1,
+      "available": 3569,
+      "availableText": "59h 29m"
+    },
+    {
+      "name": "Ermelinda Sousa",
+      "code": "60",
+      "days": 30,
+      "approved": 29,
+      "pending": 1,
+      "available": 2104,
+      "availableText": "35h 04m"
+    },
+    {
+      "name": "Susana Pereira",
+      "code": "1002",
+      "days": 30,
+      "approved": 29,
+      "pending": 1,
+      "available": 3215,
+      "availableText": "53h 35m"
+    },
+    {
+      "name": "Eugénia Rocha",
+      "code": "1005",
+      "days": 30,
+      "approved": 30,
+      "pending": 0,
+      "available": 1575,
+      "availableText": "26h 15m"
+    },
+    {
+      "name": "Célia Ribeiro",
+      "code": "1021",
+      "days": 30,
+      "approved": 30,
+      "pending": 0,
+      "available": null,
+      "availableText": null
+    },
+    {
+      "name": "Ana Maria Sousa",
+      "code": "1001",
+      "days": 30,
+      "approved": 30,
+      "pending": 0,
+      "available": 767,
+      "availableText": "12h 47m"
+    },
+    {
+      "name": "Sara Ribeiro",
+      "code": "1018",
+      "days": 30,
+      "approved": 29,
+      "pending": 1,
+      "available": null,
+      "availableText": null
+    },
+    {
+      "name": "Luisa Moreira",
+      "code": "1017",
+      "days": 30,
+      "approved": 28,
+      "pending": 2,
+      "available": null,
+      "availableText": null
+    },
+    {
+      "name": "Nilza Cruz",
+      "code": "1016",
+      "days": 30,
+      "approved": 23,
+      "pending": 7,
+      "available": null,
+      "availableText": null
+    },
+    {
+      "name": "Sandra Monteiro",
+      "code": "1027",
+      "days": 30,
+      "approved": 28,
+      "pending": 2,
+      "available": null,
+      "availableText": null
+    },
+    {
+      "name": "Pedro Rodrigues",
+      "code": "89",
+      "days": 30,
+      "approved": 22,
+      "pending": 8,
+      "available": null,
+      "availableText": null
+    },
+    {
+      "name": "Mafalda Costa",
+      "code": "50",
+      "days": 30,
+      "approved": 23,
+      "pending": 7,
+      "available": 5726,
+      "availableText": "95h 26m"
+    }
+  ],
+  "protectedPayments": 22,
+  "protectedAdjustments": 0,
+  "sourceSha256": "eec685a8057d8be7b3973d4c11968e1cd795854167d54e6c71b5edfd55149223"
+}
