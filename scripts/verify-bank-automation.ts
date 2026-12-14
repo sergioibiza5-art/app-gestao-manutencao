@@ -45,7 +45,16 @@ async function main() {
     await reviewBankDay(head, broken.id, broken.revision, { intervals: [{ start: "08:00", end: "12:00", returned: false }, { start: "12:30", end: "16:30", returned: false }], kind: "NORMAL", morningOnly: false, lunchMinutes: 30, lunchAfter: 0, notes: "", reason: "QA fix missing punch" });
     assert.equal((await day(broken.day)).status, "APPROVED"); assert.equal(await sum(), 70);
     const paid = await db.timeBankMovement.findMany({ where: { userId: member.id, kind: "PAYMENT" } }); assert.equal(paid.length, 1); assert.equal(paid[0].minutes, -60);
-    console.log("PASS: automatic 0/10/30, weekend rest/work, >30/shortfall/incomplete manual, scoped reconciliation, duplicate protection, manual approvals preserved, corrected data and payments untouched. Fixtures only.");
+    const multiBook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(multiBook, XLSX.utils.aoa_to_sheet([[code + " - " + member.name], ["DATA", "ENTRADA", "SAÍDA", "ENTRADA", "SAÍDA", "ENTRADA", "SAÍDA", "ENTRADA", "SAÍDA", "EFETIVO", "FALTAS JUST.", "FALTAS INJUST.", "AUSÊNCIAS.", "EXTRAS", "OBS."], ["13-03-2026", "07:00", "09:00", "10:00", "12:00", "12:20", "16:30"], ["14-03-2026", "08:00", "08:02", "08:10", "08:13", "08:20", "08:25"]]), "Sheet1");
+    const multiPreview = await previewAttendance(head, [{ name: "multiple-breaks.xlsx", bytes: XLSX.write(multiBook, { type: "buffer", bookType: "xlsx" }) }], "2026-03-01", "2026-03-31");
+    const multiImport = await confirmAttendance(head, multiPreview.id); assert.equal(multiImport.changed, 2); assert.equal(multiImport.automatic, 1);
+    const multiple = await day("2026-03-13"); assert.equal(multiple.lunchAfter, null); assert.equal(multiple.status, "PENDING"); assert.equal(multiple.proposedMinutes, null); assert.equal((await day("2026-03-14")).approvedMinutes, 10); assert.equal(await sum(), 80);
+    await assert.rejects(() => approveBankDays(head, [{ id: multiple.id, revision: multiple.revision }]), /ainda não está revisto/);
+    await reviewBankDay(head, multiple.id, multiple.revision, { intervals: readIntervals(multiple.intervals), kind: "NORMAL", morningOnly: false, lunchMinutes: 30, lunchAfter: 1, notes: "QA confirmed midday lunch", reason: "QA distinct morning break and lunch" });
+    assert.equal((await day(multiple.day)).status, "APPROVED"); assert.equal((await day(multiple.day)).approvedMinutes, 0); assert.equal(await sum(), 80);
+    assert.equal((await confirmAttendance(head, multiPreview.id)).changed, 0);
+    console.log("PASS: automatic thresholds, scoped reconciliation, duplicate protection, preserved approvals/payments, multiple weekday gaps require explicit lunch review, weekend periods count fully. Fixtures only.");
   } finally {
     await db.timeBankEvent.deleteMany({ where: { userId: { in: ids } } }); await db.timeBankMovement.deleteMany({ where: { userId: { in: ids } } }); await db.attendanceDay.deleteMany({ where: { userId: { in: ids } } });
     await db.attendanceUpload.deleteMany({ where: { actorId: { in: ids } } }); await db.timeBankProfile.deleteMany({ where: { userId: { in: ids } } }); await db.user.updateMany({ where: { id: { in: ids } }, data: { departmentId: null } });

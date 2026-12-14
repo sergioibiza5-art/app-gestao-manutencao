@@ -186,7 +186,8 @@ export async function confirmAttendance(actor: BankActor, uploadId: string) {
       const lunchMinutes = bankLunchForDate(row.day, profile?.lunchMinutes ?? null);
       const habitual = workScheduleForDate(readWorkSchedules(profile?.workSchedules), row.day);
       const schedule = old?.scheduleOverride ? { scheduleStart: old.scheduleStart, scheduleEnd: old.scheduleEnd } : { scheduleStart: habitual?.start ?? null, scheduleEnd: habitual?.end ?? null };
-      const inputs = { day: row.day, intervals: row.intervals, kind: row.kind, morningOnly: false, justifiedMinutes: row.justifiedMinutes, lunchMinutes, lunchAfter: row.intervals.length > 1 ? 0 : null, ...schedule };
+      // With multiple gaps, a supervisor must distinguish lunch from other breaks or return visits.
+      const inputs = { day: row.day, intervals: row.intervals, kind: row.kind, morningOnly: false, justifiedMinutes: row.justifiedMinutes, lunchMinutes, lunchAfter: row.intervals.length === 2 ? 0 : null, ...schedule };
       const outcome = dayOutcome(inputs, old);
       const data = { raw: json(row.raw), rawHash: row.rawHash, sourceName: row.sourceName, importId: upload.id, intervals: json(row.intervals), morningOnly: false, justifiedMinutes: row.justifiedMinutes, lunchMinutes, lunchAfter: inputs.lunchAfter, notes: row.notes, ...schedule, ...outcome.fields };
       const id = old?.id ?? randomUUID();
