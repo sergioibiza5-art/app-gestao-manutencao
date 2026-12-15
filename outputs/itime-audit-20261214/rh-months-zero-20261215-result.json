@@ -1,0 +1,210 @@
+{
+  "at": "2026-12-15T12:43:50.181Z",
+  "results": [
+    {
+      "name": "Ermelinda Sousa",
+      "code": "60",
+      "months": 5,
+      "daysSettled": 153,
+      "before": {
+        "available": -49,
+        "approved": 191
+      },
+      "after": {
+        "available": -189,
+        "approved": 51
+      }
+    },
+    {
+      "name": "Marta Pinto",
+      "code": "65",
+      "months": 5,
+      "daysSettled": 151,
+      "before": {
+        "available": -336,
+        "approved": -662
+      },
+      "after": {
+        "available": 267,
+        "approved": -59
+      }
+    },
+    {
+      "name": "Ezequiel Silva",
+      "code": "67",
+      "months": 5,
+      "daysSettled": 153,
+      "before": {
+        "available": -1100,
+        "approved": -1361
+      },
+      "after": {
+        "available": 366,
+        "approved": 105
+      }
+    },
+    {
+      "name": "Ana Maria Sousa",
+      "code": "1001",
+      "months": 5,
+      "daysSettled": 153,
+      "before": {
+        "available": 43,
+        "approved": 18
+      },
+      "after": {
+        "available": 260,
+        "approved": 235
+      }
+    },
+    {
+      "name": "Susana Pereira",
+      "code": "1002",
+      "months": 5,
+      "daysSettled": 153,
+      "before": {
+        "available": -505,
+        "approved": -521
+      },
+      "after": {
+        "available": -766,
+        "approved": -782
+      }
+    },
+    {
+      "name": "Eugénia Rocha",
+      "code": "1005",
+      "months": 5,
+      "daysSettled": 153,
+      "before": {
+        "available": -902,
+        "approved": -833
+      },
+      "after": {
+        "available": -60,
+        "approved": 9
+      }
+    },
+    {
+      "name": "Nilza Cruz",
+      "code": "1016",
+      "months": 5,
+      "daysSettled": 87,
+      "before": {
+        "available": 820,
+        "approved": 820
+      },
+      "after": {
+        "available": 402,
+        "approved": 402
+      }
+    },
+    {
+      "name": "Luisa Moreira",
+      "code": "1017",
+      "months": 5,
+      "daysSettled": 61,
+      "before": {
+        "available": -33,
+        "approved": -33
+      },
+      "after": {
+        "available": 135,
+        "approved": 135
+      }
+    },
+    {
+      "name": "Sara Ribeiro",
+      "code": "1018",
+      "months": 5,
+      "daysSettled": 59,
+      "before": {
+        "available": -408,
+        "approved": -408
+      },
+      "after": {
+        "available": 50,
+        "approved": 50
+      }
+    },
+    {
+      "name": "Célia Ribeiro",
+      "code": "1021",
+      "months": 5,
+      "daysSettled": 56,
+      "before": {
+        "available": -608,
+        "approved": -608
+      },
+      "after": {
+        "available": 11,
+        "approved": 11
+      }
+    },
+    {
+      "name": "Vitor Leitão",
+      "code": "1025",
+      "months": 5,
+      "daysSettled": 24,
+      "before": {
+        "available": -62,
+        "approved": -62
+      },
+      "after": {
+        "available": -72,
+        "approved": -72
+      }
+    },
+    {
+      "name": "Sandra Monteiro",
+      "code": "1027",
+      "months": 5,
+      "daysSettled": 24,
+      "before": {
+        "available": 89,
+        "approved": 89
+      },
+      "after": {
+        "available": 50,
+        "approved": 50
+      }
+    }
+  ],
+  "unmatched": [
+    {
+      "row": 6,
+      "name": "Alexandra Filipa Ferreira da Rocha",
+      "expected": "Alexandra Rocha"
+    },
+    {
+      "row": 8,
+      "name": "Maria Inês de Sousa Barbosa",
+      "expected": "Maria Inês Barbosa"
+    },
+    {
+      "row": 9,
+      "name": "Nuria Negrillo Rodriguez",
+      "expected": "Núria Rodriguez"
+    },
+    {
+      "row": 11,
+      "name": "Márcia Patrícia da Silva Lourenço",
+      "expected": "Márcia Lourenço"
+    },
+    {
+      "row": 22,
+      "name": "Daniel Alexandre Morgado Quintino",
+      "expected": "Daniel Quintino"
+    },
+    {
+      "row": 24,
+      "name": "Bruno Daniel Costa Pereira",
+      "expected": "Bruno Pereira"
+    },
+    {
+      "row": 26,
+      "name": "Carina Mattje Fernandes",
+      "expected": "Carina Fernandes"
+    }
+  ]
+}
