@@ -20,6 +20,12 @@ async function lockPerson(tx: Tx, id: string) {
   await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext('department-configuration'))`;
   await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext('time-bank-person'), hashtext(${id}))`;
 }
+async function requireOpenBankMonth(tx: Tx, userId: string, day: string) {
+  const month = day.slice(0, 7);
+  if (await tx.timeBankMovement.findFirst({ where: { userId, kind: "MONTH_SETTLEMENT", day: { startsWith: month } }, select: { id: true } })) {
+    throw new TimeBankError(`O mês ${month.split("-").reverse().join("/")} foi liquidado pelo RH e não entra no banco de horas. O histórico foi preservado.`);
+  }
+}
 function date(day: string) {
   if (!validBankDate(day) || day > lisbonDay(new Date())) throw new TimeBankError("Seleciona uma data válida, não futura.");
   return day;
@@ -174,6 +180,7 @@ export async function confirmAttendance(actor: BankActor, uploadId: string) {
     if (upload.status === "IMPORTED") return { changed: 0, same: rows.length, automatic: 0, configuration: 0 };
     let changed = 0, same = 0, automatic = 0, configuration = 0;
     const profiles = await tx.timeBankProfile.findMany({ where: { userId: { in: ids } } });
+    const closedMonths = new Set((await tx.timeBankMovement.findMany({ where: { userId: { in: ids }, kind: "MONTH_SETTLEMENT" }, select: { userId: true, day: true } })).map(m => `${m.userId}:${m.day.slice(0, 7)}`));
     const existing = await tx.attendanceDay.findMany({ where: { userId: { in: ids }, day: { in: [...new Set(rows.map(r => r.day))] } } });
     const lookup = new Map(existing.map(d => [d.userId + ":" + d.day, d]));
     const newDays: Prisma.AttendanceDayCreateManyInput[] = [], events: Prisma.TimeBankEventCreateManyInput[] = [], movements: Prisma.TimeBankMovementCreateManyInput[] = [];
@@ -181,6 +188,7 @@ export async function confirmAttendance(actor: BankActor, uploadId: string) {
     for (const row of rows) {
       const old = lookup.get(row.userId + ":" + row.day);
       if (old?.rawHash === row.rawHash) { same++; continue; }
+      if (closedMonths.has(`${row.userId}:${row.day.slice(0, 7)}`)) throw new TimeBankError(`O mês ${row.day.slice(0, 7).split("-").reverse().join("/")} foi liquidado pelo RH. A importação não pode substituir esse histórico.`);
       if ((old?.revision ?? 0) !== row.expectedRevision) throw new TimeBankError("Há dias alterados desde a pré-visualização. Volta a pré-visualizar os ficheiros.");
       const profile = profiles.find(p => p.userId === row.userId);
       const lunchMinutes = bankLunchForDate(row.day, profile?.lunchMinutes ?? null);
@@ -213,6 +221,7 @@ export async function reviewBankDay(actor: BankActor, id: string, revision: numb
     await lockPerson(tx, found.userId); const p = await person(tx, actor, found.userId);
     const old = await tx.attendanceDay.findUniqueOrThrow({ where: { id } });
     if (old.revision !== revision) throw new TimeBankError("O dia foi alterado noutra janela. Atualiza antes de guardar.");
+    await requireOpenBankMonth(tx, old.userId, old.day);
     const why = reason(inputs.reason);
     if (inputs.notes.length > 2000) throw new TimeBankError("Observações: máximo de 2000 caracteres.");
     const intervals = readIntervals(inputs.intervals);
@@ -242,6 +251,7 @@ export async function approveBankDays(actor: BankActor, selected: { id: string; 
     for (const id of [...new Set(rows.map(r => r.userId))].sort()) { await lockPerson(tx, id); await person(tx, actor, id); }
     const current = await tx.attendanceDay.findMany({ where: { id: { in: selected.map(s => s.id) } } });
     for (const row of current) {
+      await requireOpenBankMonth(tx, row.userId, row.day);
       if (row.revision !== selected.find(s => s.id === row.id)!.revision || row.status !== "READY" || row.proposedMinutes === null) throw new TimeBankError("Um dia mudou ou ainda não está revisto. Atualiza a lista.");
       if (isJanuaryBankLunch(row.day) && row.lunchMinutes !== 60) throw new TimeBankError("Janeiro de 2026 tem pausa de 1 hora. Revê o dia antes de aprovar.");
       const calc = calculateBankDay({ ...row, intervals: readIntervals(row.intervals) });
@@ -261,6 +271,7 @@ export async function rejectBankDay(actor: BankActor, id: string, revision: numb
     await lockPerson(tx, found.userId); await person(tx, actor, found.userId);
     const old = await tx.attendanceDay.findUniqueOrThrow({ where: { id } });
     if (old.revision !== revision || old.status === "APPROVED") throw new TimeBankError("O dia mudou ou já foi aprovado. Revê-o antes de retificar.");
+    await requireOpenBankMonth(tx, old.userId, old.day);
     const saved = await tx.attendanceDay.update({ where: { id }, data: { status: "REJECTED", revision: { increment: 1 } } });
     await event(tx, actor, old.userId, "Revisão rejeitada", reason(why), old, saved, id);
   });
@@ -383,6 +394,7 @@ async function postBankMovement(actor: BankActor, userId: string, day: string, a
       return;
     }
     if (!minutes) throw new TimeBankError("O ajuste não pode ser zero.");
+    await requireOpenBankMonth(tx, userId, day);
     if (p.timeBankProfile?.openingThrough && day <= p.timeBankProfile.openingThrough) throw new TimeBankError("O ajuste deve ser posterior à data do saldo anterior.");
     const saved = await tx.timeBankMovement.create({ data: { requestId, userId, day, minutes, kind, reason: reason(why), actorId: actor.id, actorName: actor.name } });
     await event(tx, actor, userId, kind === "PAYMENT" ? "Horas pagas descontadas" : "Ajuste manual aprovado", why, null, saved);

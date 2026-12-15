@@ -88,6 +88,14 @@ async function main() {
     await approveBankDays(head, [{ id: early.id, revision: readyEarly.revision }]);
     const approvedEarly = await db.attendanceDay.findUniqueOrThrow({ where: { id: early.id } });
     assert.equal(approvedEarly.approvedMinutes, -3); assert.deepEqual(approvedEarly.intervals, earlyIntervals); assert.deepEqual(approvedEarly.raw, early.raw);
+    await db.timeBankMovement.create({ data: { userId: member.id, day: "2026-01-31", minutes: 0, kind: "MONTH_SETTLEMENT", reason: "QA month settled", actorId: admin.id, actorName: admin.name } });
+    await assert.rejects(() => reviewBankDay(head, early.id, approvedEarly.revision, { intervals: earlyIntervals, kind: "NORMAL", morningOnly: false, lunchMinutes: 60, lunchAfter: 0, notes: "QA", reason: "QA closed month" }), /liquidado pelo RH/);
+    await assert.rejects(() => approveBankDays(head, [{ id: early.id, revision: approvedEarly.revision }]), /liquidado pelo RH/);
+    await assert.rejects(() => adjustBank(head, member.id, "2026-01-23", "01:00", "QA closed month", randomUUID()), /liquidado pelo RH/);
+    assert.deepEqual(await db.attendanceDay.findUniqueOrThrow({ where: { id: early.id } }), approvedEarly);
+    await db.timeBankMovement.create({ data: { userId: member.id, day: "2026-12-15", minutes: 0, kind: "MONTH_SETTLEMENT", reason: "QA month settled", actorId: admin.id, actorName: admin.name } });
+    const closedImport = await previewAttendance(head, file("17:40"), from, to);
+    await assert.rejects(() => confirmAttendance(head, closedImport.id), /liquidado pelo RH/);
     console.log("PASS: import preview/confirmation, idempotency, scoped permissions, pending balances, concurrent approval, negatives, separate early/late extras, holidays, reimports, revisions, rejection, opening cutoff, adjustment replay and immutable history. Only fixtures changed.");
   } finally {
     await db.timeBankEvent.deleteMany({ where: { userId: { in: ids } } });
