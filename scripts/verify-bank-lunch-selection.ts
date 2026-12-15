@@ -17,8 +17,8 @@ async function main() {
     const department = await db.department.create({ data: { name: tag, nameKey: tag, responsibleId: head.id } }); departmentIds.push(department.id);
     await db.user.update({ where: { id: member.id }, data: { departmentId: department.id, attendanceCode: "QA" + randomBytes(5).toString("hex") } });
     await db.timeBankProfile.create({ data: { userId: member.id, lunchMinutes: 60, workSchedules: [{ from: "2026-11-01", start: "08:00", end: "17:00" }] } });
-    const intervals = [{ start: "06:59", end: "07:06", returned: false }, { start: "07:58", end: "13:15", returned: false }, { start: "14:15", end: "17:14", returned: false }];
-    const raw = { punches: ["06:59", "07:06", "07:58", "13:15", "14:15", "17:14", "", ""] };
+    const intervals = [{ start: "06:59", end: "07:06", returned: false }, { start: "07:48", end: "13:15", returned: false }, { start: "14:15", end: "17:14", returned: false }];
+    const raw = { punches: ["06:59", "07:06", "07:48", "13:15", "14:15", "17:14", "", ""] };
     const day = await db.attendanceDay.create({ data: { userId: member.id, day: "2026-11-16", raw, rawHash: tag, intervals, sourceName: "QA lunch selection", importId: tag, lunchMinutes: 60, lunchAfter: null, scheduleStart: "08:00", scheduleEnd: "17:00", calculation: { error: "Seleciona a pausa que corresponde ao almoço." } } });
     const token = randomBytes(32).toString("hex"); await db.session.create({ data: { token, userId: head.id, expiresAt: new Date(Date.now() + 3600000) } });
     const require = createRequire(import.meta.url);
@@ -46,6 +46,7 @@ async function main() {
     await row.getByText("Automático", { exact: true }).waitFor();
     const saved = await db.attendanceDay.findUniqueOrThrow({ where: { id: day.id } });
     assert.equal(saved.lunchAfter, 0); assert.equal(saved.approvedMinutes, 21); assert.equal(saved.status, "APPROVED"); assert(readIntervals(saved.intervals)[0].returned); assert.deepEqual(saved.raw, raw);
+    assert.equal((saved.calculation as { consideredIntervals: { start: string }[] }).consideredIntervals[1].start, "08:00");
     await page.goto(url, { waitUntil: "networkidle" });
     await row.getByText("Rever / corrigir dia", { exact: true }).click();
     assert.equal(await row.locator('select[name="lunchAfter"]').inputValue(), "0");

@@ -17,7 +17,7 @@ export function BankStatement({ data, manage, actor, today }: { data: BankStatem
   return <>
     <header className="space-y-1"><h2 className="break-words text-xl font-semibold">{data.person.name}</h2><p className="text-sm text-zinc-500">{data.person.department?.name || "Sem departamento"} · N.º iTIME {data.person.attendanceCode || "por preencher"}</p></header>
     <section id="bank-schedule" className="max-w-2xl space-y-3 border-b border-zinc-800 pb-4"><h3 className="font-semibold">Horário habitual de {data.person.name}</h3>
-      <p className="text-sm text-zinc-500">Tolerância de 9 minutos antes ou depois da entrada e da saída previstas. Sábados, domingos, feriados e extras separados do turno mantêm os minutos completos.</p>
+      <p className="text-sm text-zinc-500">A entrada normal conta desde a hora prevista, sem crédito por chegar antes. Atrasos até 9 minutos não descontam; a partir de 10 minutos conta o atraso completo. Mantém-se a tolerância de 9 minutos na saída. Sábados, domingos, feriados e extras separados do turno mantêm os minutos completos.</p>
       {schedules.length ? <ul className="space-y-1 text-sm">{schedules.map(s => <li key={s.from}>Desde {dayLabel(s.from)} · <strong>{s.start}–{s.end}</strong></li>)}</ul> : <p className="text-sm text-amber-800">Horário por definir. Mantém-se o cálculo pelas picagens.</p>}
       {manage && <WorkScheduleForm key={data.person.id} userId={data.person.id} revision={revision} schedules={schedules} today={today} />}
     </section>
@@ -40,7 +40,7 @@ export function BankStatement({ data, manage, actor, today }: { data: BankStatem
           {calculation?.error && <p className="text-sm text-amber-800">{calculation.error}</p>}
           {calculation?.reviewReason && <p className="text-sm text-amber-800">{calculation.reviewReason}</p>}
           {day.scheduleStart && day.scheduleEnd && <p className="text-sm text-zinc-500">Horário aplicado: {day.scheduleStart}–{day.scheduleEnd}{day.scheduleOverride ? " · Específico deste dia" : " · Habitual"}</p>}
-          {calculation?.scheduleAdjusted && <p className="text-sm text-zinc-500">Ajuste pela tolerância do horário: {bankTime(calculation.scheduleAdjustment || 0)} · Para cálculo: {calculation.consideredIntervals?.map(i => `${i.start}–${i.end}${i.returned ? " (extra separado)" : ""}`).join(" · ")}</p>}
+          {calculation?.scheduleAdjusted && <p className="text-sm text-zinc-500">Ajuste pelo horário previsto: {bankTime(calculation.scheduleAdjustment || 0)} · Para cálculo: {calculation.consideredIntervals?.map(i => `${i.start}–${i.end}${i.returned ? " (extra separado)" : ""}`).join(" · ")}</p>}
           {calculation?.credit !== undefined && <p className="text-sm text-zinc-500">Efetivo {bankTime(calculation.effective || 0)} · Crédito {bankTime(calculation.credit)} · Débito {bankTime(calculation.debit || 0)}{calculation.ignored ? ` · Ignorado pela tolerância: ${bankTime(calculation.ignored)}` : ""}</p>}
           {included && <p className="text-sm text-amber-800">Incluído no saldo anterior; não será contado novamente.</p>}
           {day.approvedAt && <p className="text-xs text-zinc-500">Última aprovação: {day.approvedByName} · {stamp(day.approvedAt)}{day.status !== "APPROVED" && " · O valor anterior mantém-se até nova aprovação."}</p>}

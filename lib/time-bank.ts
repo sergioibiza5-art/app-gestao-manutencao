@@ -100,8 +100,9 @@ export function calculateBankDay(input: BankDayInput) {
     if (normal.length) {
       const start = clockMinutes(input.scheduleStart), finish = clockMinutes(input.scheduleEnd);
       const first = normal[0], last = normal[normal.length - 1];
-      // Only the outer ordinary punches are normalized; lunch and return visits stay exact.
-      if (Math.abs(first.start - start) < 10 && first.end > start) { scheduleAdjustment += first.start - start; first.start = start; }
+      if (first.end <= start) throw new TimeBankError("O primeiro período termina antes da entrada prevista. Confirma o horário ou marca esse período como extra separado.");
+      // Ordinary work never starts before the planned entry; late arrivals retain the nine-minute grace.
+      if (first.start < start + 10) { scheduleAdjustment += first.start - start; first.start = start; }
       if (Math.abs(last.end - finish) < 10 && last.start < finish) { scheduleAdjustment += finish - last.end; last.end = finish; }
     }
   }
@@ -126,7 +127,7 @@ export function calculateBankDay(input: BankDayInput) {
   const ignored = extra > 0 && extra < 10 ? extra : 0;
   const debit = Math.max(0, 480 - regularEffective - justifiedMinutes);
   const credit = extra - ignored + returnedMinutes;
-  return { rule: input.scheduleStart ? "time-bank-v2-schedule" : "time-bank-v1", worked, lunchActual, lunchDeduction, effective: regularEffective + returnedMinutes, credit, debit, ignored, returnedMinutes, delta: credit - debit, scheduleAdjustment, scheduleAdjusted, consideredIntervals };
+  return { rule: input.scheduleStart ? "time-bank-v3-entry" : "time-bank-v1", worked, lunchActual, lunchDeduction, effective: regularEffective + returnedMinutes, credit, debit, ignored, returnedMinutes, delta: credit - debit, scheduleAdjustment, scheduleAdjusted, consideredIntervals };
 }
 export function bankBalance(opening: { openingThrough: string | null; openingMinutes: number | null } | null, movements: { day: string; minutes: number }[]) {
   const sinceOpening = movements.filter(m => !opening?.openingThrough || m.day > opening.openingThrough).reduce((sum, m) => sum + m.minutes, 0);

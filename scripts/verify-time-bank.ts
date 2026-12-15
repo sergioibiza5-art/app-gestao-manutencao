@@ -84,10 +84,10 @@ async function main() {
     const early = await db.attendanceDay.create({ data: { userId: member.id, day: "2026-01-22", raw: { punches: ["06:47", "07:03", "08:14", "12:05", "12:51", "17:11", "", ""] }, rawHash: tag, sourceName: "QA early extra", importId: preview.id, intervals: earlyIntervals, lunchMinutes: 60, lunchAfter: 0, scheduleStart: "08:30", scheduleEnd: "17:30" } });
     await reviewBankDay(head, early.id, early.revision, { intervals: earlyIntervals, kind: "NORMAL", morningOnly: false, lunchMinutes: 60, lunchAfter: 0, notes: "QA early extra", reason: "QA early separate extra and ordinary work" });
     const readyEarly = await db.attendanceDay.findUniqueOrThrow({ where: { id: early.id } });
-    assert.equal(readyEarly.proposedMinutes, 13); assert.equal(readyEarly.status, "READY");
+    assert.equal(readyEarly.proposedMinutes, -3); assert.equal(readyEarly.status, "READY");
     await approveBankDays(head, [{ id: early.id, revision: readyEarly.revision }]);
     const approvedEarly = await db.attendanceDay.findUniqueOrThrow({ where: { id: early.id } });
-    assert.equal(approvedEarly.approvedMinutes, 13); assert.deepEqual(approvedEarly.intervals, earlyIntervals); assert.deepEqual(approvedEarly.raw, early.raw);
+    assert.equal(approvedEarly.approvedMinutes, -3); assert.deepEqual(approvedEarly.intervals, earlyIntervals); assert.deepEqual(approvedEarly.raw, early.raw);
     console.log("PASS: import preview/confirmation, idempotency, scoped permissions, pending balances, concurrent approval, negatives, separate early/late extras, holidays, reimports, revisions, rejection, opening cutoff, adjustment replay and immutable history. Only fixtures changed.");
   } finally {
     await db.timeBankEvent.deleteMany({ where: { userId: { in: ids } } });
