@@ -1,0 +1,482 @@
+{
+  "at": "2026-12-15T08:49:04.174Z",
+  "person": {
+    "id": "cmqgfv5jz000k04l57oc56lgq",
+    "name": "Catarina Moreira",
+    "attendanceCode": "1030",
+    "departmentId": "cmxiob4ae0004w8v3swep3mjr",
+    "timeBankProfile": {
+      "id": "cmxj0ogvg000008jwfkysboao",
+      "userId": "cmqgfv5jz000k04l57oc56lgq",
+      "lunchMinutes": 30,
+      "workSchedules": null,
+      "openingThrough": "2025-12-31",
+      "openingMinutes": 0,
+      "revision": 2,
+      "updatedAt": "2026-12-14T10:20:27.641Z"
+    }
+  },
+  "source": "C:/Users/OAS-MA~1/AppData/Local/Temp/codex-clipboard-6d226edf-b079-4606-9656-78d5aa8a73b1.png",
+  "sha": "0bce2f1b7d42a46912314c040483eada362766961333687898b98c03bcbf4914",
+  "specs": [
+    {
+      "day": "2026-11-01",
+      "kind": "REST",
+      "intervals": [],
+      "justifiedMinutes": null,
+      "lunchAfter": null,
+      "note": "Fim de semana sem picagens; descanso conforme regra existente.",
+      "proposed": 0
+    },
+    {
+      "day": "2026-11-03",
+      "kind": "NORMAL",
+      "intervals": [
+        {
+          "start": "08:30",
+          "end": "12:00",
+          "returned": false
+        },
+        {
+          "start": "12:30",
+          "end": "17:00",
+          "returned": false
+        }
+      ],
+      "justifiedMinutes": null,
+      "lunchAfter": 0,
+      "note": "Picagens completadas conforme captura fornecida pelo administrador: 08:30 / 12:00 / 12:30 / 17:00.",
+      "proposed": 0
+    },
+    {
+      "day": "2026-11-04",
+      "kind": "NORMAL",
+      "intervals": [
+        {
+          "start": "08:23",
+          "end": "12:00",
+          "returned": false
+        },
+        {
+          "start": "12:27",
+          "end": "17:01",
+          "returned": false
+        }
+      ],
+      "justifiedMinutes": null,
+      "lunchAfter": 0,
+      "note": "Picagens completadas conforme captura fornecida pelo administrador: 08:23 / 12:00 / 12:27 / 17:01.",
+      "proposed": 0
+    },
+    {
+      "day": "2026-11-05",
+      "kind": "EXEMPT",
+      "intervals": [],
+      "justifiedMinutes": 480,
+      "lunchAfter": null,
+      "note": "Captura indica 08:00 na coluna FALTAS JUST.; ausência justificada de dia completo.",
+      "proposed": 0
+    },
+    {
+      "day": "2026-11-06",
+      "kind": "NORMAL",
+      "intervals": [
+        {
+          "start": "08:19",
+          "end": "12:00",
+          "returned": false
+        },
+        {
+          "start": "12:23",
+          "end": "17:00",
+          "returned": false
+        }
+      ],
+      "justifiedMinutes": null,
+      "lunchAfter": 0,
+      "note": "Picagens completadas conforme captura fornecida pelo administrador: 08:19 / 12:00 / 12:23 / 17:00.",
+      "proposed": 0
+    },
+    {
+      "day": "2026-11-07",
+      "kind": "REST",
+      "intervals": [],
+      "justifiedMinutes": null,
+      "lunchAfter": null,
+      "note": "Fim de semana sem picagens; descanso conforme regra existente.",
+      "proposed": 0
+    },
+    {
+      "day": "2026-11-08",
+      "kind": "REST",
+      "intervals": [],
+      "justifiedMinutes": null,
+      "lunchAfter": null,
+      "note": "Fim de semana sem picagens; descanso conforme regra existente.",
+      "proposed": 0
+    },
+    {
+      "day": "2026-11-09",
+      "kind": "NORMAL",
+      "intervals": [
+        {
+          "start": "08:23",
+          "end": "12:00",
+          "returned": false
+        },
+        {
+          "start": "12:49",
+          "end": "17:36",
+          "returned": false
+        }
+      ],
+      "justifiedMinutes": null,
+      "lunchAfter": 0,
+      "note": "Picagens completadas conforme captura fornecida pelo administrador: 08:23 / 12:00 / 12:49 / 17:36.",
+      "proposed": 17
+    },
+    {
+      "day": "2026-11-10",
+      "kind": "NORMAL",
+      "intervals": [
+        {
+          "start": "08:30",
+          "end": "12:01",
+          "returned": false
+        },
+        {
+          "start": "12:27",
+          "end": "17:01",
+          "returned": false
+        }
+      ],
+      "justifiedMinutes": null,
+      "lunchAfter": 0,
+      "note": "Picagens completadas conforme captura fornecida pelo administrador: 08:30 / 12:01 / 12:27 / 17:01.",
+      "proposed": 0
+    },
+    {
+      "day": "2026-11-11",
+      "kind": "HOLIDAY",
+      "intervals": [],
+      "justifiedMinutes": null,
+      "lunchAfter": null,
+      "note": "Captura identifica Feriado nas observações.",
+      "proposed": 0
+    },
+    {
+      "day": "2026-11-12",
+      "kind": "NORMAL",
+      "intervals": [
+        {
+          "start": "08:23",
+          "end": "11:59",
+          "returned": false
+        },
+        {
+          "start": "12:23",
+          "end": "17:00",
+          "returned": false
+        }
+      ],
+      "justifiedMinutes": null,
+      "lunchAfter": 0,
+      "note": "Picagens completadas conforme captura fornecida pelo administrador: 08:23 / 11:59 / 12:23 / 17:00.",
+      "proposed": 0
+    },
+    {
+      "day": "2026-11-13",
+      "kind": "NORMAL",
+      "intervals": [
+        {
+          "start": "08:25",
+          "end": "12:01",
+          "returned": false
+        },
+        {
+          "start": "12:26",
+          "end": "17:01",
+          "returned": false
+        }
+      ],
+      "justifiedMinutes": null,
+      "lunchAfter": 0,
+      "note": "Picagens completadas conforme captura fornecida pelo administrador: 08:25 / 12:01 / 12:26 / 17:01.",
+      "proposed": 0
+    },
+    {
+      "day": "2026-11-14",
+      "kind": "REST",
+      "intervals": [],
+      "justifiedMinutes": null,
+      "lunchAfter": null,
+      "note": "Fim de semana sem picagens; descanso conforme regra existente.",
+      "proposed": 0
+    },
+    {
+      "day": "2026-11-15",
+      "kind": "REST",
+      "intervals": [],
+      "justifiedMinutes": null,
+      "lunchAfter": null,
+      "note": "Fim de semana sem picagens; descanso conforme regra existente.",
+      "proposed": 0
+    },
+    {
+      "day": "2026-11-16",
+      "kind": "NORMAL",
+      "intervals": [
+        {
+          "start": "08:24",
+          "end": "12:00",
+          "returned": false
+        },
+        {
+          "start": "12:25",
+          "end": "17:00",
+          "returned": false
+        }
+      ],
+      "justifiedMinutes": null,
+      "lunchAfter": 0,
+      "note": "Picagens completadas conforme captura fornecida pelo administrador: 08:24 / 12:00 / 12:25 / 17:00.",
+      "proposed": 0
+    },
+    {
+      "day": "2026-11-17",
+      "kind": "NORMAL",
+      "intervals": [
+        {
+          "start": "08:23",
+          "end": "12:01",
+          "returned": false
+        },
+        {
+          "start": "12:27",
+          "end": "17:00",
+          "returned": false
+        }
+      ],
+      "justifiedMinutes": null,
+      "lunchAfter": 0,
+      "note": "Picagens completadas conforme captura fornecida pelo administrador: 08:23 / 12:01 / 12:27 / 17:00.",
+      "proposed": 0
+    },
+    {
+      "day": "2026-11-18",
+      "kind": "NORMAL",
+      "intervals": [
+        {
+          "start": "08:24",
+          "end": "12:01",
+          "returned": false
+        },
+        {
+          "start": "12:25",
+          "end": "17:00",
+          "returned": false
+        }
+      ],
+      "justifiedMinutes": null,
+      "lunchAfter": 0,
+      "note": "Picagens completadas conforme captura fornecida pelo administrador: 08:24 / 12:01 / 12:25 / 17:00.",
+      "proposed": 0
+    },
+    {
+      "day": "2026-11-19",
+      "kind": "NORMAL",
+      "intervals": [
+        {
+          "start": "08:21",
+          "end": "12:00",
+          "returned": false
+        },
+        {
+          "start": "12:25",
+          "end": "17:00",
+          "returned": false
+        }
+      ],
+      "justifiedMinutes": null,
+      "lunchAfter": 0,
+      "note": "Picagens completadas conforme captura fornecida pelo administrador: 08:21 / 12:00 / 12:25 / 17:00.",
+      "proposed": 0
+    },
+    {
+      "day": "2026-11-20",
+      "kind": "NORMAL",
+      "intervals": [
+        {
+          "start": "08:23",
+          "end": "12:01",
+          "returned": false
+        },
+        {
+          "start": "12:27",
+          "end": "17:00",
+          "returned": false
+        }
+      ],
+      "justifiedMinutes": null,
+      "lunchAfter": 0,
+      "note": "Picagens completadas conforme captura fornecida pelo administrador: 08:23 / 12:01 / 12:27 / 17:00.",
+      "proposed": 0
+    },
+    {
+      "day": "2026-11-21",
+      "kind": "REST",
+      "intervals": [],
+      "justifiedMinutes": null,
+      "lunchAfter": null,
+      "note": "Fim de semana sem picagens; descanso conforme regra existente.",
+      "proposed": 0
+    },
+    {
+      "day": "2026-11-22",
+      "kind": "REST",
+      "intervals": [],
+      "justifiedMinutes": null,
+      "lunchAfter": null,
+      "note": "Fim de semana sem picagens; descanso conforme regra existente.",
+      "proposed": 0
+    },
+    {
+      "day": "2026-11-23",
+      "kind": "NORMAL",
+      "intervals": [
+        {
+          "start": "08:25",
+          "end": "12:00",
+          "returned": false
+        },
+        {
+          "start": "12:27",
+          "end": "17:01",
+          "returned": false
+        }
+      ],
+      "justifiedMinutes": null,
+      "lunchAfter": 0,
+      "note": "Picagens completadas conforme captura fornecida pelo administrador: 08:25 / 12:00 / 12:27 / 17:01.",
+      "proposed": 0
+    },
+    {
+      "day": "2026-11-24",
+      "kind": "NORMAL",
+      "intervals": [
+        {
+          "start": "08:27",
+          "end": "12:00",
+          "returned": false
+        },
+        {
+          "start": "12:26",
+          "end": "17:00",
+          "returned": false
+        }
+      ],
+      "justifiedMinutes": null,
+      "lunchAfter": 0,
+      "note": "Picagens completadas conforme captura fornecida pelo administrador: 08:27 / 12:00 / 12:26 / 17:00.",
+      "proposed": 0
+    },
+    {
+      "day": "2026-11-25",
+      "kind": "NORMAL",
+      "intervals": [
+        {
+          "start": "08:22",
+          "end": "12:00",
+          "returned": false
+        },
+        {
+          "start": "12:26",
+          "end": "17:01",
+          "returned": false
+        }
+      ],
+      "justifiedMinutes": null,
+      "lunchAfter": 0,
+      "note": "Picagens completadas conforme captura fornecida pelo administrador: 08:22 / 12:00 / 12:26 / 17:01.",
+      "proposed": 0
+    },
+    {
+      "day": "2026-11-26",
+      "kind": "NORMAL",
+      "intervals": [
+        {
+          "start": "08:24",
+          "end": "12:00",
+          "returned": false
+        },
+        {
+          "start": "12:25",
+          "end": "17:01",
+          "returned": false
+        }
+      ],
+      "justifiedMinutes": null,
+      "lunchAfter": 0,
+      "note": "Picagens completadas conforme captura fornecida pelo administrador: 08:24 / 12:00 / 12:25 / 17:01.",
+      "proposed": 0
+    },
+    {
+      "day": "2026-11-27",
+      "kind": "NORMAL",
+      "intervals": [
+        {
+          "start": "07:53",
+          "end": "12:02",
+          "returned": false
+        },
+        {
+          "start": "12:27",
+          "end": "17:01",
+          "returned": false
+        }
+      ],
+      "justifiedMinutes": null,
+      "lunchAfter": 0,
+      "note": "Picagens completadas conforme captura fornecida pelo administrador: 07:53 / 12:02 / 12:27 / 17:01.",
+      "proposed": 0
+    },
+    {
+      "day": "2026-11-28",
+      "kind": "REST",
+      "intervals": [],
+      "justifiedMinutes": null,
+      "lunchAfter": null,
+      "note": "Fim de semana sem picagens; descanso conforme regra existente.",
+      "proposed": 0
+    },
+    {
+      "day": "2026-11-29",
+      "kind": "REST",
+      "intervals": [],
+      "justifiedMinutes": null,
+      "lunchAfter": null,
+      "note": "Fim de semana sem picagens; descanso conforme regra existente.",
+      "proposed": 0
+    },
+    {
+      "day": "2026-11-30",
+      "kind": "NORMAL",
+      "intervals": [
+        {
+          "start": "08:22",
+          "end": "12:01",
+          "returned": false
+        },
+        {
+          "start": "12:26",
+          "end": "16:30",
+          "returned": false
+        }
+      ],
+      "justifiedMinutes": null,
+      "lunchAfter": 0,
+      "note": "Picagens completadas conforme captura fornecida pelo administrador: 08:22 / 12:01 / 12:26 / 16:30.",
+      "proposed": -30
+    }
+  ]
+}

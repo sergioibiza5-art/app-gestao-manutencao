@@ -1,0 +1,3920 @@
+{
+  "at": "2026-12-15T08:54:26.025Z",
+  "person": {
+    "id": "cmwkfy7jo000k07l5vlo693f8",
+    "name": "Nilza Cruz",
+    "attendanceCode": "1016",
+    "departmentId": "cmxiob4ae0004w8v3swep3mjr",
+    "timeBankProfile": {
+      "id": "cmxj3hy3u000008l3f3k8ltyn",
+      "userId": "cmwkfy7jo000k07l5vlo693f8",
+      "lunchMinutes": 30,
+      "workSchedules": [
+        {
+          "end": "17:00",
+          "from": "2026-05-20",
+          "start": "08:30"
+        }
+      ],
+      "openingThrough": "2025-12-31",
+      "openingMinutes": 0,
+      "revision": 3,
+      "updatedAt": "2026-12-14T10:20:27.865Z"
+    }
+  },
+  "days": [
+    {
+      "id": "39ee0c27-262b-405d-8a0f-550eb344b9be",
+      "userId": "cmwkfy7jo000k07l5vlo693f8",
+      "day": "2026-05-04",
+      "raw": {
+        "row": 4,
+        "sheet": "HTM 1016",
+        "report": {
+          "night": "",
+          "extras": {
+            "NAO AUTORIZADO": "",
+            "AGUARDA AUTORIZACAO": ""
+          },
+          "format": "HTM",
+          "present": "",
+          "rawDate": "04/05/2026 (seg.)",
+          "sourceRow": 4,
+          "tolerance": "",
+          "dateMarked": false,
+          "department": "Produção",
+          "mealAllowance": "",
+          "currentBalance": "08:00",
+          "authorizedExtras": {
+            "FDS": "",
+            "1ªH": "",
+            "2ªH": "",
+            "NOITE": "",
+            "FERIADOS": ""
+          }
+        },
+        "punches": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "absences": "",
+        "effective": "",
+        "justified": "",
+        "annotation": false,
+        "observation": "",
+        "unjustified": "",
+        "sourceExtras": ""
+      },
+      "rawHash": "8c8318926996b9da42183763ffe6fe876b805ac714ffc5b07161f60a3f43011f",
+      "sourceName": "Ponto_Producao_maio.2026.htm",
+      "importId": "cmxiu43mz000007jw1tt8m19m",
+      "intervals": [
+        {
+          "end": "12:04",
+          "start": "06:53",
+          "returned": false
+        },
+        {
+          "end": "17:32",
+          "start": "12:23",
+          "returned": false
+        }
+      ],
+      "kind": "NORMAL",
+      "morningOnly": false,
+      "justifiedMinutes": null,
+      "lunchMinutes": 30,
+      "lunchAfter": 0,
+      "scheduleStart": "07:00",
+      "scheduleEnd": "15:30",
+      "scheduleOverride": true,
+      "notes": "Revisão pendente da regra de entrada: Sem horário previsto confirmado. Valor aprovado anterior mantido até nova validação.",
+      "status": "READY",
+      "calculation": {
+        "rule": "time-bank-v3-entry",
+        "debit": 0,
+        "delta": 122,
+        "credit": 122,
+        "worked": 620,
+        "ignored": 0,
+        "effective": 602,
+        "lunchActual": 19,
+        "lunchDeduction": 11,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -7,
+        "consideredIntervals": [
+          {
+            "end": "12:04",
+            "start": "07:00",
+            "returned": false
+          },
+          {
+            "end": "17:32",
+            "start": "12:23",
+            "returned": false
+          }
+        ]
+      },
+      "proposedMinutes": 122,
+      "approvedMinutes": 129,
+      "approvedAt": "2026-12-15T08:04:50.748Z",
+      "approvedById": "cmq0q7etd0000usv3c8qps25y",
+      "approvedByName": "Sérgio Cardoso",
+      "revision": 6,
+      "createdAt": "2026-12-11T10:20:06.159Z",
+      "updatedAt": "2026-12-15T08:48:03.698Z"
+    },
+    {
+      "id": "a59d6c67-6f91-4152-b4d4-b7bec9694878",
+      "userId": "cmwkfy7jo000k07l5vlo693f8",
+      "day": "2026-05-05",
+      "raw": {
+        "row": 5,
+        "sheet": "HTM 1016",
+        "report": {
+          "night": "",
+          "extras": {
+            "NAO AUTORIZADO": "",
+            "AGUARDA AUTORIZACAO": ""
+          },
+          "format": "HTM",
+          "present": "",
+          "rawDate": "05/05/2026 (ter.)",
+          "sourceRow": 5,
+          "tolerance": "",
+          "dateMarked": false,
+          "department": "Produção",
+          "mealAllowance": "",
+          "currentBalance": "08:00",
+          "authorizedExtras": {
+            "FDS": "",
+            "1ªH": "",
+            "2ªH": "",
+            "NOITE": "",
+            "FERIADOS": ""
+          }
+        },
+        "punches": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "absences": "",
+        "effective": "",
+        "justified": "",
+        "annotation": false,
+        "observation": "",
+        "unjustified": "",
+        "sourceExtras": ""
+      },
+      "rawHash": "fdc4b677ce675761e22b83aa5549865fab5bc98a6d9d56b3e6f2b1e6d61e18aa",
+      "sourceName": "Ponto_Producao_maio.2026.htm",
+      "importId": "cmxiu43mz000007jw1tt8m19m",
+      "intervals": [
+        {
+          "end": "12:08",
+          "start": "08:18",
+          "returned": false
+        },
+        {
+          "end": "18:31",
+          "start": "12:28",
+          "returned": false
+        }
+      ],
+      "kind": "NORMAL",
+      "morningOnly": false,
+      "justifiedMinutes": null,
+      "lunchMinutes": 30,
+      "lunchAfter": 0,
+      "scheduleStart": "08:30",
+      "scheduleEnd": "17:00",
+      "scheduleOverride": true,
+      "notes": "Revisão pendente da regra de entrada: Sem horário previsto confirmado. Valor aprovado anterior mantido até nova validação.",
+      "status": "READY",
+      "calculation": {
+        "rule": "time-bank-v3-entry",
+        "debit": 0,
+        "delta": 91,
+        "credit": 91,
+        "worked": 593,
+        "ignored": 0,
+        "effective": 571,
+        "lunchActual": 20,
+        "lunchDeduction": 10,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -12,
+        "consideredIntervals": [
+          {
+            "end": "12:08",
+            "start": "08:30",
+            "returned": false
+          },
+          {
+            "end": "18:31",
+            "start": "12:28",
+            "returned": false
+          }
+        ]
+      },
+      "proposedMinutes": 91,
+      "approvedMinutes": 103,
+      "approvedAt": "2026-12-15T08:04:50.284Z",
+      "approvedById": "cmq0q7etd0000usv3c8qps25y",
+      "approvedByName": "Sérgio Cardoso",
+      "revision": 6,
+      "createdAt": "2026-12-11T10:20:06.159Z",
+      "updatedAt": "2026-12-15T08:48:21.960Z"
+    },
+    {
+      "id": "976beb99-24da-42a4-865e-d9ae1ab8d727",
+      "userId": "cmwkfy7jo000k07l5vlo693f8",
+      "day": "2026-05-06",
+      "raw": {
+        "row": 6,
+        "sheet": "HTM 1016",
+        "report": {
+          "night": "",
+          "extras": {
+            "NAO AUTORIZADO": "",
+            "AGUARDA AUTORIZACAO": ""
+          },
+          "format": "HTM",
+          "present": "",
+          "rawDate": "06/05/2026 (qua.)",
+          "sourceRow": 6,
+          "tolerance": "",
+          "dateMarked": false,
+          "department": "Produção",
+          "mealAllowance": "",
+          "currentBalance": "08:00",
+          "authorizedExtras": {
+            "FDS": "",
+            "1ªH": "",
+            "2ªH": "",
+            "NOITE": "",
+            "FERIADOS": ""
+          }
+        },
+        "punches": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "absences": "",
+        "effective": "",
+        "justified": "",
+        "annotation": false,
+        "observation": "",
+        "unjustified": "",
+        "sourceExtras": ""
+      },
+      "rawHash": "7fdbb504c5c48e791bdb9b6ac3f544accfc64d66aec81c8f81db13e45ef72554",
+      "sourceName": "Ponto_Producao_maio.2026.htm",
+      "importId": "cmxiu43mz000007jw1tt8m19m",
+      "intervals": [
+        {
+          "end": "11:59",
+          "start": "08:26",
+          "returned": false
+        },
+        {
+          "end": "18:36",
+          "start": "12:26",
+          "returned": false
+        }
+      ],
+      "kind": "NORMAL",
+      "morningOnly": false,
+      "justifiedMinutes": null,
+      "lunchMinutes": 30,
+      "lunchAfter": 0,
+      "scheduleStart": "08:30",
+      "scheduleEnd": "17:00",
+      "scheduleOverride": true,
+      "notes": "Revisão pendente da regra de entrada: Sem horário previsto confirmado. Valor aprovado anterior mantido até nova validação.",
+      "status": "READY",
+      "calculation": {
+        "rule": "time-bank-v3-entry",
+        "debit": 0,
+        "delta": 96,
+        "credit": 96,
+        "worked": 583,
+        "ignored": 0,
+        "effective": 576,
+        "lunchActual": 27,
+        "lunchDeduction": 3,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -4,
+        "consideredIntervals": [
+          {
+            "end": "11:59",
+            "start": "08:30",
+            "returned": false
+          },
+          {
+            "end": "18:36",
+            "start": "12:26",
+            "returned": false
+          }
+        ]
+      },
+      "proposedMinutes": 96,
+      "approvedMinutes": 100,
+      "approvedAt": "2026-12-15T08:04:50.517Z",
+      "approvedById": "cmq0q7etd0000usv3c8qps25y",
+      "approvedByName": "Sérgio Cardoso",
+      "revision": 6,
+      "createdAt": "2026-12-11T10:20:06.159Z",
+      "updatedAt": "2026-12-15T08:48:41.214Z"
+    },
+    {
+      "id": "a0d7eaef-4777-41fa-a28b-60d743aa3eb4",
+      "userId": "cmwkfy7jo000k07l5vlo693f8",
+      "day": "2026-05-07",
+      "raw": {
+        "row": 7,
+        "sheet": "HTM 1016",
+        "report": {
+          "night": "",
+          "extras": {
+            "NAO AUTORIZADO": "",
+            "AGUARDA AUTORIZACAO": ""
+          },
+          "format": "HTM",
+          "present": "",
+          "rawDate": "07/05/2026 (qui.)",
+          "sourceRow": 7,
+          "tolerance": "",
+          "dateMarked": false,
+          "department": "Produção",
+          "mealAllowance": "",
+          "currentBalance": "08:00",
+          "authorizedExtras": {
+            "FDS": "",
+            "1ªH": "",
+            "2ªH": "",
+            "NOITE": "",
+            "FERIADOS": ""
+          }
+        },
+        "punches": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "absences": "",
+        "effective": "",
+        "justified": "",
+        "annotation": false,
+        "observation": "",
+        "unjustified": "",
+        "sourceExtras": ""
+      },
+      "rawHash": "3bf4656ae02732fb8c66b19bb50feccd4c368e0db44fd278c281311ebbd62328",
+      "sourceName": "Ponto_Producao_maio.2026.htm",
+      "importId": "cmxiu43mz000007jw1tt8m19m",
+      "intervals": [
+        {
+          "end": "12:00",
+          "start": "08:30",
+          "returned": false
+        },
+        {
+          "end": "18:35",
+          "start": "12:25",
+          "returned": false
+        }
+      ],
+      "kind": "NORMAL",
+      "morningOnly": false,
+      "justifiedMinutes": null,
+      "lunchMinutes": 30,
+      "lunchAfter": 0,
+      "scheduleStart": "08:30",
+      "scheduleEnd": "17:00",
+      "scheduleOverride": true,
+      "notes": "Revisão pendente da regra de entrada: Sem horário previsto confirmado. Valor aprovado anterior mantido até nova validação.",
+      "status": "READY",
+      "calculation": {
+        "rule": "time-bank-v3-entry",
+        "debit": 0,
+        "delta": 95,
+        "credit": 95,
+        "worked": 580,
+        "ignored": 0,
+        "effective": 575,
+        "lunchActual": 25,
+        "lunchDeduction": 5,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": false,
+        "scheduleAdjustment": 0,
+        "consideredIntervals": [
+          {
+            "end": "12:00",
+            "start": "08:30",
+            "returned": false
+          },
+          {
+            "end": "18:35",
+            "start": "12:25",
+            "returned": false
+          }
+        ]
+      },
+      "proposedMinutes": 95,
+      "approvedMinutes": 95,
+      "approvedAt": "2026-12-15T08:04:50.981Z",
+      "approvedById": "cmq0q7etd0000usv3c8qps25y",
+      "approvedByName": "Sérgio Cardoso",
+      "revision": 6,
+      "createdAt": "2026-12-11T10:20:06.159Z",
+      "updatedAt": "2026-12-15T08:48:57.045Z"
+    },
+    {
+      "id": "e7bd0c7c-389e-4c07-be42-4c7d55d593c8",
+      "userId": "cmwkfy7jo000k07l5vlo693f8",
+      "day": "2026-05-08",
+      "raw": {
+        "row": 8,
+        "sheet": "HTM 1016",
+        "report": {
+          "night": "",
+          "extras": {
+            "NAO AUTORIZADO": "",
+            "AGUARDA AUTORIZACAO": ""
+          },
+          "format": "HTM",
+          "present": "",
+          "rawDate": "08/05/2026 (sex.)",
+          "sourceRow": 8,
+          "tolerance": "",
+          "dateMarked": false,
+          "department": "Produção",
+          "mealAllowance": "",
+          "currentBalance": "08:00",
+          "authorizedExtras": {
+            "FDS": "",
+            "1ªH": "",
+            "2ªH": "",
+            "NOITE": "",
+            "FERIADOS": ""
+          }
+        },
+        "punches": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "absences": "",
+        "effective": "",
+        "justified": "",
+        "annotation": false,
+        "observation": "",
+        "unjustified": "",
+        "sourceExtras": ""
+      },
+      "rawHash": "02bc3675d47e05c91874deefbbcdcfee1d3e04a01df38c3dd749a9cbf801f3b8",
+      "sourceName": "Ponto_Producao_maio.2026.htm",
+      "importId": "cmxiu43mz000007jw1tt8m19m",
+      "intervals": [
+        {
+          "end": "12:00",
+          "start": "08:17",
+          "returned": false
+        },
+        {
+          "end": "18:31",
+          "start": "12:27",
+          "returned": false
+        }
+      ],
+      "kind": "NORMAL",
+      "morningOnly": false,
+      "justifiedMinutes": null,
+      "lunchMinutes": 30,
+      "lunchAfter": 0,
+      "scheduleStart": "08:30",
+      "scheduleEnd": "17:00",
+      "scheduleOverride": true,
+      "notes": "Revisão pendente da regra de entrada: Sem horário previsto confirmado. Valor aprovado anterior mantido até nova validação.",
+      "status": "READY",
+      "calculation": {
+        "rule": "time-bank-v3-entry",
+        "debit": 0,
+        "delta": 91,
+        "credit": 91,
+        "worked": 587,
+        "ignored": 0,
+        "effective": 571,
+        "lunchActual": 27,
+        "lunchDeduction": 3,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -13,
+        "consideredIntervals": [
+          {
+            "end": "12:00",
+            "start": "08:30",
+            "returned": false
+          },
+          {
+            "end": "18:31",
+            "start": "12:27",
+            "returned": false
+          }
+        ]
+      },
+      "proposedMinutes": 91,
+      "approvedMinutes": 104,
+      "approvedAt": "2026-12-15T08:04:49.817Z",
+      "approvedById": "cmq0q7etd0000usv3c8qps25y",
+      "approvedByName": "Sérgio Cardoso",
+      "revision": 6,
+      "createdAt": "2026-12-11T10:20:06.159Z",
+      "updatedAt": "2026-12-15T08:49:13.215Z"
+    },
+    {
+      "id": "f9f5c42c-3490-4529-8e29-cd2f4724f395",
+      "userId": "cmwkfy7jo000k07l5vlo693f8",
+      "day": "2026-05-09",
+      "raw": {
+        "row": 9,
+        "sheet": "HTM 1016",
+        "report": {
+          "night": "",
+          "extras": {
+            "NAO AUTORIZADO": "",
+            "AGUARDA AUTORIZACAO": ""
+          },
+          "format": "HTM",
+          "present": "",
+          "rawDate": "09/05/2026 (sáb.)",
+          "sourceRow": 9,
+          "tolerance": "",
+          "dateMarked": false,
+          "department": "Produção",
+          "mealAllowance": "",
+          "currentBalance": "",
+          "authorizedExtras": {
+            "FDS": "",
+            "1ªH": "",
+            "2ªH": "",
+            "NOITE": "",
+            "FERIADOS": ""
+          }
+        },
+        "punches": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "absences": "",
+        "effective": "",
+        "justified": "",
+        "annotation": false,
+        "observation": "",
+        "unjustified": "",
+        "sourceExtras": ""
+      },
+      "rawHash": "d4aade25756544340e4a8ee5ab44dba10740e3a4cd9b78a6eeae0a89af60f45d",
+      "sourceName": "Ponto_Producao_maio.2026.htm",
+      "importId": "cmxiu43mz000007jw1tt8m19m",
+      "intervals": [],
+      "kind": "REST",
+      "morningOnly": false,
+      "justifiedMinutes": null,
+      "lunchMinutes": null,
+      "lunchAfter": null,
+      "scheduleStart": null,
+      "scheduleEnd": null,
+      "scheduleOverride": false,
+      "notes": "Revisão pendente da regra de entrada: Sem horário previsto confirmado. Valor aprovado anterior mantido até nova validação.",
+      "status": "APPROVED",
+      "calculation": {
+        "rule": "time-bank-v1",
+        "debit": 0,
+        "delta": 0,
+        "credit": 0,
+        "worked": 0,
+        "ignored": 0,
+        "effective": 0,
+        "lunchActual": 0,
+        "lunchDeduction": 0,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": false,
+        "scheduleAdjustment": 0,
+        "consideredIntervals": []
+      },
+      "proposedMinutes": 0,
+      "approvedMinutes": 0,
+      "approvedAt": "2026-12-15T08:51:29.786Z",
+      "approvedById": "system:time-bank",
+      "approvedByName": "Automático",
+      "revision": 4,
+      "createdAt": "2026-12-11T10:20:06.159Z",
+      "updatedAt": "2026-12-15T08:51:29.795Z"
+    },
+    {
+      "id": "5c2562ae-bf8a-4837-9f82-751ab293c2ae",
+      "userId": "cmwkfy7jo000k07l5vlo693f8",
+      "day": "2026-05-10",
+      "raw": {
+        "row": 10,
+        "sheet": "HTM 1016",
+        "report": {
+          "night": "",
+          "extras": {
+            "NAO AUTORIZADO": "",
+            "AGUARDA AUTORIZACAO": ""
+          },
+          "format": "HTM",
+          "present": "",
+          "rawDate": "10/05/2026 (dom.)",
+          "sourceRow": 10,
+          "tolerance": "",
+          "dateMarked": false,
+          "department": "Produção",
+          "mealAllowance": "",
+          "currentBalance": "",
+          "authorizedExtras": {
+            "FDS": "",
+            "1ªH": "",
+            "2ªH": "",
+            "NOITE": "",
+            "FERIADOS": ""
+          }
+        },
+        "punches": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "absences": "",
+        "effective": "",
+        "justified": "",
+        "annotation": false,
+        "observation": "",
+        "unjustified": "",
+        "sourceExtras": ""
+      },
+      "rawHash": "4b382113038f7e7065d86e103547111e52e0b648c2e497755b0c1111429d0619",
+      "sourceName": "Ponto_Producao_maio.2026.htm",
+      "importId": "cmxiu43mz000007jw1tt8m19m",
+      "intervals": [],
+      "kind": "REST",
+      "morningOnly": false,
+      "justifiedMinutes": null,
+      "lunchMinutes": null,
+      "lunchAfter": null,
+      "scheduleStart": null,
+      "scheduleEnd": null,
+      "scheduleOverride": false,
+      "notes": "Revisão pendente da regra de entrada: Sem horário previsto confirmado. Valor aprovado anterior mantido até nova validação.",
+      "status": "APPROVED",
+      "calculation": {
+        "rule": "time-bank-v1",
+        "debit": 0,
+        "delta": 0,
+        "credit": 0,
+        "worked": 0,
+        "ignored": 0,
+        "effective": 0,
+        "lunchActual": 0,
+        "lunchDeduction": 0,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": false,
+        "scheduleAdjustment": 0,
+        "consideredIntervals": []
+      },
+      "proposedMinutes": 0,
+      "approvedMinutes": 0,
+      "approvedAt": "2026-12-15T08:51:59.537Z",
+      "approvedById": "system:time-bank",
+      "approvedByName": "Automático",
+      "revision": 4,
+      "createdAt": "2026-12-11T10:20:06.159Z",
+      "updatedAt": "2026-12-15T08:51:59.538Z"
+    },
+    {
+      "id": "8ff38c84-8b74-41d4-b32a-f461644ee15a",
+      "userId": "cmwkfy7jo000k07l5vlo693f8",
+      "day": "2026-05-11",
+      "raw": {
+        "row": 11,
+        "sheet": "HTM 1016",
+        "report": {
+          "night": "",
+          "extras": {
+            "NAO AUTORIZADO": "",
+            "AGUARDA AUTORIZACAO": ""
+          },
+          "format": "HTM",
+          "present": "",
+          "rawDate": "11/05/2026 (seg.)",
+          "sourceRow": 11,
+          "tolerance": "",
+          "dateMarked": false,
+          "department": "Produção",
+          "mealAllowance": "",
+          "currentBalance": "08:00",
+          "authorizedExtras": {
+            "FDS": "",
+            "1ªH": "",
+            "2ªH": "",
+            "NOITE": "",
+            "FERIADOS": ""
+          }
+        },
+        "punches": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "absences": "",
+        "effective": "",
+        "justified": "",
+        "annotation": false,
+        "observation": "",
+        "unjustified": "",
+        "sourceExtras": ""
+      },
+      "rawHash": "f8e85ab3b528dd9daf85ae68ac9ea3aa9a4eab0e03b7af141b0657f065862968",
+      "sourceName": "Ponto_Producao_maio.2026.htm",
+      "importId": "cmxiu43mz000007jw1tt8m19m",
+      "intervals": [
+        {
+          "end": "12:00",
+          "start": "08:22",
+          "returned": false
+        },
+        {
+          "end": "18:30",
+          "start": "12:25",
+          "returned": false
+        }
+      ],
+      "kind": "NORMAL",
+      "morningOnly": false,
+      "justifiedMinutes": null,
+      "lunchMinutes": 30,
+      "lunchAfter": 0,
+      "scheduleStart": "08:30",
+      "scheduleEnd": "17:00",
+      "scheduleOverride": true,
+      "notes": "Revisão pendente da regra de entrada: Sem horário previsto confirmado. Valor aprovado anterior mantido até nova validação.",
+      "status": "READY",
+      "calculation": {
+        "rule": "time-bank-v3-entry",
+        "debit": 0,
+        "delta": 90,
+        "credit": 90,
+        "worked": 583,
+        "ignored": 0,
+        "effective": 570,
+        "lunchActual": 25,
+        "lunchDeduction": 5,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -8,
+        "consideredIntervals": [
+          {
+            "end": "12:00",
+            "start": "08:30",
+            "returned": false
+          },
+          {
+            "end": "18:30",
+            "start": "12:25",
+            "returned": false
+          }
+        ]
+      },
+      "proposedMinutes": 90,
+      "approvedMinutes": 98,
+      "approvedAt": "2026-12-15T08:04:50.053Z",
+      "approvedById": "cmq0q7etd0000usv3c8qps25y",
+      "approvedByName": "Sérgio Cardoso",
+      "revision": 6,
+      "createdAt": "2026-12-11T10:20:06.159Z",
+      "updatedAt": "2026-12-15T08:52:29.853Z"
+    },
+    {
+      "id": "7651748f-ded9-49f3-8551-dd0598df3b03",
+      "userId": "cmwkfy7jo000k07l5vlo693f8",
+      "day": "2026-05-12",
+      "raw": {
+        "row": 12,
+        "sheet": "HTM 1016",
+        "report": {
+          "night": "",
+          "extras": {
+            "NAO AUTORIZADO": "",
+            "AGUARDA AUTORIZACAO": ""
+          },
+          "format": "HTM",
+          "present": "",
+          "rawDate": "12/05/2026 (ter.)",
+          "sourceRow": 12,
+          "tolerance": "",
+          "dateMarked": false,
+          "department": "Produção",
+          "mealAllowance": "",
+          "currentBalance": "08:00",
+          "authorizedExtras": {
+            "FDS": "",
+            "1ªH": "",
+            "2ªH": "",
+            "NOITE": "",
+            "FERIADOS": ""
+          }
+        },
+        "punches": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "absences": "",
+        "effective": "",
+        "justified": "",
+        "annotation": false,
+        "observation": "",
+        "unjustified": "",
+        "sourceExtras": ""
+      },
+      "rawHash": "381b1d9b93af9e656956a91b3ac465beb96c0ca103710c3d070c24209fe1b776",
+      "sourceName": "Ponto_Producao_maio.2026.htm",
+      "importId": "cmxiu43mz000007jw1tt8m19m",
+      "intervals": [
+        {
+          "end": "12:00",
+          "start": "08:22",
+          "returned": false
+        },
+        {
+          "end": "18:39",
+          "start": "12:25",
+          "returned": false
+        }
+      ],
+      "kind": "NORMAL",
+      "morningOnly": false,
+      "justifiedMinutes": null,
+      "lunchMinutes": 30,
+      "lunchAfter": 0,
+      "scheduleStart": "08:30",
+      "scheduleEnd": "17:00",
+      "scheduleOverride": true,
+      "notes": "Revisão pendente da regra de entrada: Sem horário previsto confirmado. Valor aprovado anterior mantido até nova validação.",
+      "status": "READY",
+      "calculation": {
+        "rule": "time-bank-v3-entry",
+        "debit": 0,
+        "delta": 99,
+        "credit": 99,
+        "worked": 592,
+        "ignored": 0,
+        "effective": 579,
+        "lunchActual": 25,
+        "lunchDeduction": 5,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -8,
+        "consideredIntervals": [
+          {
+            "end": "12:00",
+            "start": "08:30",
+            "returned": false
+          },
+          {
+            "end": "18:39",
+            "start": "12:25",
+            "returned": false
+          }
+        ]
+      },
+      "proposedMinutes": 99,
+      "approvedMinutes": 107,
+      "approvedAt": "2026-12-15T08:04:51.212Z",
+      "approvedById": "cmq0q7etd0000usv3c8qps25y",
+      "approvedByName": "Sérgio Cardoso",
+      "revision": 6,
+      "createdAt": "2026-12-11T10:20:06.159Z",
+      "updatedAt": "2026-12-15T08:53:00.869Z"
+    },
+    {
+      "id": "eeb6eedd-a157-40fa-8038-79533279a8d2",
+      "userId": "cmwkfy7jo000k07l5vlo693f8",
+      "day": "2026-05-13",
+      "raw": {
+        "row": 13,
+        "sheet": "HTM 1016",
+        "report": {
+          "night": "",
+          "extras": {
+            "NAO AUTORIZADO": "",
+            "AGUARDA AUTORIZACAO": ""
+          },
+          "format": "HTM",
+          "present": "",
+          "rawDate": "13/05/2026 (qua.)",
+          "sourceRow": 13,
+          "tolerance": "",
+          "dateMarked": false,
+          "department": "Produção",
+          "mealAllowance": "",
+          "currentBalance": "08:00",
+          "authorizedExtras": {
+            "FDS": "",
+            "1ªH": "",
+            "2ªH": "",
+            "NOITE": "",
+            "FERIADOS": ""
+          }
+        },
+        "punches": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "absences": "",
+        "effective": "",
+        "justified": "",
+        "annotation": false,
+        "observation": "",
+        "unjustified": "",
+        "sourceExtras": ""
+      },
+      "rawHash": "1aa3b79cf17f200a619fed910434f62baec716552c961b108ef8dcc094cf6bd1",
+      "sourceName": "Ponto_Producao_maio.2026.htm",
+      "importId": "cmxiu43mz000007jw1tt8m19m",
+      "intervals": [
+        {
+          "end": "12:01",
+          "start": "08:26",
+          "returned": false
+        },
+        {
+          "end": "18:30",
+          "start": "12:26",
+          "returned": false
+        }
+      ],
+      "kind": "NORMAL",
+      "morningOnly": false,
+      "justifiedMinutes": null,
+      "lunchMinutes": 30,
+      "lunchAfter": 0,
+      "scheduleStart": null,
+      "scheduleEnd": null,
+      "scheduleOverride": false,
+      "notes": "Revisão pendente da regra de entrada: Sem horário previsto confirmado. Valor aprovado anterior mantido até nova validação.",
+      "status": "PENDING",
+      "calculation": {
+        "rule": "time-bank-v1",
+        "debit": 0,
+        "delta": 94,
+        "credit": 94,
+        "worked": 579,
+        "ignored": 0,
+        "effective": 574,
+        "lunchActual": 25,
+        "reviewReason": "Reaberto para revisão da regra de entrada. Motivo: Sem horário previsto confirmado. O valor anteriormente aprovado mantém-se até nova aprovação.",
+        "lunchDeduction": 5,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": false,
+        "scheduleAdjustment": 0,
+        "consideredIntervals": [
+          {
+            "end": "12:01",
+            "start": "08:26",
+            "returned": false
+          },
+          {
+            "end": "18:30",
+            "start": "12:26",
+            "returned": false
+          }
+        ]
+      },
+      "proposedMinutes": 94,
+      "approvedMinutes": 94,
+      "approvedAt": "2026-12-15T08:04:51.443Z",
+      "approvedById": "cmq0q7etd0000usv3c8qps25y",
+      "approvedByName": "Sérgio Cardoso",
+      "revision": 5,
+      "createdAt": "2026-12-11T10:20:06.159Z",
+      "updatedAt": "2026-12-15T08:34:54.269Z"
+    },
+    {
+      "id": "28b458e1-61fa-4090-893e-bbe1d7d62afa",
+      "userId": "cmwkfy7jo000k07l5vlo693f8",
+      "day": "2026-05-14",
+      "raw": {
+        "row": 14,
+        "sheet": "HTM 1016",
+        "report": {
+          "night": "",
+          "extras": {
+            "NAO AUTORIZADO": "",
+            "AGUARDA AUTORIZACAO": ""
+          },
+          "format": "HTM",
+          "present": "",
+          "rawDate": "14/05/2026 (qui.)",
+          "sourceRow": 14,
+          "tolerance": "",
+          "dateMarked": false,
+          "department": "Produção",
+          "mealAllowance": "",
+          "currentBalance": "08:00",
+          "authorizedExtras": {
+            "FDS": "",
+            "1ªH": "",
+            "2ªH": "",
+            "NOITE": "",
+            "FERIADOS": ""
+          }
+        },
+        "punches": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "absences": "",
+        "effective": "",
+        "justified": "",
+        "annotation": false,
+        "observation": "",
+        "unjustified": "",
+        "sourceExtras": ""
+      },
+      "rawHash": "0577ddb3a9404a527c3a1b52051176b9bb018f8bd926094d67636bd67352e663",
+      "sourceName": "Ponto_Producao_maio.2026.htm",
+      "importId": "cmxiu43mz000007jw1tt8m19m",
+      "intervals": [
+        {
+          "end": "12:00",
+          "start": "08:24",
+          "returned": false
+        },
+        {
+          "end": "18:31",
+          "start": "12:27",
+          "returned": false
+        }
+      ],
+      "kind": "NORMAL",
+      "morningOnly": false,
+      "justifiedMinutes": null,
+      "lunchMinutes": 30,
+      "lunchAfter": 0,
+      "scheduleStart": null,
+      "scheduleEnd": null,
+      "scheduleOverride": false,
+      "notes": "Revisão pendente da regra de entrada: Sem horário previsto confirmado. Valor aprovado anterior mantido até nova validação.",
+      "status": "PENDING",
+      "calculation": {
+        "rule": "time-bank-v1",
+        "debit": 0,
+        "delta": 97,
+        "credit": 97,
+        "worked": 580,
+        "ignored": 0,
+        "effective": 577,
+        "lunchActual": 27,
+        "reviewReason": "Reaberto para revisão da regra de entrada. Motivo: Sem horário previsto confirmado. O valor anteriormente aprovado mantém-se até nova aprovação.",
+        "lunchDeduction": 3,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": false,
+        "scheduleAdjustment": 0,
+        "consideredIntervals": [
+          {
+            "end": "12:00",
+            "start": "08:24",
+            "returned": false
+          },
+          {
+            "end": "18:31",
+            "start": "12:27",
+            "returned": false
+          }
+        ]
+      },
+      "proposedMinutes": 97,
+      "approvedMinutes": 97,
+      "approvedAt": "2026-12-15T08:04:51.907Z",
+      "approvedById": "cmq0q7etd0000usv3c8qps25y",
+      "approvedByName": "Sérgio Cardoso",
+      "revision": 5,
+      "createdAt": "2026-12-11T10:20:06.159Z",
+      "updatedAt": "2026-12-15T08:34:54.269Z"
+    },
+    {
+      "id": "885e3790-c020-4e9c-9232-cfe07e9d4e5c",
+      "userId": "cmwkfy7jo000k07l5vlo693f8",
+      "day": "2026-05-15",
+      "raw": {
+        "row": 15,
+        "sheet": "HTM 1016",
+        "report": {
+          "night": "",
+          "extras": {
+            "NAO AUTORIZADO": "",
+            "AGUARDA AUTORIZACAO": ""
+          },
+          "format": "HTM",
+          "present": "",
+          "rawDate": "15/05/2026 (sex.)",
+          "sourceRow": 15,
+          "tolerance": "",
+          "dateMarked": false,
+          "department": "Produção",
+          "mealAllowance": "",
+          "currentBalance": "08:00",
+          "authorizedExtras": {
+            "FDS": "",
+            "1ªH": "",
+            "2ªH": "",
+            "NOITE": "",
+            "FERIADOS": ""
+          }
+        },
+        "punches": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "absences": "",
+        "effective": "",
+        "justified": "",
+        "annotation": false,
+        "observation": "",
+        "unjustified": "",
+        "sourceExtras": ""
+      },
+      "rawHash": "2ae1eea11286bf566beb81b4008b3f6ff3ff8b52f33a5996ab46f815ecc84434",
+      "sourceName": "Ponto_Producao_maio.2026.htm",
+      "importId": "cmxiu43mz000007jw1tt8m19m",
+      "intervals": [
+        {
+          "end": "12:00",
+          "start": "08:20",
+          "returned": false
+        },
+        {
+          "end": "18:30",
+          "start": "12:27",
+          "returned": false
+        }
+      ],
+      "kind": "NORMAL",
+      "morningOnly": false,
+      "justifiedMinutes": null,
+      "lunchMinutes": 30,
+      "lunchAfter": 0,
+      "scheduleStart": null,
+      "scheduleEnd": null,
+      "scheduleOverride": false,
+      "notes": "Revisão pendente da regra de entrada: Sem horário previsto confirmado. Valor aprovado anterior mantido até nova validação.",
+      "status": "PENDING",
+      "calculation": {
+        "rule": "time-bank-v1",
+        "debit": 0,
+        "delta": 100,
+        "credit": 100,
+        "worked": 583,
+        "ignored": 0,
+        "effective": 580,
+        "lunchActual": 27,
+        "reviewReason": "Reaberto para revisão da regra de entrada. Motivo: Sem horário previsto confirmado. O valor anteriormente aprovado mantém-se até nova aprovação.",
+        "lunchDeduction": 3,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": false,
+        "scheduleAdjustment": 0,
+        "consideredIntervals": [
+          {
+            "end": "12:00",
+            "start": "08:20",
+            "returned": false
+          },
+          {
+            "end": "18:30",
+            "start": "12:27",
+            "returned": false
+          }
+        ]
+      },
+      "proposedMinutes": 100,
+      "approvedMinutes": 100,
+      "approvedAt": "2026-12-15T08:04:52.138Z",
+      "approvedById": "cmq0q7etd0000usv3c8qps25y",
+      "approvedByName": "Sérgio Cardoso",
+      "revision": 5,
+      "createdAt": "2026-12-11T10:20:06.159Z",
+      "updatedAt": "2026-12-15T08:34:54.269Z"
+    },
+    {
+      "id": "706abe3c-d2bb-41f6-a64c-a0b128592b63",
+      "userId": "cmwkfy7jo000k07l5vlo693f8",
+      "day": "2026-05-16",
+      "raw": {
+        "row": 16,
+        "sheet": "HTM 1016",
+        "report": {
+          "night": "",
+          "extras": {
+            "NAO AUTORIZADO": "",
+            "AGUARDA AUTORIZACAO": ""
+          },
+          "format": "HTM",
+          "present": "",
+          "rawDate": "16/05/2026 (sáb.)",
+          "sourceRow": 16,
+          "tolerance": "",
+          "dateMarked": false,
+          "department": "Produção",
+          "mealAllowance": "",
+          "currentBalance": "",
+          "authorizedExtras": {
+            "FDS": "",
+            "1ªH": "",
+            "2ªH": "",
+            "NOITE": "",
+            "FERIADOS": ""
+          }
+        },
+        "punches": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "absences": "",
+        "effective": "",
+        "justified": "",
+        "annotation": false,
+        "observation": "",
+        "unjustified": "",
+        "sourceExtras": ""
+      },
+      "rawHash": "4135f1c81f965c30895dcb9bb41c156472be2873eb78b20a730654b737792695",
+      "sourceName": "Ponto_Producao_maio.2026.htm",
+      "importId": "cmxiu43mz000007jw1tt8m19m",
+      "intervals": [],
+      "kind": "REST",
+      "morningOnly": false,
+      "justifiedMinutes": null,
+      "lunchMinutes": null,
+      "lunchAfter": null,
+      "scheduleStart": null,
+      "scheduleEnd": null,
+      "scheduleOverride": false,
+      "notes": "Revisão pendente da regra de entrada: Sem horário previsto confirmado. Valor aprovado anterior mantido até nova validação.",
+      "status": "PENDING",
+      "calculation": {
+        "rule": "time-bank-v1",
+        "debit": 0,
+        "delta": 0,
+        "credit": 0,
+        "worked": 0,
+        "ignored": 0,
+        "effective": 0,
+        "lunchActual": 0,
+        "reviewReason": "Reaberto para revisão da regra de entrada. Motivo: Sem horário previsto confirmado. O valor anteriormente aprovado mantém-se até nova aprovação.",
+        "lunchDeduction": 0,
+        "returnedMinutes": 0
+      },
+      "proposedMinutes": 0,
+      "approvedMinutes": 0,
+      "approvedAt": "2026-12-11T12:51:03.712Z",
+      "approvedById": "system:time-bank",
+      "approvedByName": "Automático",
+      "revision": 3,
+      "createdAt": "2026-12-11T10:20:06.159Z",
+      "updatedAt": "2026-12-15T08:34:54.269Z"
+    },
+    {
+      "id": "aaafeefd-fcf8-4d9c-b0fc-0c72b0d8e9b3",
+      "userId": "cmwkfy7jo000k07l5vlo693f8",
+      "day": "2026-05-17",
+      "raw": {
+        "row": 17,
+        "sheet": "HTM 1016",
+        "report": {
+          "night": "",
+          "extras": {
+            "NAO AUTORIZADO": "",
+            "AGUARDA AUTORIZACAO": ""
+          },
+          "format": "HTM",
+          "present": "",
+          "rawDate": "17/05/2026 (dom.)",
+          "sourceRow": 17,
+          "tolerance": "",
+          "dateMarked": false,
+          "department": "Produção",
+          "mealAllowance": "",
+          "currentBalance": "",
+          "authorizedExtras": {
+            "FDS": "",
+            "1ªH": "",
+            "2ªH": "",
+            "NOITE": "",
+            "FERIADOS": ""
+          }
+        },
+        "punches": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "absences": "",
+        "effective": "",
+        "justified": "",
+        "annotation": false,
+        "observation": "",
+        "unjustified": "",
+        "sourceExtras": ""
+      },
+      "rawHash": "a801992a52975923eb71e51d29e79989f66bec28b1be4a6be213b5f5fc057da4",
+      "sourceName": "Ponto_Producao_maio.2026.htm",
+      "importId": "cmxiu43mz000007jw1tt8m19m",
+      "intervals": [],
+      "kind": "REST",
+      "morningOnly": false,
+      "justifiedMinutes": null,
+      "lunchMinutes": null,
+      "lunchAfter": null,
+      "scheduleStart": null,
+      "scheduleEnd": null,
+      "scheduleOverride": false,
+      "notes": "Revisão pendente da regra de entrada: Sem horário previsto confirmado. Valor aprovado anterior mantido até nova validação.",
+      "status": "PENDING",
+      "calculation": {
+        "rule": "time-bank-v1",
+        "debit": 0,
+        "delta": 0,
+        "credit": 0,
+        "worked": 0,
+        "ignored": 0,
+        "effective": 0,
+        "lunchActual": 0,
+        "reviewReason": "Reaberto para revisão da regra de entrada. Motivo: Sem horário previsto confirmado. O valor anteriormente aprovado mantém-se até nova aprovação.",
+        "lunchDeduction": 0,
+        "returnedMinutes": 0
+      },
+      "proposedMinutes": 0,
+      "approvedMinutes": 0,
+      "approvedAt": "2026-12-11T12:51:03.749Z",
+      "approvedById": "system:time-bank",
+      "approvedByName": "Automático",
+      "revision": 3,
+      "createdAt": "2026-12-11T10:20:06.159Z",
+      "updatedAt": "2026-12-15T08:34:54.269Z"
+    },
+    {
+      "id": "4c31c096-13e8-443f-b857-2e8fcee0f8a2",
+      "userId": "cmwkfy7jo000k07l5vlo693f8",
+      "day": "2026-05-18",
+      "raw": {
+        "row": 18,
+        "sheet": "HTM 1016",
+        "report": {
+          "night": "",
+          "extras": {
+            "NAO AUTORIZADO": "",
+            "AGUARDA AUTORIZACAO": ""
+          },
+          "format": "HTM",
+          "present": "",
+          "rawDate": "18/05/2026 (seg.)",
+          "sourceRow": 18,
+          "tolerance": "",
+          "dateMarked": false,
+          "department": "Produção",
+          "mealAllowance": "",
+          "currentBalance": "08:00",
+          "authorizedExtras": {
+            "FDS": "",
+            "1ªH": "",
+            "2ªH": "",
+            "NOITE": "",
+            "FERIADOS": ""
+          }
+        },
+        "punches": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "absences": "",
+        "effective": "",
+        "justified": "",
+        "annotation": false,
+        "observation": "",
+        "unjustified": "",
+        "sourceExtras": ""
+      },
+      "rawHash": "536cbd223432e234e9b4830854f1d757d5b946555d29cec2a3af28e8b7f4f14d",
+      "sourceName": "Ponto_Producao_maio.2026.htm",
+      "importId": "cmxiu43mz000007jw1tt8m19m",
+      "intervals": [
+        {
+          "end": "12:01",
+          "start": "08:22",
+          "returned": false
+        },
+        {
+          "end": "17:03",
+          "start": "12:25",
+          "returned": false
+        }
+      ],
+      "kind": "NORMAL",
+      "morningOnly": false,
+      "justifiedMinutes": null,
+      "lunchMinutes": 30,
+      "lunchAfter": 0,
+      "scheduleStart": null,
+      "scheduleEnd": null,
+      "scheduleOverride": false,
+      "notes": "Revisão pendente da regra de entrada: Sem horário previsto confirmado. Valor aprovado anterior mantido até nova validação.",
+      "status": "PENDING",
+      "calculation": {
+        "rule": "time-bank-v1",
+        "debit": 0,
+        "delta": 11,
+        "credit": 11,
+        "worked": 497,
+        "ignored": 0,
+        "effective": 491,
+        "lunchActual": 24,
+        "reviewReason": "Reaberto para revisão da regra de entrada. Motivo: Sem horário previsto confirmado. O valor anteriormente aprovado mantém-se até nova aprovação.",
+        "lunchDeduction": 6,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": false,
+        "scheduleAdjustment": 0,
+        "consideredIntervals": [
+          {
+            "end": "12:01",
+            "start": "08:22",
+            "returned": false
+          },
+          {
+            "end": "17:03",
+            "start": "12:25",
+            "returned": false
+          }
+        ]
+      },
+      "proposedMinutes": 11,
+      "approvedMinutes": 11,
+      "approvedAt": "2026-12-15T08:01:14.969Z",
+      "approvedById": "system:time-bank",
+      "approvedByName": "Automático",
+      "revision": 4,
+      "createdAt": "2026-12-11T10:20:06.159Z",
+      "updatedAt": "2026-12-15T08:34:54.269Z"
+    },
+    {
+      "id": "5097a610-be93-471f-8be4-2236b8fae85f",
+      "userId": "cmwkfy7jo000k07l5vlo693f8",
+      "day": "2026-05-19",
+      "raw": {
+        "row": 19,
+        "sheet": "HTM 1016",
+        "report": {
+          "night": "",
+          "extras": {
+            "NAO AUTORIZADO": "",
+            "AGUARDA AUTORIZACAO": ""
+          },
+          "format": "HTM",
+          "present": "",
+          "rawDate": "19/05/2026 (ter.)",
+          "sourceRow": 19,
+          "tolerance": "",
+          "dateMarked": false,
+          "department": "Produção",
+          "mealAllowance": "",
+          "currentBalance": "08:00",
+          "authorizedExtras": {
+            "FDS": "",
+            "1ªH": "",
+            "2ªH": "",
+            "NOITE": "",
+            "FERIADOS": ""
+          }
+        },
+        "punches": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "absences": "",
+        "effective": "",
+        "justified": "",
+        "annotation": false,
+        "observation": "",
+        "unjustified": "",
+        "sourceExtras": ""
+      },
+      "rawHash": "59e45176ac1b305843e49ce81acfe8a5c9f36f8b23f21f8bc81fde1eaf3a89e4",
+      "sourceName": "Ponto_Producao_maio.2026.htm",
+      "importId": "cmxiu43mz000007jw1tt8m19m",
+      "intervals": [
+        {
+          "end": "12:00",
+          "start": "08:23",
+          "returned": false
+        },
+        {
+          "end": "17:03",
+          "start": "12:27",
+          "returned": false
+        }
+      ],
+      "kind": "NORMAL",
+      "morningOnly": false,
+      "justifiedMinutes": null,
+      "lunchMinutes": 30,
+      "lunchAfter": 0,
+      "scheduleStart": null,
+      "scheduleEnd": null,
+      "scheduleOverride": false,
+      "notes": "Revisão pendente da regra de entrada: Sem horário previsto confirmado. Valor aprovado anterior mantido até nova validação.",
+      "status": "APPROVED",
+      "calculation": {
+        "rule": "time-bank-v1",
+        "debit": 0,
+        "delta": 10,
+        "credit": 10,
+        "worked": 493,
+        "ignored": 0,
+        "effective": 490,
+        "lunchActual": 27,
+        "lunchDeduction": 3,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": false,
+        "scheduleAdjustment": 0,
+        "consideredIntervals": [
+          {
+            "end": "12:00",
+            "start": "08:23",
+            "returned": false
+          },
+          {
+            "end": "17:03",
+            "start": "12:27",
+            "returned": false
+          }
+        ]
+      },
+      "proposedMinutes": 10,
+      "approvedMinutes": 10,
+      "approvedAt": "2026-12-15T08:47:26.881Z",
+      "approvedById": "system:time-bank",
+      "approvedByName": "Automático",
+      "revision": 5,
+      "createdAt": "2026-12-11T10:20:06.159Z",
+      "updatedAt": "2026-12-15T08:47:26.889Z"
+    },
+    {
+      "id": "7a950b1e-45b6-4ab9-bf3e-26aeb52c27e8",
+      "userId": "cmwkfy7jo000k07l5vlo693f8",
+      "day": "2026-05-20",
+      "raw": {
+        "row": 20,
+        "sheet": "HTM 1016",
+        "report": {
+          "night": "",
+          "extras": {
+            "NAO AUTORIZADO": "",
+            "AGUARDA AUTORIZACAO": ""
+          },
+          "format": "HTM",
+          "present": "08:22",
+          "rawDate": "20/05/2026 (qua.)",
+          "sourceRow": 20,
+          "tolerance": "",
+          "dateMarked": false,
+          "department": "Produção",
+          "mealAllowance": "",
+          "currentBalance": "",
+          "authorizedExtras": {
+            "FDS": "",
+            "1ªH": "",
+            "2ªH": "",
+            "NOITE": "",
+            "FERIADOS": ""
+          }
+        },
+        "punches": [
+          "08:20../",
+          "12:05",
+          "12:26",
+          "17:03",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "absences": "",
+        "effective": "08:00",
+        "justified": "",
+        "annotation": true,
+        "observation": "",
+        "unjustified": "",
+        "sourceExtras": ""
+      },
+      "rawHash": "e900bd74ce784b4eb03f4b701c6a35da1e14cd3e467a2037951463a1e3f98e95",
+      "sourceName": "Ponto_Producao_maio.2026.htm",
+      "importId": "cmxiu43mz000007jw1tt8m19m",
+      "intervals": [
+        {
+          "end": "12:05",
+          "start": "08:20",
+          "returned": false
+        },
+        {
+          "end": "17:03",
+          "start": "12:26",
+          "returned": false
+        }
+      ],
+      "kind": "NORMAL",
+      "morningOnly": false,
+      "justifiedMinutes": null,
+      "lunchMinutes": 30,
+      "lunchAfter": 0,
+      "scheduleStart": "08:30",
+      "scheduleEnd": "17:00",
+      "scheduleOverride": false,
+      "notes": "",
+      "status": "APPROVED",
+      "calculation": {
+        "rule": "time-bank-v3-entry",
+        "debit": 0,
+        "delta": 0,
+        "credit": 0,
+        "worked": 502,
+        "ignored": 0,
+        "effective": 480,
+        "lunchActual": 21,
+        "lunchDeduction": 9,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -13,
+        "consideredIntervals": [
+          {
+            "end": "12:05",
+            "start": "08:30",
+            "returned": false
+          },
+          {
+            "end": "17:00",
+            "start": "12:26",
+            "returned": false
+          }
+        ]
+      },
+      "proposedMinutes": 0,
+      "approvedMinutes": 0,
+      "approvedAt": "2026-12-15T08:28:29.205Z",
+      "approvedById": "cmq0q7etd0000usv3c8qps25y",
+      "approvedByName": "Sérgio Cardoso",
+      "revision": 5,
+      "createdAt": "2026-12-11T10:20:06.159Z",
+      "updatedAt": "2026-12-15T08:28:31.502Z"
+    },
+    {
+      "id": "902317c6-4a8a-466f-8f77-ccee411c885a",
+      "userId": "cmwkfy7jo000k07l5vlo693f8",
+      "day": "2026-05-21",
+      "raw": {
+        "row": 21,
+        "sheet": "HTM 1016",
+        "report": {
+          "night": "",
+          "extras": {
+            "NAO AUTORIZADO": "",
+            "AGUARDA AUTORIZACAO": ""
+          },
+          "format": "HTM",
+          "present": "08:16",
+          "rawDate": "21/05/2026 (qui.)",
+          "sourceRow": 21,
+          "tolerance": "",
+          "dateMarked": false,
+          "department": "Produção",
+          "mealAllowance": "",
+          "currentBalance": "",
+          "authorizedExtras": {
+            "FDS": "",
+            "1ªH": "",
+            "2ªH": "",
+            "NOITE": "",
+            "FERIADOS": ""
+          }
+        },
+        "punches": [
+          "08:22",
+          "12:01",
+          "12:25",
+          "17:02",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "absences": "",
+        "effective": "08:00",
+        "justified": "",
+        "annotation": false,
+        "observation": "",
+        "unjustified": "",
+        "sourceExtras": ""
+      },
+      "rawHash": "9a6ca17bcc131bfb95695ec558cf6edf212755c2f7060ef5db4c2eaee0942b2f",
+      "sourceName": "Ponto_Producao_maio.2026.htm",
+      "importId": "cmxiu43mz000007jw1tt8m19m",
+      "intervals": [
+        {
+          "end": "12:01",
+          "start": "08:22",
+          "returned": false
+        },
+        {
+          "end": "17:02",
+          "start": "12:25",
+          "returned": false
+        }
+      ],
+      "kind": "NORMAL",
+      "morningOnly": false,
+      "justifiedMinutes": null,
+      "lunchMinutes": 30,
+      "lunchAfter": 0,
+      "scheduleStart": "08:30",
+      "scheduleEnd": "17:00",
+      "scheduleOverride": false,
+      "notes": "",
+      "status": "APPROVED",
+      "calculation": {
+        "rule": "time-bank-v3-entry",
+        "debit": 0,
+        "delta": 0,
+        "credit": 0,
+        "worked": 496,
+        "ignored": 0,
+        "effective": 480,
+        "lunchActual": 24,
+        "lunchDeduction": 6,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -10,
+        "consideredIntervals": [
+          {
+            "end": "12:01",
+            "start": "08:30",
+            "returned": false
+          },
+          {
+            "end": "17:00",
+            "start": "12:25",
+            "returned": false
+          }
+        ]
+      },
+      "proposedMinutes": 0,
+      "approvedMinutes": 0,
+      "approvedAt": "2026-12-14T10:05:32.084Z",
+      "approvedById": "cmq0q7etd0000usv3c8qps25y",
+      "approvedByName": "Sérgio Cardoso",
+      "revision": 5,
+      "createdAt": "2026-12-11T10:20:06.159Z",
+      "updatedAt": "2026-12-15T08:28:31.502Z"
+    },
+    {
+      "id": "e0684c42-da26-4605-a869-fbc6cf5dd4bb",
+      "userId": "cmwkfy7jo000k07l5vlo693f8",
+      "day": "2026-05-22",
+      "raw": {
+        "row": 22,
+        "sheet": "HTM 1016",
+        "report": {
+          "night": "",
+          "extras": {
+            "NAO AUTORIZADO": "",
+            "AGUARDA AUTORIZACAO": ""
+          },
+          "format": "HTM",
+          "present": "08:06",
+          "rawDate": "22/05/2026 (sex.)",
+          "sourceRow": 22,
+          "tolerance": "",
+          "dateMarked": false,
+          "department": "Produção",
+          "mealAllowance": "",
+          "currentBalance": "",
+          "authorizedExtras": {
+            "FDS": "",
+            "1ªH": "",
+            "2ªH": "",
+            "NOITE": "",
+            "FERIADOS": ""
+          }
+        },
+        "punches": [
+          "08:26",
+          "12:00",
+          "12:28",
+          "17:00",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "absences": "",
+        "effective": "08:00",
+        "justified": "",
+        "annotation": false,
+        "observation": "",
+        "unjustified": "",
+        "sourceExtras": ""
+      },
+      "rawHash": "afbbc0eb1dc3f913a521024a8722f49d21a0572b23ade3310b4eeb2457e4ccb4",
+      "sourceName": "Ponto_Producao_maio.2026.htm",
+      "importId": "cmxiu43mz000007jw1tt8m19m",
+      "intervals": [
+        {
+          "end": "12:00",
+          "start": "08:26",
+          "returned": false
+        },
+        {
+          "end": "17:00",
+          "start": "12:28",
+          "returned": false
+        }
+      ],
+      "kind": "NORMAL",
+      "morningOnly": false,
+      "justifiedMinutes": null,
+      "lunchMinutes": 30,
+      "lunchAfter": 0,
+      "scheduleStart": "08:30",
+      "scheduleEnd": "17:00",
+      "scheduleOverride": false,
+      "notes": "",
+      "status": "APPROVED",
+      "calculation": {
+        "rule": "time-bank-v3-entry",
+        "debit": 0,
+        "delta": 0,
+        "credit": 0,
+        "worked": 486,
+        "ignored": 0,
+        "effective": 480,
+        "lunchActual": 28,
+        "lunchDeduction": 2,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -4,
+        "consideredIntervals": [
+          {
+            "end": "12:00",
+            "start": "08:30",
+            "returned": false
+          },
+          {
+            "end": "17:00",
+            "start": "12:28",
+            "returned": false
+          }
+        ]
+      },
+      "proposedMinutes": 0,
+      "approvedMinutes": 0,
+      "approvedAt": "2026-12-11T14:42:48.184Z",
+      "approvedById": "system:time-bank",
+      "approvedByName": "Automático",
+      "revision": 5,
+      "createdAt": "2026-12-11T10:20:06.159Z",
+      "updatedAt": "2026-12-15T08:28:31.502Z"
+    },
+    {
+      "id": "39981020-9358-4980-85c2-e426db57e65f",
+      "userId": "cmwkfy7jo000k07l5vlo693f8",
+      "day": "2026-05-23",
+      "raw": {
+        "row": 23,
+        "sheet": "HTM 1016",
+        "report": {
+          "night": "",
+          "extras": {
+            "NAO AUTORIZADO": "",
+            "AGUARDA AUTORIZACAO": ""
+          },
+          "format": "HTM",
+          "present": "",
+          "rawDate": "23/05/2026 (sáb.)",
+          "sourceRow": 23,
+          "tolerance": "",
+          "dateMarked": false,
+          "department": "Produção",
+          "mealAllowance": "",
+          "currentBalance": "",
+          "authorizedExtras": {
+            "FDS": "",
+            "1ªH": "",
+            "2ªH": "",
+            "NOITE": "",
+            "FERIADOS": ""
+          }
+        },
+        "punches": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "absences": "",
+        "effective": "",
+        "justified": "",
+        "annotation": false,
+        "observation": "",
+        "unjustified": "",
+        "sourceExtras": ""
+      },
+      "rawHash": "9abf115e71d1bf2b33e38735d33f1ee7a42072a7d7ab17d388b163f35d710791",
+      "sourceName": "Ponto_Producao_maio.2026.htm",
+      "importId": "cmxiu43mz000007jw1tt8m19m",
+      "intervals": [],
+      "kind": "REST",
+      "morningOnly": false,
+      "justifiedMinutes": null,
+      "lunchMinutes": null,
+      "lunchAfter": null,
+      "scheduleStart": "08:30",
+      "scheduleEnd": "17:00",
+      "scheduleOverride": false,
+      "notes": "",
+      "status": "APPROVED",
+      "calculation": {
+        "rule": "time-bank-v1",
+        "debit": 0,
+        "delta": 0,
+        "credit": 0,
+        "worked": 0,
+        "ignored": 0,
+        "effective": 0,
+        "lunchActual": 0,
+        "lunchDeduction": 0,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": false,
+        "scheduleAdjustment": 0,
+        "consideredIntervals": []
+      },
+      "proposedMinutes": 0,
+      "approvedMinutes": 0,
+      "approvedAt": "2026-12-11T12:51:03.904Z",
+      "approvedById": "system:time-bank",
+      "approvedByName": "Automático",
+      "revision": 4,
+      "createdAt": "2026-12-11T10:20:06.159Z",
+      "updatedAt": "2026-12-15T08:28:31.502Z"
+    },
+    {
+      "id": "c505827b-d15d-4619-a4c1-e75fa4f9839c",
+      "userId": "cmwkfy7jo000k07l5vlo693f8",
+      "day": "2026-05-24",
+      "raw": {
+        "row": 24,
+        "sheet": "HTM 1016",
+        "report": {
+          "night": "",
+          "extras": {
+            "NAO AUTORIZADO": "",
+            "AGUARDA AUTORIZACAO": ""
+          },
+          "format": "HTM",
+          "present": "",
+          "rawDate": "24/05/2026 (dom.)",
+          "sourceRow": 24,
+          "tolerance": "",
+          "dateMarked": false,
+          "department": "Produção",
+          "mealAllowance": "",
+          "currentBalance": "",
+          "authorizedExtras": {
+            "FDS": "",
+            "1ªH": "",
+            "2ªH": "",
+            "NOITE": "",
+            "FERIADOS": ""
+          }
+        },
+        "punches": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "absences": "",
+        "effective": "",
+        "justified": "",
+        "annotation": false,
+        "observation": "",
+        "unjustified": "",
+        "sourceExtras": ""
+      },
+      "rawHash": "71e02e822d563b6bf06c74579225a97f14c856e4dc4a257a7e5ffe14db08f08c",
+      "sourceName": "Ponto_Producao_maio.2026.htm",
+      "importId": "cmxiu43mz000007jw1tt8m19m",
+      "intervals": [],
+      "kind": "REST",
+      "morningOnly": false,
+      "justifiedMinutes": null,
+      "lunchMinutes": null,
+      "lunchAfter": null,
+      "scheduleStart": "08:30",
+      "scheduleEnd": "17:00",
+      "scheduleOverride": false,
+      "notes": "",
+      "status": "APPROVED",
+      "calculation": {
+        "rule": "time-bank-v1",
+        "debit": 0,
+        "delta": 0,
+        "credit": 0,
+        "worked": 0,
+        "ignored": 0,
+        "effective": 0,
+        "lunchActual": 0,
+        "lunchDeduction": 0,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": false,
+        "scheduleAdjustment": 0,
+        "consideredIntervals": []
+      },
+      "proposedMinutes": 0,
+      "approvedMinutes": 0,
+      "approvedAt": "2026-12-11T12:51:03.941Z",
+      "approvedById": "system:time-bank",
+      "approvedByName": "Automático",
+      "revision": 4,
+      "createdAt": "2026-12-11T10:20:06.159Z",
+      "updatedAt": "2026-12-15T08:28:31.502Z"
+    },
+    {
+      "id": "6bfd9cb7-f995-4a06-b87a-e8fb7afddc4f",
+      "userId": "cmwkfy7jo000k07l5vlo693f8",
+      "day": "2026-05-25",
+      "raw": {
+        "row": 25,
+        "sheet": "HTM 1016",
+        "report": {
+          "night": "",
+          "extras": {
+            "NAO AUTORIZADO": "",
+            "AGUARDA AUTORIZACAO": ""
+          },
+          "format": "HTM",
+          "present": "08:11",
+          "rawDate": "25/05/2026 (seg.)",
+          "sourceRow": 25,
+          "tolerance": "",
+          "dateMarked": false,
+          "department": "Produção",
+          "mealAllowance": "",
+          "currentBalance": "",
+          "authorizedExtras": {
+            "FDS": "",
+            "1ªH": "",
+            "2ªH": "",
+            "NOITE": "",
+            "FERIADOS": ""
+          }
+        },
+        "punches": [
+          "08:23",
+          "12:00",
+          "12:27",
+          "17:01",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "absences": "",
+        "effective": "08:00",
+        "justified": "",
+        "annotation": false,
+        "observation": "",
+        "unjustified": "",
+        "sourceExtras": ""
+      },
+      "rawHash": "bc868b8209f5dafba2540a2a8168fd154540d9f1867eece60386b0852a663444",
+      "sourceName": "Ponto_Producao_maio.2026.htm",
+      "importId": "cmxiu43mz000007jw1tt8m19m",
+      "intervals": [
+        {
+          "end": "12:00",
+          "start": "08:23",
+          "returned": false
+        },
+        {
+          "end": "17:01",
+          "start": "12:27",
+          "returned": false
+        }
+      ],
+      "kind": "NORMAL",
+      "morningOnly": false,
+      "justifiedMinutes": null,
+      "lunchMinutes": 30,
+      "lunchAfter": 0,
+      "scheduleStart": "08:30",
+      "scheduleEnd": "17:00",
+      "scheduleOverride": false,
+      "notes": "",
+      "status": "APPROVED",
+      "calculation": {
+        "rule": "time-bank-v3-entry",
+        "debit": 0,
+        "delta": 0,
+        "credit": 0,
+        "worked": 491,
+        "ignored": 0,
+        "effective": 480,
+        "lunchActual": 27,
+        "lunchDeduction": 3,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -8,
+        "consideredIntervals": [
+          {
+            "end": "12:00",
+            "start": "08:30",
+            "returned": false
+          },
+          {
+            "end": "17:00",
+            "start": "12:27",
+            "returned": false
+          }
+        ]
+      },
+      "proposedMinutes": 0,
+      "approvedMinutes": 0,
+      "approvedAt": "2026-12-11T14:42:48.267Z",
+      "approvedById": "system:time-bank",
+      "approvedByName": "Automático",
+      "revision": 5,
+      "createdAt": "2026-12-11T10:20:06.159Z",
+      "updatedAt": "2026-12-15T08:28:31.502Z"
+    },
+    {
+      "id": "2276319b-dfd8-4337-9d9f-563cd1eb7d27",
+      "userId": "cmwkfy7jo000k07l5vlo693f8",
+      "day": "2026-05-26",
+      "raw": {
+        "row": 26,
+        "sheet": "HTM 1016",
+        "report": {
+          "night": "",
+          "extras": {
+            "NAO AUTORIZADO": "",
+            "AGUARDA AUTORIZACAO": ""
+          },
+          "format": "HTM",
+          "present": "08:18",
+          "rawDate": "26/05/2026 (ter.)",
+          "sourceRow": 26,
+          "tolerance": "",
+          "dateMarked": false,
+          "department": "Produção",
+          "mealAllowance": "",
+          "currentBalance": "",
+          "authorizedExtras": {
+            "FDS": "",
+            "1ªH": "",
+            "2ªH": "",
+            "NOITE": "",
+            "FERIADOS": ""
+          }
+        },
+        "punches": [
+          "08:17",
+          "12:01",
+          "12:27",
+          "17:01",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "absences": "",
+        "effective": "08:00",
+        "justified": "",
+        "annotation": false,
+        "observation": "",
+        "unjustified": "",
+        "sourceExtras": ""
+      },
+      "rawHash": "3587913b4e8fc7878aa5f959342bc166f5e3c2c76dd68c1c856e4ec9e9c02777",
+      "sourceName": "Ponto_Producao_maio.2026.htm",
+      "importId": "cmxiu43mz000007jw1tt8m19m",
+      "intervals": [
+        {
+          "end": "12:01",
+          "start": "08:17",
+          "returned": false
+        },
+        {
+          "end": "17:01",
+          "start": "12:27",
+          "returned": false
+        }
+      ],
+      "kind": "NORMAL",
+      "morningOnly": false,
+      "justifiedMinutes": null,
+      "lunchMinutes": 30,
+      "lunchAfter": 0,
+      "scheduleStart": "08:30",
+      "scheduleEnd": "17:00",
+      "scheduleOverride": false,
+      "notes": "",
+      "status": "APPROVED",
+      "calculation": {
+        "rule": "time-bank-v3-entry",
+        "debit": 0,
+        "delta": 0,
+        "credit": 0,
+        "worked": 498,
+        "ignored": 0,
+        "effective": 480,
+        "lunchActual": 26,
+        "lunchDeduction": 4,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -14,
+        "consideredIntervals": [
+          {
+            "end": "12:01",
+            "start": "08:30",
+            "returned": false
+          },
+          {
+            "end": "17:00",
+            "start": "12:27",
+            "returned": false
+          }
+        ]
+      },
+      "proposedMinutes": 0,
+      "approvedMinutes": 0,
+      "approvedAt": "2026-12-15T08:28:29.205Z",
+      "approvedById": "cmq0q7etd0000usv3c8qps25y",
+      "approvedByName": "Sérgio Cardoso",
+      "revision": 5,
+      "createdAt": "2026-12-11T10:20:06.159Z",
+      "updatedAt": "2026-12-15T08:28:31.502Z"
+    },
+    {
+      "id": "3ef9e33d-edd7-4b6b-9665-f8ceb18a1986",
+      "userId": "cmwkfy7jo000k07l5vlo693f8",
+      "day": "2026-05-27",
+      "raw": {
+        "row": 27,
+        "sheet": "HTM 1016",
+        "report": {
+          "night": "",
+          "extras": {
+            "NAO AUTORIZADO": "",
+            "AGUARDA AUTORIZACAO": ""
+          },
+          "format": "HTM",
+          "present": "06:11",
+          "rawDate": "* 27/05/2026 (qua.)",
+          "sourceRow": 27,
+          "tolerance": "",
+          "dateMarked": true,
+          "department": "Produção",
+          "mealAllowance": "",
+          "currentBalance": "",
+          "authorizedExtras": {
+            "FDS": "",
+            "1ªH": "",
+            "2ªH": "",
+            "NOITE": "",
+            "FERIADOS": ""
+          }
+        },
+        "punches": [
+          "10:30",
+          "12:01",
+          "12:29",
+          "17:09",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "absences": "",
+        "effective": "",
+        "justified": "",
+        "annotation": true,
+        "observation": "Declaração de Presença/Outros",
+        "unjustified": "",
+        "sourceExtras": ""
+      },
+      "rawHash": "3998a7ca686b70ecfbe26443c2597d7c35aa4eb7989a27d159a8122fd6b9f1f0",
+      "sourceName": "Ponto_Producao_maio.2026.htm",
+      "importId": "cmxiu43mz000007jw1tt8m19m",
+      "intervals": [
+        {
+          "end": "12:01",
+          "start": "10:30",
+          "returned": false
+        },
+        {
+          "end": "17:09",
+          "start": "12:29",
+          "returned": false
+        }
+      ],
+      "kind": "EXEMPT",
+      "morningOnly": false,
+      "justifiedMinutes": null,
+      "lunchMinutes": 30,
+      "lunchAfter": 0,
+      "scheduleStart": "08:30",
+      "scheduleEnd": "17:00",
+      "scheduleOverride": false,
+      "notes": "Declaração de Presença/Outros",
+      "status": "READY",
+      "calculation": {
+        "rule": "time-bank-v2-schedule",
+        "debit": 0,
+        "delta": 0,
+        "credit": 0,
+        "worked": 371,
+        "ignored": 0,
+        "effective": 360,
+        "lunchActual": 28,
+        "reviewReason": "Ausência justificada com picagens: falta confirmar a duração da ausência.",
+        "lunchDeduction": 2,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -9,
+        "consideredIntervals": [
+          {
+            "end": "12:01",
+            "start": "10:30",
+            "returned": false
+          },
+          {
+            "end": "17:00",
+            "start": "12:29",
+            "returned": false
+          }
+        ]
+      },
+      "proposedMinutes": 0,
+      "approvedMinutes": 0,
+      "approvedAt": null,
+      "approvedById": null,
+      "approvedByName": null,
+      "revision": 5,
+      "createdAt": "2026-12-11T10:20:06.159Z",
+      "updatedAt": "2026-12-15T08:06:04.719Z"
+    },
+    {
+      "id": "d0116bb8-94f1-4dcf-bb41-7ae2e5ad8cce",
+      "userId": "cmwkfy7jo000k07l5vlo693f8",
+      "day": "2026-05-28",
+      "raw": {
+        "row": 28,
+        "sheet": "HTM 1016",
+        "report": {
+          "night": "",
+          "extras": {
+            "NAO AUTORIZADO": "",
+            "AGUARDA AUTORIZACAO": ""
+          },
+          "format": "HTM",
+          "present": "08:43",
+          "rawDate": "28/05/2026 (qui.)",
+          "sourceRow": 28,
+          "tolerance": "",
+          "dateMarked": false,
+          "department": "Produção",
+          "mealAllowance": "",
+          "currentBalance": "",
+          "authorizedExtras": {
+            "FDS": "",
+            "1ªH": "",
+            "2ªH": "",
+            "NOITE": "",
+            "FERIADOS": ""
+          }
+        },
+        "punches": [
+          "08:22",
+          "12:00",
+          "12:28",
+          "17:33",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "absences": "",
+        "effective": "08:00",
+        "justified": "",
+        "annotation": false,
+        "observation": "",
+        "unjustified": "",
+        "sourceExtras": ""
+      },
+      "rawHash": "00ab955669af5d6d7521ee00bddac99d595ec186cf91effb5d43ddf111e69095",
+      "sourceName": "Ponto_Producao_maio.2026.htm",
+      "importId": "cmxiu43mz000007jw1tt8m19m",
+      "intervals": [
+        {
+          "end": "12:00",
+          "start": "08:22",
+          "returned": false
+        },
+        {
+          "end": "17:33",
+          "start": "12:28",
+          "returned": false
+        }
+      ],
+      "kind": "NORMAL",
+      "morningOnly": false,
+      "justifiedMinutes": null,
+      "lunchMinutes": 30,
+      "lunchAfter": 0,
+      "scheduleStart": "08:30",
+      "scheduleEnd": "17:00",
+      "scheduleOverride": false,
+      "notes": "",
+      "status": "APPROVED",
+      "calculation": {
+        "rule": "time-bank-v3-entry",
+        "debit": 0,
+        "delta": 33,
+        "credit": 33,
+        "worked": 523,
+        "ignored": 0,
+        "effective": 513,
+        "lunchActual": 28,
+        "lunchDeduction": 2,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -8,
+        "consideredIntervals": [
+          {
+            "end": "12:00",
+            "start": "08:30",
+            "returned": false
+          },
+          {
+            "end": "17:33",
+            "start": "12:28",
+            "returned": false
+          }
+        ]
+      },
+      "proposedMinutes": 33,
+      "approvedMinutes": 33,
+      "approvedAt": "2026-12-14T10:05:32.084Z",
+      "approvedById": "cmq0q7etd0000usv3c8qps25y",
+      "approvedByName": "Sérgio Cardoso",
+      "revision": 6,
+      "createdAt": "2026-12-11T10:20:06.159Z",
+      "updatedAt": "2026-12-15T08:28:31.502Z"
+    },
+    {
+      "id": "231cb517-87ab-40fc-9daf-dec220e77534",
+      "userId": "cmwkfy7jo000k07l5vlo693f8",
+      "day": "2026-05-29",
+      "raw": {
+        "row": 29,
+        "sheet": "HTM 1016",
+        "report": {
+          "night": "",
+          "extras": {
+            "NAO AUTORIZADO": "",
+            "AGUARDA AUTORIZACAO": ""
+          },
+          "format": "HTM",
+          "present": "08:46",
+          "rawDate": "29/05/2026 (sex.)",
+          "sourceRow": 29,
+          "tolerance": "",
+          "dateMarked": false,
+          "department": "Produção",
+          "mealAllowance": "",
+          "currentBalance": "",
+          "authorizedExtras": {
+            "FDS": "",
+            "1ªH": "",
+            "2ªH": "",
+            "NOITE": "",
+            "FERIADOS": ""
+          }
+        },
+        "punches": [
+          "08:24",
+          "12:00",
+          "12:26",
+          "17:36",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "absences": "",
+        "effective": "08:00",
+        "justified": "",
+        "annotation": false,
+        "observation": "",
+        "unjustified": "",
+        "sourceExtras": ""
+      },
+      "rawHash": "627d2abad5817b7f05dae17085298ac7141c22d1c0950523670e1359927d716c",
+      "sourceName": "Ponto_Producao_maio.2026.htm",
+      "importId": "cmxiu43mz000007jw1tt8m19m",
+      "intervals": [
+        {
+          "end": "12:00",
+          "start": "08:24",
+          "returned": false
+        },
+        {
+          "end": "17:36",
+          "start": "12:26",
+          "returned": false
+        }
+      ],
+      "kind": "NORMAL",
+      "morningOnly": false,
+      "justifiedMinutes": null,
+      "lunchMinutes": 30,
+      "lunchAfter": 0,
+      "scheduleStart": "08:30",
+      "scheduleEnd": "17:00",
+      "scheduleOverride": false,
+      "notes": "",
+      "status": "APPROVED",
+      "calculation": {
+        "rule": "time-bank-v3-entry",
+        "debit": 0,
+        "delta": 36,
+        "credit": 36,
+        "worked": 526,
+        "ignored": 0,
+        "effective": 516,
+        "lunchActual": 26,
+        "lunchDeduction": 4,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -6,
+        "consideredIntervals": [
+          {
+            "end": "12:00",
+            "start": "08:30",
+            "returned": false
+          },
+          {
+            "end": "17:36",
+            "start": "12:26",
+            "returned": false
+          }
+        ]
+      },
+      "proposedMinutes": 36,
+      "approvedMinutes": 36,
+      "approvedAt": "2026-12-14T10:05:32.084Z",
+      "approvedById": "cmq0q7etd0000usv3c8qps25y",
+      "approvedByName": "Sérgio Cardoso",
+      "revision": 6,
+      "createdAt": "2026-12-11T10:20:06.159Z",
+      "updatedAt": "2026-12-15T08:28:31.502Z"
+    },
+    {
+      "id": "6e763f80-3d18-4862-a940-c0e069090129",
+      "userId": "cmwkfy7jo000k07l5vlo693f8",
+      "day": "2026-05-30",
+      "raw": {
+        "row": 30,
+        "sheet": "HTM 1016",
+        "report": {
+          "night": "",
+          "extras": {
+            "NAO AUTORIZADO": "",
+            "AGUARDA AUTORIZACAO": ""
+          },
+          "format": "HTM",
+          "present": "",
+          "rawDate": "30/05/2026 (sáb.)",
+          "sourceRow": 30,
+          "tolerance": "",
+          "dateMarked": false,
+          "department": "Produção",
+          "mealAllowance": "",
+          "currentBalance": "",
+          "authorizedExtras": {
+            "FDS": "",
+            "1ªH": "",
+            "2ªH": "",
+            "NOITE": "",
+            "FERIADOS": ""
+          }
+        },
+        "punches": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "absences": "",
+        "effective": "",
+        "justified": "",
+        "annotation": false,
+        "observation": "",
+        "unjustified": "",
+        "sourceExtras": ""
+      },
+      "rawHash": "0d2b09a92d14ad438865e9663a6859943a0b11f8002bdaa63c1d5016d10dd19c",
+      "sourceName": "Ponto_Producao_maio.2026.htm",
+      "importId": "cmxiu43mz000007jw1tt8m19m",
+      "intervals": [],
+      "kind": "REST",
+      "morningOnly": false,
+      "justifiedMinutes": null,
+      "lunchMinutes": null,
+      "lunchAfter": null,
+      "scheduleStart": "08:30",
+      "scheduleEnd": "17:00",
+      "scheduleOverride": false,
+      "notes": "",
+      "status": "APPROVED",
+      "calculation": {
+        "rule": "time-bank-v1",
+        "debit": 0,
+        "delta": 0,
+        "credit": 0,
+        "worked": 0,
+        "ignored": 0,
+        "effective": 0,
+        "lunchActual": 0,
+        "lunchDeduction": 0,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": false,
+        "scheduleAdjustment": 0,
+        "consideredIntervals": []
+      },
+      "proposedMinutes": 0,
+      "approvedMinutes": 0,
+      "approvedAt": "2026-12-11T12:51:04.163Z",
+      "approvedById": "system:time-bank",
+      "approvedByName": "Automático",
+      "revision": 4,
+      "createdAt": "2026-12-11T10:20:06.159Z",
+      "updatedAt": "2026-12-15T08:28:31.502Z"
+    },
+    {
+      "id": "d598aff0-54c6-431b-9399-69b3a8f99593",
+      "userId": "cmwkfy7jo000k07l5vlo693f8",
+      "day": "2026-05-31",
+      "raw": {
+        "row": 31,
+        "sheet": "HTM 1016",
+        "report": {
+          "night": "",
+          "extras": {
+            "NAO AUTORIZADO": "",
+            "AGUARDA AUTORIZACAO": ""
+          },
+          "format": "HTM",
+          "present": "",
+          "rawDate": "31/05/2026 (dom.)",
+          "sourceRow": 31,
+          "tolerance": "",
+          "dateMarked": false,
+          "department": "Produção",
+          "mealAllowance": "",
+          "currentBalance": "",
+          "authorizedExtras": {
+            "FDS": "",
+            "1ªH": "",
+            "2ªH": "",
+            "NOITE": "",
+            "FERIADOS": ""
+          }
+        },
+        "punches": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "absences": "",
+        "effective": "",
+        "justified": "",
+        "annotation": false,
+        "observation": "",
+        "unjustified": "",
+        "sourceExtras": ""
+      },
+      "rawHash": "67b61efd6ecf31f526d152e0cfd7b54685d995de64ac162d862f81392013a90b",
+      "sourceName": "Ponto_Producao_maio.2026.htm",
+      "importId": "cmxiu43mz000007jw1tt8m19m",
+      "intervals": [],
+      "kind": "REST",
+      "morningOnly": false,
+      "justifiedMinutes": null,
+      "lunchMinutes": null,
+      "lunchAfter": null,
+      "scheduleStart": "08:30",
+      "scheduleEnd": "17:00",
+      "scheduleOverride": false,
+      "notes": "",
+      "status": "APPROVED",
+      "calculation": {
+        "rule": "time-bank-v1",
+        "debit": 0,
+        "delta": 0,
+        "credit": 0,
+        "worked": 0,
+        "ignored": 0,
+        "effective": 0,
+        "lunchActual": 0,
+        "lunchDeduction": 0,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": false,
+        "scheduleAdjustment": 0,
+        "consideredIntervals": []
+      },
+      "proposedMinutes": 0,
+      "approvedMinutes": 0,
+      "approvedAt": "2026-12-11T12:51:04.199Z",
+      "approvedById": "system:time-bank",
+      "approvedByName": "Automático",
+      "revision": 4,
+      "createdAt": "2026-12-11T10:20:06.159Z",
+      "updatedAt": "2026-12-15T08:28:31.502Z"
+    }
+  ],
+  "events": [
+    {
+      "id": "cmxog4cxl001r6sv3of5slsi1",
+      "userId": "cmwkfy7jo000k07l5vlo693f8",
+      "dayId": "eeb6eedd-a157-40fa-8038-79533279a8d2",
+      "action": "Dia reaberto para validar regra de entrada",
+      "reason": "reopen-entry-exclusions-20261215; Pedido expresso do administrador para reabrir os 81 registos excluídos do recálculo. Reaberto para revisão da regra de entrada. Motivo: Sem horário previsto confirmado. O valor anteriormente aprovado mantém-se até nova aprovação.",
+      "actorId": "cmq0q7etd0000usv3c8qps25y",
+      "actorName": "Sérgio Cardoso",
+      "before": {
+        "id": "eeb6eedd-a157-40fa-8038-79533279a8d2",
+        "day": "2026-05-13",
+        "raw": {
+          "row": 13,
+          "sheet": "HTM 1016",
+          "report": {
+            "night": "",
+            "extras": {
+              "NAO AUTORIZADO": "",
+              "AGUARDA AUTORIZACAO": ""
+            },
+            "format": "HTM",
+            "present": "",
+            "rawDate": "13/05/2026 (qua.)",
+            "sourceRow": 13,
+            "tolerance": "",
+            "dateMarked": false,
+            "department": "Produção",
+            "mealAllowance": "",
+            "currentBalance": "08:00",
+            "authorizedExtras": {
+              "FDS": "",
+              "1ªH": "",
+              "2ªH": "",
+              "NOITE": "",
+              "FERIADOS": ""
+            }
+          },
+          "punches": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "absences": "",
+          "effective": "",
+          "justified": "",
+          "annotation": false,
+          "observation": "",
+          "unjustified": "",
+          "sourceExtras": ""
+        },
+        "kind": "NORMAL",
+        "notes": "",
+        "status": "APPROVED",
+        "userId": "cmwkfy7jo000k07l5vlo693f8",
+        "rawHash": "1aa3b79cf17f200a619fed910434f62baec716552c961b108ef8dcc094cf6bd1",
+        "importId": "cmxiu43mz000007jw1tt8m19m",
+        "revision": 4,
+        "createdAt": "2026-12-11T10:20:06.159Z",
+        "intervals": [
+          {
+            "end": "12:01",
+            "start": "08:26",
+            "returned": false
+          },
+          {
+            "end": "18:30",
+            "start": "12:26",
+            "returned": false
+          }
+        ],
+        "updatedAt": "2026-12-15T08:04:51.444Z",
+        "approvedAt": "2026-12-15T08:04:51.443Z",
+        "lunchAfter": 0,
+        "sourceName": "Ponto_Producao_maio.2026.htm",
+        "calculation": {
+          "rule": "time-bank-v1",
+          "debit": 0,
+          "delta": 94,
+          "credit": 94,
+          "worked": 579,
+          "ignored": 0,
+          "effective": 574,
+          "lunchActual": 25,
+          "lunchDeduction": 5,
+          "returnedMinutes": 0,
+          "scheduleAdjusted": false,
+          "scheduleAdjustment": 0,
+          "consideredIntervals": [
+            {
+              "end": "12:01",
+              "start": "08:26",
+              "returned": false
+            },
+            {
+              "end": "18:30",
+              "start": "12:26",
+              "returned": false
+            }
+          ]
+        },
+        "morningOnly": false,
+        "scheduleEnd": null,
+        "approvedById": "cmq0q7etd0000usv3c8qps25y",
+        "lunchMinutes": 30,
+        "scheduleStart": null,
+        "approvedByName": "Sérgio Cardoso",
+        "approvedMinutes": 94,
+        "proposedMinutes": 94,
+        "justifiedMinutes": null,
+        "scheduleOverride": false
+      },
+      "after": {
+        "id": "eeb6eedd-a157-40fa-8038-79533279a8d2",
+        "day": "2026-05-13",
+        "raw": {
+          "row": 13,
+          "sheet": "HTM 1016",
+          "report": {
+            "night": "",
+            "extras": {
+              "NAO AUTORIZADO": "",
+              "AGUARDA AUTORIZACAO": ""
+            },
+            "format": "HTM",
+            "present": "",
+            "rawDate": "13/05/2026 (qua.)",
+            "sourceRow": 13,
+            "tolerance": "",
+            "dateMarked": false,
+            "department": "Produção",
+            "mealAllowance": "",
+            "currentBalance": "08:00",
+            "authorizedExtras": {
+              "FDS": "",
+              "1ªH": "",
+              "2ªH": "",
+              "NOITE": "",
+              "FERIADOS": ""
+            }
+          },
+          "punches": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "absences": "",
+          "effective": "",
+          "justified": "",
+          "annotation": false,
+          "observation": "",
+          "unjustified": "",
+          "sourceExtras": ""
+        },
+        "kind": "NORMAL",
+        "notes": "Revisão pendente da regra de entrada: Sem horário previsto confirmado. Valor aprovado anterior mantido até nova validação.",
+        "status": "PENDING",
+        "userId": "cmwkfy7jo000k07l5vlo693f8",
+        "rawHash": "1aa3b79cf17f200a619fed910434f62baec716552c961b108ef8dcc094cf6bd1",
+        "importId": "cmxiu43mz000007jw1tt8m19m",
+        "revision": 5,
+        "createdAt": "2026-12-11T10:20:06.159Z",
+        "intervals": [
+          {
+            "end": "12:01",
+            "start": "08:26",
+            "returned": false
+          },
+          {
+            "end": "18:30",
+            "start": "12:26",
+            "returned": false
+          }
+        ],
+        "updatedAt": "2026-12-15T08:34:54.269Z",
+        "approvedAt": "2026-12-15T08:04:51.443Z",
+        "lunchAfter": 0,
+        "sourceName": "Ponto_Producao_maio.2026.htm",
+        "calculation": {
+          "rule": "time-bank-v1",
+          "debit": 0,
+          "delta": 94,
+          "credit": 94,
+          "worked": 579,
+          "ignored": 0,
+          "effective": 574,
+          "lunchActual": 25,
+          "reviewReason": "Reaberto para revisão da regra de entrada. Motivo: Sem horário previsto confirmado. O valor anteriormente aprovado mantém-se até nova aprovação.",
+          "lunchDeduction": 5,
+          "returnedMinutes": 0,
+          "scheduleAdjusted": false,
+          "scheduleAdjustment": 0,
+          "consideredIntervals": [
+            {
+              "end": "12:01",
+              "start": "08:26",
+              "returned": false
+            },
+            {
+              "end": "18:30",
+              "start": "12:26",
+              "returned": false
+            }
+          ]
+        },
+        "morningOnly": false,
+        "scheduleEnd": null,
+        "approvedById": "cmq0q7etd0000usv3c8qps25y",
+        "lunchMinutes": 30,
+        "scheduleStart": null,
+        "approvedByName": "Sérgio Cardoso",
+        "approvedMinutes": 94,
+        "proposedMinutes": 94,
+        "justifiedMinutes": null,
+        "scheduleOverride": false
+      },
+      "createdAt": "2026-12-15T08:34:52.665Z"
+    },
+    {
+      "id": "cmxofw5b702j9v0v3o7fky8zu",
+      "userId": "cmwkfy7jo000k07l5vlo693f8",
+      "dayId": null,
+      "action": "Dias aprovados reapurados pela regra de entrada",
+      "reason": "approved-entry-policy-v3-20261215; Regra de entrada alterada e reaplicada aos dias já aprovados por pedido expresso do administrador em 15/12/2026: antes da entrada prevista não há crédito normal; atraso até 9 minutos não desconta; a partir de 10 minutos conta o atraso completo. Saída, almoço, extras separados, fins de semana e feriados mantêm as regras. Picagens, pagamentos, compensações, ajustes e saldo anterior preservados.",
+      "actorId": "cmq0q7etd0000usv3c8qps25y",
+      "actorName": "Sérgio Cardoso",
+      "before": {
+        "preview": "outputs/itime-audit-20261214/approved-entry-policy-preview.json"
+      },
+      "after": {
+        "code": "1016",
+        "mode": "applied",
+        "name": "Nilza Cruz",
+        "checked": 185,
+        "updated": 185,
+        "excluded": [
+          {
+            "day": "2026-05-14",
+            "reason": "Sem horário previsto confirmado"
+          },
+          {
+            "day": "2026-05-04",
+            "reason": "Sem horário previsto confirmado"
+          },
+          {
+            "day": "2026-05-18",
+            "reason": "Sem horário previsto confirmado"
+          },
+          {
+            "day": "2026-05-19",
+            "reason": "Sem horário previsto confirmado"
+          },
+          {
+            "day": "2026-05-10",
+            "reason": "Sem horário previsto confirmado"
+          },
+          {
+            "day": "2026-05-16",
+            "reason": "Sem horário previsto confirmado"
+          },
+          {
+            "day": "2026-05-12",
+            "reason": "Sem horário previsto confirmado"
+          },
+          {
+            "day": "2026-05-15",
+            "reason": "Sem horário previsto confirmado"
+          },
+          {
+            "day": "2026-05-11",
+            "reason": "Sem horário previsto confirmado"
+          },
+          {
+            "day": "2026-05-06",
+            "reason": "Sem horário previsto confirmado"
+          },
+          {
+            "day": "2026-10-13",
+            "reason": "Ausência justificada com picagens: falta confirmar a duração da ausência."
+          },
+          {
+            "day": "2026-05-07",
+            "reason": "Sem horário previsto confirmado"
+          },
+          {
+            "day": "2026-05-05",
+            "reason": "Sem horário previsto confirmado"
+          },
+          {
+            "day": "2026-05-17",
+            "reason": "Sem horário previsto confirmado"
+          },
+          {
+            "day": "2026-05-08",
+            "reason": "Sem horário previsto confirmado"
+          },
+          {
+            "day": "2026-05-13",
+            "reason": "Sem horário previsto confirmado"
+          },
+          {
+            "day": "2026-05-09",
+            "reason": "Sem horário previsto confirmado"
+          }
+        ],
+        "difference": -1715,
+        "afterAvailable": 913,
+        "beforeAvailable": 2628,
+        "changedMoneyDays": 67,
+        "protectedPayments": 2,
+        "afterApprovedMovements": 913
+      },
+      "createdAt": "2026-12-15T08:28:29.539Z"
+    },
+    {
+      "id": "cmxof1r7x000q07l50z9niys9",
+      "userId": "cmwkfy7jo000k07l5vlo693f8",
+      "dayId": "eeb6eedd-a157-40fa-8038-79533279a8d2",
+      "action": "Dia aprovado",
+      "reason": "Validação do crédito e débito diários",
+      "actorId": "cmq0q7etd0000usv3c8qps25y",
+      "actorName": "Sérgio Cardoso",
+      "before": {
+        "id": "eeb6eedd-a157-40fa-8038-79533279a8d2",
+        "day": "2026-05-13",
+        "raw": {
+          "row": 13,
+          "sheet": "HTM 1016",
+          "report": {
+            "night": "",
+            "extras": {
+              "NAO AUTORIZADO": "",
+              "AGUARDA AUTORIZACAO": ""
+            },
+            "format": "HTM",
+            "present": "",
+            "rawDate": "13/05/2026 (qua.)",
+            "sourceRow": 13,
+            "tolerance": "",
+            "dateMarked": false,
+            "department": "Produção",
+            "mealAllowance": "",
+            "currentBalance": "08:00",
+            "authorizedExtras": {
+              "FDS": "",
+              "1ªH": "",
+              "2ªH": "",
+              "NOITE": "",
+              "FERIADOS": ""
+            }
+          },
+          "punches": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "absences": "",
+          "effective": "",
+          "justified": "",
+          "annotation": false,
+          "observation": "",
+          "unjustified": "",
+          "sourceExtras": ""
+        },
+        "kind": "NORMAL",
+        "notes": "",
+        "status": "READY",
+        "userId": "cmwkfy7jo000k07l5vlo693f8",
+        "rawHash": "1aa3b79cf17f200a619fed910434f62baec716552c961b108ef8dcc094cf6bd1",
+        "importId": "cmxiu43mz000007jw1tt8m19m",
+        "revision": 3,
+        "createdAt": "2026-12-11T10:20:06.159Z",
+        "intervals": [
+          {
+            "end": "12:01",
+            "start": "08:26",
+            "returned": false
+          },
+          {
+            "end": "18:30",
+            "start": "12:26",
+            "returned": false
+          }
+        ],
+        "updatedAt": "2026-12-15T07:59:47.507Z",
+        "approvedAt": null,
+        "lunchAfter": 0,
+        "sourceName": "Ponto_Producao_maio.2026.htm",
+        "calculation": {
+          "rule": "time-bank-v1",
+          "debit": 0,
+          "delta": 94,
+          "credit": 94,
+          "worked": 579,
+          "ignored": 0,
+          "effective": 574,
+          "lunchActual": 25,
+          "lunchDeduction": 5,
+          "returnedMinutes": 0,
+          "scheduleAdjusted": false,
+          "scheduleAdjustment": 0,
+          "consideredIntervals": [
+            {
+              "end": "12:01",
+              "start": "08:26",
+              "returned": false
+            },
+            {
+              "end": "18:30",
+              "start": "12:26",
+              "returned": false
+            }
+          ]
+        },
+        "morningOnly": false,
+        "scheduleEnd": null,
+        "approvedById": null,
+        "lunchMinutes": 30,
+        "scheduleStart": null,
+        "approvedByName": null,
+        "approvedMinutes": 0,
+        "proposedMinutes": 94,
+        "justifiedMinutes": null,
+        "scheduleOverride": false
+      },
+      "after": {
+        "id": "eeb6eedd-a157-40fa-8038-79533279a8d2",
+        "day": "2026-05-13",
+        "raw": {
+          "row": 13,
+          "sheet": "HTM 1016",
+          "report": {
+            "night": "",
+            "extras": {
+              "NAO AUTORIZADO": "",
+              "AGUARDA AUTORIZACAO": ""
+            },
+            "format": "HTM",
+            "present": "",
+            "rawDate": "13/05/2026 (qua.)",
+            "sourceRow": 13,
+            "tolerance": "",
+            "dateMarked": false,
+            "department": "Produção",
+            "mealAllowance": "",
+            "currentBalance": "08:00",
+            "authorizedExtras": {
+              "FDS": "",
+              "1ªH": "",
+              "2ªH": "",
+              "NOITE": "",
+              "FERIADOS": ""
+            }
+          },
+          "punches": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "absences": "",
+          "effective": "",
+          "justified": "",
+          "annotation": false,
+          "observation": "",
+          "unjustified": "",
+          "sourceExtras": ""
+        },
+        "kind": "NORMAL",
+        "notes": "",
+        "status": "APPROVED",
+        "userId": "cmwkfy7jo000k07l5vlo693f8",
+        "rawHash": "1aa3b79cf17f200a619fed910434f62baec716552c961b108ef8dcc094cf6bd1",
+        "importId": "cmxiu43mz000007jw1tt8m19m",
+        "revision": 4,
+        "createdAt": "2026-12-11T10:20:06.159Z",
+        "intervals": [
+          {
+            "end": "12:01",
+            "start": "08:26",
+            "returned": false
+          },
+          {
+            "end": "18:30",
+            "start": "12:26",
+            "returned": false
+          }
+        ],
+        "updatedAt": "2026-12-15T08:04:51.444Z",
+        "approvedAt": "2026-12-15T08:04:51.443Z",
+        "lunchAfter": 0,
+        "sourceName": "Ponto_Producao_maio.2026.htm",
+        "calculation": {
+          "rule": "time-bank-v1",
+          "debit": 0,
+          "delta": 94,
+          "credit": 94,
+          "worked": 579,
+          "ignored": 0,
+          "effective": 574,
+          "lunchActual": 25,
+          "lunchDeduction": 5,
+          "returnedMinutes": 0,
+          "scheduleAdjusted": false,
+          "scheduleAdjustment": 0,
+          "consideredIntervals": [
+            {
+              "end": "12:01",
+              "start": "08:26",
+              "returned": false
+            },
+            {
+              "end": "18:30",
+              "start": "12:26",
+              "returned": false
+            }
+          ]
+        },
+        "morningOnly": false,
+        "scheduleEnd": null,
+        "approvedById": "cmq0q7etd0000usv3c8qps25y",
+        "lunchMinutes": 30,
+        "scheduleStart": null,
+        "approvedByName": "Sérgio Cardoso",
+        "approvedMinutes": 94,
+        "proposedMinutes": 94,
+        "justifiedMinutes": null,
+        "scheduleOverride": false
+      },
+      "createdAt": "2026-12-15T08:04:51.597Z"
+    },
+    {
+      "id": "cmxoev8n8000107l5nep1hzks",
+      "userId": "cmwkfy7jo000k07l5vlo693f8",
+      "dayId": "eeb6eedd-a157-40fa-8038-79533279a8d2",
+      "action": "Dia revisto",
+      "reason": "Validação das picagens e das regras do dia",
+      "actorId": "cmq0q7etd0000usv3c8qps25y",
+      "actorName": "Sérgio Cardoso",
+      "before": {
+        "id": "eeb6eedd-a157-40fa-8038-79533279a8d2",
+        "day": "2026-05-13",
+        "raw": {
+          "row": 13,
+          "sheet": "HTM 1016",
+          "report": {
+            "night": "",
+            "extras": {
+              "NAO AUTORIZADO": "",
+              "AGUARDA AUTORIZACAO": ""
+            },
+            "format": "HTM",
+            "present": "",
+            "rawDate": "13/05/2026 (qua.)",
+            "sourceRow": 13,
+            "tolerance": "",
+            "dateMarked": false,
+            "department": "Produção",
+            "mealAllowance": "",
+            "currentBalance": "08:00",
+            "authorizedExtras": {
+              "FDS": "",
+              "1ªH": "",
+              "2ªH": "",
+              "NOITE": "",
+              "FERIADOS": ""
+            }
+          },
+          "punches": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "absences": "",
+          "effective": "",
+          "justified": "",
+          "annotation": false,
+          "observation": "",
+          "unjustified": "",
+          "sourceExtras": ""
+        },
+        "kind": "NORMAL",
+        "notes": "",
+        "status": "PENDING",
+        "userId": "cmwkfy7jo000k07l5vlo693f8",
+        "rawHash": "1aa3b79cf17f200a619fed910434f62baec716552c961b108ef8dcc094cf6bd1",
+        "importId": "cmxiu43mz000007jw1tt8m19m",
+        "revision": 2,
+        "createdAt": "2026-12-11T10:20:06.159Z",
+        "intervals": [],
+        "updatedAt": "2026-12-11T14:42:47.007Z",
+        "approvedAt": null,
+        "lunchAfter": null,
+        "sourceName": "Ponto_Producao_maio.2026.htm",
+        "calculation": {
+          "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+        },
+        "morningOnly": false,
+        "scheduleEnd": null,
+        "approvedById": null,
+        "lunchMinutes": 30,
+        "scheduleStart": null,
+        "approvedByName": null,
+        "approvedMinutes": 0,
+        "proposedMinutes": null,
+        "justifiedMinutes": null,
+        "scheduleOverride": false
+      },
+      "after": {
+        "id": "eeb6eedd-a157-40fa-8038-79533279a8d2",
+        "day": "2026-05-13",
+        "raw": {
+          "row": 13,
+          "sheet": "HTM 1016",
+          "report": {
+            "night": "",
+            "extras": {
+              "NAO AUTORIZADO": "",
+              "AGUARDA AUTORIZACAO": ""
+            },
+            "format": "HTM",
+            "present": "",
+            "rawDate": "13/05/2026 (qua.)",
+            "sourceRow": 13,
+            "tolerance": "",
+            "dateMarked": false,
+            "department": "Produção",
+            "mealAllowance": "",
+            "currentBalance": "08:00",
+            "authorizedExtras": {
+              "FDS": "",
+              "1ªH": "",
+              "2ªH": "",
+              "NOITE": "",
+              "FERIADOS": ""
+            }
+          },
+          "punches": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "absences": "",
+          "effective": "",
+          "justified": "",
+          "annotation": false,
+          "observation": "",
+          "unjustified": "",
+          "sourceExtras": ""
+        },
+        "kind": "NORMAL",
+        "notes": "",
+        "status": "READY",
+        "userId": "cmwkfy7jo000k07l5vlo693f8",
+        "rawHash": "1aa3b79cf17f200a619fed910434f62baec716552c961b108ef8dcc094cf6bd1",
+        "importId": "cmxiu43mz000007jw1tt8m19m",
+        "revision": 3,
+        "createdAt": "2026-12-11T10:20:06.159Z",
+        "intervals": [
+          {
+            "end": "12:01",
+            "start": "08:26",
+            "returned": false
+          },
+          {
+            "end": "18:30",
+            "start": "12:26",
+            "returned": false
+          }
+        ],
+        "updatedAt": "2026-12-15T07:59:47.507Z",
+        "approvedAt": null,
+        "lunchAfter": 0,
+        "sourceName": "Ponto_Producao_maio.2026.htm",
+        "calculation": {
+          "rule": "time-bank-v1",
+          "debit": 0,
+          "delta": 94,
+          "credit": 94,
+          "worked": 579,
+          "ignored": 0,
+          "effective": 574,
+          "lunchActual": 25,
+          "lunchDeduction": 5,
+          "returnedMinutes": 0,
+          "scheduleAdjusted": false,
+          "scheduleAdjustment": 0,
+          "consideredIntervals": [
+            {
+              "end": "12:01",
+              "start": "08:26",
+              "returned": false
+            },
+            {
+              "end": "18:30",
+              "start": "12:26",
+              "returned": false
+            }
+          ]
+        },
+        "morningOnly": false,
+        "scheduleEnd": null,
+        "approvedById": null,
+        "lunchMinutes": 30,
+        "scheduleStart": null,
+        "approvedByName": null,
+        "approvedMinutes": 0,
+        "proposedMinutes": 94,
+        "justifiedMinutes": null,
+        "scheduleOverride": false
+      },
+      "createdAt": "2026-12-15T07:59:47.588Z"
+    },
+    {
+      "id": "cmxn4gakd0005y8v3fgylr3el",
+      "userId": "cmwkfy7jo000k07l5vlo693f8",
+      "dayId": null,
+      "action": "Saldo inicial de 2026 conferido",
+      "reason": "Saldo inicial zero em 01/01/2026, conforme instrução expressa: sem saldo de 2025 em aba com nome e número e utilizador correspondente. Origem C:/Users/OAS-MANUTENCAO1/Desktop/Horas extra-Compensação Produção 2026..xlsx; SHA256 4c350bd869a317bb1bbb9b162fd9ce14c02f413a6052d0e43f0c8cb945e89e22.",
+      "actorId": "cmq0q7etd0000usv3c8qps25y",
+      "actorName": "Sérgio Cardoso",
+      "before": {
+        "id": "cmxj3hy3u000008l3f3k8ltyn",
+        "userId": "cmwkfy7jo000k07l5vlo693f8",
+        "revision": 2,
+        "updatedAt": "2026-12-14T10:05:32.132Z",
+        "lunchMinutes": 30,
+        "workSchedules": [
+          {
+            "end": "17:00",
+            "from": "2026-05-20",
+            "start": "08:30"
+          }
+        ],
+        "openingMinutes": null,
+        "openingThrough": null
+      },
+      "after": {
+        "id": "cmxj3hy3u000008l3f3k8ltyn",
+        "userId": "cmwkfy7jo000k07l5vlo693f8",
+        "revision": 3,
+        "updatedAt": "2026-12-14T10:20:27.865Z",
+        "lunchMinutes": 30,
+        "workSchedules": [
+          {
+            "end": "17:00",
+            "from": "2026-05-20",
+            "start": "08:30"
+          }
+        ],
+        "openingMinutes": 0,
+        "openingThrough": "2025-12-31"
+      },
+      "createdAt": "2026-12-14T10:20:27.901Z"
+    },
+    {
+      "id": "cmxn3x3pv02jf7gv3xsqj2qpx",
+      "userId": "cmwkfy7jo000k07l5vlo693f8",
+      "dayId": null,
+      "action": "Acerto histórico de horários concluído",
+      "reason": "staff-confirmed-20261214-susana-photos-v1; Horários históricos até 30/11/2026 autorizados expressamente pelo administrador na conversa: proposta pelas picagens aprovada para os restantes funcionários; Susana conforme as três fotografias fornecidas em 14/12/2026. Apenas horários/cálculos alterados; picagens, pausas, pagamentos, compensações e saldos anteriores preservados. 02/07 da Susana fica por validar, conforme anotação na fotografia.",
+      "actorId": "cmq0q7etd0000usv3c8qps25y",
+      "actorName": "Sérgio Cardoso",
+      "before": {
+        "previewHash": "aae20b18fd5ddbc14163d7743ee60b88068826ad632338258757dde496b9f20d",
+        "profileRevision": 1
+      },
+      "after": {
+        "code": "1016",
+        "days": 193,
+        "held": [],
+        "mode": "applied",
+        "name": "Nilza Cruz",
+        "pending": 26,
+        "available": null,
+        "difference": -500,
+        "newAutomatic": 0,
+        "availableText": null,
+        "approvedChanged": 72
+      },
+      "createdAt": "2026-12-14T10:05:32.563Z"
+    },
+    {
+      "id": "cmxn3x3ev02c17gv30zf5fc92",
+      "userId": "cmwkfy7jo000k07l5vlo693f8",
+      "dayId": null,
+      "action": "Histórico de horários confirmado",
+      "reason": "Horários históricos até 30/11/2026 autorizados expressamente pelo administrador na conversa: proposta pelas picagens aprovada para os restantes funcionários; Susana conforme as três fotografias fornecidas em 14/12/2026. Apenas horários/cálculos alterados; picagens, pausas, pagamentos, compensações e saldos anteriores preservados. 02/07 da Susana fica por validar, conforme anotação na fotografia. Lote staff-confirmed-20261214-susana-photos-v1.",
+      "actorId": "cmq0q7etd0000usv3c8qps25y",
+      "actorName": "Sérgio Cardoso",
+      "before": {
+        "id": "cmxj3hy3u000008l3f3k8ltyn",
+        "userId": "cmwkfy7jo000k07l5vlo693f8",
+        "revision": 1,
+        "updatedAt": "2026-12-11T14:42:40.746Z",
+        "lunchMinutes": 30,
+        "workSchedules": null,
+        "openingMinutes": null,
+        "openingThrough": null
+      },
+      "after": {
+        "id": "cmxj3hy3u000008l3f3k8ltyn",
+        "userId": "cmwkfy7jo000k07l5vlo693f8",
+        "revision": 2,
+        "updatedAt": "2026-12-14T10:05:32.132Z",
+        "lunchMinutes": 30,
+        "workSchedules": [
+          {
+            "end": "17:00",
+            "from": "2026-05-20",
+            "start": "08:30"
+          }
+        ],
+        "openingMinutes": null,
+        "openingThrough": null
+      },
+      "createdAt": "2026-12-14T10:05:32.167Z"
+    },
+    {
+      "id": "cmxj3i5tb005708l372fkbu08",
+      "userId": "cmwkfy7jo000k07l5vlo693f8",
+      "dayId": "eeb6eedd-a157-40fa-8038-79533279a8d2",
+      "action": "Pausa de almoço recalculada",
+      "reason": "Definição da pausa individual desde fevereiro de 2026",
+      "actorId": "cmq0q7etd0000usv3c8qps25y",
+      "actorName": "Sérgio Cardoso",
+      "before": {
+        "id": "eeb6eedd-a157-40fa-8038-79533279a8d2",
+        "day": "2026-05-13",
+        "raw": {
+          "row": 13,
+          "sheet": "HTM 1016",
+          "report": {
+            "night": "",
+            "extras": {
+              "NAO AUTORIZADO": "",
+              "AGUARDA AUTORIZACAO": ""
+            },
+            "format": "HTM",
+            "present": "",
+            "rawDate": "13/05/2026 (qua.)",
+            "sourceRow": 13,
+            "tolerance": "",
+            "dateMarked": false,
+            "department": "Produção",
+            "mealAllowance": "",
+            "currentBalance": "08:00",
+            "authorizedExtras": {
+              "FDS": "",
+              "1ªH": "",
+              "2ªH": "",
+              "NOITE": "",
+              "FERIADOS": ""
+            }
+          },
+          "punches": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "absences": "",
+          "effective": "",
+          "justified": "",
+          "annotation": false,
+          "observation": "",
+          "unjustified": "",
+          "sourceExtras": ""
+        },
+        "kind": "NORMAL",
+        "notes": "",
+        "status": "PENDING",
+        "userId": "cmwkfy7jo000k07l5vlo693f8",
+        "rawHash": "1aa3b79cf17f200a619fed910434f62baec716552c961b108ef8dcc094cf6bd1",
+        "importId": "cmxiu43mz000007jw1tt8m19m",
+        "revision": 1,
+        "createdAt": "2026-12-11T10:20:06.159Z",
+        "intervals": [],
+        "updatedAt": "2026-12-11T10:20:06.159Z",
+        "approvedAt": null,
+        "lunchAfter": null,
+        "sourceName": "Ponto_Producao_maio.2026.htm",
+        "calculation": {
+          "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+        },
+        "morningOnly": false,
+        "approvedById": null,
+        "lunchMinutes": null,
+        "approvedByName": null,
+        "approvedMinutes": 0,
+        "proposedMinutes": null,
+        "justifiedMinutes": null
+      },
+      "after": {
+        "id": "eeb6eedd-a157-40fa-8038-79533279a8d2",
+        "day": "2026-05-13",
+        "raw": {
+          "row": 13,
+          "sheet": "HTM 1016",
+          "report": {
+            "night": "",
+            "extras": {
+              "NAO AUTORIZADO": "",
+              "AGUARDA AUTORIZACAO": ""
+            },
+            "format": "HTM",
+            "present": "",
+            "rawDate": "13/05/2026 (qua.)",
+            "sourceRow": 13,
+            "tolerance": "",
+            "dateMarked": false,
+            "department": "Produção",
+            "mealAllowance": "",
+            "currentBalance": "08:00",
+            "authorizedExtras": {
+              "FDS": "",
+              "1ªH": "",
+              "2ªH": "",
+              "NOITE": "",
+              "FERIADOS": ""
+            }
+          },
+          "punches": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "absences": "",
+          "effective": "",
+          "justified": "",
+          "annotation": false,
+          "observation": "",
+          "unjustified": "",
+          "sourceExtras": ""
+        },
+        "kind": "NORMAL",
+        "notes": "",
+        "status": "PENDING",
+        "userId": "cmwkfy7jo000k07l5vlo693f8",
+        "rawHash": "1aa3b79cf17f200a619fed910434f62baec716552c961b108ef8dcc094cf6bd1",
+        "importId": "cmxiu43mz000007jw1tt8m19m",
+        "revision": 2,
+        "createdAt": "2026-12-11T10:20:06.159Z",
+        "intervals": [],
+        "updatedAt": "2026-12-11T14:42:47.007Z",
+        "approvedAt": null,
+        "lunchAfter": null,
+        "sourceName": "Ponto_Producao_maio.2026.htm",
+        "calculation": {
+          "error": "Sem picagens normais: confirma ausência, compensação ou descanso antes de apurar."
+        },
+        "morningOnly": false,
+        "approvedById": null,
+        "lunchMinutes": 30,
+        "approvedByName": null,
+        "approvedMinutes": 0,
+        "proposedMinutes": null,
+        "justifiedMinutes": null
+      },
+      "createdAt": "2026-12-11T14:42:50.733Z"
+    },
+    {
+      "id": "cmxj3hy62000108l358edoi2x",
+      "userId": "cmwkfy7jo000k07l5vlo693f8",
+      "dayId": null,
+      "action": "Pausa de almoço definida",
+      "reason": "Definição da pausa individual desde fevereiro de 2026",
+      "actorId": "cmq0q7etd0000usv3c8qps25y",
+      "actorName": "Sérgio Cardoso",
+      "before": null,
+      "after": {
+        "id": "cmxj3hy3u000008l3f3k8ltyn",
+        "userId": "cmwkfy7jo000k07l5vlo693f8",
+        "revision": 1,
+        "updatedAt": "2026-12-11T14:42:40.746Z",
+        "lunchMinutes": 30,
+        "openingMinutes": null,
+        "openingThrough": null
+      },
+      "createdAt": "2026-12-11T14:42:40.826Z"
+    },
+    {
+      "id": "cmxiwt6na000viwv3cx47x5io",
+      "userId": "cmwkfy7jo000k07l5vlo693f8",
+      "dayId": null,
+      "action": "Horas pagas descontadas",
+      "reason": "Pagamento de horas: Vencimento 2026-09; HORAS RH_Produção_10.2026.xlsx, Folha1!I19; origem 5h; horas decimais confirmadas; último dia do mês como data de registo. SHA256 b47c838f4ae4a1f08413b2f2f33dcd15a9728c82f93804690db8b5962b616d8c",
+      "actorId": "cmq0q7etd0000usv3c8qps25y",
+      "actorName": "Sérgio Cardoso",
+      "before": null,
+      "after": {
+        "id": "cmxiwt6m9000uiwv3s2mm2k0u",
+        "day": "2026-09-30",
+        "kind": "PAYMENT",
+        "dayId": null,
+        "reason": "Pagamento de horas: Vencimento 2026-09; HORAS RH_Produção_10.2026.xlsx, Folha1!I19; origem 5h; horas decimais confirmadas; último dia do mês como data de registo. SHA256 b47c838f4ae4a1f08413b2f2f33dcd15a9728c82f93804690db8b5962b616d8c",
+        "userId": "cmwkfy7jo000k07l5vlo693f8",
+        "actorId": "cmq0q7etd0000usv3c8qps25y",
+        "minutes": -300,
+        "actorName": "Sérgio Cardoso",
+        "createdAt": "2026-12-11T11:35:27.681Z",
+        "requestId": "0ec9770a-692a-e8a2-22cb-0e43a4be683c"
+      },
+      "createdAt": "2026-12-11T11:35:27.718Z"
+    }
+  ]
+}

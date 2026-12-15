@@ -1,0 +1,463 @@
+{
+  "at": "2026-12-15T08:49:53.540Z",
+  "name": "Catarina Moreira",
+  "code": "1030",
+  "source": "C:/Users/OAS-MA~1/AppData/Local/Temp/codex-clipboard-6d226edf-b079-4606-9656-78d5aa8a73b1.png",
+  "sha": "0bce2f1b7d42a46912314c040483eada362766961333687898b98c03bcbf4914",
+  "workedDays": 18,
+  "reviewedDays": 29,
+  "novemberApproved": 28,
+  "novemberPending": [
+    {
+      "day": "2026-11-02",
+      "status": "PENDING",
+      "proposed": null
+    },
+    {
+      "day": "2026-11-30",
+      "status": "READY",
+      "proposed": -30
+    }
+  ],
+  "available": 17,
+  "days": [
+    {
+      "day": "2026-11-05",
+      "kind": "EXEMPT",
+      "status": "APPROVED",
+      "intervals": [],
+      "proposed": 0,
+      "approved": 0
+    },
+    {
+      "day": "2026-11-15",
+      "kind": "REST",
+      "status": "APPROVED",
+      "intervals": [],
+      "proposed": 0,
+      "approved": 0
+    },
+    {
+      "day": "2026-11-09",
+      "kind": "NORMAL",
+      "status": "APPROVED",
+      "intervals": [
+        {
+          "end": "12:00",
+          "start": "08:23",
+          "returned": false
+        },
+        {
+          "end": "17:36",
+          "start": "12:49",
+          "returned": false
+        }
+      ],
+      "proposed": 17,
+      "approved": 17
+    },
+    {
+      "day": "2026-11-20",
+      "kind": "NORMAL",
+      "status": "APPROVED",
+      "intervals": [
+        {
+          "end": "12:01",
+          "start": "08:23",
+          "returned": false
+        },
+        {
+          "end": "17:00",
+          "start": "12:27",
+          "returned": false
+        }
+      ],
+      "proposed": 0,
+      "approved": 0
+    },
+    {
+      "day": "2026-11-28",
+      "kind": "REST",
+      "status": "APPROVED",
+      "intervals": [],
+      "proposed": 0,
+      "approved": 0
+    },
+    {
+      "day": "2026-11-18",
+      "kind": "NORMAL",
+      "status": "APPROVED",
+      "intervals": [
+        {
+          "end": "12:01",
+          "start": "08:24",
+          "returned": false
+        },
+        {
+          "end": "17:00",
+          "start": "12:25",
+          "returned": false
+        }
+      ],
+      "proposed": 0,
+      "approved": 0
+    },
+    {
+      "day": "2026-11-02",
+      "kind": "NORMAL",
+      "status": "PENDING",
+      "intervals": [],
+      "proposed": null,
+      "approved": 0
+    },
+    {
+      "day": "2026-11-16",
+      "kind": "NORMAL",
+      "status": "APPROVED",
+      "intervals": [
+        {
+          "end": "12:00",
+          "start": "08:24",
+          "returned": false
+        },
+        {
+          "end": "17:00",
+          "start": "12:25",
+          "returned": false
+        }
+      ],
+      "proposed": 0,
+      "approved": 0
+    },
+    {
+      "day": "2026-11-11",
+      "kind": "HOLIDAY",
+      "status": "APPROVED",
+      "intervals": [],
+      "proposed": 0,
+      "approved": 0
+    },
+    {
+      "day": "2026-11-19",
+      "kind": "NORMAL",
+      "status": "APPROVED",
+      "intervals": [
+        {
+          "end": "12:00",
+          "start": "08:21",
+          "returned": false
+        },
+        {
+          "end": "17:00",
+          "start": "12:25",
+          "returned": false
+        }
+      ],
+      "proposed": 0,
+      "approved": 0
+    },
+    {
+      "day": "2026-11-30",
+      "kind": "NORMAL",
+      "status": "READY",
+      "intervals": [
+        {
+          "end": "12:01",
+          "start": "08:22",
+          "returned": false
+        },
+        {
+          "end": "16:30",
+          "start": "12:26",
+          "returned": false
+        }
+      ],
+      "proposed": -30,
+      "approved": 0
+    },
+    {
+      "day": "2026-11-13",
+      "kind": "NORMAL",
+      "status": "APPROVED",
+      "intervals": [
+        {
+          "end": "12:01",
+          "start": "08:25",
+          "returned": false
+        },
+        {
+          "end": "17:01",
+          "start": "12:26",
+          "returned": false
+        }
+      ],
+      "proposed": 0,
+      "approved": 0
+    },
+    {
+      "day": "2026-11-25",
+      "kind": "NORMAL",
+      "status": "APPROVED",
+      "intervals": [
+        {
+          "end": "12:00",
+          "start": "08:22",
+          "returned": false
+        },
+        {
+          "end": "17:01",
+          "start": "12:26",
+          "returned": false
+        }
+      ],
+      "proposed": 0,
+      "approved": 0
+    },
+    {
+      "day": "2026-11-04",
+      "kind": "NORMAL",
+      "status": "APPROVED",
+      "intervals": [
+        {
+          "end": "12:00",
+          "start": "08:23",
+          "returned": false
+        },
+        {
+          "end": "17:01",
+          "start": "12:27",
+          "returned": false
+        }
+      ],
+      "proposed": 0,
+      "approved": 0
+    },
+    {
+      "day": "2026-11-01",
+      "kind": "REST",
+      "status": "APPROVED",
+      "intervals": [],
+      "proposed": 0,
+      "approved": 0
+    },
+    {
+      "day": "2026-11-26",
+      "kind": "NORMAL",
+      "status": "APPROVED",
+      "intervals": [
+        {
+          "end": "12:00",
+          "start": "08:24",
+          "returned": false
+        },
+        {
+          "end": "17:01",
+          "start": "12:25",
+          "returned": false
+        }
+      ],
+      "proposed": 0,
+      "approved": 0
+    },
+    {
+      "day": "2026-11-21",
+      "kind": "REST",
+      "status": "APPROVED",
+      "intervals": [],
+      "proposed": 0,
+      "approved": 0
+    },
+    {
+      "day": "2026-11-17",
+      "kind": "NORMAL",
+      "status": "APPROVED",
+      "intervals": [
+        {
+          "end": "12:01",
+          "start": "08:23",
+          "returned": false
+        },
+        {
+          "end": "17:00",
+          "start": "12:27",
+          "returned": false
+        }
+      ],
+      "proposed": 0,
+      "approved": 0
+    },
+    {
+      "day": "2026-11-23",
+      "kind": "NORMAL",
+      "status": "APPROVED",
+      "intervals": [
+        {
+          "end": "12:00",
+          "start": "08:25",
+          "returned": false
+        },
+        {
+          "end": "17:01",
+          "start": "12:27",
+          "returned": false
+        }
+      ],
+      "proposed": 0,
+      "approved": 0
+    },
+    {
+      "day": "2026-11-24",
+      "kind": "NORMAL",
+      "status": "APPROVED",
+      "intervals": [
+        {
+          "end": "12:00",
+          "start": "08:27",
+          "returned": false
+        },
+        {
+          "end": "17:00",
+          "start": "12:26",
+          "returned": false
+        }
+      ],
+      "proposed": 0,
+      "approved": 0
+    },
+    {
+      "day": "2026-11-07",
+      "kind": "REST",
+      "status": "APPROVED",
+      "intervals": [],
+      "proposed": 0,
+      "approved": 0
+    },
+    {
+      "day": "2026-11-10",
+      "kind": "NORMAL",
+      "status": "APPROVED",
+      "intervals": [
+        {
+          "end": "12:01",
+          "start": "08:30",
+          "returned": false
+        },
+        {
+          "end": "17:01",
+          "start": "12:27",
+          "returned": false
+        }
+      ],
+      "proposed": 0,
+      "approved": 0
+    },
+    {
+      "day": "2026-11-14",
+      "kind": "REST",
+      "status": "APPROVED",
+      "intervals": [],
+      "proposed": 0,
+      "approved": 0
+    },
+    {
+      "day": "2026-11-03",
+      "kind": "NORMAL",
+      "status": "APPROVED",
+      "intervals": [
+        {
+          "end": "12:00",
+          "start": "08:30",
+          "returned": false
+        },
+        {
+          "end": "17:00",
+          "start": "12:30",
+          "returned": false
+        }
+      ],
+      "proposed": 0,
+      "approved": 0
+    },
+    {
+      "day": "2026-11-08",
+      "kind": "REST",
+      "status": "APPROVED",
+      "intervals": [],
+      "proposed": 0,
+      "approved": 0
+    },
+    {
+      "day": "2026-11-29",
+      "kind": "REST",
+      "status": "APPROVED",
+      "intervals": [],
+      "proposed": 0,
+      "approved": 0
+    },
+    {
+      "day": "2026-11-22",
+      "kind": "REST",
+      "status": "APPROVED",
+      "intervals": [],
+      "proposed": 0,
+      "approved": 0
+    },
+    {
+      "day": "2026-11-27",
+      "kind": "NORMAL",
+      "status": "APPROVED",
+      "intervals": [
+        {
+          "end": "12:02",
+          "start": "07:53",
+          "returned": false
+        },
+        {
+          "end": "17:01",
+          "start": "12:27",
+          "returned": false
+        }
+      ],
+      "proposed": 0,
+      "approved": 0
+    },
+    {
+      "day": "2026-11-06",
+      "kind": "NORMAL",
+      "status": "APPROVED",
+      "intervals": [
+        {
+          "end": "12:00",
+          "start": "08:19",
+          "returned": false
+        },
+        {
+          "end": "17:00",
+          "start": "12:23",
+          "returned": false
+        }
+      ],
+      "proposed": 0,
+      "approved": 0
+    },
+    {
+      "day": "2026-11-12",
+      "kind": "NORMAL",
+      "status": "APPROVED",
+      "intervals": [
+        {
+          "end": "11:59",
+          "start": "08:23",
+          "returned": false
+        },
+        {
+          "end": "17:00",
+          "start": "12:23",
+          "returned": false
+        }
+      ],
+      "proposed": 0,
+      "approved": 0
+    }
+  ]
+}
