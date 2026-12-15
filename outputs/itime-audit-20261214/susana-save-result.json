@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-15T09:15:28.683Z",
+  "status": "READY",
+  "proposed": -40,
+  "approved": 0,
+  "revision": 5,
+  "responses": [
+    {
+      "status": 200,
+      "action": true
+    }
+  ],
+  "errors": [],
+  "text": ""
+}

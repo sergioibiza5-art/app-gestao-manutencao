@@ -1,0 +1,37 @@
+import {loadEnvConfig} from "@next/env";
+import assert from "node:assert/strict";
+import {randomBytes} from "node:crypto";
+import {createRequire} from "node:module";
+import {resolve} from "node:path";
+import {writeFileSync} from "node:fs";
+import {getPrisma} from "@/lib/prisma";
+loadEnvConfig(process.cwd());
+const require=createRequire(resolve("package.json"));
+const {chromium}=require("C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1210-742-0_26.1210.742.0_x64__3k8sg7r9htsxt/dependencies/node/node_modules/playwright");
+async function main(){const db=getPrisma(),token=randomBytes(32).toString("hex");let browser;try{
+ const actor=await db.user.findFirstOrThrow({where:{id:"cmq0q7etd0000usv3c8qps25y",role:"ADMIN",active:true}});
+ const person=await db.user.findFirstOrThrow({where:{attendanceCode:"1002"},select:{id:true,name:true}});
+ const before=await db.attendanceDay.findUniqueOrThrow({where:{userId_day:{userId:person.id,day:"2026-08-10"}}});
+ const events=await db.timeBankEvent.findMany({where:{dayId:before.id},orderBy:{createdAt:"desc"},take:4,select:{action:true,createdAt:true}});
+ console.log(JSON.stringify({name:person.name,day:before.day,status:before.status,revision:before.revision,intervals:before.intervals,events}));
+ writeFileSync("outputs/itime-audit-20261214/susana-save-before.json",JSON.stringify(before,null,2));
+ assert.deepEqual(before.intervals,[{start:"09:24",end:"12:00",returned:false},{start:"12:27",end:"17:14",returned:false}]);
+ assert.equal(before.status,"PENDING");assert.equal(before.scheduleStart,"08:30");assert.equal(before.scheduleEnd,"17:00");assert.equal(before.lunchMinutes,30);assert.equal(before.lunchAfter,0);
+ await db.session.create({data:{token,userId:actor.id,expiresAt:new Date(Date.now()+900000)}});
+ browser=await chromium.launch({channel:"msedge",headless:true});const context=await browser.newContext({viewport:{width:1440,height:1000}}),base="https://app-gestao-manutencao.vercel.app";
+ await context.addCookies([{name:"casa_sgq_session",value:token,url:base,httpOnly:true,secure:true,sameSite:"Lax"}]);
+ const page=await context.newPage(),errors:string[]=[],responses:{status:number;action:boolean}[]=[];
+ page.on("pageerror",(e:Error)=>errors.push(e.message));page.on("response",(r:any)=>{if(r.request().method()==="POST")responses.push({status:r.status(),action:!!r.request().headers()["next-action"]});});
+ await page.goto(base+"/departamentos/horas?"+new URLSearchParams({pessoa:person.id,from:before.day,to:before.day,vista:"todos"}),{waitUntil:"networkidle"});
+ const row=page.getByTestId("bank-day-2026-08-10");await row.getByText("Rever / corrigir dia",{exact:true}).click();
+ const form=row.locator('form:has(input[name="command"][value="review"])');
+ await form.getByRole("button",{name:"Guardar revisão do dia",exact:true}).click();
+ await page.waitForTimeout(3000);
+ const after=await db.attendanceDay.findUniqueOrThrow({where:{id:before.id}});
+ const result={at:new Date(),status:after.status,proposed:after.proposedMinutes,approved:after.approvedMinutes,revision:after.revision,responses,errors,text:await form.innerText()};
+ writeFileSync("outputs/itime-audit-20261214/susana-save-result.json",JSON.stringify(result,null,2));
+ console.log(JSON.stringify(result));assert.equal(after.status,"READY");assert.equal(after.proposedMinutes,-40);assert.equal(after.approvedMinutes,before.approvedMinutes);
+ for(const key of ["raw","rawHash","intervals","lunchMinutes","lunchAfter","scheduleStart","scheduleEnd"] as const)assert.deepEqual(after[key],before[key]);
+ assert.deepEqual(errors,[]);console.log("PASS: revisão guardada pela aplicação publicada; débito não aprovado; picagens preservadas.");
+}finally{if(browser)await browser.close();await db.session.deleteMany({where:{token}});await db.$disconnect();}}
+main().catch(e=>{console.error(e);process.exitCode=1;});

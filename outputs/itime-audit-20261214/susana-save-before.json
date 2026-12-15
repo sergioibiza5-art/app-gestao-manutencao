@@ -1,0 +1,108 @@
+{
+  "id": "82c7b0a4-9ac7-4ba6-bad3-74fa46b78fd8",
+  "userId": "cmwkfsu5m000607l5i56gv7nz",
+  "day": "2026-08-10",
+  "raw": {
+    "row": 13,
+    "sheet": "HTM 1002",
+    "report": {
+      "night": "",
+      "extras": {
+        "NAO AUTORIZADO": "",
+        "AGUARDA AUTORIZACAO": ""
+      },
+      "format": "HTM",
+      "present": "07:23",
+      "rawDate": "10/08/2026 (seg.)",
+      "sourceRow": 13,
+      "tolerance": "",
+      "dateMarked": false,
+      "department": "Produção",
+      "mealAllowance": "",
+      "currentBalance": "00:37",
+      "authorizedExtras": {
+        "FDS": "",
+        "1ªH": "",
+        "2ªH": "",
+        "NOITE": "",
+        "FERIADOS": ""
+      }
+    },
+    "punches": [
+      "09:24",
+      "12:00",
+      "12:27",
+      "17:14",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "absences": "",
+    "effective": "07:23",
+    "justified": "",
+    "annotation": false,
+    "observation": "",
+    "unjustified": "",
+    "sourceExtras": ""
+  },
+  "rawHash": "81d9a0fa3ce416ae3a164877cb8e9d91cc2d19fae84ed424a3b3bcc04d568714",
+  "sourceName": "Ponto_Prod_ago2026.htm",
+  "importId": "cmxiu6ato006u07jw5qpj8zpi",
+  "intervals": [
+    {
+      "end": "12:00",
+      "start": "09:24",
+      "returned": false
+    },
+    {
+      "end": "17:14",
+      "start": "12:27",
+      "returned": false
+    }
+  ],
+  "kind": "NORMAL",
+  "morningOnly": false,
+  "justifiedMinutes": null,
+  "lunchMinutes": 30,
+  "lunchAfter": 0,
+  "scheduleStart": "08:30",
+  "scheduleEnd": "17:00",
+  "scheduleOverride": false,
+  "notes": "",
+  "status": "PENDING",
+  "calculation": {
+    "rule": "time-bank-v2-schedule",
+    "debit": 40,
+    "delta": -40,
+    "credit": 0,
+    "worked": 443,
+    "ignored": 0,
+    "effective": 440,
+    "lunchActual": 27,
+    "lunchDeduction": 3,
+    "returnedMinutes": 0,
+    "scheduleAdjusted": false,
+    "scheduleAdjustment": 0,
+    "consideredIntervals": [
+      {
+        "end": "12:00",
+        "start": "09:24",
+        "returned": false
+      },
+      {
+        "end": "17:14",
+        "start": "12:27",
+        "returned": false
+      }
+    ]
+  },
+  "proposedMinutes": -40,
+  "approvedMinutes": 0,
+  "approvedAt": null,
+  "approvedById": null,
+  "approvedByName": null,
+  "revision": 4,
+  "createdAt": "2026-12-11T10:21:50.974Z",
+  "updatedAt": "2026-12-14T10:05:29.598Z"
+}

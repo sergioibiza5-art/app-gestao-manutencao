@@ -1,0 +1,1474 @@
+[
+  {
+    "row": {
+      "id": "dc8ad41d-a921-4aa2-bf95-4e9d09a1dbd5",
+      "userId": "cmqgg155t000z04l5cygkzh7j",
+      "day": "2026-06-24",
+      "raw": {
+        "row": 25,
+        "sheet": "HTM 67",
+        "report": {
+          "night": "",
+          "extras": {
+            "NAO AUTORIZADO": "",
+            "AGUARDA AUTORIZACAO": ""
+          },
+          "format": "HTM",
+          "present": "07:56",
+          "rawDate": "* 24/06/2026 (qua.)",
+          "sourceRow": 25,
+          "tolerance": "",
+          "dateMarked": true,
+          "department": "Produção",
+          "mealAllowance": "",
+          "currentBalance": "",
+          "authorizedExtras": {
+            "FDS": "",
+            "1ªH": "",
+            "2ªH": "",
+            "NOITE": "",
+            "FERIADOS": ""
+          }
+        },
+        "punches": [
+          "07:20",
+          "11:38",
+          "12:00",
+          "15:38",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "absences": "",
+        "effective": "08:00",
+        "justified": "",
+        "annotation": true,
+        "observation": "",
+        "unjustified": "",
+        "sourceExtras": ""
+      },
+      "rawHash": "9b1251c70c9abdada32c3e24c4580d399d2e2c8635212eb839bb866dc8624b14",
+      "sourceName": "Ponto_Produção_jun.2026.htm",
+      "importId": "cmxiu4xh0005h08jvhdx8fcpv",
+      "intervals": [
+        {
+          "end": "11:38",
+          "start": "07:20",
+          "returned": false
+        },
+        {
+          "end": "15:38",
+          "start": "12:00",
+          "returned": false
+        }
+      ],
+      "kind": "NORMAL",
+      "morningOnly": false,
+      "justifiedMinutes": null,
+      "lunchMinutes": 30,
+      "lunchAfter": 0,
+      "scheduleStart": "08:00",
+      "scheduleEnd": "16:30",
+      "scheduleOverride": false,
+      "notes": "",
+      "status": "READY",
+      "calculation": {
+        "rule": "time-bank-v3-entry",
+        "debit": 52,
+        "delta": -52,
+        "credit": 0,
+        "worked": 476,
+        "ignored": 0,
+        "effective": 428,
+        "lunchActual": 22,
+        "lunchDeduction": 8,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -40,
+        "consideredIntervals": [
+          {
+            "end": "11:38",
+            "start": "08:00",
+            "returned": false
+          },
+          {
+            "end": "15:38",
+            "start": "12:00",
+            "returned": false
+          }
+        ]
+      },
+      "proposedMinutes": -52,
+      "approvedMinutes": 0,
+      "approvedAt": null,
+      "approvedById": null,
+      "approvedByName": null,
+      "revision": 6,
+      "createdAt": "2026-12-11T10:20:51.253Z",
+      "updatedAt": "2026-12-15T10:01:54.965Z"
+    },
+    "recalculated": {
+      "rule": "time-bank-v3-entry",
+      "worked": 476,
+      "lunchActual": 22,
+      "lunchDeduction": 8,
+      "effective": 428,
+      "credit": 0,
+      "debit": 52,
+      "ignored": 0,
+      "returnedMinutes": 0,
+      "delta": -52,
+      "scheduleAdjustment": -40,
+      "scheduleAdjusted": true,
+      "consideredIntervals": [
+        {
+          "start": "08:00",
+          "end": "11:38",
+          "returned": false
+        },
+        {
+          "start": "12:00",
+          "end": "15:38",
+          "returned": false
+        }
+      ]
+    }
+  },
+  {
+    "row": {
+      "id": "133dd4f6-be1c-40f7-91b9-acfee94f8529",
+      "userId": "cmqgg155t000z04l5cygkzh7j",
+      "day": "2026-10-16",
+      "raw": {
+        "row": 235,
+        "sheet": "Sheet1",
+        "punches": [
+          "07:53",
+          "12:00",
+          "12:26",
+          "15:31",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "absences": "",
+        "effective": "07:12",
+        "justified": "",
+        "annotation": false,
+        "observation": "",
+        "unjustified": "",
+        "sourceExtras": ""
+      },
+      "rawHash": "7b07c03658471424e25501fecb8bc08a5ad4a1ffb9a7bef3401078253de24c56",
+      "sourceName": "iTIMEweb_20261211T090940750Z.xlsx",
+      "importId": "cmxiv467y000008l298ey5ziq",
+      "intervals": [
+        {
+          "end": "12:00",
+          "start": "07:53",
+          "returned": false
+        },
+        {
+          "end": "15:31",
+          "start": "12:26",
+          "returned": false
+        }
+      ],
+      "kind": "NORMAL",
+      "morningOnly": false,
+      "justifiedMinutes": null,
+      "lunchMinutes": 30,
+      "lunchAfter": 0,
+      "scheduleStart": "08:00",
+      "scheduleEnd": "16:30",
+      "scheduleOverride": false,
+      "notes": "",
+      "status": "READY",
+      "calculation": {
+        "rule": "time-bank-v3-entry",
+        "debit": 59,
+        "delta": -59,
+        "credit": 0,
+        "worked": 432,
+        "ignored": 0,
+        "effective": 421,
+        "lunchActual": 26,
+        "lunchDeduction": 4,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -7,
+        "consideredIntervals": [
+          {
+            "end": "12:00",
+            "start": "08:00",
+            "returned": false
+          },
+          {
+            "end": "15:31",
+            "start": "12:26",
+            "returned": false
+          }
+        ]
+      },
+      "proposedMinutes": -59,
+      "approvedMinutes": 0,
+      "approvedAt": null,
+      "approvedById": null,
+      "approvedByName": null,
+      "revision": 5,
+      "createdAt": "2026-12-11T10:49:17.443Z",
+      "updatedAt": "2026-12-15T09:58:40.676Z"
+    },
+    "recalculated": {
+      "rule": "time-bank-v3-entry",
+      "worked": 432,
+      "lunchActual": 26,
+      "lunchDeduction": 4,
+      "effective": 421,
+      "credit": 0,
+      "debit": 59,
+      "ignored": 0,
+      "returnedMinutes": 0,
+      "delta": -59,
+      "scheduleAdjustment": -7,
+      "scheduleAdjusted": true,
+      "consideredIntervals": [
+        {
+          "start": "08:00",
+          "end": "12:00",
+          "returned": false
+        },
+        {
+          "start": "12:26",
+          "end": "15:31",
+          "returned": false
+        }
+      ]
+    }
+  },
+  {
+    "row": {
+      "id": "123a35df-44c1-45f1-a8d9-fbf2bf9102a0",
+      "userId": "cmqgg155t000z04l5cygkzh7j",
+      "day": "2026-08-03",
+      "raw": {
+        "row": 6,
+        "sheet": "HTM 67",
+        "report": {
+          "night": "",
+          "extras": {
+            "NAO AUTORIZADO": "",
+            "AGUARDA AUTORIZACAO": ""
+          },
+          "format": "HTM",
+          "present": "07:10",
+          "rawDate": "03/08/2026 (seg.)",
+          "sourceRow": 6,
+          "tolerance": "",
+          "dateMarked": false,
+          "department": "Produção",
+          "mealAllowance": "",
+          "currentBalance": "00:50",
+          "authorizedExtras": {
+            "FDS": "",
+            "1ªH": "",
+            "2ªH": "",
+            "NOITE": "",
+            "FERIADOS": ""
+          }
+        },
+        "punches": [
+          "07:57",
+          "12:01",
+          "12:29",
+          "15:35",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "absences": "",
+        "effective": "07:10",
+        "justified": "",
+        "annotation": false,
+        "observation": "",
+        "unjustified": "",
+        "sourceExtras": ""
+      },
+      "rawHash": "d5d415aef4fbb5ebd6adf378563cce1203554b11abcabfcf14bc41841422f0aa",
+      "sourceName": "Ponto_Prod_ago2026.htm",
+      "importId": "cmxiu6ato006u07jw5qpj8zpi",
+      "intervals": [
+        {
+          "end": "12:01",
+          "start": "07:57",
+          "returned": false
+        },
+        {
+          "end": "15:35",
+          "start": "12:29",
+          "returned": false
+        }
+      ],
+      "kind": "NORMAL",
+      "morningOnly": false,
+      "justifiedMinutes": null,
+      "lunchMinutes": 30,
+      "lunchAfter": 0,
+      "scheduleStart": "08:00",
+      "scheduleEnd": "16:30",
+      "scheduleOverride": false,
+      "notes": "",
+      "status": "READY",
+      "calculation": {
+        "rule": "time-bank-v3-entry",
+        "debit": 55,
+        "delta": -55,
+        "credit": 0,
+        "worked": 430,
+        "ignored": 0,
+        "effective": 425,
+        "lunchActual": 28,
+        "lunchDeduction": 2,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -3,
+        "consideredIntervals": [
+          {
+            "end": "12:01",
+            "start": "08:00",
+            "returned": false
+          },
+          {
+            "end": "15:35",
+            "start": "12:29",
+            "returned": false
+          }
+        ]
+      },
+      "proposedMinutes": -55,
+      "approvedMinutes": 0,
+      "approvedAt": null,
+      "approvedById": null,
+      "approvedByName": null,
+      "revision": 5,
+      "createdAt": "2026-12-11T10:21:50.447Z",
+      "updatedAt": "2026-12-15T09:57:52.606Z"
+    },
+    "recalculated": {
+      "rule": "time-bank-v3-entry",
+      "worked": 430,
+      "lunchActual": 28,
+      "lunchDeduction": 2,
+      "effective": 425,
+      "credit": 0,
+      "debit": 55,
+      "ignored": 0,
+      "returnedMinutes": 0,
+      "delta": -55,
+      "scheduleAdjustment": -3,
+      "scheduleAdjusted": true,
+      "consideredIntervals": [
+        {
+          "start": "08:00",
+          "end": "12:01",
+          "returned": false
+        },
+        {
+          "start": "12:29",
+          "end": "15:35",
+          "returned": false
+        }
+      ]
+    }
+  },
+  {
+    "row": {
+      "id": "3200a7b6-cfa6-41a9-9df3-49de6c5a7524",
+      "userId": "cmqgg155t000z04l5cygkzh7j",
+      "day": "2026-07-01",
+      "raw": {
+        "row": 4,
+        "sheet": "HTM 67",
+        "report": {
+          "night": "",
+          "extras": {
+            "NAO AUTORIZADO": "",
+            "AGUARDA AUTORIZACAO": ""
+          },
+          "format": "HTM",
+          "present": "07:47",
+          "rawDate": "* 01/07/2026 (qua.)",
+          "sourceRow": 4,
+          "tolerance": "",
+          "dateMarked": true,
+          "department": "Produção",
+          "mealAllowance": "",
+          "currentBalance": "00:13",
+          "authorizedExtras": {
+            "FDS": "",
+            "1ªH": "",
+            "2ªH": "",
+            "NOITE": "",
+            "FERIADOS": ""
+          }
+        },
+        "punches": [
+          "07:23",
+          "12:01",
+          "12:29",
+          "15:38",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "absences": "",
+        "effective": "07:47",
+        "justified": "",
+        "annotation": true,
+        "observation": "",
+        "unjustified": "",
+        "sourceExtras": ""
+      },
+      "rawHash": "1caf9f98a8229539a885445b3aa4a5401558b434fac99e73a7fb9319d270f16b",
+      "sourceName": "Ponto_Prod_jul.2026.htm",
+      "importId": "cmxiu5l0c00dz08jvgb2lhvvt",
+      "intervals": [
+        {
+          "end": "12:01",
+          "start": "07:23",
+          "returned": false
+        },
+        {
+          "end": "15:38",
+          "start": "12:29",
+          "returned": false
+        }
+      ],
+      "kind": "NORMAL",
+      "morningOnly": false,
+      "justifiedMinutes": null,
+      "lunchMinutes": 30,
+      "lunchAfter": 0,
+      "scheduleStart": "07:30",
+      "scheduleEnd": "16:00",
+      "scheduleOverride": true,
+      "notes": "",
+      "status": "READY",
+      "calculation": {
+        "rule": "time-bank-v3-entry",
+        "debit": 22,
+        "delta": -22,
+        "credit": 0,
+        "worked": 467,
+        "ignored": 0,
+        "effective": 458,
+        "lunchActual": 28,
+        "lunchDeduction": 2,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -7,
+        "consideredIntervals": [
+          {
+            "end": "12:01",
+            "start": "07:30",
+            "returned": false
+          },
+          {
+            "end": "15:38",
+            "start": "12:29",
+            "returned": false
+          }
+        ]
+      },
+      "proposedMinutes": -22,
+      "approvedMinutes": 0,
+      "approvedAt": null,
+      "approvedById": null,
+      "approvedByName": null,
+      "revision": 5,
+      "createdAt": "2026-12-11T10:21:18.278Z",
+      "updatedAt": "2026-12-15T09:56:40.369Z"
+    },
+    "recalculated": {
+      "rule": "time-bank-v3-entry",
+      "worked": 467,
+      "lunchActual": 28,
+      "lunchDeduction": 2,
+      "effective": 458,
+      "credit": 0,
+      "debit": 22,
+      "ignored": 0,
+      "returnedMinutes": 0,
+      "delta": -22,
+      "scheduleAdjustment": -7,
+      "scheduleAdjusted": true,
+      "consideredIntervals": [
+        {
+          "start": "07:30",
+          "end": "12:01",
+          "returned": false
+        },
+        {
+          "start": "12:29",
+          "end": "15:38",
+          "returned": false
+        }
+      ]
+    }
+  },
+  {
+    "row": {
+      "id": "3f0cba37-8da3-494e-99dd-0713060f1a4b",
+      "userId": "cmqgg155t000z04l5cygkzh7j",
+      "day": "2026-07-29",
+      "raw": {
+        "row": 32,
+        "sheet": "HTM 67",
+        "report": {
+          "night": "",
+          "extras": {
+            "NAO AUTORIZADO": "",
+            "AGUARDA AUTORIZACAO": ""
+          },
+          "format": "HTM",
+          "present": "07:16",
+          "rawDate": "* 29/07/2026 (qua.)",
+          "sourceRow": 32,
+          "tolerance": "",
+          "dateMarked": true,
+          "department": "Produção",
+          "mealAllowance": "",
+          "currentBalance": "00:44",
+          "authorizedExtras": {
+            "FDS": "",
+            "1ªH": "",
+            "2ªH": "",
+            "NOITE": "",
+            "FERIADOS": ""
+          }
+        },
+        "punches": [
+          "07:53",
+          "12:03",
+          "12:28",
+          "15:34",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "absences": "",
+        "effective": "07:16",
+        "justified": "",
+        "annotation": true,
+        "observation": "",
+        "unjustified": "",
+        "sourceExtras": ""
+      },
+      "rawHash": "8f951c880f66e9a04d877a4ff81698ed4658c3ed515c6fde78f68f8851f508b9",
+      "sourceName": "Ponto_Prod_jul.2026.htm",
+      "importId": "cmxiu5l0c00dz08jvgb2lhvvt",
+      "intervals": [
+        {
+          "end": "12:03",
+          "start": "07:53",
+          "returned": false
+        },
+        {
+          "end": "15:34",
+          "start": "12:28",
+          "returned": false
+        }
+      ],
+      "kind": "NORMAL",
+      "morningOnly": false,
+      "justifiedMinutes": null,
+      "lunchMinutes": 30,
+      "lunchAfter": 0,
+      "scheduleStart": "08:00",
+      "scheduleEnd": "16:30",
+      "scheduleOverride": false,
+      "notes": "",
+      "status": "READY",
+      "calculation": {
+        "rule": "time-bank-v3-entry",
+        "debit": 56,
+        "delta": -56,
+        "credit": 0,
+        "worked": 436,
+        "ignored": 0,
+        "effective": 424,
+        "lunchActual": 25,
+        "lunchDeduction": 5,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -7,
+        "consideredIntervals": [
+          {
+            "end": "12:03",
+            "start": "08:00",
+            "returned": false
+          },
+          {
+            "end": "15:34",
+            "start": "12:28",
+            "returned": false
+          }
+        ]
+      },
+      "proposedMinutes": -56,
+      "approvedMinutes": 0,
+      "approvedAt": null,
+      "approvedById": null,
+      "approvedByName": null,
+      "revision": 5,
+      "createdAt": "2026-12-11T10:21:18.278Z",
+      "updatedAt": "2026-12-15T09:57:37.415Z"
+    },
+    "recalculated": {
+      "rule": "time-bank-v3-entry",
+      "worked": 436,
+      "lunchActual": 25,
+      "lunchDeduction": 5,
+      "effective": 424,
+      "credit": 0,
+      "debit": 56,
+      "ignored": 0,
+      "returnedMinutes": 0,
+      "delta": -56,
+      "scheduleAdjustment": -7,
+      "scheduleAdjusted": true,
+      "consideredIntervals": [
+        {
+          "start": "08:00",
+          "end": "12:03",
+          "returned": false
+        },
+        {
+          "start": "12:28",
+          "end": "15:34",
+          "returned": false
+        }
+      ]
+    }
+  },
+  {
+    "row": {
+      "id": "45efe369-822d-4224-881b-dc83c05195ec",
+      "userId": "cmqgg155t000z04l5cygkzh7j",
+      "day": "2026-11-20",
+      "raw": {
+        "row": 232,
+        "sheet": "Sheet1",
+        "punches": [
+          "07:57",
+          "12:01",
+          "12:26",
+          "16:54",
+          "21:53",
+          "22:08",
+          "",
+          ""
+        ],
+        "absences": "",
+        "effective": "08:47",
+        "justified": "",
+        "annotation": false,
+        "observation": "",
+        "unjustified": "",
+        "sourceExtras": ""
+      },
+      "rawHash": "47a3429e719fcea7eec252648d2db4da163c2cc61c5d140b78708d0e1550ace4",
+      "sourceName": "iTIMEweb_20261211T091019677Z.xlsx",
+      "importId": "cmxn1syjl0000twv353sq62wi",
+      "intervals": [
+        {
+          "end": "12:01",
+          "start": "07:57",
+          "returned": false
+        },
+        {
+          "end": "16:54",
+          "start": "12:26",
+          "returned": false
+        },
+        {
+          "end": "22:08",
+          "start": "21:53",
+          "returned": true
+        }
+      ],
+      "kind": "NORMAL",
+      "morningOnly": false,
+      "justifiedMinutes": null,
+      "lunchMinutes": 30,
+      "lunchAfter": 0,
+      "scheduleStart": "08:00",
+      "scheduleEnd": "16:30",
+      "scheduleOverride": false,
+      "notes": "",
+      "status": "READY",
+      "calculation": {
+        "rule": "time-bank-v3-entry",
+        "debit": 0,
+        "delta": 39,
+        "credit": 39,
+        "worked": 527,
+        "ignored": 0,
+        "effective": 519,
+        "lunchActual": 25,
+        "lunchDeduction": 5,
+        "returnedMinutes": 15,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -3,
+        "consideredIntervals": [
+          {
+            "end": "12:01",
+            "start": "08:00",
+            "returned": false
+          },
+          {
+            "end": "16:54",
+            "start": "12:26",
+            "returned": false
+          },
+          {
+            "end": "22:08",
+            "start": "21:53",
+            "returned": true
+          }
+        ]
+      },
+      "proposedMinutes": 39,
+      "approvedMinutes": 0,
+      "approvedAt": null,
+      "approvedById": null,
+      "approvedByName": null,
+      "revision": 3,
+      "createdAt": "2026-12-14T09:10:25.259Z",
+      "updatedAt": "2026-12-15T09:59:02.579Z"
+    },
+    "recalculated": {
+      "rule": "time-bank-v3-entry",
+      "worked": 527,
+      "lunchActual": 25,
+      "lunchDeduction": 5,
+      "effective": 519,
+      "credit": 39,
+      "debit": 0,
+      "ignored": 0,
+      "returnedMinutes": 15,
+      "delta": 39,
+      "scheduleAdjustment": -3,
+      "scheduleAdjusted": true,
+      "consideredIntervals": [
+        {
+          "start": "08:00",
+          "end": "12:01",
+          "returned": false
+        },
+        {
+          "start": "12:26",
+          "end": "16:54",
+          "returned": false
+        },
+        {
+          "start": "21:53",
+          "end": "22:08",
+          "returned": true
+        }
+      ]
+    }
+  },
+  {
+    "row": {
+      "id": "569c4521-4b3e-4d4d-a96e-117e229a3cf9",
+      "userId": "cmqgg155t000z04l5cygkzh7j",
+      "day": "2026-07-13",
+      "raw": {
+        "row": 16,
+        "sheet": "HTM 67",
+        "report": {
+          "night": "",
+          "extras": {
+            "NAO AUTORIZADO": "",
+            "AGUARDA AUTORIZACAO": ""
+          },
+          "format": "HTM",
+          "present": "07:14",
+          "rawDate": "* 13/07/2026 (seg.)",
+          "sourceRow": 16,
+          "tolerance": "",
+          "dateMarked": true,
+          "department": "Produção",
+          "mealAllowance": "",
+          "currentBalance": "00:46",
+          "authorizedExtras": {
+            "FDS": "",
+            "1ªH": "",
+            "2ªH": "",
+            "NOITE": "",
+            "FERIADOS": ""
+          }
+        },
+        "punches": [
+          "07:55",
+          "12:01",
+          "12:27",
+          "15:35",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "absences": "",
+        "effective": "07:14",
+        "justified": "",
+        "annotation": true,
+        "observation": "",
+        "unjustified": "",
+        "sourceExtras": ""
+      },
+      "rawHash": "2882b132b4b2fa37817abc39991bdbd6f17c71787a4ca18f1539874673329ed5",
+      "sourceName": "Ponto_Prod_jul.2026.htm",
+      "importId": "cmxiu5l0c00dz08jvgb2lhvvt",
+      "intervals": [
+        {
+          "end": "12:01",
+          "start": "07:55",
+          "returned": false
+        },
+        {
+          "end": "15:35",
+          "start": "12:27",
+          "returned": false
+        }
+      ],
+      "kind": "NORMAL",
+      "morningOnly": false,
+      "justifiedMinutes": null,
+      "lunchMinutes": 30,
+      "lunchAfter": 0,
+      "scheduleStart": "08:00",
+      "scheduleEnd": "16:30",
+      "scheduleOverride": false,
+      "notes": "",
+      "status": "READY",
+      "calculation": {
+        "rule": "time-bank-v3-entry",
+        "debit": 55,
+        "delta": -55,
+        "credit": 0,
+        "worked": 434,
+        "ignored": 0,
+        "effective": 425,
+        "lunchActual": 26,
+        "lunchDeduction": 4,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -5,
+        "consideredIntervals": [
+          {
+            "end": "12:01",
+            "start": "08:00",
+            "returned": false
+          },
+          {
+            "end": "15:35",
+            "start": "12:27",
+            "returned": false
+          }
+        ]
+      },
+      "proposedMinutes": -55,
+      "approvedMinutes": 0,
+      "approvedAt": null,
+      "approvedById": null,
+      "approvedByName": null,
+      "revision": 5,
+      "createdAt": "2026-12-11T10:21:18.278Z",
+      "updatedAt": "2026-12-15T09:57:06.528Z"
+    },
+    "recalculated": {
+      "rule": "time-bank-v3-entry",
+      "worked": 434,
+      "lunchActual": 26,
+      "lunchDeduction": 4,
+      "effective": 425,
+      "credit": 0,
+      "debit": 55,
+      "ignored": 0,
+      "returnedMinutes": 0,
+      "delta": -55,
+      "scheduleAdjustment": -5,
+      "scheduleAdjusted": true,
+      "consideredIntervals": [
+        {
+          "start": "08:00",
+          "end": "12:01",
+          "returned": false
+        },
+        {
+          "start": "12:27",
+          "end": "15:35",
+          "returned": false
+        }
+      ]
+    }
+  },
+  {
+    "row": {
+      "id": "83260e5c-a65c-4cc4-828b-797730464655",
+      "userId": "cmqgg155t000z04l5cygkzh7j",
+      "day": "2026-04-23",
+      "raw": {
+        "row": 26,
+        "sheet": "HTM 67",
+        "report": {
+          "night": "",
+          "extras": {
+            "NAO AUTORIZADO": "",
+            "AGUARDA AUTORIZACAO": ""
+          },
+          "format": "HTM",
+          "present": "07:50",
+          "rawDate": "* 23/04/2026 (qui.)",
+          "sourceRow": 26,
+          "tolerance": "",
+          "dateMarked": true,
+          "department": "Produção",
+          "mealAllowance": "",
+          "currentBalance": "",
+          "authorizedExtras": {
+            "FDS": "",
+            "1ªH": "",
+            "2ªH": "",
+            "NOITE": "",
+            "FERIADOS": ""
+          }
+        },
+        "punches": [
+          "08:52",
+          "11:58",
+          "12:48",
+          "17:32",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "absences": "",
+        "effective": "07:40",
+        "justified": "",
+        "annotation": true,
+        "observation": "",
+        "unjustified": "00:20",
+        "sourceExtras": ""
+      },
+      "rawHash": "59a70522d06ef1feaf454fb5d4c6d2b773b463b278ab6f13c7ff4592ccc20790",
+      "sourceName": "Ponto_produçao_abr2026.htm",
+      "importId": "cmxiu3fwz00c408l25b6b5euk",
+      "intervals": [
+        {
+          "end": "11:58",
+          "start": "08:52",
+          "returned": false
+        },
+        {
+          "end": "17:32",
+          "start": "12:48",
+          "returned": false
+        }
+      ],
+      "kind": "NORMAL",
+      "morningOnly": false,
+      "justifiedMinutes": null,
+      "lunchMinutes": 30,
+      "lunchAfter": 0,
+      "scheduleStart": "09:00",
+      "scheduleEnd": "17:30",
+      "scheduleOverride": false,
+      "notes": "",
+      "status": "READY",
+      "calculation": {
+        "rule": "time-bank-v3-entry",
+        "debit": 20,
+        "delta": -20,
+        "credit": 0,
+        "worked": 470,
+        "ignored": 0,
+        "effective": 460,
+        "lunchActual": 50,
+        "lunchDeduction": 0,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -10,
+        "consideredIntervals": [
+          {
+            "end": "11:58",
+            "start": "09:00",
+            "returned": false
+          },
+          {
+            "end": "17:30",
+            "start": "12:48",
+            "returned": false
+          }
+        ]
+      },
+      "proposedMinutes": -20,
+      "approvedMinutes": 0,
+      "approvedAt": null,
+      "approvedById": null,
+      "approvedByName": null,
+      "revision": 5,
+      "createdAt": "2026-12-11T10:19:40.895Z",
+      "updatedAt": "2026-12-15T09:54:46.148Z"
+    },
+    "recalculated": {
+      "rule": "time-bank-v3-entry",
+      "worked": 470,
+      "lunchActual": 50,
+      "lunchDeduction": 0,
+      "effective": 460,
+      "credit": 0,
+      "debit": 20,
+      "ignored": 0,
+      "returnedMinutes": 0,
+      "delta": -20,
+      "scheduleAdjustment": -10,
+      "scheduleAdjusted": true,
+      "consideredIntervals": [
+        {
+          "start": "09:00",
+          "end": "11:58",
+          "returned": false
+        },
+        {
+          "start": "12:48",
+          "end": "17:30",
+          "returned": false
+        }
+      ]
+    }
+  },
+  {
+    "row": {
+      "id": "b804663a-8c76-4764-944b-cc415c710f50",
+      "userId": "cmqgg155t000z04l5cygkzh7j",
+      "day": "2026-07-15",
+      "raw": {
+        "row": 18,
+        "sheet": "HTM 67",
+        "report": {
+          "night": "",
+          "extras": {
+            "NAO AUTORIZADO": "",
+            "AGUARDA AUTORIZACAO": ""
+          },
+          "format": "HTM",
+          "present": "07:18",
+          "rawDate": "* 15/07/2026 (qua.)",
+          "sourceRow": 18,
+          "tolerance": "",
+          "dateMarked": true,
+          "department": "Produção",
+          "mealAllowance": "",
+          "currentBalance": "00:42",
+          "authorizedExtras": {
+            "FDS": "",
+            "1ªH": "",
+            "2ªH": "",
+            "NOITE": "",
+            "FERIADOS": ""
+          }
+        },
+        "punches": [
+          "07:54",
+          "12:01",
+          "12:28",
+          "15:39",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "absences": "",
+        "effective": "07:18",
+        "justified": "",
+        "annotation": true,
+        "observation": "",
+        "unjustified": "",
+        "sourceExtras": ""
+      },
+      "rawHash": "3253f9780149490bdd515eb0e2b274336197988c0d5cfd27cade83521660db2d",
+      "sourceName": "Ponto_Prod_jul.2026.htm",
+      "importId": "cmxiu5l0c00dz08jvgb2lhvvt",
+      "intervals": [
+        {
+          "end": "12:01",
+          "start": "07:54",
+          "returned": false
+        },
+        {
+          "end": "15:39",
+          "start": "12:28",
+          "returned": false
+        }
+      ],
+      "kind": "NORMAL",
+      "morningOnly": false,
+      "justifiedMinutes": null,
+      "lunchMinutes": 30,
+      "lunchAfter": 0,
+      "scheduleStart": "08:00",
+      "scheduleEnd": "16:30",
+      "scheduleOverride": false,
+      "notes": "",
+      "status": "READY",
+      "calculation": {
+        "rule": "time-bank-v3-entry",
+        "debit": 51,
+        "delta": -51,
+        "credit": 0,
+        "worked": 438,
+        "ignored": 0,
+        "effective": 429,
+        "lunchActual": 27,
+        "lunchDeduction": 3,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -6,
+        "consideredIntervals": [
+          {
+            "end": "12:01",
+            "start": "08:00",
+            "returned": false
+          },
+          {
+            "end": "15:39",
+            "start": "12:28",
+            "returned": false
+          }
+        ]
+      },
+      "proposedMinutes": -51,
+      "approvedMinutes": 0,
+      "approvedAt": null,
+      "approvedById": null,
+      "approvedByName": null,
+      "revision": 5,
+      "createdAt": "2026-12-11T10:21:18.278Z",
+      "updatedAt": "2026-12-15T09:57:23.903Z"
+    },
+    "recalculated": {
+      "rule": "time-bank-v3-entry",
+      "worked": 438,
+      "lunchActual": 27,
+      "lunchDeduction": 3,
+      "effective": 429,
+      "credit": 0,
+      "debit": 51,
+      "ignored": 0,
+      "returnedMinutes": 0,
+      "delta": -51,
+      "scheduleAdjustment": -6,
+      "scheduleAdjusted": true,
+      "consideredIntervals": [
+        {
+          "start": "08:00",
+          "end": "12:01",
+          "returned": false
+        },
+        {
+          "start": "12:28",
+          "end": "15:39",
+          "returned": false
+        }
+      ]
+    }
+  },
+  {
+    "row": {
+      "id": "db49b2b4-5500-45a3-abdc-501f9ab7500f",
+      "userId": "cmqgg155t000z04l5cygkzh7j",
+      "day": "2026-11-27",
+      "raw": {
+        "row": 239,
+        "sheet": "Sheet1",
+        "punches": [
+          "07:57",
+          "12:02",
+          "12:28",
+          "17:01",
+          "17:04",
+          "17:37",
+          "20:48",
+          "21:15"
+        ],
+        "absences": "",
+        "effective": "09:38",
+        "justified": "",
+        "annotation": false,
+        "observation": "",
+        "unjustified": "",
+        "sourceExtras": ""
+      },
+      "rawHash": "2a088603df8b767aee781f25b3e238fe761775c990b60d2feef2322e528d4cb9",
+      "sourceName": "iTIMEweb_20261211T091019677Z.xlsx",
+      "importId": "cmxn1syjl0000twv353sq62wi",
+      "intervals": [
+        {
+          "end": "12:02",
+          "start": "07:57",
+          "returned": false
+        },
+        {
+          "end": "17:01",
+          "start": "12:28",
+          "returned": false
+        },
+        {
+          "end": "17:37",
+          "start": "17:04",
+          "returned": true
+        },
+        {
+          "end": "21:15",
+          "start": "20:48",
+          "returned": true
+        }
+      ],
+      "kind": "NORMAL",
+      "morningOnly": false,
+      "justifiedMinutes": null,
+      "lunchMinutes": 30,
+      "lunchAfter": 0,
+      "scheduleStart": "08:00",
+      "scheduleEnd": "16:30",
+      "scheduleOverride": false,
+      "notes": "",
+      "status": "APPROVED",
+      "calculation": {
+        "rule": "time-bank-v3-entry",
+        "debit": 0,
+        "delta": 91,
+        "credit": 91,
+        "worked": 578,
+        "ignored": 0,
+        "effective": 571,
+        "lunchActual": 26,
+        "lunchDeduction": 4,
+        "returnedMinutes": 60,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -3,
+        "consideredIntervals": [
+          {
+            "end": "12:02",
+            "start": "08:00",
+            "returned": false
+          },
+          {
+            "end": "17:01",
+            "start": "12:28",
+            "returned": false
+          },
+          {
+            "end": "17:37",
+            "start": "17:04",
+            "returned": true
+          },
+          {
+            "end": "21:15",
+            "start": "20:48",
+            "returned": true
+          }
+        ]
+      },
+      "proposedMinutes": 91,
+      "approvedMinutes": 91,
+      "approvedAt": "2026-12-15T10:02:06.900Z",
+      "approvedById": "cmq0q7etd0000usv3c8qps25y",
+      "approvedByName": "Sérgio Cardoso",
+      "revision": 4,
+      "createdAt": "2026-12-14T09:10:25.259Z",
+      "updatedAt": "2026-12-15T10:02:06.909Z"
+    },
+    "recalculated": {
+      "rule": "time-bank-v3-entry",
+      "worked": 578,
+      "lunchActual": 26,
+      "lunchDeduction": 4,
+      "effective": 571,
+      "credit": 91,
+      "debit": 0,
+      "ignored": 0,
+      "returnedMinutes": 60,
+      "delta": 91,
+      "scheduleAdjustment": -3,
+      "scheduleAdjusted": true,
+      "consideredIntervals": [
+        {
+          "start": "08:00",
+          "end": "12:02",
+          "returned": false
+        },
+        {
+          "start": "12:28",
+          "end": "17:01",
+          "returned": false
+        },
+        {
+          "start": "17:04",
+          "end": "17:37",
+          "returned": true
+        },
+        {
+          "start": "20:48",
+          "end": "21:15",
+          "returned": true
+        }
+      ]
+    }
+  },
+  {
+    "row": {
+      "id": "f784ab1b-6f13-4d79-850a-273f3100f139",
+      "userId": "cmqgg155t000z04l5cygkzh7j",
+      "day": "2026-06-17",
+      "raw": {
+        "row": 18,
+        "sheet": "HTM 67",
+        "report": {
+          "night": "",
+          "extras": {
+            "NAO AUTORIZADO": "",
+            "AGUARDA AUTORIZACAO": ""
+          },
+          "format": "HTM",
+          "present": "07:21",
+          "rawDate": "* 17/06/2026 (qua.)",
+          "sourceRow": 18,
+          "tolerance": "",
+          "dateMarked": true,
+          "department": "Produção",
+          "mealAllowance": "",
+          "currentBalance": "",
+          "authorizedExtras": {
+            "FDS": "",
+            "1ªH": "",
+            "2ªH": "",
+            "NOITE": "",
+            "FERIADOS": ""
+          }
+        },
+        "punches": [
+          "07:54",
+          "12:02",
+          "12:27",
+          "15:40",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "absences": "",
+        "effective": "08:00",
+        "justified": "",
+        "annotation": true,
+        "observation": "",
+        "unjustified": "",
+        "sourceExtras": ""
+      },
+      "rawHash": "2719188393e922d51f5dd395ebad585e97791df4507741c8a50b10a434472592",
+      "sourceName": "Ponto_Produção_jun.2026.htm",
+      "importId": "cmxiu4xh0005h08jvhdx8fcpv",
+      "intervals": [
+        {
+          "end": "12:02",
+          "start": "07:54",
+          "returned": false
+        },
+        {
+          "end": "15:40",
+          "start": "12:27",
+          "returned": false
+        }
+      ],
+      "kind": "NORMAL",
+      "morningOnly": false,
+      "justifiedMinutes": null,
+      "lunchMinutes": 30,
+      "lunchAfter": 0,
+      "scheduleStart": "08:00",
+      "scheduleEnd": "16:30",
+      "scheduleOverride": false,
+      "notes": "",
+      "status": "READY",
+      "calculation": {
+        "rule": "time-bank-v3-entry",
+        "debit": 50,
+        "delta": -50,
+        "credit": 0,
+        "worked": 441,
+        "ignored": 0,
+        "effective": 430,
+        "lunchActual": 25,
+        "lunchDeduction": 5,
+        "returnedMinutes": 0,
+        "scheduleAdjusted": true,
+        "scheduleAdjustment": -6,
+        "consideredIntervals": [
+          {
+            "end": "12:02",
+            "start": "08:00",
+            "returned": false
+          },
+          {
+            "end": "15:40",
+            "start": "12:27",
+            "returned": false
+          }
+        ]
+      },
+      "proposedMinutes": -50,
+      "approvedMinutes": 0,
+      "approvedAt": null,
+      "approvedById": null,
+      "approvedByName": null,
+      "revision": 5,
+      "createdAt": "2026-12-11T10:20:51.253Z",
+      "updatedAt": "2026-12-15T09:55:39.145Z"
+    },
+    "recalculated": {
+      "rule": "time-bank-v3-entry",
+      "worked": 441,
+      "lunchActual": 25,
+      "lunchDeduction": 5,
+      "effective": 430,
+      "credit": 0,
+      "debit": 50,
+      "ignored": 0,
+      "returnedMinutes": 0,
+      "delta": -50,
+      "scheduleAdjustment": -6,
+      "scheduleAdjusted": true,
+      "consideredIntervals": [
+        {
+          "start": "08:00",
+          "end": "12:02",
+          "returned": false
+        },
+        {
+          "start": "12:27",
+          "end": "15:40",
+          "returned": false
+        }
+      ]
+    }
+  }
+]
