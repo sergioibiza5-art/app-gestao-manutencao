@@ -1,0 +1,52 @@
+{
+  "batch": "reopen-entry-exclusions-20261215",
+  "at": "2026-12-15T08:34:52.780Z",
+  "targetCount": 81,
+  "reopened": 81,
+  "alreadyPending": 0,
+  "previouslyReopened": 0,
+  "pendingNow": 81,
+  "moneyMovementChanges": 0,
+  "people": [
+    {
+      "name": "Catarina Moreira",
+      "code": "1030",
+      "targetDays": 41,
+      "reopened": 41,
+      "pendingNow": 41,
+      "balanceUnchanged": 0
+    },
+    {
+      "name": "Ana Maria Sousa",
+      "code": "1001",
+      "targetDays": 7,
+      "reopened": 7,
+      "pendingNow": 7,
+      "balanceUnchanged": 43
+    },
+    {
+      "name": "Nilza Cruz",
+      "code": "1016",
+      "targetDays": 17,
+      "reopened": 17,
+      "pendingNow": 17,
+      "balanceUnchanged": 913
+    },
+    {
+      "name": "Mafalda Costa",
+      "code": "50",
+      "targetDays": 15,
+      "reopened": 15,
+      "pendingNow": 15,
+      "balanceUnchanged": 1554
+    },
+    {
+      "name": "José Mauro",
+      "code": "17",
+      "targetDays": 1,
+      "reopened": 1,
+      "pendingNow": 1,
+      "balanceUnchanged": null
+    }
+  ]
+}
