@@ -1,0 +1,774 @@
+{
+  "at": "2026-12-15T09:11:20.689Z",
+  "approved": [
+    {
+      "name": "Catarina Moreira",
+      "day": "2026-10-03",
+      "before": 0,
+      "after": 0,
+      "difference": 0
+    },
+    {
+      "name": "Catarina Moreira",
+      "day": "2026-10-04",
+      "before": 0,
+      "after": 0,
+      "difference": 0
+    },
+    {
+      "name": "Catarina Moreira",
+      "day": "2026-10-05",
+      "before": 0,
+      "after": 0,
+      "difference": 0
+    },
+    {
+      "name": "Catarina Moreira",
+      "day": "2026-10-10",
+      "before": 0,
+      "after": 0,
+      "difference": 0
+    },
+    {
+      "name": "Catarina Moreira",
+      "day": "2026-10-11",
+      "before": 0,
+      "after": 0,
+      "difference": 0
+    },
+    {
+      "name": "Catarina Moreira",
+      "day": "2026-10-17",
+      "before": 0,
+      "after": 0,
+      "difference": 0
+    },
+    {
+      "name": "Catarina Moreira",
+      "day": "2026-10-18",
+      "before": 0,
+      "after": 0,
+      "difference": 0
+    },
+    {
+      "name": "Catarina Moreira",
+      "day": "2026-10-24",
+      "before": 0,
+      "after": 0,
+      "difference": 0
+    },
+    {
+      "name": "Catarina Moreira",
+      "day": "2026-10-25",
+      "before": 0,
+      "after": 0,
+      "difference": 0
+    },
+    {
+      "name": "Catarina Moreira",
+      "day": "2026-10-31",
+      "before": 0,
+      "after": 0,
+      "difference": 0
+    },
+    {
+      "name": "Nilza Cruz",
+      "day": "2026-05-04",
+      "before": 129,
+      "after": 122,
+      "difference": -7
+    },
+    {
+      "name": "Nilza Cruz",
+      "day": "2026-05-05",
+      "before": 103,
+      "after": 91,
+      "difference": -12
+    },
+    {
+      "name": "Nilza Cruz",
+      "day": "2026-05-06",
+      "before": 100,
+      "after": 96,
+      "difference": -4
+    },
+    {
+      "name": "Nilza Cruz",
+      "day": "2026-05-07",
+      "before": 95,
+      "after": 95,
+      "difference": 0
+    },
+    {
+      "name": "Nilza Cruz",
+      "day": "2026-05-08",
+      "before": 104,
+      "after": 91,
+      "difference": -13
+    },
+    {
+      "name": "Nilza Cruz",
+      "day": "2026-05-11",
+      "before": 98,
+      "after": 90,
+      "difference": -8
+    },
+    {
+      "name": "Nilza Cruz",
+      "day": "2026-05-12",
+      "before": 107,
+      "after": 99,
+      "difference": -8
+    },
+    {
+      "name": "Nilza Cruz",
+      "day": "2026-05-13",
+      "before": 94,
+      "after": 90,
+      "difference": -4
+    },
+    {
+      "name": "Nilza Cruz",
+      "day": "2026-05-14",
+      "before": 97,
+      "after": 91,
+      "difference": -6
+    },
+    {
+      "name": "Nilza Cruz",
+      "day": "2026-05-15",
+      "before": 100,
+      "after": 90,
+      "difference": -10
+    },
+    {
+      "name": "Nilza Cruz",
+      "day": "2026-05-16",
+      "before": 0,
+      "after": 0,
+      "difference": 0
+    },
+    {
+      "name": "Nilza Cruz",
+      "day": "2026-05-17",
+      "before": 0,
+      "after": 0,
+      "difference": 0
+    },
+    {
+      "name": "Nilza Cruz",
+      "day": "2026-05-18",
+      "before": 11,
+      "after": 0,
+      "difference": -11
+    },
+    {
+      "name": "Nilza Cruz",
+      "day": "2026-05-19",
+      "before": 10,
+      "after": 0,
+      "difference": -10
+    }
+  ],
+  "remaining": [
+    {
+      "id": "ab293224-7da9-4914-bab2-09ee67a46501",
+      "name": "Catarina Moreira",
+      "day": "2026-10-01",
+      "previous": 0,
+      "next": 0,
+      "schedule": [
+        null,
+        null
+      ],
+      "skip": "Dia útil sem picagens nem indicação de folga"
+    },
+    {
+      "id": "c4cc38dc-c520-4c6e-9836-6e0dd08aec88",
+      "name": "Catarina Moreira",
+      "day": "2026-10-02",
+      "previous": 0,
+      "next": 0,
+      "schedule": [
+        null,
+        null
+      ],
+      "skip": "Dia útil sem picagens nem indicação de folga"
+    },
+    {
+      "id": "ab5a4169-ddb0-4b2d-b665-c37c8e4cb45c",
+      "name": "Catarina Moreira",
+      "day": "2026-10-06",
+      "previous": 0,
+      "next": 0,
+      "schedule": [
+        null,
+        null
+      ],
+      "skip": "Dia útil sem picagens nem indicação de folga"
+    },
+    {
+      "id": "e399e6fa-1606-47dd-adc3-665633229956",
+      "name": "Catarina Moreira",
+      "day": "2026-10-07",
+      "previous": 0,
+      "next": 0,
+      "schedule": [
+        null,
+        null
+      ],
+      "skip": "Dia útil sem picagens nem indicação de folga"
+    },
+    {
+      "id": "cbb3724f-68ff-4e60-aec2-0eb2103b1b0b",
+      "name": "Catarina Moreira",
+      "day": "2026-10-08",
+      "previous": 0,
+      "next": 0,
+      "schedule": [
+        null,
+        null
+      ],
+      "skip": "Dia útil sem picagens nem indicação de folga"
+    },
+    {
+      "id": "65078823-9dae-44d0-b0f0-b90da116f885",
+      "name": "Catarina Moreira",
+      "day": "2026-10-09",
+      "previous": 0,
+      "next": 0,
+      "schedule": [
+        null,
+        null
+      ],
+      "skip": "Dia útil sem picagens nem indicação de folga"
+    },
+    {
+      "id": "5a69c07f-f0f7-4520-a06e-75d876ae8e03",
+      "name": "Catarina Moreira",
+      "day": "2026-10-12",
+      "previous": 0,
+      "next": 0,
+      "schedule": [
+        null,
+        null
+      ],
+      "skip": "Dia útil sem picagens nem indicação de folga"
+    },
+    {
+      "id": "6f61c75a-a43b-44b3-966c-393c7675faf5",
+      "name": "Catarina Moreira",
+      "day": "2026-10-13",
+      "previous": 0,
+      "next": 0,
+      "schedule": [
+        null,
+        null
+      ],
+      "skip": "Dia útil sem picagens nem indicação de folga"
+    },
+    {
+      "id": "290c1d20-b020-43f1-bbf1-353c98a3f31a",
+      "name": "Catarina Moreira",
+      "day": "2026-10-14",
+      "previous": 0,
+      "next": 0,
+      "schedule": [
+        null,
+        null
+      ],
+      "skip": "Dia útil sem picagens nem indicação de folga"
+    },
+    {
+      "id": "7b2535a0-d755-4a87-bc84-ae76f2c1cad1",
+      "name": "Catarina Moreira",
+      "day": "2026-10-15",
+      "previous": 0,
+      "next": 0,
+      "schedule": [
+        null,
+        null
+      ],
+      "skip": "Dia útil sem picagens nem indicação de folga"
+    },
+    {
+      "id": "f5e3395e-2534-4b8b-86b4-91fc41f44502",
+      "name": "Catarina Moreira",
+      "day": "2026-10-16",
+      "previous": 0,
+      "next": 0,
+      "schedule": [
+        null,
+        null
+      ],
+      "skip": "Dia útil sem picagens nem indicação de folga"
+    },
+    {
+      "id": "d8553e54-f348-40bf-84d8-cfcda10b43fb",
+      "name": "Catarina Moreira",
+      "day": "2026-10-19",
+      "previous": 0,
+      "next": 0,
+      "schedule": [
+        null,
+        null
+      ],
+      "skip": "Dia útil sem picagens nem indicação de folga"
+    },
+    {
+      "id": "571bf6cf-d5ad-4e5f-9d60-70cc37a376c1",
+      "name": "Catarina Moreira",
+      "day": "2026-10-20",
+      "previous": 0,
+      "next": 0,
+      "schedule": [
+        null,
+        null
+      ],
+      "skip": "Dia útil sem picagens nem indicação de folga"
+    },
+    {
+      "id": "246751ea-5874-497d-8be1-ef2be6b6f8de",
+      "name": "Catarina Moreira",
+      "day": "2026-10-21",
+      "previous": 0,
+      "next": 0,
+      "schedule": [
+        null,
+        null
+      ],
+      "skip": "Dia útil sem picagens nem indicação de folga"
+    },
+    {
+      "id": "1067de4e-870b-4ab7-8ad1-90873d9487be",
+      "name": "Catarina Moreira",
+      "day": "2026-10-22",
+      "previous": 0,
+      "next": 0,
+      "schedule": [
+        null,
+        null
+      ],
+      "skip": "Dia útil sem picagens nem indicação de folga"
+    },
+    {
+      "id": "90124255-e191-4c53-9e1e-5bb795a3904c",
+      "name": "Catarina Moreira",
+      "day": "2026-10-23",
+      "previous": 0,
+      "next": 0,
+      "schedule": [
+        null,
+        null
+      ],
+      "skip": "Dia útil sem picagens nem indicação de folga"
+    },
+    {
+      "id": "7b875a9b-dea8-494b-bd9a-38e4a3b1b1b3",
+      "name": "Catarina Moreira",
+      "day": "2026-10-26",
+      "previous": 0,
+      "next": 0,
+      "schedule": [
+        null,
+        null
+      ],
+      "skip": "Dia útil sem picagens nem indicação de folga"
+    },
+    {
+      "id": "9981e0c3-37d5-4146-8e01-0aee6d40eb56",
+      "name": "Catarina Moreira",
+      "day": "2026-10-27",
+      "previous": 0,
+      "next": 0,
+      "schedule": [
+        null,
+        null
+      ],
+      "skip": "Dia útil sem picagens nem indicação de folga"
+    },
+    {
+      "id": "6d48e103-01b3-4176-bb66-34db3240b471",
+      "name": "Catarina Moreira",
+      "day": "2026-10-28",
+      "previous": 0,
+      "next": 0,
+      "schedule": [
+        null,
+        null
+      ],
+      "skip": "Dia útil sem picagens nem indicação de folga"
+    },
+    {
+      "id": "61521e9e-3239-4d4c-b215-cd3632485d6d",
+      "name": "Catarina Moreira",
+      "day": "2026-10-29",
+      "previous": 0,
+      "next": 0,
+      "schedule": [
+        null,
+        null
+      ],
+      "skip": "Dia útil sem picagens nem indicação de folga"
+    },
+    {
+      "id": "6afd834f-b8d2-45b8-9c37-1b2454681129",
+      "name": "Catarina Moreira",
+      "day": "2026-10-30",
+      "previous": 0,
+      "next": 0,
+      "schedule": [
+        null,
+        null
+      ],
+      "skip": "Dia útil sem picagens nem indicação de folga"
+    },
+    {
+      "id": "ffe06130-7a60-46fb-aa5f-6205177d6d11",
+      "name": "Ana Maria Sousa",
+      "day": "2026-03-30",
+      "previous": 0,
+      "next": 0,
+      "schedule": [
+        "09:00",
+        "17:30"
+      ],
+      "skip": "Ausência justificada com picagens: falta confirmar a duração da ausência."
+    },
+    {
+      "id": "184c2ba8-9760-4b9f-ba0a-c8982dab4309",
+      "name": "Ana Maria Sousa",
+      "day": "2026-05-14",
+      "previous": 0,
+      "next": 0,
+      "schedule": [
+        "09:00",
+        "17:30"
+      ],
+      "skip": "Ausência justificada com picagens: falta confirmar a duração da ausência."
+    },
+    {
+      "id": "6800fd22-657d-4cad-b4e9-acb9a045dbf5",
+      "name": "Ana Maria Sousa",
+      "day": "2026-06-25",
+      "previous": 0,
+      "next": 0,
+      "schedule": [
+        "08:30",
+        "17:00"
+      ],
+      "skip": "Ausência justificada com picagens: falta confirmar a duração da ausência."
+    },
+    {
+      "id": "a9215eeb-7b34-4456-8e75-7736b760c9db",
+      "name": "Ana Maria Sousa",
+      "day": "2026-08-25",
+      "previous": 0,
+      "next": 0,
+      "schedule": [
+        "08:30",
+        "17:00"
+      ],
+      "skip": "Ausência justificada com picagens: falta confirmar a duração da ausência."
+    },
+    {
+      "id": "f8fc40c1-5c52-44dd-a420-1f58264ad96f",
+      "name": "Ana Maria Sousa",
+      "day": "2026-09-03",
+      "previous": 0,
+      "next": 0,
+      "schedule": [
+        "08:30",
+        "17:00"
+      ],
+      "skip": "Ausência justificada com picagens: falta confirmar a duração da ausência."
+    },
+    {
+      "id": "df24b2c9-18c8-49b0-b5d8-40d0f890dd5b",
+      "name": "Ana Maria Sousa",
+      "day": "2026-10-15",
+      "previous": 0,
+      "next": 0,
+      "schedule": [
+        "08:30",
+        "17:00"
+      ],
+      "skip": "Ausência justificada com picagens: falta confirmar a duração da ausência."
+    },
+    {
+      "id": "3e27dc18-743b-4003-a332-f2011b06e0f3",
+      "name": "Ana Maria Sousa",
+      "day": "2026-10-20",
+      "previous": 0,
+      "next": 0,
+      "schedule": [
+        "08:30",
+        "17:00"
+      ],
+      "skip": "Ausência justificada com picagens: falta confirmar a duração da ausência."
+    },
+    {
+      "id": "9a1c652a-b1d6-4aa1-aaf4-abd33746c88b",
+      "name": "Nilza Cruz",
+      "day": "2026-10-13",
+      "previous": 0,
+      "next": 0,
+      "schedule": [
+        "08:30",
+        "17:00"
+      ],
+      "skip": "Ausência justificada com picagens: falta confirmar a duração da ausência."
+    },
+    {
+      "id": "e6aafdc7-b010-4952-a39b-a84ecaa744e4",
+      "name": "Mafalda Costa",
+      "day": "2026-01-20",
+      "previous": 45,
+      "next": null,
+      "schedule": [
+        "08:00",
+        "17:00"
+      ],
+      "skip": "O primeiro período termina antes da entrada prevista. Confirma o horário ou marca esse período como extra separado."
+    },
+    {
+      "id": "fd18ccff-25da-4868-96bf-0ceed6d32f81",
+      "name": "Mafalda Costa",
+      "day": "2026-01-30",
+      "previous": 10,
+      "next": null,
+      "schedule": [
+        "08:00",
+        "17:00"
+      ],
+      "skip": "O primeiro período termina antes da entrada prevista. Confirma o horário ou marca esse período como extra separado."
+    },
+    {
+      "id": "2e92e8b1-931b-46c4-a778-d3655e91919d",
+      "name": "Mafalda Costa",
+      "day": "2026-02-12",
+      "previous": 71,
+      "next": null,
+      "schedule": [
+        "08:00",
+        "17:00"
+      ],
+      "skip": "O primeiro período termina antes da entrada prevista. Confirma o horário ou marca esse período como extra separado."
+    },
+    {
+      "id": "4d3b08ec-bd2a-4d6d-9092-f6202e7292c8",
+      "name": "Mafalda Costa",
+      "day": "2026-02-17",
+      "previous": 27,
+      "next": null,
+      "schedule": [
+        "08:00",
+        "17:00"
+      ],
+      "skip": "O primeiro período termina antes da entrada prevista. Confirma o horário ou marca esse período como extra separado."
+    },
+    {
+      "id": "c1efdb7d-3894-4a6e-b504-a4ced73ba77e",
+      "name": "Mafalda Costa",
+      "day": "2026-02-25",
+      "previous": -11,
+      "next": null,
+      "schedule": [
+        "08:00",
+        "17:00"
+      ],
+      "skip": "O primeiro período termina antes da entrada prevista. Confirma o horário ou marca esse período como extra separado."
+    },
+    {
+      "id": "01450632-beae-4bc5-9868-9aea3db2bf6a",
+      "name": "Mafalda Costa",
+      "day": "2026-03-05",
+      "previous": 58,
+      "next": null,
+      "schedule": [
+        "08:00",
+        "17:00"
+      ],
+      "skip": "O primeiro período termina antes da entrada prevista. Confirma o horário ou marca esse período como extra separado."
+    },
+    {
+      "id": "6156868d-c26c-437c-8ca2-6bd7a70edb90",
+      "name": "Mafalda Costa",
+      "day": "2026-03-26",
+      "previous": 60,
+      "next": null,
+      "schedule": [
+        "08:00",
+        "17:00"
+      ],
+      "skip": "O primeiro período termina antes da entrada prevista. Confirma o horário ou marca esse período como extra separado."
+    },
+    {
+      "id": "4a31edcb-13f1-4e3a-8c5a-63278d38bad4",
+      "name": "Mafalda Costa",
+      "day": "2026-03-31",
+      "previous": 55,
+      "next": null,
+      "schedule": [
+        "08:00",
+        "17:00"
+      ],
+      "skip": "O primeiro período termina antes da entrada prevista. Confirma o horário ou marca esse período como extra separado."
+    },
+    {
+      "id": "e1359e50-2c70-46e5-a8c8-b5b9af115049",
+      "name": "Mafalda Costa",
+      "day": "2026-04-07",
+      "previous": -18,
+      "next": null,
+      "schedule": [
+        "08:00",
+        "17:00"
+      ],
+      "skip": "O primeiro período termina antes da entrada prevista. Confirma o horário ou marca esse período como extra separado."
+    },
+    {
+      "id": "ca68700a-6595-423d-b687-0f5192980069",
+      "name": "Mafalda Costa",
+      "day": "2026-04-14",
+      "previous": 33,
+      "next": null,
+      "schedule": [
+        "08:00",
+        "17:00"
+      ],
+      "skip": "O primeiro período termina antes da entrada prevista. Confirma o horário ou marca esse período como extra separado."
+    },
+    {
+      "id": "b55e8e90-333d-4ff1-b0bb-35725f213077",
+      "name": "Mafalda Costa",
+      "day": "2026-04-16",
+      "previous": 78,
+      "next": null,
+      "schedule": [
+        "08:00",
+        "17:00"
+      ],
+      "skip": "O primeiro período termina antes da entrada prevista. Confirma o horário ou marca esse período como extra separado."
+    },
+    {
+      "id": "573be695-636f-4bdf-9593-338f9eadf579",
+      "name": "Mafalda Costa",
+      "day": "2026-05-04",
+      "previous": 39,
+      "next": null,
+      "schedule": [
+        "08:00",
+        "17:00"
+      ],
+      "skip": "O primeiro período termina antes da entrada prevista. Confirma o horário ou marca esse período como extra separado."
+    },
+    {
+      "id": "7724c0e9-7997-4dca-9362-b8b8425ca354",
+      "name": "Mafalda Costa",
+      "day": "2026-05-14",
+      "previous": 47,
+      "next": null,
+      "schedule": [
+        "08:00",
+        "17:00"
+      ],
+      "skip": "O primeiro período termina antes da entrada prevista. Confirma o horário ou marca esse período como extra separado."
+    },
+    {
+      "id": "c8d75688-00b7-425c-a3e6-5d259abebf01",
+      "name": "Mafalda Costa",
+      "day": "2026-05-19",
+      "previous": 42,
+      "next": null,
+      "schedule": [
+        "08:00",
+        "17:00"
+      ],
+      "skip": "O primeiro período termina antes da entrada prevista. Confirma o horário ou marca esse período como extra separado."
+    },
+    {
+      "id": "759f4871-878e-4f5e-a228-ba86e6c3571f",
+      "name": "Mafalda Costa",
+      "day": "2026-05-21",
+      "previous": 65,
+      "next": null,
+      "schedule": [
+        "08:00",
+        "17:00"
+      ],
+      "skip": "O primeiro período termina antes da entrada prevista. Confirma o horário ou marca esse período como extra separado."
+    },
+    {
+      "id": "3d19f292-9f0b-4426-b581-75e86d99a2ae",
+      "name": "José Mauro",
+      "day": "2026-06-19",
+      "previous": 0,
+      "next": 0,
+      "schedule": [
+        "08:00",
+        "17:00"
+      ],
+      "skip": "Ausência justificada com picagens: falta confirmar a duração da ausência."
+    }
+  ],
+  "balances": [
+    {
+      "userId": "cmqgfx40q000u04l5pcmzagix",
+      "before": {
+        "available": 43,
+        "approved": 18
+      },
+      "after": {
+        "available": 43,
+        "approved": 18
+      }
+    },
+    {
+      "userId": "cmx8q1tgc000008l060wtdf6z",
+      "before": {
+        "available": null,
+        "approved": 404
+      },
+      "after": {
+        "available": null,
+        "approved": 404
+      }
+    },
+    {
+      "userId": "cmwkgic4g000608kuz2tqepbl",
+      "before": {
+        "available": 1554,
+        "approved": -1421
+      },
+      "after": {
+        "available": 1554,
+        "approved": -1421
+      }
+    },
+    {
+      "userId": "cmwkfy7jo000k07l5vlo693f8",
+      "before": {
+        "available": 913,
+        "approved": 913
+      },
+      "after": {
+        "available": 820,
+        "approved": 820
+      }
+    },
+    {
+      "userId": "cmqgfv5jz000k04l57oc56lgq",
+      "before": {
+        "available": 17,
+        "approved": 17
+      },
+      "after": {
+        "available": 17,
+        "approved": 17
+      }
+    }
+  ],
+  "preservedOldMovements": true,
+  "preservedProfiles": true
+}
