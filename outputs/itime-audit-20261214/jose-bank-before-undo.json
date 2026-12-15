@@ -1,0 +1,2737 @@
+{
+  "at": "2026-12-14T15:21:28.012Z",
+  "people": [
+    {
+      "id": "cmx8q1tgc000008l060wtdf6z",
+      "name": "José Mauro",
+      "attendanceCode": "17",
+      "department": {
+        "name": "Imagem e comunicação"
+      },
+      "timeBankProfile": {
+        "id": "cmxj42556018608l3g7fgejvl",
+        "userId": "cmx8q1tgc000008l060wtdf6z",
+        "lunchMinutes": 60,
+        "workSchedules": [
+          {
+            "end": "17:00",
+            "from": "2026-01-01",
+            "start": "08:00"
+          }
+        ],
+        "openingThrough": "2026-10-30",
+        "openingMinutes": 0,
+        "revision": 3,
+        "updatedAt": "2026-12-14T15:19:46.835Z"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "cmxnf57tu000108lcms1xjhny",
+      "userId": "cmx8q1tgc000008l060wtdf6z",
+      "dayId": null,
+      "action": "Saldo anterior definido",
+      "reason": "não tem saldo",
+      "actorId": "cmq0q7etd0000usv3c8qps25y",
+      "actorName": "Sérgio Cardoso",
+      "before": {
+        "id": "cmxj42556018608l3g7fgejvl",
+        "userId": "cmx8q1tgc000008l060wtdf6z",
+        "revision": 2,
+        "updatedAt": "2026-12-14T15:18:45.058Z",
+        "lunchMinutes": 60,
+        "workSchedules": [
+          {
+            "end": "17:00",
+            "from": "2026-01-01",
+            "start": "08:00"
+          }
+        ],
+        "openingMinutes": null,
+        "openingThrough": null
+      },
+      "after": {
+        "id": "cmxj42556018608l3g7fgejvl",
+        "userId": "cmx8q1tgc000008l060wtdf6z",
+        "revision": 3,
+        "updatedAt": "2026-12-14T15:19:46.835Z",
+        "lunchMinutes": 60,
+        "workSchedules": [
+          {
+            "end": "17:00",
+            "from": "2026-01-01",
+            "start": "08:00"
+          }
+        ],
+        "openingMinutes": 0,
+        "openingThrough": "2026-10-30"
+      },
+      "createdAt": "2026-12-14T15:19:46.914Z"
+    },
+    {
+      "id": "cmxnf3w5v000007l9fib6gk53",
+      "userId": "cmx8q1tgc000008l060wtdf6z",
+      "dayId": null,
+      "action": "Horário habitual definido",
+      "reason": "Definição do horário habitual do funcionário",
+      "actorId": "cmq0q7etd0000usv3c8qps25y",
+      "actorName": "Sérgio Cardoso",
+      "before": {
+        "id": "cmxj42556018608l3g7fgejvl",
+        "userId": "cmx8q1tgc000008l060wtdf6z",
+        "revision": 1,
+        "updatedAt": "2026-12-11T14:58:22.986Z",
+        "lunchMinutes": 60,
+        "workSchedules": null,
+        "openingMinutes": null,
+        "openingThrough": null
+      },
+      "after": {
+        "id": "cmxj42556018608l3g7fgejvl",
+        "userId": "cmx8q1tgc000008l060wtdf6z",
+        "revision": 2,
+        "updatedAt": "2026-12-14T15:18:45.058Z",
+        "lunchMinutes": 60,
+        "workSchedules": [
+          {
+            "end": "17:00",
+            "from": "2026-01-01",
+            "start": "08:00"
+          }
+        ],
+        "openingMinutes": null,
+        "openingThrough": null
+      },
+      "createdAt": "2026-12-14T15:18:45.139Z"
+    },
+    {
+      "id": "cmxj4j8y9003l08l1ygv7q1lo",
+      "userId": "cmx8q1tgc000008l060wtdf6z",
+      "dayId": "6a02d97c-b59f-41ca-bb56-593988614c65",
+      "action": "Dia aprovado",
+      "reason": "Validação do crédito e débito diários",
+      "actorId": "cmq0q7etd0000usv3c8qps25y",
+      "actorName": "Sérgio Cardoso",
+      "before": {
+        "id": "6a02d97c-b59f-41ca-bb56-593988614c65",
+        "day": "2026-04-17",
+        "raw": {
+          "row": 20,
+          "sheet": "HTM 17",
+          "report": {
+            "night": "",
+            "extras": {
+              "NAO AUTORIZADO": "",
+              "AGUARDA AUTORIZACAO": ""
+            },
+            "format": "HTM",
+            "present": "07:59",
+            "rawDate": "* 17/04/2026 (sex.)",
+            "sourceRow": 20,
+            "tolerance": "",
+            "dateMarked": true,
+            "department": "Im. e Com.",
+            "mealAllowance": "",
+            "currentBalance": "",
+            "authorizedExtras": {
+              "FDS": "",
+              "1ªH": "",
+              "2ªH": "",
+              "NOITE": "",
+              "FERIADOS": ""
+            }
+          },
+          "punches": [
+            "08:33",
+            "12:52",
+            "13:27",
+            "17:07",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "absences": "",
+          "effective": "07:59",
+          "justified": "",
+          "annotation": true,
+          "observation": "",
+          "unjustified": "00:01",
+          "sourceExtras": ""
+        },
+        "kind": "NORMAL",
+        "notes": "",
+        "status": "READY",
+        "userId": "cmx8q1tgc000008l060wtdf6z",
+        "rawHash": "3f15b7badc56790e68cae34f528e5048d528197f1dcae6fcf1c417020c67ffdf",
+        "importId": "cmxj41s4300xc08l3z7z0gnoc",
+        "revision": 3,
+        "createdAt": "2026-12-11T14:58:13.211Z",
+        "intervals": [
+          {
+            "end": "12:52",
+            "start": "08:33",
+            "returned": false
+          },
+          {
+            "end": "17:07",
+            "start": "13:27",
+            "returned": false
+          }
+        ],
+        "updatedAt": "2026-12-11T15:10:40.818Z",
+        "approvedAt": null,
+        "lunchAfter": 0,
+        "sourceName": "Ponto_imag.com_abr.2026.htm",
+        "calculation": {
+          "rule": "time-bank-v1",
+          "debit": 26,
+          "delta": -26,
+          "credit": 0,
+          "worked": 479,
+          "ignored": 0,
+          "effective": 454,
+          "lunchActual": 35,
+          "lunchDeduction": 25,
+          "returnedMinutes": 0
+        },
+        "morningOnly": false,
+        "approvedById": null,
+        "lunchMinutes": 60,
+        "approvedByName": null,
+        "approvedMinutes": 0,
+        "proposedMinutes": -26,
+        "justifiedMinutes": null
+      },
+      "after": {
+        "id": "6a02d97c-b59f-41ca-bb56-593988614c65",
+        "day": "2026-04-17",
+        "raw": {
+          "row": 20,
+          "sheet": "HTM 17",
+          "report": {
+            "night": "",
+            "extras": {
+              "NAO AUTORIZADO": "",
+              "AGUARDA AUTORIZACAO": ""
+            },
+            "format": "HTM",
+            "present": "07:59",
+            "rawDate": "* 17/04/2026 (sex.)",
+            "sourceRow": 20,
+            "tolerance": "",
+            "dateMarked": true,
+            "department": "Im. e Com.",
+            "mealAllowance": "",
+            "currentBalance": "",
+            "authorizedExtras": {
+              "FDS": "",
+              "1ªH": "",
+              "2ªH": "",
+              "NOITE": "",
+              "FERIADOS": ""
+            }
+          },
+          "punches": [
+            "08:33",
+            "12:52",
+            "13:27",
+            "17:07",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "absences": "",
+          "effective": "07:59",
+          "justified": "",
+          "annotation": true,
+          "observation": "",
+          "unjustified": "00:01",
+          "sourceExtras": ""
+        },
+        "kind": "NORMAL",
+        "notes": "",
+        "status": "APPROVED",
+        "userId": "cmx8q1tgc000008l060wtdf6z",
+        "rawHash": "3f15b7badc56790e68cae34f528e5048d528197f1dcae6fcf1c417020c67ffdf",
+        "importId": "cmxj41s4300xc08l3z7z0gnoc",
+        "revision": 4,
+        "createdAt": "2026-12-11T14:58:13.211Z",
+        "intervals": [
+          {
+            "end": "12:52",
+            "start": "08:33",
+            "returned": false
+          },
+          {
+            "end": "17:07",
+            "start": "13:27",
+            "returned": false
+          }
+        ],
+        "updatedAt": "2026-12-11T15:11:40.919Z",
+        "approvedAt": "2026-12-11T15:11:40.918Z",
+        "lunchAfter": 0,
+        "sourceName": "Ponto_imag.com_abr.2026.htm",
+        "calculation": {
+          "rule": "time-bank-v1",
+          "debit": 26,
+          "delta": -26,
+          "credit": 0,
+          "worked": 479,
+          "ignored": 0,
+          "effective": 454,
+          "lunchActual": 35,
+          "lunchDeduction": 25,
+          "returnedMinutes": 0
+        },
+        "morningOnly": false,
+        "approvedById": "cmq0q7etd0000usv3c8qps25y",
+        "lunchMinutes": 60,
+        "approvedByName": "Sérgio Cardoso",
+        "approvedMinutes": -26,
+        "proposedMinutes": -26,
+        "justifiedMinutes": null
+      },
+      "createdAt": "2026-12-11T15:11:41.073Z"
+    },
+    {
+      "id": "cmxj4j1a8003j08l1rw5kqlgp",
+      "userId": "cmx8q1tgc000008l060wtdf6z",
+      "dayId": "c5791ecf-21d5-42d8-82bd-20d2f3c49ba5",
+      "action": "Dia aprovado",
+      "reason": "Validação do crédito e débito diários",
+      "actorId": "cmq0q7etd0000usv3c8qps25y",
+      "actorName": "Sérgio Cardoso",
+      "before": {
+        "id": "c5791ecf-21d5-42d8-82bd-20d2f3c49ba5",
+        "day": "2026-04-24",
+        "raw": {
+          "row": 27,
+          "sheet": "HTM 17",
+          "report": {
+            "night": "",
+            "extras": {
+              "NAO AUTORIZADO": "",
+              "AGUARDA AUTORIZACAO": ""
+            },
+            "format": "HTM",
+            "present": "07:54",
+            "rawDate": "* 24/04/2026 (sex.)",
+            "sourceRow": 27,
+            "tolerance": "",
+            "dateMarked": true,
+            "department": "Im. e Com.",
+            "mealAllowance": "",
+            "currentBalance": "",
+            "authorizedExtras": {
+              "FDS": "",
+              "1ªH": "",
+              "2ªH": "",
+              "NOITE": "",
+              "FERIADOS": ""
+            }
+          },
+          "punches": [
+            "08:39",
+            "12:50",
+            "13:33",
+            "17:16",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "absences": "",
+          "effective": "07:54",
+          "justified": "",
+          "annotation": true,
+          "observation": "",
+          "unjustified": "00:06",
+          "sourceExtras": ""
+        },
+        "kind": "NORMAL",
+        "notes": "",
+        "status": "READY",
+        "userId": "cmx8q1tgc000008l060wtdf6z",
+        "rawHash": "ed81a56cc5c9cf2cebba19c35dfcc0f9a5923dd9bf324fe7e9a35dfb72268517",
+        "importId": "cmxj41s4300xc08l3z7z0gnoc",
+        "revision": 3,
+        "createdAt": "2026-12-11T14:58:13.211Z",
+        "intervals": [
+          {
+            "end": "12:50",
+            "start": "08:39",
+            "returned": false
+          },
+          {
+            "end": "17:16",
+            "start": "13:33",
+            "returned": false
+          }
+        ],
+        "updatedAt": "2026-12-11T15:10:21.877Z",
+        "approvedAt": null,
+        "lunchAfter": 0,
+        "sourceName": "Ponto_imag.com_abr.2026.htm",
+        "calculation": {
+          "rule": "time-bank-v1",
+          "debit": 23,
+          "delta": -23,
+          "credit": 0,
+          "worked": 474,
+          "ignored": 0,
+          "effective": 457,
+          "lunchActual": 43,
+          "lunchDeduction": 17,
+          "returnedMinutes": 0
+        },
+        "morningOnly": false,
+        "approvedById": null,
+        "lunchMinutes": 60,
+        "approvedByName": null,
+        "approvedMinutes": 0,
+        "proposedMinutes": -23,
+        "justifiedMinutes": null
+      },
+      "after": {
+        "id": "c5791ecf-21d5-42d8-82bd-20d2f3c49ba5",
+        "day": "2026-04-24",
+        "raw": {
+          "row": 27,
+          "sheet": "HTM 17",
+          "report": {
+            "night": "",
+            "extras": {
+              "NAO AUTORIZADO": "",
+              "AGUARDA AUTORIZACAO": ""
+            },
+            "format": "HTM",
+            "present": "07:54",
+            "rawDate": "* 24/04/2026 (sex.)",
+            "sourceRow": 27,
+            "tolerance": "",
+            "dateMarked": true,
+            "department": "Im. e Com.",
+            "mealAllowance": "",
+            "currentBalance": "",
+            "authorizedExtras": {
+              "FDS": "",
+              "1ªH": "",
+              "2ªH": "",
+              "NOITE": "",
+              "FERIADOS": ""
+            }
+          },
+          "punches": [
+            "08:39",
+            "12:50",
+            "13:33",
+            "17:16",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "absences": "",
+          "effective": "07:54",
+          "justified": "",
+          "annotation": true,
+          "observation": "",
+          "unjustified": "00:06",
+          "sourceExtras": ""
+        },
+        "kind": "NORMAL",
+        "notes": "",
+        "status": "APPROVED",
+        "userId": "cmx8q1tgc000008l060wtdf6z",
+        "rawHash": "ed81a56cc5c9cf2cebba19c35dfcc0f9a5923dd9bf324fe7e9a35dfb72268517",
+        "importId": "cmxj41s4300xc08l3z7z0gnoc",
+        "revision": 4,
+        "createdAt": "2026-12-11T14:58:13.211Z",
+        "intervals": [
+          {
+            "end": "12:50",
+            "start": "08:39",
+            "returned": false
+          },
+          {
+            "end": "17:16",
+            "start": "13:33",
+            "returned": false
+          }
+        ],
+        "updatedAt": "2026-12-11T15:11:30.984Z",
+        "approvedAt": "2026-12-11T15:11:30.984Z",
+        "lunchAfter": 0,
+        "sourceName": "Ponto_imag.com_abr.2026.htm",
+        "calculation": {
+          "rule": "time-bank-v1",
+          "debit": 23,
+          "delta": -23,
+          "credit": 0,
+          "worked": 474,
+          "ignored": 0,
+          "effective": 457,
+          "lunchActual": 43,
+          "lunchDeduction": 17,
+          "returnedMinutes": 0
+        },
+        "morningOnly": false,
+        "approvedById": "cmq0q7etd0000usv3c8qps25y",
+        "lunchMinutes": 60,
+        "approvedByName": "Sérgio Cardoso",
+        "approvedMinutes": -23,
+        "proposedMinutes": -23,
+        "justifiedMinutes": null
+      },
+      "createdAt": "2026-12-11T15:11:31.136Z"
+    },
+    {
+      "id": "cmxj4j13v003h08l1gkf90hun",
+      "userId": "cmx8q1tgc000008l060wtdf6z",
+      "dayId": "450aa369-677b-4d3a-8115-2309fb3f82b4",
+      "action": "Dia aprovado",
+      "reason": "Validação do crédito e débito diários",
+      "actorId": "cmq0q7etd0000usv3c8qps25y",
+      "actorName": "Sérgio Cardoso",
+      "before": {
+        "id": "450aa369-677b-4d3a-8115-2309fb3f82b4",
+        "day": "2026-07-15",
+        "raw": {
+          "row": 18,
+          "sheet": "HTM 17",
+          "report": {
+            "night": "",
+            "extras": {
+              "NAO AUTORIZADO": "",
+              "AGUARDA AUTORIZACAO": ""
+            },
+            "format": "HTM",
+            "present": "08:17",
+            "rawDate": "15/07/2026 (qua.)",
+            "sourceRow": 18,
+            "tolerance": "00:03",
+            "dateMarked": false,
+            "department": "Im. e Com.",
+            "mealAllowance": "",
+            "currentBalance": "00:12",
+            "authorizedExtras": {
+              "FDS": "",
+              "1ªH": "",
+              "2ªH": "",
+              "NOITE": "",
+              "FERIADOS": ""
+            }
+          },
+          "punches": [
+            "08:03",
+            "13:01",
+            "13:43",
+            "17:02",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "absences": "",
+          "effective": "08:00",
+          "justified": "",
+          "annotation": false,
+          "observation": "",
+          "unjustified": "",
+          "sourceExtras": ""
+        },
+        "kind": "NORMAL",
+        "notes": "",
+        "status": "READY",
+        "userId": "cmx8q1tgc000008l060wtdf6z",
+        "rawHash": "f3cd5edcf762d866d5fc8150f2bacb4c8d870001580fdd3e0a35468cc0bd3016",
+        "importId": "cmxj41s4300xc08l3z7z0gnoc",
+        "revision": 3,
+        "createdAt": "2026-12-11T14:58:12.674Z",
+        "intervals": [
+          {
+            "end": "13:01",
+            "start": "08:03",
+            "returned": false
+          },
+          {
+            "end": "17:02",
+            "start": "13:43",
+            "returned": false
+          }
+        ],
+        "updatedAt": "2026-12-11T15:10:06.841Z",
+        "approvedAt": null,
+        "lunchAfter": 0,
+        "sourceName": "Ponto_Imag e Com_jul2026.htm",
+        "calculation": {
+          "rule": "time-bank-v1",
+          "debit": 1,
+          "delta": -1,
+          "credit": 0,
+          "worked": 497,
+          "ignored": 0,
+          "effective": 479,
+          "lunchActual": 42,
+          "lunchDeduction": 18,
+          "returnedMinutes": 0
+        },
+        "morningOnly": false,
+        "approvedById": null,
+        "lunchMinutes": 60,
+        "approvedByName": null,
+        "approvedMinutes": 0,
+        "proposedMinutes": -1,
+        "justifiedMinutes": null
+      },
+      "after": {
+        "id": "450aa369-677b-4d3a-8115-2309fb3f82b4",
+        "day": "2026-07-15",
+        "raw": {
+          "row": 18,
+          "sheet": "HTM 17",
+          "report": {
+            "night": "",
+            "extras": {
+              "NAO AUTORIZADO": "",
+              "AGUARDA AUTORIZACAO": ""
+            },
+            "format": "HTM",
+            "present": "08:17",
+            "rawDate": "15/07/2026 (qua.)",
+            "sourceRow": 18,
+            "tolerance": "00:03",
+            "dateMarked": false,
+            "department": "Im. e Com.",
+            "mealAllowance": "",
+            "currentBalance": "00:12",
+            "authorizedExtras": {
+              "FDS": "",
+              "1ªH": "",
+              "2ªH": "",
+              "NOITE": "",
+              "FERIADOS": ""
+            }
+          },
+          "punches": [
+            "08:03",
+            "13:01",
+            "13:43",
+            "17:02",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "absences": "",
+          "effective": "08:00",
+          "justified": "",
+          "annotation": false,
+          "observation": "",
+          "unjustified": "",
+          "sourceExtras": ""
+        },
+        "kind": "NORMAL",
+        "notes": "",
+        "status": "APPROVED",
+        "userId": "cmx8q1tgc000008l060wtdf6z",
+        "rawHash": "f3cd5edcf762d866d5fc8150f2bacb4c8d870001580fdd3e0a35468cc0bd3016",
+        "importId": "cmxj41s4300xc08l3z7z0gnoc",
+        "revision": 4,
+        "createdAt": "2026-12-11T14:58:12.674Z",
+        "intervals": [
+          {
+            "end": "13:01",
+            "start": "08:03",
+            "returned": false
+          },
+          {
+            "end": "17:02",
+            "start": "13:43",
+            "returned": false
+          }
+        ],
+        "updatedAt": "2026-12-11T15:11:30.756Z",
+        "approvedAt": "2026-12-11T15:11:30.755Z",
+        "lunchAfter": 0,
+        "sourceName": "Ponto_Imag e Com_jul2026.htm",
+        "calculation": {
+          "rule": "time-bank-v1",
+          "debit": 1,
+          "delta": -1,
+          "credit": 0,
+          "worked": 497,
+          "ignored": 0,
+          "effective": 479,
+          "lunchActual": 42,
+          "lunchDeduction": 18,
+          "returnedMinutes": 0
+        },
+        "morningOnly": false,
+        "approvedById": "cmq0q7etd0000usv3c8qps25y",
+        "lunchMinutes": 60,
+        "approvedByName": "Sérgio Cardoso",
+        "approvedMinutes": -1,
+        "proposedMinutes": -1,
+        "justifiedMinutes": null
+      },
+      "createdAt": "2026-12-11T15:11:30.907Z"
+    },
+    {
+      "id": "cmxj4j0xj003f08l1t8825pe1",
+      "userId": "cmx8q1tgc000008l060wtdf6z",
+      "dayId": "93823f80-b43b-4ce2-9833-8baeac5b96df",
+      "action": "Dia aprovado",
+      "reason": "Validação do crédito e débito diários",
+      "actorId": "cmq0q7etd0000usv3c8qps25y",
+      "actorName": "Sérgio Cardoso",
+      "before": {
+        "id": "93823f80-b43b-4ce2-9833-8baeac5b96df",
+        "day": "2026-09-07",
+        "raw": {
+          "row": 10,
+          "sheet": "HTM 17",
+          "report": {
+            "night": "",
+            "extras": {
+              "NAO AUTORIZADO": "",
+              "AGUARDA AUTORIZACAO": ""
+            },
+            "format": "HTM",
+            "present": "07:59",
+            "rawDate": "07/09/2026 (seg.)",
+            "sourceRow": 10,
+            "tolerance": "00:09",
+            "dateMarked": false,
+            "department": "Im. e Com.",
+            "mealAllowance": "",
+            "currentBalance": "",
+            "authorizedExtras": {
+              "FDS": "",
+              "1ªH": "",
+              "2ªH": "",
+              "NOITE": "",
+              "FERIADOS": ""
+            }
+          },
+          "punches": [
+            "08:09",
+            "12:54",
+            "13:56",
+            "17:10",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "absences": "",
+          "effective": "08:00",
+          "justified": "",
+          "annotation": false,
+          "observation": "",
+          "unjustified": "",
+          "sourceExtras": ""
+        },
+        "kind": "NORMAL",
+        "notes": "",
+        "status": "READY",
+        "userId": "cmx8q1tgc000008l060wtdf6z",
+        "rawHash": "86ce88b2db298e92f5a4abc3779eb46e510445eb3ab24233020789bb234d7f72",
+        "importId": "cmxj41s4300xc08l3z7z0gnoc",
+        "revision": 3,
+        "createdAt": "2026-12-11T14:58:12.674Z",
+        "intervals": [
+          {
+            "end": "12:54",
+            "start": "08:09",
+            "returned": false
+          },
+          {
+            "end": "17:10",
+            "start": "13:56",
+            "returned": false
+          }
+        ],
+        "updatedAt": "2026-12-11T15:09:46.780Z",
+        "approvedAt": null,
+        "lunchAfter": 0,
+        "sourceName": "Ponto_Imag Com_set2026.htm",
+        "calculation": {
+          "rule": "time-bank-v1",
+          "debit": 1,
+          "delta": -1,
+          "credit": 0,
+          "worked": 479,
+          "ignored": 0,
+          "effective": 479,
+          "lunchActual": 62,
+          "lunchDeduction": 0,
+          "returnedMinutes": 0
+        },
+        "morningOnly": false,
+        "approvedById": null,
+        "lunchMinutes": 60,
+        "approvedByName": null,
+        "approvedMinutes": 0,
+        "proposedMinutes": -1,
+        "justifiedMinutes": null
+      },
+      "after": {
+        "id": "93823f80-b43b-4ce2-9833-8baeac5b96df",
+        "day": "2026-09-07",
+        "raw": {
+          "row": 10,
+          "sheet": "HTM 17",
+          "report": {
+            "night": "",
+            "extras": {
+              "NAO AUTORIZADO": "",
+              "AGUARDA AUTORIZACAO": ""
+            },
+            "format": "HTM",
+            "present": "07:59",
+            "rawDate": "07/09/2026 (seg.)",
+            "sourceRow": 10,
+            "tolerance": "00:09",
+            "dateMarked": false,
+            "department": "Im. e Com.",
+            "mealAllowance": "",
+            "currentBalance": "",
+            "authorizedExtras": {
+              "FDS": "",
+              "1ªH": "",
+              "2ªH": "",
+              "NOITE": "",
+              "FERIADOS": ""
+            }
+          },
+          "punches": [
+            "08:09",
+            "12:54",
+            "13:56",
+            "17:10",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "absences": "",
+          "effective": "08:00",
+          "justified": "",
+          "annotation": false,
+          "observation": "",
+          "unjustified": "",
+          "sourceExtras": ""
+        },
+        "kind": "NORMAL",
+        "notes": "",
+        "status": "APPROVED",
+        "userId": "cmx8q1tgc000008l060wtdf6z",
+        "rawHash": "86ce88b2db298e92f5a4abc3779eb46e510445eb3ab24233020789bb234d7f72",
+        "importId": "cmxj41s4300xc08l3z7z0gnoc",
+        "revision": 4,
+        "createdAt": "2026-12-11T14:58:12.674Z",
+        "intervals": [
+          {
+            "end": "12:54",
+            "start": "08:09",
+            "returned": false
+          },
+          {
+            "end": "17:10",
+            "start": "13:56",
+            "returned": false
+          }
+        ],
+        "updatedAt": "2026-12-11T15:11:30.528Z",
+        "approvedAt": "2026-12-11T15:11:30.527Z",
+        "lunchAfter": 0,
+        "sourceName": "Ponto_Imag Com_set2026.htm",
+        "calculation": {
+          "rule": "time-bank-v1",
+          "debit": 1,
+          "delta": -1,
+          "credit": 0,
+          "worked": 479,
+          "ignored": 0,
+          "effective": 479,
+          "lunchActual": 62,
+          "lunchDeduction": 0,
+          "returnedMinutes": 0
+        },
+        "morningOnly": false,
+        "approvedById": "cmq0q7etd0000usv3c8qps25y",
+        "lunchMinutes": 60,
+        "approvedByName": "Sérgio Cardoso",
+        "approvedMinutes": -1,
+        "proposedMinutes": -1,
+        "justifiedMinutes": null
+      },
+      "createdAt": "2026-12-11T15:11:30.679Z"
+    },
+    {
+      "id": "cmxj4j0r7003d08l1i3z2yqar",
+      "userId": "cmx8q1tgc000008l060wtdf6z",
+      "dayId": "9efa3516-a884-4c85-af63-481c5003b471",
+      "action": "Dia aprovado",
+      "reason": "Validação do crédito e débito diários",
+      "actorId": "cmq0q7etd0000usv3c8qps25y",
+      "actorName": "Sérgio Cardoso",
+      "before": {
+        "id": "9efa3516-a884-4c85-af63-481c5003b471",
+        "day": "2026-07-17",
+        "raw": {
+          "row": 20,
+          "sheet": "HTM 17",
+          "report": {
+            "night": "",
+            "extras": {
+              "NAO AUTORIZADO": "",
+              "AGUARDA AUTORIZACAO": ""
+            },
+            "format": "HTM",
+            "present": "07:58",
+            "rawDate": "17/07/2026 (sex.)",
+            "sourceRow": 20,
+            "tolerance": "00:09",
+            "dateMarked": false,
+            "department": "Im. e Com.",
+            "mealAllowance": "",
+            "currentBalance": "",
+            "authorizedExtras": {
+              "FDS": "",
+              "1ªH": "",
+              "2ªH": "",
+              "NOITE": "",
+              "FERIADOS": ""
+            }
+          },
+          "punches": [
+            "08:09",
+            "13:04",
+            "14:22",
+            "17:25",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "absences": "",
+          "effective": "08:00",
+          "justified": "",
+          "annotation": false,
+          "observation": "",
+          "unjustified": "",
+          "sourceExtras": ""
+        },
+        "kind": "NORMAL",
+        "notes": "",
+        "status": "READY",
+        "userId": "cmx8q1tgc000008l060wtdf6z",
+        "rawHash": "3e8c948a282e37f9db5f67ff2c02dacfc078ec88abb96152dbf19982f24f9f2d",
+        "importId": "cmxj41s4300xc08l3z7z0gnoc",
+        "revision": 3,
+        "createdAt": "2026-12-11T14:58:12.674Z",
+        "intervals": [
+          {
+            "end": "13:04",
+            "start": "08:09",
+            "returned": false
+          },
+          {
+            "end": "17:25",
+            "start": "14:22",
+            "returned": false
+          }
+        ],
+        "updatedAt": "2026-12-11T15:10:01.824Z",
+        "approvedAt": null,
+        "lunchAfter": 0,
+        "sourceName": "Ponto_Imag e Com_jul2026.htm",
+        "calculation": {
+          "rule": "time-bank-v1",
+          "debit": 2,
+          "delta": -2,
+          "credit": 0,
+          "worked": 478,
+          "ignored": 0,
+          "effective": 478,
+          "lunchActual": 78,
+          "lunchDeduction": 0,
+          "returnedMinutes": 0
+        },
+        "morningOnly": false,
+        "approvedById": null,
+        "lunchMinutes": 60,
+        "approvedByName": null,
+        "approvedMinutes": 0,
+        "proposedMinutes": -2,
+        "justifiedMinutes": null
+      },
+      "after": {
+        "id": "9efa3516-a884-4c85-af63-481c5003b471",
+        "day": "2026-07-17",
+        "raw": {
+          "row": 20,
+          "sheet": "HTM 17",
+          "report": {
+            "night": "",
+            "extras": {
+              "NAO AUTORIZADO": "",
+              "AGUARDA AUTORIZACAO": ""
+            },
+            "format": "HTM",
+            "present": "07:58",
+            "rawDate": "17/07/2026 (sex.)",
+            "sourceRow": 20,
+            "tolerance": "00:09",
+            "dateMarked": false,
+            "department": "Im. e Com.",
+            "mealAllowance": "",
+            "currentBalance": "",
+            "authorizedExtras": {
+              "FDS": "",
+              "1ªH": "",
+              "2ªH": "",
+              "NOITE": "",
+              "FERIADOS": ""
+            }
+          },
+          "punches": [
+            "08:09",
+            "13:04",
+            "14:22",
+            "17:25",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "absences": "",
+          "effective": "08:00",
+          "justified": "",
+          "annotation": false,
+          "observation": "",
+          "unjustified": "",
+          "sourceExtras": ""
+        },
+        "kind": "NORMAL",
+        "notes": "",
+        "status": "APPROVED",
+        "userId": "cmx8q1tgc000008l060wtdf6z",
+        "rawHash": "3e8c948a282e37f9db5f67ff2c02dacfc078ec88abb96152dbf19982f24f9f2d",
+        "importId": "cmxj41s4300xc08l3z7z0gnoc",
+        "revision": 4,
+        "createdAt": "2026-12-11T14:58:12.674Z",
+        "intervals": [
+          {
+            "end": "13:04",
+            "start": "08:09",
+            "returned": false
+          },
+          {
+            "end": "17:25",
+            "start": "14:22",
+            "returned": false
+          }
+        ],
+        "updatedAt": "2026-12-11T15:11:30.299Z",
+        "approvedAt": "2026-12-11T15:11:30.299Z",
+        "lunchAfter": 0,
+        "sourceName": "Ponto_Imag e Com_jul2026.htm",
+        "calculation": {
+          "rule": "time-bank-v1",
+          "debit": 2,
+          "delta": -2,
+          "credit": 0,
+          "worked": 478,
+          "ignored": 0,
+          "effective": 478,
+          "lunchActual": 78,
+          "lunchDeduction": 0,
+          "returnedMinutes": 0
+        },
+        "morningOnly": false,
+        "approvedById": "cmq0q7etd0000usv3c8qps25y",
+        "lunchMinutes": 60,
+        "approvedByName": "Sérgio Cardoso",
+        "approvedMinutes": -2,
+        "proposedMinutes": -2,
+        "justifiedMinutes": null
+      },
+      "createdAt": "2026-12-11T15:11:30.451Z"
+    },
+    {
+      "id": "cmxj4j0ku003b08l1v279xt6e",
+      "userId": "cmx8q1tgc000008l060wtdf6z",
+      "dayId": "74b181d9-bcca-4f26-88d8-0fc5b9b509a3",
+      "action": "Dia aprovado",
+      "reason": "Validação do crédito e débito diários",
+      "actorId": "cmq0q7etd0000usv3c8qps25y",
+      "actorName": "Sérgio Cardoso",
+      "before": {
+        "id": "74b181d9-bcca-4f26-88d8-0fc5b9b509a3",
+        "day": "2026-03-19",
+        "raw": {
+          "row": 22,
+          "sheet": "HTM 17",
+          "report": {
+            "night": "",
+            "extras": {
+              "NAO AUTORIZADO": "",
+              "AGUARDA AUTORIZACAO": ""
+            },
+            "format": "HTM",
+            "present": "08:10",
+            "rawDate": "19/03/2026 (qui.)",
+            "sourceRow": 22,
+            "tolerance": "",
+            "dateMarked": false,
+            "department": "Im. e Com.",
+            "mealAllowance": "",
+            "currentBalance": "",
+            "authorizedExtras": {
+              "FDS": "",
+              "1ªH": "",
+              "2ªH": "",
+              "NOITE": "",
+              "FERIADOS": ""
+            }
+          },
+          "punches": [
+            "08:33",
+            "12:47",
+            "13:34",
+            "17:30",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "absences": "",
+          "effective": "08:00",
+          "justified": "",
+          "annotation": false,
+          "observation": "",
+          "unjustified": "",
+          "sourceExtras": ""
+        },
+        "kind": "NORMAL",
+        "notes": "",
+        "status": "READY",
+        "userId": "cmx8q1tgc000008l060wtdf6z",
+        "rawHash": "29ef618bde801c558e34a00c10a193fc69d1e5555bac71c4c28fba48fe1ca211",
+        "importId": "cmxj41s4300xc08l3z7z0gnoc",
+        "revision": 3,
+        "createdAt": "2026-12-11T14:58:13.211Z",
+        "intervals": [
+          {
+            "end": "12:47",
+            "start": "08:33",
+            "returned": false
+          },
+          {
+            "end": "17:30",
+            "start": "13:34",
+            "returned": false
+          }
+        ],
+        "updatedAt": "2026-12-11T15:10:59.031Z",
+        "approvedAt": null,
+        "lunchAfter": 0,
+        "sourceName": "Ponto_imag.com_mar.2026.htm",
+        "calculation": {
+          "rule": "time-bank-v1",
+          "debit": 3,
+          "delta": -3,
+          "credit": 0,
+          "worked": 490,
+          "ignored": 0,
+          "effective": 477,
+          "lunchActual": 47,
+          "lunchDeduction": 13,
+          "returnedMinutes": 0
+        },
+        "morningOnly": false,
+        "approvedById": null,
+        "lunchMinutes": 60,
+        "approvedByName": null,
+        "approvedMinutes": 0,
+        "proposedMinutes": -3,
+        "justifiedMinutes": null
+      },
+      "after": {
+        "id": "74b181d9-bcca-4f26-88d8-0fc5b9b509a3",
+        "day": "2026-03-19",
+        "raw": {
+          "row": 22,
+          "sheet": "HTM 17",
+          "report": {
+            "night": "",
+            "extras": {
+              "NAO AUTORIZADO": "",
+              "AGUARDA AUTORIZACAO": ""
+            },
+            "format": "HTM",
+            "present": "08:10",
+            "rawDate": "19/03/2026 (qui.)",
+            "sourceRow": 22,
+            "tolerance": "",
+            "dateMarked": false,
+            "department": "Im. e Com.",
+            "mealAllowance": "",
+            "currentBalance": "",
+            "authorizedExtras": {
+              "FDS": "",
+              "1ªH": "",
+              "2ªH": "",
+              "NOITE": "",
+              "FERIADOS": ""
+            }
+          },
+          "punches": [
+            "08:33",
+            "12:47",
+            "13:34",
+            "17:30",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "absences": "",
+          "effective": "08:00",
+          "justified": "",
+          "annotation": false,
+          "observation": "",
+          "unjustified": "",
+          "sourceExtras": ""
+        },
+        "kind": "NORMAL",
+        "notes": "",
+        "status": "APPROVED",
+        "userId": "cmx8q1tgc000008l060wtdf6z",
+        "rawHash": "29ef618bde801c558e34a00c10a193fc69d1e5555bac71c4c28fba48fe1ca211",
+        "importId": "cmxj41s4300xc08l3z7z0gnoc",
+        "revision": 4,
+        "createdAt": "2026-12-11T14:58:13.211Z",
+        "intervals": [
+          {
+            "end": "12:47",
+            "start": "08:33",
+            "returned": false
+          },
+          {
+            "end": "17:30",
+            "start": "13:34",
+            "returned": false
+          }
+        ],
+        "updatedAt": "2026-12-11T15:11:30.070Z",
+        "approvedAt": "2026-12-11T15:11:30.070Z",
+        "lunchAfter": 0,
+        "sourceName": "Ponto_imag.com_mar.2026.htm",
+        "calculation": {
+          "rule": "time-bank-v1",
+          "debit": 3,
+          "delta": -3,
+          "credit": 0,
+          "worked": 490,
+          "ignored": 0,
+          "effective": 477,
+          "lunchActual": 47,
+          "lunchDeduction": 13,
+          "returnedMinutes": 0
+        },
+        "morningOnly": false,
+        "approvedById": "cmq0q7etd0000usv3c8qps25y",
+        "lunchMinutes": 60,
+        "approvedByName": "Sérgio Cardoso",
+        "approvedMinutes": -3,
+        "proposedMinutes": -3,
+        "justifiedMinutes": null
+      },
+      "createdAt": "2026-12-11T15:11:30.222Z"
+    },
+    {
+      "id": "cmxj4j0ei003908l1i8phdd0y",
+      "userId": "cmx8q1tgc000008l060wtdf6z",
+      "dayId": "d4b1d575-4b37-4083-a2c6-161fede93761",
+      "action": "Dia aprovado",
+      "reason": "Validação do crédito e débito diários",
+      "actorId": "cmq0q7etd0000usv3c8qps25y",
+      "actorName": "Sérgio Cardoso",
+      "before": {
+        "id": "d4b1d575-4b37-4083-a2c6-161fede93761",
+        "day": "2026-09-15",
+        "raw": {
+          "row": 18,
+          "sheet": "HTM 17",
+          "report": {
+            "night": "",
+            "extras": {
+              "NAO AUTORIZADO": "",
+              "AGUARDA AUTORIZACAO": ""
+            },
+            "format": "HTM",
+            "present": "08:04",
+            "rawDate": "15/09/2026 (ter.)",
+            "sourceRow": 18,
+            "tolerance": "00:06",
+            "dateMarked": false,
+            "department": "Im. e Com.",
+            "mealAllowance": "",
+            "currentBalance": "",
+            "authorizedExtras": {
+              "FDS": "",
+              "1ªH": "",
+              "2ªH": "",
+              "NOITE": "",
+              "FERIADOS": ""
+            }
+          },
+          "punches": [
+            "08:06",
+            "12:57",
+            "13:52",
+            "17:05",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "absences": "",
+          "effective": "08:00",
+          "justified": "",
+          "annotation": false,
+          "observation": "",
+          "unjustified": "",
+          "sourceExtras": ""
+        },
+        "kind": "NORMAL",
+        "notes": "",
+        "status": "READY",
+        "userId": "cmx8q1tgc000008l060wtdf6z",
+        "rawHash": "129e09e16de781b791986bcc588d258818c23581a04ce29e01edc042c1740c1e",
+        "importId": "cmxj41s4300xc08l3z7z0gnoc",
+        "revision": 3,
+        "createdAt": "2026-12-11T14:58:12.674Z",
+        "intervals": [
+          {
+            "end": "12:57",
+            "start": "08:06",
+            "returned": false
+          },
+          {
+            "end": "17:05",
+            "start": "13:52",
+            "returned": false
+          }
+        ],
+        "updatedAt": "2026-12-11T15:09:41.010Z",
+        "approvedAt": null,
+        "lunchAfter": 0,
+        "sourceName": "Ponto_Imag Com_set2026.htm",
+        "calculation": {
+          "rule": "time-bank-v1",
+          "debit": 1,
+          "delta": -1,
+          "credit": 0,
+          "worked": 484,
+          "ignored": 0,
+          "effective": 479,
+          "lunchActual": 55,
+          "lunchDeduction": 5,
+          "returnedMinutes": 0
+        },
+        "morningOnly": false,
+        "approvedById": null,
+        "lunchMinutes": 60,
+        "approvedByName": null,
+        "approvedMinutes": 0,
+        "proposedMinutes": -1,
+        "justifiedMinutes": null
+      },
+      "after": {
+        "id": "d4b1d575-4b37-4083-a2c6-161fede93761",
+        "day": "2026-09-15",
+        "raw": {
+          "row": 18,
+          "sheet": "HTM 17",
+          "report": {
+            "night": "",
+            "extras": {
+              "NAO AUTORIZADO": "",
+              "AGUARDA AUTORIZACAO": ""
+            },
+            "format": "HTM",
+            "present": "08:04",
+            "rawDate": "15/09/2026 (ter.)",
+            "sourceRow": 18,
+            "tolerance": "00:06",
+            "dateMarked": false,
+            "department": "Im. e Com.",
+            "mealAllowance": "",
+            "currentBalance": "",
+            "authorizedExtras": {
+              "FDS": "",
+              "1ªH": "",
+              "2ªH": "",
+              "NOITE": "",
+              "FERIADOS": ""
+            }
+          },
+          "punches": [
+            "08:06",
+            "12:57",
+            "13:52",
+            "17:05",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "absences": "",
+          "effective": "08:00",
+          "justified": "",
+          "annotation": false,
+          "observation": "",
+          "unjustified": "",
+          "sourceExtras": ""
+        },
+        "kind": "NORMAL",
+        "notes": "",
+        "status": "APPROVED",
+        "userId": "cmx8q1tgc000008l060wtdf6z",
+        "rawHash": "129e09e16de781b791986bcc588d258818c23581a04ce29e01edc042c1740c1e",
+        "importId": "cmxj41s4300xc08l3z7z0gnoc",
+        "revision": 4,
+        "createdAt": "2026-12-11T14:58:12.674Z",
+        "intervals": [
+          {
+            "end": "12:57",
+            "start": "08:06",
+            "returned": false
+          },
+          {
+            "end": "17:05",
+            "start": "13:52",
+            "returned": false
+          }
+        ],
+        "updatedAt": "2026-12-11T15:11:29.842Z",
+        "approvedAt": "2026-12-11T15:11:29.842Z",
+        "lunchAfter": 0,
+        "sourceName": "Ponto_Imag Com_set2026.htm",
+        "calculation": {
+          "rule": "time-bank-v1",
+          "debit": 1,
+          "delta": -1,
+          "credit": 0,
+          "worked": 484,
+          "ignored": 0,
+          "effective": 479,
+          "lunchActual": 55,
+          "lunchDeduction": 5,
+          "returnedMinutes": 0
+        },
+        "morningOnly": false,
+        "approvedById": "cmq0q7etd0000usv3c8qps25y",
+        "lunchMinutes": 60,
+        "approvedByName": "Sérgio Cardoso",
+        "approvedMinutes": -1,
+        "proposedMinutes": -1,
+        "justifiedMinutes": null
+      },
+      "createdAt": "2026-12-11T15:11:29.994Z"
+    },
+    {
+      "id": "cmxj4j085003708l1gijw5erw",
+      "userId": "cmx8q1tgc000008l060wtdf6z",
+      "dayId": "04869037-8836-4f45-bc4b-6e8444a76e15",
+      "action": "Dia aprovado",
+      "reason": "Validação do crédito e débito diários",
+      "actorId": "cmq0q7etd0000usv3c8qps25y",
+      "actorName": "Sérgio Cardoso",
+      "before": {
+        "id": "04869037-8836-4f45-bc4b-6e8444a76e15",
+        "day": "2026-08-21",
+        "raw": {
+          "row": 24,
+          "sheet": "HTM 17",
+          "report": {
+            "night": "",
+            "extras": {
+              "NAO AUTORIZADO": "",
+              "AGUARDA AUTORIZACAO": ""
+            },
+            "format": "HTM",
+            "present": "08:37",
+            "rawDate": "21/08/2026 (sex.)",
+            "sourceRow": 24,
+            "tolerance": "",
+            "dateMarked": false,
+            "department": "Im. e Com.",
+            "mealAllowance": "",
+            "currentBalance": "00:24",
+            "authorizedExtras": {
+              "FDS": "",
+              "1ªH": "",
+              "2ªH": "",
+              "NOITE": "",
+              "FERIADOS": ""
+            }
+          },
+          "punches": [
+            "07:52",
+            "12:43",
+            "13:37",
+            "17:23",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "absences": "",
+          "effective": "08:00",
+          "justified": "",
+          "annotation": false,
+          "observation": "",
+          "unjustified": "",
+          "sourceExtras": ""
+        },
+        "kind": "NORMAL",
+        "notes": "",
+        "status": "READY",
+        "userId": "cmx8q1tgc000008l060wtdf6z",
+        "rawHash": "48f3ba67bd82481096209e0a91953c7046e84d4888667aefbd7c2d0e0c1785fd",
+        "importId": "cmxj41s4300xc08l3z7z0gnoc",
+        "revision": 3,
+        "createdAt": "2026-12-11T14:58:12.674Z",
+        "intervals": [
+          {
+            "end": "12:43",
+            "start": "07:52",
+            "returned": false
+          },
+          {
+            "end": "17:23",
+            "start": "13:37",
+            "returned": false
+          }
+        ],
+        "updatedAt": "2026-12-11T15:09:52.156Z",
+        "approvedAt": null,
+        "lunchAfter": 0,
+        "sourceName": "Ponto_Imag Com_ago2026.htm",
+        "calculation": {
+          "rule": "time-bank-v1",
+          "debit": 0,
+          "delta": 31,
+          "credit": 31,
+          "worked": 517,
+          "ignored": 0,
+          "effective": 511,
+          "lunchActual": 54,
+          "lunchDeduction": 6,
+          "returnedMinutes": 0
+        },
+        "morningOnly": false,
+        "approvedById": null,
+        "lunchMinutes": 60,
+        "approvedByName": null,
+        "approvedMinutes": 0,
+        "proposedMinutes": 31,
+        "justifiedMinutes": null
+      },
+      "after": {
+        "id": "04869037-8836-4f45-bc4b-6e8444a76e15",
+        "day": "2026-08-21",
+        "raw": {
+          "row": 24,
+          "sheet": "HTM 17",
+          "report": {
+            "night": "",
+            "extras": {
+              "NAO AUTORIZADO": "",
+              "AGUARDA AUTORIZACAO": ""
+            },
+            "format": "HTM",
+            "present": "08:37",
+            "rawDate": "21/08/2026 (sex.)",
+            "sourceRow": 24,
+            "tolerance": "",
+            "dateMarked": false,
+            "department": "Im. e Com.",
+            "mealAllowance": "",
+            "currentBalance": "00:24",
+            "authorizedExtras": {
+              "FDS": "",
+              "1ªH": "",
+              "2ªH": "",
+              "NOITE": "",
+              "FERIADOS": ""
+            }
+          },
+          "punches": [
+            "07:52",
+            "12:43",
+            "13:37",
+            "17:23",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "absences": "",
+          "effective": "08:00",
+          "justified": "",
+          "annotation": false,
+          "observation": "",
+          "unjustified": "",
+          "sourceExtras": ""
+        },
+        "kind": "NORMAL",
+        "notes": "",
+        "status": "APPROVED",
+        "userId": "cmx8q1tgc000008l060wtdf6z",
+        "rawHash": "48f3ba67bd82481096209e0a91953c7046e84d4888667aefbd7c2d0e0c1785fd",
+        "importId": "cmxj41s4300xc08l3z7z0gnoc",
+        "revision": 4,
+        "createdAt": "2026-12-11T14:58:12.674Z",
+        "intervals": [
+          {
+            "end": "12:43",
+            "start": "07:52",
+            "returned": false
+          },
+          {
+            "end": "17:23",
+            "start": "13:37",
+            "returned": false
+          }
+        ],
+        "updatedAt": "2026-12-11T15:11:29.613Z",
+        "approvedAt": "2026-12-11T15:11:29.612Z",
+        "lunchAfter": 0,
+        "sourceName": "Ponto_Imag Com_ago2026.htm",
+        "calculation": {
+          "rule": "time-bank-v1",
+          "debit": 0,
+          "delta": 31,
+          "credit": 31,
+          "worked": 517,
+          "ignored": 0,
+          "effective": 511,
+          "lunchActual": 54,
+          "lunchDeduction": 6,
+          "returnedMinutes": 0
+        },
+        "morningOnly": false,
+        "approvedById": "cmq0q7etd0000usv3c8qps25y",
+        "lunchMinutes": 60,
+        "approvedByName": "Sérgio Cardoso",
+        "approvedMinutes": 31,
+        "proposedMinutes": 31,
+        "justifiedMinutes": null
+      },
+      "createdAt": "2026-12-11T15:11:29.765Z"
+    },
+    {
+      "id": "cmxj4j01r003508l17776zgkt",
+      "userId": "cmx8q1tgc000008l060wtdf6z",
+      "dayId": "91aaad32-f150-4d0a-b5db-e08073a4018e",
+      "action": "Dia aprovado",
+      "reason": "Validação do crédito e débito diários",
+      "actorId": "cmq0q7etd0000usv3c8qps25y",
+      "actorName": "Sérgio Cardoso",
+      "before": {
+        "id": "91aaad32-f150-4d0a-b5db-e08073a4018e",
+        "day": "2026-05-13",
+        "raw": {
+          "row": 16,
+          "sheet": "HTM 17",
+          "report": {
+            "night": "",
+            "extras": {
+              "NAO AUTORIZADO": "",
+              "AGUARDA AUTORIZACAO": ""
+            },
+            "format": "HTM",
+            "present": "08:04",
+            "rawDate": "13/05/2026 (qua.)",
+            "sourceRow": 16,
+            "tolerance": "00:07",
+            "dateMarked": false,
+            "department": "Im. e Com.",
+            "mealAllowance": "",
+            "currentBalance": "",
+            "authorizedExtras": {
+              "FDS": "",
+              "1ªH": "",
+              "2ªH": "",
+              "NOITE": "",
+              "FERIADOS": ""
+            }
+          },
+          "punches": [
+            "08:07",
+            "12:39",
+            "13:32",
+            "17:04",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "absences": "",
+          "effective": "08:00",
+          "justified": "",
+          "annotation": false,
+          "observation": "",
+          "unjustified": "",
+          "sourceExtras": ""
+        },
+        "kind": "NORMAL",
+        "notes": "",
+        "status": "READY",
+        "userId": "cmx8q1tgc000008l060wtdf6z",
+        "rawHash": "94edde8bde039e6f5b4d39abe721221c2b0248b469bfed2be6368f0e6ea8b016",
+        "importId": "cmxj41s4300xc08l3z7z0gnoc",
+        "revision": 3,
+        "createdAt": "2026-12-11T14:58:12.674Z",
+        "intervals": [
+          {
+            "end": "12:39",
+            "start": "08:07",
+            "returned": false
+          },
+          {
+            "end": "17:04",
+            "start": "13:32",
+            "returned": false
+          }
+        ],
+        "updatedAt": "2026-12-11T15:10:15.837Z",
+        "approvedAt": null,
+        "lunchAfter": 0,
+        "sourceName": "Ponto_Imag Com_maio.2026.htm",
+        "calculation": {
+          "rule": "time-bank-v1",
+          "debit": 3,
+          "delta": -3,
+          "credit": 0,
+          "worked": 484,
+          "ignored": 0,
+          "effective": 477,
+          "lunchActual": 53,
+          "lunchDeduction": 7,
+          "returnedMinutes": 0
+        },
+        "morningOnly": false,
+        "approvedById": null,
+        "lunchMinutes": 60,
+        "approvedByName": null,
+        "approvedMinutes": 0,
+        "proposedMinutes": -3,
+        "justifiedMinutes": null
+      },
+      "after": {
+        "id": "91aaad32-f150-4d0a-b5db-e08073a4018e",
+        "day": "2026-05-13",
+        "raw": {
+          "row": 16,
+          "sheet": "HTM 17",
+          "report": {
+            "night": "",
+            "extras": {
+              "NAO AUTORIZADO": "",
+              "AGUARDA AUTORIZACAO": ""
+            },
+            "format": "HTM",
+            "present": "08:04",
+            "rawDate": "13/05/2026 (qua.)",
+            "sourceRow": 16,
+            "tolerance": "00:07",
+            "dateMarked": false,
+            "department": "Im. e Com.",
+            "mealAllowance": "",
+            "currentBalance": "",
+            "authorizedExtras": {
+              "FDS": "",
+              "1ªH": "",
+              "2ªH": "",
+              "NOITE": "",
+              "FERIADOS": ""
+            }
+          },
+          "punches": [
+            "08:07",
+            "12:39",
+            "13:32",
+            "17:04",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "absences": "",
+          "effective": "08:00",
+          "justified": "",
+          "annotation": false,
+          "observation": "",
+          "unjustified": "",
+          "sourceExtras": ""
+        },
+        "kind": "NORMAL",
+        "notes": "",
+        "status": "APPROVED",
+        "userId": "cmx8q1tgc000008l060wtdf6z",
+        "rawHash": "94edde8bde039e6f5b4d39abe721221c2b0248b469bfed2be6368f0e6ea8b016",
+        "importId": "cmxj41s4300xc08l3z7z0gnoc",
+        "revision": 4,
+        "createdAt": "2026-12-11T14:58:12.674Z",
+        "intervals": [
+          {
+            "end": "12:39",
+            "start": "08:07",
+            "returned": false
+          },
+          {
+            "end": "17:04",
+            "start": "13:32",
+            "returned": false
+          }
+        ],
+        "updatedAt": "2026-12-11T15:11:29.382Z",
+        "approvedAt": "2026-12-11T15:11:29.382Z",
+        "lunchAfter": 0,
+        "sourceName": "Ponto_Imag Com_maio.2026.htm",
+        "calculation": {
+          "rule": "time-bank-v1",
+          "debit": 3,
+          "delta": -3,
+          "credit": 0,
+          "worked": 484,
+          "ignored": 0,
+          "effective": 477,
+          "lunchActual": 53,
+          "lunchDeduction": 7,
+          "returnedMinutes": 0
+        },
+        "morningOnly": false,
+        "approvedById": "cmq0q7etd0000usv3c8qps25y",
+        "lunchMinutes": 60,
+        "approvedByName": "Sérgio Cardoso",
+        "approvedMinutes": -3,
+        "proposedMinutes": -3,
+        "justifiedMinutes": null
+      },
+      "createdAt": "2026-12-11T15:11:29.535Z"
+    },
+    {
+      "id": "cmxj4izvd003308l1mtsxelpz",
+      "userId": "cmx8q1tgc000008l060wtdf6z",
+      "dayId": "00621c79-c2a8-4484-b465-86bce8365a05",
+      "action": "Dia aprovado",
+      "reason": "Validação do crédito e débito diários",
+      "actorId": "cmq0q7etd0000usv3c8qps25y",
+      "actorName": "Sérgio Cardoso",
+      "before": {
+        "id": "00621c79-c2a8-4484-b465-86bce8365a05",
+        "day": "2026-04-22",
+        "raw": {
+          "row": 25,
+          "sheet": "HTM 17",
+          "report": {
+            "night": "",
+            "extras": {
+              "NAO AUTORIZADO": "",
+              "AGUARDA AUTORIZACAO": ""
+            },
+            "format": "HTM",
+            "present": "08:20",
+            "rawDate": "* 22/04/2026 (qua.)",
+            "sourceRow": 25,
+            "tolerance": "00:06",
+            "dateMarked": true,
+            "department": "Im. e Com.",
+            "mealAllowance": "",
+            "currentBalance": "00:05",
+            "authorizedExtras": {
+              "FDS": "",
+              "1ªH": "",
+              "2ªH": "",
+              "NOITE": "",
+              "FERIADOS": ""
+            }
+          },
+          "punches": [
+            "08:06",
+            "12:52",
+            "13:29",
+            "17:03",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "absences": "",
+          "effective": "08:00",
+          "justified": "",
+          "annotation": true,
+          "observation": "",
+          "unjustified": "",
+          "sourceExtras": ""
+        },
+        "kind": "NORMAL",
+        "notes": "",
+        "status": "READY",
+        "userId": "cmx8q1tgc000008l060wtdf6z",
+        "rawHash": "c6c5bab15e86da3ee6715e28f090954ed330215a0051261877924c02fd22bdf9",
+        "importId": "cmxj41s4300xc08l3z7z0gnoc",
+        "revision": 3,
+        "createdAt": "2026-12-11T14:58:13.211Z",
+        "intervals": [
+          {
+            "end": "12:52",
+            "start": "08:06",
+            "returned": false
+          },
+          {
+            "end": "17:03",
+            "start": "13:29",
+            "returned": false
+          }
+        ],
+        "updatedAt": "2026-12-11T15:10:46.881Z",
+        "approvedAt": null,
+        "lunchAfter": 0,
+        "sourceName": "Ponto_imag.com_abr.2026.htm",
+        "calculation": {
+          "rule": "time-bank-v1",
+          "debit": 3,
+          "delta": -3,
+          "credit": 0,
+          "worked": 500,
+          "ignored": 0,
+          "effective": 477,
+          "lunchActual": 37,
+          "lunchDeduction": 23,
+          "returnedMinutes": 0
+        },
+        "morningOnly": false,
+        "approvedById": null,
+        "lunchMinutes": 60,
+        "approvedByName": null,
+        "approvedMinutes": 0,
+        "proposedMinutes": -3,
+        "justifiedMinutes": null
+      },
+      "after": {
+        "id": "00621c79-c2a8-4484-b465-86bce8365a05",
+        "day": "2026-04-22",
+        "raw": {
+          "row": 25,
+          "sheet": "HTM 17",
+          "report": {
+            "night": "",
+            "extras": {
+              "NAO AUTORIZADO": "",
+              "AGUARDA AUTORIZACAO": ""
+            },
+            "format": "HTM",
+            "present": "08:20",
+            "rawDate": "* 22/04/2026 (qua.)",
+            "sourceRow": 25,
+            "tolerance": "00:06",
+            "dateMarked": true,
+            "department": "Im. e Com.",
+            "mealAllowance": "",
+            "currentBalance": "00:05",
+            "authorizedExtras": {
+              "FDS": "",
+              "1ªH": "",
+              "2ªH": "",
+              "NOITE": "",
+              "FERIADOS": ""
+            }
+          },
+          "punches": [
+            "08:06",
+            "12:52",
+            "13:29",
+            "17:03",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "absences": "",
+          "effective": "08:00",
+          "justified": "",
+          "annotation": true,
+          "observation": "",
+          "unjustified": "",
+          "sourceExtras": ""
+        },
+        "kind": "NORMAL",
+        "notes": "",
+        "status": "APPROVED",
+        "userId": "cmx8q1tgc000008l060wtdf6z",
+        "rawHash": "c6c5bab15e86da3ee6715e28f090954ed330215a0051261877924c02fd22bdf9",
+        "importId": "cmxj41s4300xc08l3z7z0gnoc",
+        "revision": 4,
+        "createdAt": "2026-12-11T14:58:13.211Z",
+        "intervals": [
+          {
+            "end": "12:52",
+            "start": "08:06",
+            "returned": false
+          },
+          {
+            "end": "17:03",
+            "start": "13:29",
+            "returned": false
+          }
+        ],
+        "updatedAt": "2026-12-11T15:11:29.153Z",
+        "approvedAt": "2026-12-11T15:11:29.153Z",
+        "lunchAfter": 0,
+        "sourceName": "Ponto_imag.com_abr.2026.htm",
+        "calculation": {
+          "rule": "time-bank-v1",
+          "debit": 3,
+          "delta": -3,
+          "credit": 0,
+          "worked": 500,
+          "ignored": 0,
+          "effective": 477,
+          "lunchActual": 37,
+          "lunchDeduction": 23,
+          "returnedMinutes": 0
+        },
+        "morningOnly": false,
+        "approvedById": "cmq0q7etd0000usv3c8qps25y",
+        "lunchMinutes": 60,
+        "approvedByName": "Sérgio Cardoso",
+        "approvedMinutes": -3,
+        "proposedMinutes": -3,
+        "justifiedMinutes": null
+      },
+      "createdAt": "2026-12-11T15:11:29.305Z"
+    },
+    {
+      "id": "cmxj4izp1003108l1cimbzxli",
+      "userId": "cmx8q1tgc000008l060wtdf6z",
+      "dayId": "b09ccc56-f4d5-4938-bceb-54c21d2e23af",
+      "action": "Dia aprovado",
+      "reason": "Validação do crédito e débito diários",
+      "actorId": "cmq0q7etd0000usv3c8qps25y",
+      "actorName": "Sérgio Cardoso",
+      "before": {
+        "id": "b09ccc56-f4d5-4938-bceb-54c21d2e23af",
+        "day": "2026-04-14",
+        "raw": {
+          "row": 17,
+          "sheet": "HTM 17",
+          "report": {
+            "night": "",
+            "extras": {
+              "NAO AUTORIZADO": "",
+              "AGUARDA AUTORIZACAO": ""
+            },
+            "format": "HTM",
+            "present": "08:20",
+            "rawDate": "* 14/04/2026 (ter.)",
+            "sourceRow": 17,
+            "tolerance": "",
+            "dateMarked": true,
+            "department": "Im. e Com.",
+            "mealAllowance": "",
+            "currentBalance": "00:05",
+            "authorizedExtras": {
+              "FDS": "",
+              "1ªH": "",
+              "2ªH": "",
+              "NOITE": "",
+              "FERIADOS": ""
+            }
+          },
+          "punches": [
+            "08:36",
+            "12:47",
+            "13:23",
+            "17:32",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "absences": "",
+          "effective": "08:00",
+          "justified": "",
+          "annotation": true,
+          "observation": "",
+          "unjustified": "",
+          "sourceExtras": ""
+        },
+        "kind": "NORMAL",
+        "notes": "",
+        "status": "READY",
+        "userId": "cmx8q1tgc000008l060wtdf6z",
+        "rawHash": "2a9b6c8e2908ba1494c1d1b42e894c30706f11ce0325f43390804695ac8264e0",
+        "importId": "cmxj41s4300xc08l3z7z0gnoc",
+        "revision": 3,
+        "createdAt": "2026-12-11T14:58:13.211Z",
+        "intervals": [
+          {
+            "end": "12:47",
+            "start": "08:36",
+            "returned": false
+          },
+          {
+            "end": "17:32",
+            "start": "13:23",
+            "returned": false
+          }
+        ],
+        "updatedAt": "2026-12-11T15:10:34.187Z",
+        "approvedAt": null,
+        "lunchAfter": 0,
+        "sourceName": "Ponto_imag.com_abr.2026.htm",
+        "calculation": {
+          "rule": "time-bank-v1",
+          "debit": 4,
+          "delta": -4,
+          "credit": 0,
+          "worked": 500,
+          "ignored": 0,
+          "effective": 476,
+          "lunchActual": 36,
+          "lunchDeduction": 24,
+          "returnedMinutes": 0
+        },
+        "morningOnly": false,
+        "approvedById": null,
+        "lunchMinutes": 60,
+        "approvedByName": null,
+        "approvedMinutes": 0,
+        "proposedMinutes": -4,
+        "justifiedMinutes": null
+      },
+      "after": {
+        "id": "b09ccc56-f4d5-4938-bceb-54c21d2e23af",
+        "day": "2026-04-14",
+        "raw": {
+          "row": 17,
+          "sheet": "HTM 17",
+          "report": {
+            "night": "",
+            "extras": {
+              "NAO AUTORIZADO": "",
+              "AGUARDA AUTORIZACAO": ""
+            },
+            "format": "HTM",
+            "present": "08:20",
+            "rawDate": "* 14/04/2026 (ter.)",
+            "sourceRow": 17,
+            "tolerance": "",
+            "dateMarked": true,
+            "department": "Im. e Com.",
+            "mealAllowance": "",
+            "currentBalance": "00:05",
+            "authorizedExtras": {
+              "FDS": "",
+              "1ªH": "",
+              "2ªH": "",
+              "NOITE": "",
+              "FERIADOS": ""
+            }
+          },
+          "punches": [
+            "08:36",
+            "12:47",
+            "13:23",
+            "17:32",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "absences": "",
+          "effective": "08:00",
+          "justified": "",
+          "annotation": true,
+          "observation": "",
+          "unjustified": "",
+          "sourceExtras": ""
+        },
+        "kind": "NORMAL",
+        "notes": "",
+        "status": "APPROVED",
+        "userId": "cmx8q1tgc000008l060wtdf6z",
+        "rawHash": "2a9b6c8e2908ba1494c1d1b42e894c30706f11ce0325f43390804695ac8264e0",
+        "importId": "cmxj41s4300xc08l3z7z0gnoc",
+        "revision": 4,
+        "createdAt": "2026-12-11T14:58:13.211Z",
+        "intervals": [
+          {
+            "end": "12:47",
+            "start": "08:36",
+            "returned": false
+          },
+          {
+            "end": "17:32",
+            "start": "13:23",
+            "returned": false
+          }
+        ],
+        "updatedAt": "2026-12-11T15:11:28.925Z",
+        "approvedAt": "2026-12-11T15:11:28.925Z",
+        "lunchAfter": 0,
+        "sourceName": "Ponto_imag.com_abr.2026.htm",
+        "calculation": {
+          "rule": "time-bank-v1",
+          "debit": 4,
+          "delta": -4,
+          "credit": 0,
+          "worked": 500,
+          "ignored": 0,
+          "effective": 476,
+          "lunchActual": 36,
+          "lunchDeduction": 24,
+          "returnedMinutes": 0
+        },
+        "morningOnly": false,
+        "approvedById": "cmq0q7etd0000usv3c8qps25y",
+        "lunchMinutes": 60,
+        "approvedByName": "Sérgio Cardoso",
+        "approvedMinutes": -4,
+        "proposedMinutes": -4,
+        "justifiedMinutes": null
+      },
+      "createdAt": "2026-12-11T15:11:29.077Z"
+    },
+    {
+      "id": "cmxj4izio002z08l1w5q4gx3e",
+      "userId": "cmx8q1tgc000008l060wtdf6z",
+      "dayId": "8aa034a4-e575-400d-9253-4215be155a51",
+      "action": "Dia aprovado",
+      "reason": "Validação do crédito e débito diários",
+      "actorId": "cmq0q7etd0000usv3c8qps25y",
+      "actorName": "Sérgio Cardoso",
+      "before": {
+        "id": "8aa034a4-e575-400d-9253-4215be155a51",
+        "day": "2026-04-13",
+        "raw": {
+          "row": 16,
+          "sheet": "HTM 17",
+          "report": {
+            "night": "",
+            "extras": {
+              "NAO AUTORIZADO": "",
+              "AGUARDA AUTORIZACAO": ""
+            },
+            "format": "HTM",
+            "present": "08:00",
+            "rawDate": "* 13/04/2026 (seg.)",
+            "sourceRow": 16,
+            "tolerance": "",
+            "dateMarked": true,
+            "department": "Im. e Com.",
+            "mealAllowance": "",
+            "currentBalance": "",
+            "authorizedExtras": {
+              "FDS": "",
+              "1ªH": "",
+              "2ªH": "",
+              "NOITE": "",
+              "FERIADOS": ""
+            }
+          },
+          "punches": [
+            "08:31",
+            "12:58",
+            "13:57",
+            "17:30",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "absences": "",
+          "effective": "08:00",
+          "justified": "",
+          "annotation": true,
+          "observation": "",
+          "unjustified": "",
+          "sourceExtras": ""
+        },
+        "kind": "NORMAL",
+        "notes": "",
+        "status": "READY",
+        "userId": "cmx8q1tgc000008l060wtdf6z",
+        "rawHash": "a067da7f78e4e0b7c4466cdb094209d88a9f03ae7f1a0bb60f1b2702f83f4a7d",
+        "importId": "cmxj41s4300xc08l3z7z0gnoc",
+        "revision": 3,
+        "createdAt": "2026-12-11T14:58:13.211Z",
+        "intervals": [
+          {
+            "end": "12:58",
+            "start": "08:31",
+            "returned": false
+          },
+          {
+            "end": "17:30",
+            "start": "13:57",
+            "returned": false
+          }
+        ],
+        "updatedAt": "2026-12-11T15:10:28.811Z",
+        "approvedAt": null,
+        "lunchAfter": 0,
+        "sourceName": "Ponto_imag.com_abr.2026.htm",
+        "calculation": {
+          "rule": "time-bank-v1",
+          "debit": 1,
+          "delta": -1,
+          "credit": 0,
+          "worked": 480,
+          "ignored": 0,
+          "effective": 479,
+          "lunchActual": 59,
+          "lunchDeduction": 1,
+          "returnedMinutes": 0
+        },
+        "morningOnly": false,
+        "approvedById": null,
+        "lunchMinutes": 60,
+        "approvedByName": null,
+        "approvedMinutes": 0,
+        "proposedMinutes": -1,
+        "justifiedMinutes": null
+      },
+      "after": {
+        "id": "8aa034a4-e575-400d-9253-4215be155a51",
+        "day": "2026-04-13",
+        "raw": {
+          "row": 16,
+          "sheet": "HTM 17",
+          "report": {
+            "night": "",
+            "extras": {
+              "NAO AUTORIZADO": "",
+              "AGUARDA AUTORIZACAO": ""
+            },
+            "format": "HTM",
+            "present": "08:00",
+            "rawDate": "* 13/04/2026 (seg.)",
+            "sourceRow": 16,
+            "tolerance": "",
+            "dateMarked": true,
+            "department": "Im. e Com.",
+            "mealAllowance": "",
+            "currentBalance": "",
+            "authorizedExtras": {
+              "FDS": "",
+              "1ªH": "",
+              "2ªH": "",
+              "NOITE": "",
+              "FERIADOS": ""
+            }
+          },
+          "punches": [
+            "08:31",
+            "12:58",
+            "13:57",
+            "17:30",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "absences": "",
+          "effective": "08:00",
+          "justified": "",
+          "annotation": true,
+          "observation": "",
+          "unjustified": "",
+          "sourceExtras": ""
+        },
+        "kind": "NORMAL",
+        "notes": "",
+        "status": "APPROVED",
+        "userId": "cmx8q1tgc000008l060wtdf6z",
+        "rawHash": "a067da7f78e4e0b7c4466cdb094209d88a9f03ae7f1a0bb60f1b2702f83f4a7d",
+        "importId": "cmxj41s4300xc08l3z7z0gnoc",
+        "revision": 4,
+        "createdAt": "2026-12-11T14:58:13.211Z",
+        "intervals": [
+          {
+            "end": "12:58",
+            "start": "08:31",
+            "returned": false
+          },
+          {
+            "end": "17:30",
+            "start": "13:57",
+            "returned": false
+          }
+        ],
+        "updatedAt": "2026-12-11T15:11:28.696Z",
+        "approvedAt": "2026-12-11T15:11:28.696Z",
+        "lunchAfter": 0,
+        "sourceName": "Ponto_imag.com_abr.2026.htm",
+        "calculation": {
+          "rule": "time-bank-v1",
+          "debit": 1,
+          "delta": -1,
+          "credit": 0,
+          "worked": 480,
+          "ignored": 0,
+          "effective": 479,
+          "lunchActual": 59,
+          "lunchDeduction": 1,
+          "returnedMinutes": 0
+        },
+        "morningOnly": false,
+        "approvedById": "cmq0q7etd0000usv3c8qps25y",
+        "lunchMinutes": 60,
+        "approvedByName": "Sérgio Cardoso",
+        "approvedMinutes": -1,
+        "proposedMinutes": -1,
+        "justifiedMinutes": null
+      },
+      "createdAt": "2026-12-11T15:11:28.848Z"
+    },
+    {
+      "id": "cmxj4izcc002x08l1vogb71hv",
+      "userId": "cmx8q1tgc000008l060wtdf6z",
+      "dayId": "527105e0-024f-493c-8715-b3a67c7a86de",
+      "action": "Dia aprovado",
+      "reason": "Validação do crédito e débito diários",
+      "actorId": "cmq0q7etd0000usv3c8qps25y",
+      "actorName": "Sérgio Cardoso",
+      "before": {
+        "id": "527105e0-024f-493c-8715-b3a67c7a86de",
+        "day": "2026-03-27",
+        "raw": {
+          "row": 30,
+          "sheet": "HTM 17",
+          "report": {
+            "night": "",
+            "extras": {
+              "NAO AUTORIZADO": "",
+              "AGUARDA AUTORIZACAO": ""
+            },
+            "format": "HTM",
+            "present": "07:56",
+            "rawDate": "27/03/2026 (sex.)",
+            "sourceRow": 30,
+            "tolerance": "",
+            "dateMarked": false,
+            "department": "Im. e Com.",
+            "mealAllowance": "",
+            "currentBalance": "",
+            "authorizedExtras": {
+              "FDS": "",
+              "1ªH": "",
+              "2ªH": "",
+              "NOITE": "",
+              "FERIADOS": ""
+            }
+          },
+          "punches": [
+            "08:30",
+            "12:43",
+            "13:26",
+            "17:09",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "absences": "",
+          "effective": "07:56",
+          "justified": "",
+          "annotation": false,
+          "observation": "",
+          "unjustified": "00:04",
+          "sourceExtras": ""
+        },
+        "kind": "NORMAL",
+        "notes": "",
+        "status": "READY",
+        "userId": "cmx8q1tgc000008l060wtdf6z",
+        "rawHash": "cc2f797b28bff088431f5906aca7b830803266fdd624254a2e0dc98c3a37de9a",
+        "importId": "cmxj41s4300xc08l3z7z0gnoc",
+        "revision": 3,
+        "createdAt": "2026-12-11T14:58:13.211Z",
+        "intervals": [
+          {
+            "end": "12:43",
+            "start": "08:30",
+            "returned": false
+          },
+          {
+            "end": "17:09",
+            "start": "13:26",
+            "returned": false
+          }
+        ],
+        "updatedAt": "2026-12-11T15:10:52.993Z",
+        "approvedAt": null,
+        "lunchAfter": 0,
+        "sourceName": "Ponto_imag.com_mar.2026.htm",
+        "calculation": {
+          "rule": "time-bank-v1",
+          "debit": 21,
+          "delta": -21,
+          "credit": 0,
+          "worked": 476,
+          "ignored": 0,
+          "effective": 459,
+          "lunchActual": 43,
+          "lunchDeduction": 17,
+          "returnedMinutes": 0
+        },
+        "morningOnly": false,
+        "approvedById": null,
+        "lunchMinutes": 60,
+        "approvedByName": null,
+        "approvedMinutes": 0,
+        "proposedMinutes": -21,
+        "justifiedMinutes": null
+      },
+      "after": {
+        "id": "527105e0-024f-493c-8715-b3a67c7a86de",
+        "day": "2026-03-27",
+        "raw": {
+          "row": 30,
+          "sheet": "HTM 17",
+          "report": {
+            "night": "",
+            "extras": {
+              "NAO AUTORIZADO": "",
+              "AGUARDA AUTORIZACAO": ""
+            },
+            "format": "HTM",
+            "present": "07:56",
+            "rawDate": "27/03/2026 (sex.)",
+            "sourceRow": 30,
+            "tolerance": "",
+            "dateMarked": false,
+            "department": "Im. e Com.",
+            "mealAllowance": "",
+            "currentBalance": "",
+            "authorizedExtras": {
+              "FDS": "",
+              "1ªH": "",
+              "2ªH": "",
+              "NOITE": "",
+              "FERIADOS": ""
+            }
+          },
+          "punches": [
+            "08:30",
+            "12:43",
+            "13:26",
+            "17:09",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "absences": "",
+          "effective": "07:56",
+          "justified": "",
+          "annotation": false,
+          "observation": "",
+          "unjustified": "00:04",
+          "sourceExtras": ""
+        },
+        "kind": "NORMAL",
+        "notes": "",
+        "status": "APPROVED",
+        "userId": "cmx8q1tgc000008l060wtdf6z",
+        "rawHash": "cc2f797b28bff088431f5906aca7b830803266fdd624254a2e0dc98c3a37de9a",
+        "importId": "cmxj41s4300xc08l3z7z0gnoc",
+        "revision": 4,
+        "createdAt": "2026-12-11T14:58:13.211Z",
+        "intervals": [
+          {
+            "end": "12:43",
+            "start": "08:30",
+            "returned": false
+          },
+          {
+            "end": "17:09",
+            "start": "13:26",
+            "returned": false
+          }
+        ],
+        "updatedAt": "2026-12-11T15:11:28.468Z",
+        "approvedAt": "2026-12-11T15:11:28.467Z",
+        "lunchAfter": 0,
+        "sourceName": "Ponto_imag.com_mar.2026.htm",
+        "calculation": {
+          "rule": "time-bank-v1",
+          "debit": 21,
+          "delta": -21,
+          "credit": 0,
+          "worked": 476,
+          "ignored": 0,
+          "effective": 459,
+          "lunchActual": 43,
+          "lunchDeduction": 17,
+          "returnedMinutes": 0
+        },
+        "morningOnly": false,
+        "approvedById": "cmq0q7etd0000usv3c8qps25y",
+        "lunchMinutes": 60,
+        "approvedByName": "Sérgio Cardoso",
+        "approvedMinutes": -21,
+        "proposedMinutes": -21,
+        "justifiedMinutes": null
+      },
+      "createdAt": "2026-12-11T15:11:28.620Z"
+    }
+  ],
+  "movements": [
+    {
+      "id": "cmxj4j8w4003k08l12ek49qyl",
+      "requestId": null,
+      "userId": "cmx8q1tgc000008l060wtdf6z",
+      "dayId": "6a02d97c-b59f-41ca-bb56-593988614c65",
+      "day": "2026-04-17",
+      "minutes": -26,
+      "kind": "DAY",
+      "reason": "Apuramento diário aprovado",
+      "actorId": "cmq0q7etd0000usv3c8qps25y",
+      "actorName": "Sérgio Cardoso",
+      "createdAt": "2026-12-11T15:11:40.996Z"
+    },
+    {
+      "id": "cmxj4j184003i08l10d7ai1pw",
+      "requestId": null,
+      "userId": "cmx8q1tgc000008l060wtdf6z",
+      "dayId": "c5791ecf-21d5-42d8-82bd-20d2f3c49ba5",
+      "day": "2026-04-24",
+      "minutes": -23,
+      "kind": "DAY",
+      "reason": "Apuramento diário aprovado",
+      "actorId": "cmq0q7etd0000usv3c8qps25y",
+      "actorName": "Sérgio Cardoso",
+      "createdAt": "2026-12-11T15:11:31.060Z"
+    },
+    {
+      "id": "cmxj4j11s003g08l1z4gm1qog",
+      "requestId": null,
+      "userId": "cmx8q1tgc000008l060wtdf6z",
+      "dayId": "450aa369-677b-4d3a-8115-2309fb3f82b4",
+      "day": "2026-07-15",
+      "minutes": -1,
+      "kind": "DAY",
+      "reason": "Apuramento diário aprovado",
+      "actorId": "cmq0q7etd0000usv3c8qps25y",
+      "actorName": "Sérgio Cardoso",
+      "createdAt": "2026-12-11T15:11:30.832Z"
+    },
+    {
+      "id": "cmxj4j0vf003e08l1pdmssfbx",
+      "requestId": null,
+      "userId": "cmx8q1tgc000008l060wtdf6z",
+      "dayId": "93823f80-b43b-4ce2-9833-8baeac5b96df",
+      "day": "2026-09-07",
+      "minutes": -1,
+      "kind": "DAY",
+      "reason": "Apuramento diário aprovado",
+      "actorId": "cmq0q7etd0000usv3c8qps25y",
+      "actorName": "Sérgio Cardoso",
+      "createdAt": "2026-12-11T15:11:30.603Z"
+    },
+    {
+      "id": "cmxj4j0p3003c08l1wqwohaiq",
+      "requestId": null,
+      "userId": "cmx8q1tgc000008l060wtdf6z",
+      "dayId": "9efa3516-a884-4c85-af63-481c5003b471",
+      "day": "2026-07-17",
+      "minutes": -2,
+      "kind": "DAY",
+      "reason": "Apuramento diário aprovado",
+      "actorId": "cmq0q7etd0000usv3c8qps25y",
+      "actorName": "Sérgio Cardoso",
+      "createdAt": "2026-12-11T15:11:30.375Z"
+    },
+    {
+      "id": "cmxj4j0iq003a08l1cwtyku3d",
+      "requestId": null,
+      "userId": "cmx8q1tgc000008l060wtdf6z",
+      "dayId": "74b181d9-bcca-4f26-88d8-0fc5b9b509a3",
+      "day": "2026-03-19",
+      "minutes": -3,
+      "kind": "DAY",
+      "reason": "Apuramento diário aprovado",
+      "actorId": "cmq0q7etd0000usv3c8qps25y",
+      "actorName": "Sérgio Cardoso",
+      "createdAt": "2026-12-11T15:11:30.146Z"
+    },
+    {
+      "id": "cmxj4j0ce003808l1a98lo3cd",
+      "requestId": null,
+      "userId": "cmx8q1tgc000008l060wtdf6z",
+      "dayId": "d4b1d575-4b37-4083-a2c6-161fede93761",
+      "day": "2026-09-15",
+      "minutes": -1,
+      "kind": "DAY",
+      "reason": "Apuramento diário aprovado",
+      "actorId": "cmq0q7etd0000usv3c8qps25y",
+      "actorName": "Sérgio Cardoso",
+      "createdAt": "2026-12-11T15:11:29.918Z"
+    },
+    {
+      "id": "cmxj4j061003608l1mwaythy5",
+      "requestId": null,
+      "userId": "cmx8q1tgc000008l060wtdf6z",
+      "dayId": "04869037-8836-4f45-bc4b-6e8444a76e15",
+      "day": "2026-08-21",
+      "minutes": 31,
+      "kind": "DAY",
+      "reason": "Apuramento diário aprovado",
+      "actorId": "cmq0q7etd0000usv3c8qps25y",
+      "actorName": "Sérgio Cardoso",
+      "createdAt": "2026-12-11T15:11:29.689Z"
+    },
+    {
+      "id": "cmxj4izzn003408l17vuwxvi7",
+      "requestId": null,
+      "userId": "cmx8q1tgc000008l060wtdf6z",
+      "dayId": "91aaad32-f150-4d0a-b5db-e08073a4018e",
+      "day": "2026-05-13",
+      "minutes": -3,
+      "kind": "DAY",
+      "reason": "Apuramento diário aprovado",
+      "actorId": "cmq0q7etd0000usv3c8qps25y",
+      "actorName": "Sérgio Cardoso",
+      "createdAt": "2026-12-11T15:11:29.459Z"
+    },
+    {
+      "id": "cmxj4izt9003208l1vdqb9txn",
+      "requestId": null,
+      "userId": "cmx8q1tgc000008l060wtdf6z",
+      "dayId": "00621c79-c2a8-4484-b465-86bce8365a05",
+      "day": "2026-04-22",
+      "minutes": -3,
+      "kind": "DAY",
+      "reason": "Apuramento diário aprovado",
+      "actorId": "cmq0q7etd0000usv3c8qps25y",
+      "actorName": "Sérgio Cardoso",
+      "createdAt": "2026-12-11T15:11:29.229Z"
+    }
+  ]
+}

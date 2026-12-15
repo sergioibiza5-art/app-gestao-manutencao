@@ -1,0 +1,42 @@
+import {loadEnvConfig} from "@next/env";
+import assert from "node:assert/strict";
+import {readFileSync,writeFileSync,existsSync} from "node:fs";
+import {Prisma} from "@prisma/client";
+import {getPrisma} from "@/lib/prisma";
+import {bankManageScope} from "@/lib/time-bank-service";
+import {bankBalance,bankTime} from "@/lib/time-bank";
+loadEnvConfig(process.cwd());
+const out="outputs/itime-audit-20261214",userId="cmx8q1tgc000008l060wtdf6z",eventId="cmxnf57tu000108lcms1xjhny";
+const json=(v:unknown)=>JSON.parse(JSON.stringify(v)) as Prisma.InputJsonValue;
+const inspection=JSON.parse(readFileSync(`${out}/jose-bank-before-undo.json`,"utf8")) as {people:{id:string;timeBankProfile:{revision:number}}[]};
+async function main(){const db=getPrisma();try{
+ const result=await db.$transaction(async tx=>{
+  await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext('department-configuration'))`;
+  await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext('time-bank-person'),hashtext(${userId}))`;
+  const actor=await tx.user.findFirstOrThrow({where:{id:"cmq0q7etd0000usv3c8qps25y",role:"ADMIN",active:true,productionCoordinator:false},select:{id:true,name:true,role:true,productionCoordinator:true}});
+  const user=await tx.user.findFirstOrThrow({where:{id:userId,attendanceCode:"17",name:"José Mauro",...bankManageScope(actor)},select:{id:true,name:true,timeBankProfile:true}});assert(user.timeBankProfile);
+  const repeated=await tx.timeBankEvent.findFirst({where:{userId,action:"Alteração de saldo anterior anulada",reason:{contains:eventId}}});
+  if(repeated)return {mode:"already-undone",name:user.name,restoredOpening:user.timeBankProfile.openingMinutes,restoredThrough:user.timeBankProfile.openingThrough};
+  const target=await tx.timeBankEvent.findUniqueOrThrow({where:{id:eventId}});
+  assert.equal(target.userId,userId);assert.equal(target.action,"Saldo anterior definido");assert.equal(target.actorId,actor.id);
+  const latest=await tx.timeBankEvent.findFirstOrThrow({where:{userId},orderBy:[{createdAt:"desc"},{id:"desc"}]});assert.equal(latest.id,target.id,"Entretanto houve outra alteração; não anular automaticamente");
+  const old=target.before as {openingMinutes:number|null;openingThrough:string|null};
+  const accidental=target.after as {openingMinutes:number|null;openingThrough:string|null};
+  assert.equal(user.timeBankProfile.revision,inspection.people.find(p=>p.id===userId)!.timeBankProfile.revision);
+  assert.equal(user.timeBankProfile.openingMinutes,accidental.openingMinutes);assert.equal(user.timeBankProfile.openingThrough,accidental.openingThrough);
+  assert.equal(old.openingMinutes,null);assert.equal(old.openingThrough,null);assert.equal(accidental.openingMinutes,0);assert.equal(accidental.openingThrough,"2026-10-30");
+  const days=await tx.attendanceDay.findMany({where:{userId},orderBy:{id:"asc"}}),moves=await tx.timeBankMovement.findMany({where:{userId},orderBy:{id:"asc"}});
+  const baseline=`${out}/jose-opening-undo-baseline.json`;if(!existsSync(baseline))writeFileSync(baseline,JSON.stringify({at:new Date(),user,target,days,moves},null,2));
+  const restored=await tx.timeBankProfile.update({where:{userId,revision:user.timeBankProfile.revision},data:{openingMinutes:old.openingMinutes,openingThrough:old.openingThrough,revision:{increment:1}}});
+  const reason=`Anular, por pedido expresso do administrador, apenas a última definição de saldo anterior (evento ${eventId}): 0h até 30/10/2026, motivo «não tem saldo». Repor os campos anteriores por definir. Picagens, horas aprovadas, movimentos e horário habitual mantidos integralmente.`;
+  await tx.timeBankEvent.create({data:{userId,action:"Alteração de saldo anterior anulada",reason,actorId:actor.id,actorName:actor.name,before:json(user.timeBankProfile),after:json(restored)}});
+  assert.equal(restored.lunchMinutes,user.timeBankProfile.lunchMinutes);assert.deepEqual(restored.workSchedules,user.timeBankProfile.workSchedules);
+  assert.deepEqual(await tx.attendanceDay.findMany({where:{userId},orderBy:{id:"asc"}}),days);
+  assert.deepEqual(await tx.timeBankMovement.findMany({where:{userId},orderBy:{id:"asc"}}),moves);
+  const balance=bankBalance(restored,moves);
+  return {mode:"undone",name:user.name,eventId,restoredOpening:restored.openingMinutes,restoredThrough:restored.openingThrough,preservedDays:days.length,preservedMovements:moves.length,approvedMovementsMinutes:balance.approved,approvedMovementsText:bankTime(balance.approved),available:balance.available,openingDisplay:"Por introduzir",availableDisplay:"Por apurar"};
+ },{timeout:30000});
+ if(result.mode==="undone")writeFileSync(`${out}/jose-opening-undo-result.json`,JSON.stringify({at:new Date(),...result},null,2));
+ console.log(JSON.stringify(result,null,2));
+}finally{await db.$disconnect();}}
+main().catch(e=>{console.error(e);process.exitCode=1;});

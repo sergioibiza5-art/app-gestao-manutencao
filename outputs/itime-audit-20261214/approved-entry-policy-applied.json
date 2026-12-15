@@ -1,0 +1,589 @@
+{
+  "batch": "approved-entry-policy-v3-20261215",
+  "at": "2026-12-15T08:28:34.355Z",
+  "from": "2026-01-01",
+  "through": "2026-12-15",
+  "results": [
+    {
+      "mode": "applied",
+      "name": "Vitor Leitão",
+      "code": "1025",
+      "checked": 85,
+      "updated": 85,
+      "changedMoneyDays": 4,
+      "difference": -132,
+      "beforeAvailable": 70,
+      "afterAvailable": -62,
+      "afterApprovedMovements": -62,
+      "excluded": [],
+      "protectedPayments": 0
+    },
+    {
+      "mode": "applied",
+      "name": "Eugénia Rocha",
+      "code": "1005",
+      "checked": 327,
+      "updated": 327,
+      "changedMoneyDays": 88,
+      "difference": -1945,
+      "beforeAvailable": 1043,
+      "afterAvailable": -902,
+      "afterApprovedMovements": -833,
+      "excluded": [],
+      "protectedPayments": 1
+    },
+    {
+      "mode": "applied",
+      "name": "Célia Ribeiro",
+      "code": "1021",
+      "checked": 145,
+      "updated": 145,
+      "changedMoneyDays": 3,
+      "difference": -34,
+      "beforeAvailable": -574,
+      "afterAvailable": -608,
+      "afterApprovedMovements": -608,
+      "excluded": [],
+      "protectedPayments": 1
+    },
+    {
+      "mode": "applied",
+      "name": "Catarina Moreira",
+      "code": "1030",
+      "checked": 0,
+      "updated": 0,
+      "changedMoneyDays": 0,
+      "difference": 0,
+      "beforeAvailable": 0,
+      "afterAvailable": 0,
+      "afterApprovedMovements": 0,
+      "excluded": [
+        {
+          "day": "2026-11-15",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-10-22",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-11-28",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-10-05",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-10-21",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-10-14",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-10-11",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-10-31",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-11-11",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-10-03",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-10-20",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-10-12",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-10-29",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-10-09",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-10-18",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-10-30",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-10-24",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-10-28",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-10-13",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-10-10",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-10-15",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-10-26",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-11-01",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-10-17",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-10-04",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-11-21",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-10-23",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-10-27",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-10-01",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-10-06",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-11-07",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-11-14",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-10-02",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-10-08",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-10-19",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-11-08",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-11-29",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-11-22",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-10-07",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-10-25",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-10-16",
+          "reason": "Sem horário previsto confirmado"
+        }
+      ],
+      "protectedPayments": 0
+    },
+    {
+      "mode": "applied",
+      "name": "Ana Maria Sousa",
+      "code": "1001",
+      "checked": 323,
+      "updated": 323,
+      "changedMoneyDays": 24,
+      "difference": -581,
+      "beforeAvailable": 624,
+      "afterAvailable": 43,
+      "afterApprovedMovements": 18,
+      "excluded": [
+        {
+          "day": "2026-05-14",
+          "reason": "Ausência justificada com picagens: falta confirmar a duração da ausência."
+        },
+        {
+          "day": "2026-10-20",
+          "reason": "Ausência justificada com picagens: falta confirmar a duração da ausência."
+        },
+        {
+          "day": "2026-06-25",
+          "reason": "Ausência justificada com picagens: falta confirmar a duração da ausência."
+        },
+        {
+          "day": "2026-08-25",
+          "reason": "Ausência justificada com picagens: falta confirmar a duração da ausência."
+        },
+        {
+          "day": "2026-10-15",
+          "reason": "Ausência justificada com picagens: falta confirmar a duração da ausência."
+        },
+        {
+          "day": "2026-09-03",
+          "reason": "Ausência justificada com picagens: falta confirmar a duração da ausência."
+        },
+        {
+          "day": "2026-03-30",
+          "reason": "Ausência justificada com picagens: falta confirmar a duração da ausência."
+        }
+      ],
+      "protectedPayments": 3
+    },
+    {
+      "mode": "applied",
+      "name": "Ezequiel Silva",
+      "code": "67",
+      "checked": 293,
+      "updated": 293,
+      "changedMoneyDays": 32,
+      "difference": -798,
+      "beforeAvailable": 587,
+      "afterAvailable": -211,
+      "afterApprovedMovements": -472,
+      "excluded": [],
+      "protectedPayments": 4
+    },
+    {
+      "mode": "applied",
+      "name": "Marta Pinto",
+      "code": "65",
+      "checked": 331,
+      "updated": 331,
+      "changedMoneyDays": 181,
+      "difference": -2495,
+      "beforeAvailable": 2159,
+      "afterAvailable": -336,
+      "afterApprovedMovements": -662,
+      "excluded": [],
+      "protectedPayments": 3
+    },
+    {
+      "mode": "applied",
+      "name": "Ermelinda Sousa",
+      "code": "60",
+      "checked": 327,
+      "updated": 327,
+      "changedMoneyDays": 53,
+      "difference": -727,
+      "beforeAvailable": 720,
+      "afterAvailable": -7,
+      "afterApprovedMovements": 233,
+      "excluded": [],
+      "protectedPayments": 1
+    },
+    {
+      "mode": "applied",
+      "name": "Susana Pereira",
+      "code": "1002",
+      "checked": 326,
+      "updated": 326,
+      "changedMoneyDays": 39,
+      "difference": -1143,
+      "beforeAvailable": 935,
+      "afterAvailable": -208,
+      "afterApprovedMovements": -224,
+      "excluded": [],
+      "protectedPayments": 2
+    },
+    {
+      "mode": "applied",
+      "name": "Sara Ribeiro",
+      "code": "1018",
+      "checked": 176,
+      "updated": 176,
+      "changedMoneyDays": 38,
+      "difference": -1023,
+      "beforeAvailable": 664,
+      "afterAvailable": -359,
+      "afterApprovedMovements": -359,
+      "excluded": [],
+      "protectedPayments": 2
+    },
+    {
+      "mode": "applied",
+      "name": "Luisa Moreira",
+      "code": "1017",
+      "checked": 179,
+      "updated": 179,
+      "changedMoneyDays": 48,
+      "difference": -658,
+      "beforeAvailable": 670,
+      "afterAvailable": 12,
+      "afterApprovedMovements": 12,
+      "excluded": [],
+      "protectedPayments": 2
+    },
+    {
+      "mode": "applied",
+      "name": "Nilza Cruz",
+      "code": "1016",
+      "checked": 185,
+      "updated": 185,
+      "changedMoneyDays": 67,
+      "difference": -1715,
+      "beforeAvailable": 2628,
+      "afterAvailable": 913,
+      "afterApprovedMovements": 913,
+      "excluded": [
+        {
+          "day": "2026-05-14",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-05-04",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-05-18",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-05-19",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-05-10",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-05-16",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-05-12",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-05-15",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-05-11",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-05-06",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-10-13",
+          "reason": "Ausência justificada com picagens: falta confirmar a duração da ausência."
+        },
+        {
+          "day": "2026-05-07",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-05-05",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-05-17",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-05-08",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-05-13",
+          "reason": "Sem horário previsto confirmado"
+        },
+        {
+          "day": "2026-05-09",
+          "reason": "Sem horário previsto confirmado"
+        }
+      ],
+      "protectedPayments": 2
+    },
+    {
+      "mode": "applied",
+      "name": "Sandra Monteiro",
+      "code": "1027",
+      "checked": 83,
+      "updated": 83,
+      "changedMoneyDays": 4,
+      "difference": -51,
+      "beforeAvailable": 140,
+      "afterAvailable": 89,
+      "afterApprovedMovements": 89,
+      "excluded": [],
+      "protectedPayments": 1
+    },
+    {
+      "mode": "applied",
+      "name": "Pedro Rodrigues",
+      "code": "89",
+      "checked": 142,
+      "updated": 142,
+      "changedMoneyDays": 1,
+      "difference": -13,
+      "beforeAvailable": 547,
+      "afterAvailable": 534,
+      "afterApprovedMovements": 534,
+      "excluded": [],
+      "protectedPayments": 0
+    },
+    {
+      "mode": "applied",
+      "name": "Ana Esteves",
+      "code": "91",
+      "checked": 57,
+      "updated": 57,
+      "changedMoneyDays": 20,
+      "difference": -268,
+      "beforeAvailable": 730,
+      "afterAvailable": 462,
+      "afterApprovedMovements": 462,
+      "excluded": [],
+      "protectedPayments": 0
+    },
+    {
+      "mode": "applied",
+      "name": "Mafalda Costa",
+      "code": "50",
+      "checked": 311,
+      "updated": 311,
+      "changedMoneyDays": 4,
+      "difference": -57,
+      "beforeAvailable": 1611,
+      "afterAvailable": 1554,
+      "afterApprovedMovements": -1421,
+      "excluded": [
+        {
+          "day": "2026-03-05",
+          "reason": "O primeiro período termina antes da entrada prevista. Confirma o horário ou marca esse período como extra separado."
+        },
+        {
+          "day": "2026-02-12",
+          "reason": "O primeiro período termina antes da entrada prevista. Confirma o horário ou marca esse período como extra separado."
+        },
+        {
+          "day": "2026-03-31",
+          "reason": "O primeiro período termina antes da entrada prevista. Confirma o horário ou marca esse período como extra separado."
+        },
+        {
+          "day": "2026-02-17",
+          "reason": "O primeiro período termina antes da entrada prevista. Confirma o horário ou marca esse período como extra separado."
+        },
+        {
+          "day": "2026-05-04",
+          "reason": "O primeiro período termina antes da entrada prevista. Confirma o horário ou marca esse período como extra separado."
+        },
+        {
+          "day": "2026-03-26",
+          "reason": "O primeiro período termina antes da entrada prevista. Confirma o horário ou marca esse período como extra separado."
+        },
+        {
+          "day": "2026-05-21",
+          "reason": "O primeiro período termina antes da entrada prevista. Confirma o horário ou marca esse período como extra separado."
+        },
+        {
+          "day": "2026-05-14",
+          "reason": "O primeiro período termina antes da entrada prevista. Confirma o horário ou marca esse período como extra separado."
+        },
+        {
+          "day": "2026-04-16",
+          "reason": "O primeiro período termina antes da entrada prevista. Confirma o horário ou marca esse período como extra separado."
+        },
+        {
+          "day": "2026-02-25",
+          "reason": "O primeiro período termina antes da entrada prevista. Confirma o horário ou marca esse período como extra separado."
+        },
+        {
+          "day": "2026-05-19",
+          "reason": "O primeiro período termina antes da entrada prevista. Confirma o horário ou marca esse período como extra separado."
+        },
+        {
+          "day": "2026-04-14",
+          "reason": "O primeiro período termina antes da entrada prevista. Confirma o horário ou marca esse período como extra separado."
+        },
+        {
+          "day": "2026-04-07",
+          "reason": "O primeiro período termina antes da entrada prevista. Confirma o horário ou marca esse período como extra separado."
+        },
+        {
+          "day": "2026-01-20",
+          "reason": "O primeiro período termina antes da entrada prevista. Confirma o horário ou marca esse período como extra separado."
+        },
+        {
+          "day": "2026-01-30",
+          "reason": "O primeiro período termina antes da entrada prevista. Confirma o horário ou marca esse período como extra separado."
+        }
+      ],
+      "protectedPayments": 0
+    },
+    {
+      "mode": "applied",
+      "name": "Catarina Magalhães",
+      "code": "88",
+      "checked": 159,
+      "updated": 159,
+      "changedMoneyDays": 15,
+      "difference": -843,
+      "beforeAvailable": 676,
+      "afterAvailable": -167,
+      "afterApprovedMovements": -167,
+      "excluded": [],
+      "protectedPayments": 0
+    },
+    {
+      "mode": "applied",
+      "name": "José Mauro",
+      "code": "17",
+      "checked": 270,
+      "updated": 270,
+      "changedMoneyDays": 64,
+      "difference": 208,
+      "beforeAvailable": null,
+      "afterAvailable": null,
+      "afterApprovedMovements": 404,
+      "excluded": [
+        {
+          "day": "2026-06-19",
+          "reason": "Ausência justificada com picagens: falta confirmar a duração da ausência."
+        }
+      ],
+      "protectedPayments": 0
+    }
+  ]
+}
