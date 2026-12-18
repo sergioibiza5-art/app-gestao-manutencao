@@ -197,7 +197,7 @@ export async function confirmAttendance(actor: BankActor, uploadId: string) {
       // With multiple gaps, a supervisor must distinguish lunch from other breaks or return visits.
       const inputs = { day: row.day, intervals: row.intervals, kind: row.kind, morningOnly: false, justifiedMinutes: row.justifiedMinutes, lunchMinutes, lunchAfter: row.intervals.length === 2 ? 0 : null, ...schedule };
       const outcome = dayOutcome(inputs, old);
-      const data = { raw: json(row.raw), rawHash: row.rawHash, sourceName: row.sourceName, importId: upload.id, intervals: json(row.intervals), morningOnly: false, justifiedMinutes: row.justifiedMinutes, lunchMinutes, lunchAfter: inputs.lunchAfter, notes: row.notes, ...schedule, ...outcome.fields };
+      const data = { raw: json(row.raw), rawHash: row.rawHash, sourceName: row.sourceName, importId: upload.id, intervals: json(row.intervals), morningOnly: false, noWorkConfirmed: false, justifiedMinutes: row.justifiedMinutes, lunchMinutes, lunchAfter: inputs.lunchAfter, notes: row.notes, ...schedule, ...outcome.fields };
       const id = old?.id ?? randomUUID();
       if (old) await tx.attendanceDay.update({ where: { id }, data: { ...data, revision: { increment: 1 } } });
       else newDays.push({ id, ...data, userId: row.userId, day: row.day });
@@ -214,7 +214,7 @@ export async function confirmAttendance(actor: BankActor, uploadId: string) {
   }, { timeout: 60000 });
 }
 
-export async function reviewBankDay(actor: BankActor, id: string, revision: number, inputs: { intervals: unknown; kind: string; morningOnly: boolean; justifiedMinutes?: number | null; lunchMinutes: number | null; lunchAfter: number | null; notes: string; reason: string; scheduleOverride?: boolean; scheduleStart?: string; scheduleEnd?: string }) {
+export async function reviewBankDay(actor: BankActor, id: string, revision: number, inputs: { intervals: unknown; kind: string; morningOnly: boolean; noWorkConfirmed?: boolean; justifiedMinutes?: number | null; lunchMinutes: number | null; lunchAfter: number | null; notes: string; reason: string; scheduleOverride?: boolean; scheduleStart?: string; scheduleEnd?: string }) {
   return getPrisma().$transaction(async tx => {
     const found = await tx.attendanceDay.findUnique({ where: { id }, select: { userId: true } });
     if (!found) throw new TimeBankError("Dia indisponível.");
@@ -225,6 +225,7 @@ export async function reviewBankDay(actor: BankActor, id: string, revision: numb
     const why = reason(inputs.reason);
     if (inputs.notes.length > 2000) throw new TimeBankError("Observações: máximo de 2000 caracteres.");
     const intervals = readIntervals(inputs.intervals);
+    const noWorkConfirmed = inputs.noWorkConfirmed ?? old.noWorkConfirmed;
     const lunchMinutes = bankLunchForDate(old.day, inputs.lunchMinutes);
     const habitual = workScheduleForDate(readWorkSchedules(p.timeBankProfile?.workSchedules), old.day);
     const schedule = inputs.scheduleOverride === undefined
@@ -233,9 +234,9 @@ export async function reviewBankDay(actor: BankActor, id: string, revision: numb
       : { scheduleStart: habitual?.start ?? null, scheduleEnd: habitual?.end ?? null, scheduleOverride: false };
     if (schedule.scheduleOverride && (!schedule.scheduleStart || !schedule.scheduleEnd)) throw new TimeBankError("Preenche a entrada e a saída do horário diferente deste dia.");
     if (schedule.scheduleStart && schedule.scheduleEnd) validateWorkSchedule(schedule.scheduleStart, schedule.scheduleEnd);
-    const outcome = dayOutcome({ ...inputs, ...schedule, intervals, lunchMinutes, day: old.day }, old, "READY");
+    const outcome = dayOutcome({ ...inputs, ...schedule, intervals, noWorkConfirmed, lunchMinutes, day: old.day }, old, "READY");
     if (outcome.proposedMinutes === null) throw new TimeBankError("error" in outcome.calculation ? outcome.calculation.error : "Picagens por corrigir.");
-    const saved = await tx.attendanceDay.update({ where: { id }, data: { intervals: json(intervals), morningOnly: inputs.morningOnly, justifiedMinutes: inputs.justifiedMinutes ?? null, lunchMinutes, lunchAfter: inputs.lunchAfter, notes: inputs.notes, ...schedule, ...outcome.fields, revision: { increment: 1 } } });
+    const saved = await tx.attendanceDay.update({ where: { id }, data: { intervals: json(intervals), morningOnly: inputs.morningOnly, noWorkConfirmed, justifiedMinutes: inputs.justifiedMinutes ?? null, lunchMinutes, lunchAfter: inputs.lunchAfter, notes: inputs.notes, ...schedule, ...outcome.fields, revision: { increment: 1 } } });
     await event(tx, actor, old.userId, "Dia revisto", why, old, saved, id);
     const movements: Prisma.TimeBankMovementCreateManyInput[] = [], events: Prisma.TimeBankEventCreateManyInput[] = [];
     queueAutomaticDay(old.userId, old.day, id, old, outcome, movements, events); await saveAutomaticRecords(tx, movements, events);

@@ -36,6 +36,7 @@
 - Ajustes manuais exigem confirmacao, motivo, data e autor. Configuracoes e alteracoes de saldo anterior tem historico de antes/depois. Ajustes anteriores ao corte do saldo inicial sao recusados.
 - Pagamento de horas: regista apenas horas ja pagas, nao executa pagamentos. Exige data, quantidade positiva em horas:minutos, referencia/observacao e confirmacao; gera um movimento PAYMENT negativo e historico, sem apagar ou modificar picagens, propostas ou horas trabalhadas. Responsavel limitado a sua equipa e admin nas equipas autorizadas; pedido repetido nao duplica o desconto. Correcao por ajuste manual fundamentado, sem apagar o pagamento original.
 - Dias de feriado/ausencia sao sugeridos das observacoes e faltas justificadas do ficheiro; o responsavel confirma ou corrige, incluindo feriados locais. Nao assumir que todas as ausencias sem classificacao sao justificadas.
+- Sem trabalho efetuado: o responsavel pode assinalar "Confirmo que nao trabalhou neste dia" numa revisao sem periodos preenchidos. Num dia normal ou ausencia justificada, o debito e 480 minutos menos a duracao justificada, sem desconto de almoco. Exemplo: zero trabalho e 240 minutos justificados propoem -240 minutos. Sem confirmacao explicita, a falta de picagens continua a bloquear o apuramento. A confirmacao fica guardada e auditada; debitos exigem aprovacao. Uma origem importada diferente invalida esta confirmacao, mas uma importacao identica nao a altera.
 
 ## Limites explicitos
 

@@ -3,14 +3,29 @@ import assert from "node:assert/strict";
 import { assessBankDay, bankLunchForDate, decimalBankMinutes, calculateBankDay, bankBalance, signedBankMinutes, readWorkSchedules, workScheduleForDate, type BankDayInput } from "./time-bank";
 const base: BankDayInput = { day: "2026-12-11", kind: "NORMAL", morningOnly: false, lunchMinutes: 30, lunchAfter: 0, intervals: [{ start: "08:00", end: "12:00", returned: false }, { start: "12:30", end: "16:30", returned: false }] };
 
-test("schedule grace is symmetric per outer punch, strict at ten minutes, and preserves originals", () => {
+test("explicit no-work confirmation debits only the unjustified part without lunch", () => {
+  const input = { ...base, kind: "EXEMPT", intervals: [], justifiedMinutes: 240, lunchMinutes: null, noWorkConfirmed: true };
+  for (const [justifiedMinutes, debit] of [[0, 480], [60, 420], [240, 240], [480, 0]] as const) {
+    const result = calculateBankDay({ ...input, justifiedMinutes });
+    assert.equal(result.worked, 0); assert.equal(result.credit, 0); assert.equal(result.debit, debit); assert.equal(result.delta, debit ? -debit : 0); assert.equal(result.lunchDeduction, 0);
+  }
+  assert.equal(calculateBankDay({ ...input, kind: "NORMAL" }).debit, 480);
+  assert.equal(calculateBankDay({ ...input, justifiedMinutes: null }).debit, 0);
+  assert.equal(assessBankDay(input).automatic, false);
+  assert.throws(() => calculateBankDay({ ...input, noWorkConfirmed: false }), /Sem picagens normais/);
+  assert.throws(() => calculateBankDay({ ...input, intervals: base.intervals }), /períodos de trabalho vazios/);
+  assert.throws(() => calculateBankDay({ ...input, kind: "COMPENSATION" }), /dia normal ou ausência justificada/);
+  assert.throws(() => calculateBankDay({ ...input, justifiedMinutes: 481 }), /entre 00:00 e 08:00/);
+});
+
+test("entry clips early arrivals, late and exit grace are strict at ten minutes, and originals remain intact", () => {
   const input = { ...base, lunchMinutes: 60, scheduleStart: "08:00", scheduleEnd: "17:00", intervals: [{ start: "07:51", end: "12:00", returned: false }, { start: "13:00", end: "17:09", returned: false }] };
   const original = structuredClone(input);
   assert.equal(calculateBankDay(input).delta, 0); assert.equal(calculateBankDay(input).scheduleAdjustment, -18); assert.deepEqual(input, original);
   for (const start of ["07:51", "07:59", "08:00", "08:09"]) for (const end of ["16:51", "17:00", "17:09"]) {
     assert.equal(calculateBankDay({ ...input, intervals: [{ ...input.intervals[0], start }, { ...input.intervals[1], end }] }).delta, 0);
   }
-  for (const [start, end, delta] of [["07:50", "17:00", 10], ["08:00", "17:10", 10], ["08:10", "17:00", -10], ["08:00", "16:50", -10], ["08:09", "17:10", 10], ["07:50", "16:51", 10]] as const) assert.equal(calculateBankDay({ ...input, intervals: [{ ...input.intervals[0], start }, { ...input.intervals[1], end }] }).delta, delta);
+  for (const [start, end, delta] of [["07:50", "17:00", 0], ["08:00", "17:10", 10], ["08:10", "17:00", -10], ["08:00", "16:50", -10], ["08:09", "17:10", 10], ["07:50", "16:51", 0]] as const) assert.equal(calculateBankDay({ ...input, intervals: [{ ...input.intervals[0], start }, { ...input.intervals[1], end }] }).delta, delta);
   const zeroAdjustment = calculateBankDay({ ...input, intervals: [{ ...input.intervals[0], start: "08:09" }, input.intervals[1]] });
   assert.equal(zeroAdjustment.scheduleAdjustment, 0); assert(zeroAdjustment.scheduleAdjusted);
   assert.equal(calculateBankDay({ ...input, scheduleStart: null, scheduleEnd: null }).delta, 18);
