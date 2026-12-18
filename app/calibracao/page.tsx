@@ -5,7 +5,8 @@ import { requireUser } from "@/lib/auth";
 import Link from "next/link";
 import { AlertTriangle, CalendarDays, FileSpreadsheet, Search } from "lucide-react";
 
-import { createCalibrationLog, importCalibrationsCsv, updateCalibrationLog } from "@/app/actions";
+import { createCalibrationLog, updateCalibrationLog } from "@/app/actions";
+import { CalibrationImportForm } from "./import-form";
 import { AppShell } from "@/app/components/app-shell";
 import { ModuleCodificationField } from "@/app/components/module-codification-field";
 import { buttonClass, EmptyState, inputClass, PageHeader, Panel, textareaClass } from "@/app/components/ui";
@@ -13,6 +14,7 @@ import { getModuleData } from "@/lib/data";
 import { formatDate } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
 type CalibrationPageProps = {
   searchParams?: Promise<{ alertas?: string; q?: string; approved?: string; year?: string; month?: string; calibrationId?: string }>;
@@ -110,6 +112,7 @@ export default async function CalibrationPage({ searchParams }: CalibrationPageP
     }, {}),
   );
   const today = new Date();
+  const missingDueDates = latestCalibrationByEquipment.filter(log => !log.nextDueDate);
   const alerts = latestCalibrationByEquipment.flatMap(log => {
     if (!log.nextDueDate) return [];
     const days = daysToCalibration(log.nextDueDate, today);
@@ -153,6 +156,11 @@ export default async function CalibrationPage({ searchParams }: CalibrationPageP
         title="Calibracao de equipamentos"
         description="Controla certificados, resultados, aprovacao e proxima validade dos equipamentos calibraveis."
       />
+
+      {!!missingDueDates.length && <section role="status" aria-label="Próxima validade em falta" className="space-y-2 border-l-4 border-amber-500 bg-amber-50 p-4 text-amber-900">
+        <h2 className="flex items-center gap-2 font-semibold"><AlertTriangle size={20} className="shrink-0" />Próxima validade em falta ({missingDueDates.length})</h2>
+        <details><summary className="min-h-11 cursor-pointer py-2 text-sm">Equipamentos sem data da próxima calibração</summary><ul className="grid gap-1 text-sm sm:grid-cols-2">{missingDueDates.map(log => <li key={log.id}><Link className="inline-flex min-h-11 items-center underline" href={`/calibracao?calibrationId=${log.id}#calibration-${log.id}`}>{log.equipment.code} · {log.equipment.name}</Link></li>)}</ul></details>
+      </section>}
 
       <Panel>
         <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
@@ -317,10 +325,7 @@ export default async function CalibrationPage({ searchParams }: CalibrationPageP
             <a href={templateHref} download="modelo_calibracoes.csv" className="mt-3 inline-flex text-sm font-semibold text-lime-200">
               Descarregar modelo
             </a>
-            <form action={importCalibrationsCsv} encType="multipart/form-data" className="mt-3 grid gap-3">
-              <input name="file" type="file" accept=".csv,text/csv" className={inputClass} />
-              <button className={buttonClass}>Importar calibracoes</button>
-            </form>
+            <CalibrationImportForm />
           </div>
         </Panel>
 

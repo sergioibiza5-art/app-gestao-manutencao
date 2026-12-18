@@ -4615,58 +4615,6 @@ export async function importConsumablesCsv(formData: FormData) {
   revalidatePath("/inventario");
 }
 
-export async function importCalibrationsCsv(formData: FormData) {
-  await requireCanSgq();
-  const prisma = getPrisma();
-  const rows = csvRows(await uploadedText(formData, "file"));
-
-  for (const row of rows) {
-    const equipment = await prisma.equipment.findFirst({
-      where: {
-        OR: [
-          { code: row.codigo_equipamento || "" },
-          { name: row.equipamento || "" },
-        ],
-      },
-    });
-    if (!equipment) continue;
-
-    await prisma.$transaction(async (tx) => {
-      await tx.calibrationLog.updateMany({
-        where: { equipmentId: equipment.id },
-        data: { active: false },
-      });
-
-      await tx.calibrationLog.create({
-        data: {
-          equipmentId: equipment.id,
-          title: row.descricao || row.titulo || "Calibracao",
-          certificateNo: row.numero_certificado || null,
-          calibrationDate: row.data_calibracao ? new Date(row.data_calibracao) : new Date(),
-          nextDueDate: row.proxima_validade ? new Date(row.proxima_validade) : null,
-          result: row.resultado || null,
-          approved: !["nao", "false", "0"].includes(String(row.aprovado || "sim").toLowerCase()),
-          active: true,
-          notes: row.notas || null,
-          documents: row.link_certificado
-            ? {
-                create: {
-                  title: row.nome_ficheiro || `Certificado ${row.numero_certificado || row.descricao || equipment.name}`,
-                  type: "CERTIFICATE",
-                  fileUrl: row.link_certificado,
-                  fileName: row.nome_ficheiro || null,
-                  equipmentId: equipment.id,
-                },
-              }
-            : undefined,
-        },
-      });
-    });
-  }
-
-  revalidatePath("/calibracao");
-}
-
 export async function createDocument(formData: FormData) {
   await requireCanWrite();
   const prisma = getPrisma();
