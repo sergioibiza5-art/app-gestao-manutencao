@@ -29,10 +29,15 @@ async function main() {
       });
       assert.equal(await page.locator("#bank-person-settings").getAttribute("open"), null);
       assert.equal(await page.locator("#bank-team").count(), 0);
+      const query = new URL(page.url()).searchParams;
+      assert.equal(await page.locator('select[name="pessoa"]').inputValue(), query.get("pessoa"), "The employee filter must match the open statement");
+      assert.equal(await page.locator('#bank-filters input[name="from"]').inputValue(), query.get("from"));
+      assert.equal(await page.locator('#bank-filters input[name="to"]').inputValue(), query.get("to"));
     }
     await page.goto(overview, { waitUntil: "networkidle" });
     assert.equal(await page.locator("#bank-validation").count(), 0);
-    const action = page.getByRole("link", { name: "Validar horas de Ana Maria Sousa", exact: true });
+    assert.equal(await page.locator('select[name="pessoa"]').inputValue(), "");
+    const action = page.getByRole("link", { name: "Ana Maria Sousa", exact: true });
     await action.click(); await validationVisible();
     await page.getByRole("link", { name: "Todos os dias", exact: true }).click(); await validationVisible();
     await page.getByRole("link", { name: "Seguinte", exact: true }).click(); await validationVisible();
@@ -41,11 +46,16 @@ async function main() {
     await page.locator('select[name="pessoa"]').selectOption({ label: "Susana Pereira" });
     await page.getByRole("button", { name: "Consultar", exact: true }).click(); await validationVisible();
     assert((await page.locator("#bank-validation").innerText()).includes("Susana Pereira"));
+    await page.getByRole("link", { name: "Alterar consulta", exact: true }).click();
+    await page.locator('#bank-filters input[name="from"]').fill("2026-02-01");
+    await page.locator('#bank-filters input[name="to"]').fill("2026-11-29");
+    await page.getByRole("button", { name: "Consultar", exact: true }).click(); await validationVisible();
     await page.locator("#bank-person-settings > summary").click();
     assert(await page.getByRole("button", { name: "Guardar horário habitual", exact: true }).isVisible());
     await page.locator("#bank-person-settings > summary").click();
     await page.getByRole("link", { name: "Voltar à equipa", exact: true }).click();
     await page.waitForURL(/#bank-team$/);
+    assert.equal(await page.locator('select[name="pessoa"]').inputValue(), "");
     await page.setViewportSize({ width: 390, height: 844 });
     await page.getByRole("link", { name: "Validar horas de Ana Maria Sousa", exact: true }).click(); await validationVisible();
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
