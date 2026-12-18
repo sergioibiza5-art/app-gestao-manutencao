@@ -109,6 +109,14 @@ async function main() {
     await confirmAttendance(head, absenceImport.id);
     const reimportedAbsent = await db.attendanceDay.findUniqueOrThrow({ where: { id: noWork.id } });
     assert.equal(reimportedAbsent.noWorkConfirmed, false); assert.equal(reimportedAbsent.approvedMinutes, -240); assert.equal(reimportedAbsent.proposedMinutes, null);
+    const consultationIntervals = [{ start: "07:45", end: "08:45", returned: false }, { start: "13:00", end: "18:30", returned: false }];
+    const consultation = await db.attendanceDay.create({ data: { userId: member.id, day: "2026-01-20", raw: { punches: ["07:45", "08:45", "13:00", "18:30"] }, rawHash: tag, sourceName: "QA consultation", importId: preview.id, intervals: consultationIntervals, kind: "EXEMPT", justifiedMinutes: 120, approvedAt: new Date(), approvedById: head.id, approvedByName: head.name } });
+    await reviewBankDay(head, consultation.id, consultation.revision, { intervals: consultationIntervals, kind: "EXEMPT", justifiedMinutes: 120, morningOnly: false, lunchMinutes: 30, lunchAfter: 0, scheduleOverride: true, scheduleStart: "07:00", scheduleEnd: "15:30", notes: "QA consultation", reason: "QA justified hours reduce work target" });
+    const readyConsultation = await db.attendanceDay.findUniqueOrThrow({ where: { id: consultation.id } });
+    assert.equal(readyConsultation.proposedMinutes, 30); assert.equal(readyConsultation.status, "READY"); assert.equal(readyConsultation.approvedMinutes, 0);
+    await approveBankDays(head, [{ id: consultation.id, revision: readyConsultation.revision }]);
+    const approvedConsultation = await db.attendanceDay.findUniqueOrThrow({ where: { id: consultation.id } });
+    assert.equal(approvedConsultation.approvedMinutes, 30); assert.deepEqual(approvedConsultation.raw, consultation.raw);
     await db.timeBankMovement.create({ data: { userId: member.id, day: "2026-01-31", minutes: 0, kind: "MONTH_SETTLEMENT", reason: "QA month settled", actorId: admin.id, actorName: admin.name } });
     await assert.rejects(() => reviewBankDay(head, early.id, approvedEarly.revision, { intervals: earlyIntervals, kind: "NORMAL", morningOnly: false, lunchMinutes: 60, lunchAfter: 0, notes: "QA", reason: "QA closed month" }), /liquidado pelo RH/);
     await assert.rejects(() => approveBankDays(head, [{ id: early.id, revision: approvedEarly.revision }]), /liquidado pelo RH/);

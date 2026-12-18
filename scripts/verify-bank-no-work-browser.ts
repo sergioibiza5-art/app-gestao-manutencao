@@ -40,8 +40,8 @@ async function main() {
     await page.screenshot({ path: "outputs/no-work-confirmation/mobile.png" });
     await page.setViewportSize({ width: 1440, height: 1000 });
     await form.getByRole("button", { name: "Guardar revisão do dia", exact: true }).click();
-    async function waitState(status: string) {
-      for (let i = 0; i < 60; i++) { const d = await db.attendanceDay.findUniqueOrThrow({ where: { id: original.id } }); if (d.status === status) return d; await page.waitForTimeout(500); }
+    async function waitState(status: string, id = original.id) {
+      for (let i = 0; i < 60; i++) { const d = await db.attendanceDay.findUniqueOrThrow({ where: { id } }); if (d.status === status) return d; await page.waitForTimeout(500); }
       throw new Error(`O dia não atingiu ${status}`);
     }
     const reviewed = await waitState("READY"); assert.equal(reviewed.noWorkConfirmed, true); assert.equal(reviewed.proposedMinutes, -240); assert.equal(reviewed.approvedMinutes, 0); assert.deepEqual(reviewed.raw, original.raw);
@@ -53,8 +53,28 @@ async function main() {
     const approved = await waitState("APPROVED"); assert.equal(approved.approvedMinutes, -240); assert.equal(approved.noWorkConfirmed, true);
     assert.equal((await db.timeBankMovement.aggregate({ where: { userId: member.id }, _sum: { minutes: true } }))._sum.minutes, -240);
     const audit = await db.timeBankEvent.findFirstOrThrow({ where: { dayId: original.id, action: "Dia revisto" } }); assert.equal((audit.after as { noWorkConfirmed: boolean }).noWorkConfirmed, true);
+    const consultationDay = "2026-12-16", consultationIntervals = [{ start: "07:45", end: "08:45", returned: false }, { start: "13:00", end: "18:30", returned: false }];
+    const consultation = await db.attendanceDay.create({ data: { userId: member.id, day: consultationDay, raw: { punches: ["07:45", "08:45", "13:00", "18:30"] }, rawHash: tag, sourceName: "QA consultation", importId: tag, intervals: consultationIntervals, kind: "EXEMPT", justifiedMinutes: 120, lunchMinutes: 30, lunchAfter: 0, scheduleStart: "07:00", scheduleEnd: "15:30", approvedAt: new Date(), approvedById: admin.id, approvedByName: admin.name } });
+    const consultationUrl = base + "/departamentos/horas?" + new URLSearchParams({ pessoa: member.id, from: consultationDay, to: consultationDay, vista: "todos" });
+    await page.goto(consultationUrl, { waitUntil: "networkidle" }); row = page.getByTestId(`bank-day-${consultationDay}`);
+    await row.getByText("Rever / corrigir dia", { exact: true }).click(); form = row.locator('form:has(input[name="command"][value="review"])');
+    assert.equal(await form.locator("dl > div").filter({ hasText: "Tempo efetivo" }).locator("dd").innerText(), "6h 30m");
+    assert.equal(await form.locator("dl > div").filter({ hasText: "Horas justificadas" }).locator("dd").innerText(), "2h 00m");
+    assert.equal(await form.locator("dl > div").filter({ hasText: "Trabalho exigido" }).locator("dd").innerText(), "6h 00m");
+    assert.equal(await form.locator("dl > div").filter({ hasText: "Crédito proposto" }).locator("dd").innerText(), "0h 30m");
+    assert(await form.getByRole("checkbox", { name: "Confirmo que não trabalhou neste dia", exact: true }).isDisabled());
+    await form.screenshot({ path: "outputs/no-work-confirmation/consultation-desktop.png" });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await form.locator("dl").scrollIntoViewIfNeeded(); assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+    await page.screenshot({ path: "outputs/no-work-confirmation/consultation-mobile.png" }); await page.setViewportSize({ width: 1440, height: 1000 });
+    await form.getByRole("button", { name: "Guardar revisão do dia", exact: true }).click();
+    const reviewedConsultation = await waitState("READY", consultation.id); assert.equal(reviewedConsultation.proposedMinutes, 30); assert.equal(reviewedConsultation.approvedMinutes, 0); assert.deepEqual(reviewedConsultation.raw, consultation.raw);
+    await page.goto(consultationUrl, { waitUntil: "networkidle" }); await page.getByRole("checkbox", { name: `Aprovar ${consultationDay}`, exact: true }).check();
+    await page.locator('#approve-bank-days [name="confirmed"]').check(); await page.locator("#approve-bank-days").getByRole("button", { name: "Aprovar dias selecionados", exact: true }).click();
+    const approvedConsultation = await waitState("APPROVED", consultation.id); assert.equal(approvedConsultation.approvedMinutes, 30);
+    assert.equal((await db.timeBankMovement.aggregate({ where: { userId: member.id }, _sum: { minutes: true } }))._sum.minutes, -210);
     assert.deepEqual(errors, []);
-    console.log("PASS: desktop/mobile confirmation, -4h preview without lunch, persisted checkbox, explicit approval, -240-minute movement, audit and unchanged source. Only fixtures changed.");
+    console.log("PASS: desktop/mobile no-work and consultation cases, persisted confirmation, -4h debit, 6h work target with 2h justified, +30m credit, explicit approval and unchanged source. Only fixtures changed.");
   } finally {
     if (browser) await browser.close();
     await db.session.deleteMany({ where: { userId: { in: ids } } });

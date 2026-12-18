@@ -138,10 +138,23 @@ test("clock-change ambiguities are flagged, ordinary daytime work is unaffected"
     assert.equal(calculateBankDay({ ...base, day, intervals: [{ start: "08:00", end: "08:05", returned: false }] }).delta, 5);
   }
 });
-test("partial justified absences only cover their own missing time and never create extra credit", () => {
+test("explicit justified hours reduce the work target and preserve extra thresholds", () => {
   const input = { ...base, kind: "EXEMPT", morningOnly: true, justifiedMinutes: 60, intervals: [{ start: "08:00", end: "14:00", returned: false }] };
   assert.equal(calculateBankDay(input).debit, 60);
-  assert.equal(calculateBankDay({ ...input, intervals: [{ start: "08:00", end: "16:00", returned: false }] }).credit, 0);
+  assert.equal(calculateBankDay({ ...input, intervals: [{ start: "08:00", end: "16:00", returned: false }] }).credit, 60);
   assert.throws(() => calculateBankDay({ ...input, intervals: [] }));
   assert.throws(() => calculateBankDay({ ...input, justifiedMinutes: 481 }));
+  const consultation = { ...base, kind: "EXEMPT", justifiedMinutes: 120, scheduleStart: "07:00", scheduleEnd: "15:30", intervals: [{ start: "07:45", end: "08:45", returned: false }, { start: "13:00", end: "18:30", returned: false }] };
+  const result = calculateBankDay(consultation);
+  assert.equal(result.requiredMinutes, 360); assert.equal(result.effective, 390); assert.equal(result.credit, 30); assert.equal(result.debit, 0); assert.equal(result.lunchDeduction, 0);
+  assert.equal(assessBankDay(consultation).automatic, true);
+  for (const [end, credit, debit] of [["17:30", 0, 30], ["18:00", 0, 0], ["18:09", 0, 0], ["18:10", 10, 0], ["18:31", 31, 0]] as const) {
+    const sample = { ...consultation, intervals: [consultation.intervals[0], { ...consultation.intervals[1], end }] };
+    assert.equal(calculateBankDay(sample).credit, credit); assert.equal(calculateBankDay(sample).debit, debit);
+  }
+  assert.equal(assessBankDay({ ...consultation, intervals: [consultation.intervals[0], { ...consultation.intervals[1], end: "18:31" }] }).automatic, false);
+  assert.equal(calculateBankDay({ ...consultation, justifiedMinutes: null }).credit, 0);
+  assert("reviewReason" in assessBankDay({ ...consultation, justifiedMinutes: null }).calculation);
+  assert.equal(calculateBankDay({ ...consultation, intervals: [...consultation.intervals, { start: "20:00", end: "20:05", returned: true }] }).credit, 35);
+  assert.equal(calculateBankDay({ ...consultation, day: "2026-12-12" }).credit, 390);
 });

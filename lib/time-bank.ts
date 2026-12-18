@@ -94,7 +94,7 @@ export function calculateBankDay(input: BankDayInput) {
   }
   const weekend = [0, 6].includes(new Date(input.day + "T12:00:00Z").getUTCDay());
   const allExtra = weekend || ["REST", "HOLIDAY"].includes(input.kind);
-  if (allExtra) return { rule: "time-bank-v1", worked, lunchActual: 0, lunchDeduction: 0, effective: worked, credit: worked, debit: 0, ignored: 0, returnedMinutes, delta: worked, scheduleAdjustment: 0, scheduleAdjusted: false, consideredIntervals: intervals };
+  if (allExtra) return { rule: "time-bank-v1", worked, lunchActual: 0, lunchDeduction: 0, effective: worked, credit: worked, debit: 0, ignored: 0, returnedMinutes, delta: worked, scheduleAdjustment: 0, scheduleAdjusted: false, consideredIntervals: intervals, requiredMinutes: 0, justifiedMinutes: 0 };
   let scheduleAdjustment = 0;
   if (input.scheduleStart || input.scheduleEnd) {
     if (!input.scheduleStart || !input.scheduleEnd) throw new TimeBankError("Preenche a entrada e a saída do horário previsto.");
@@ -125,11 +125,14 @@ export function calculateBankDay(input: BankDayInput) {
     lunchDeduction = Math.max(0, input.lunchMinutes! - lunchActual);
   }
   const regularEffective = Math.max(0, worked - returnedMinutes + scheduleAdjustment - lunchDeduction);
-  const extra = Math.max(0, regularEffective - 480);
+  // Only an explicit duration can reduce the work target; an unspecified absence is still reviewed.
+  const explicitAbsence = input.kind === "EXEMPT" && input.justifiedMinutes != null;
+  const requiredMinutes = explicitAbsence ? 480 - justifiedMinutes : 480;
+  const extra = Math.max(0, regularEffective - requiredMinutes);
   const ignored = extra > 0 && extra < 10 ? extra : 0;
   const debit = Math.max(0, 480 - regularEffective - justifiedMinutes);
   const credit = extra - ignored + returnedMinutes;
-  return { rule: input.scheduleStart ? "time-bank-v3-entry" : "time-bank-v1", worked, lunchActual, lunchDeduction, effective: regularEffective + returnedMinutes, credit, debit, ignored, returnedMinutes, delta: credit - debit, scheduleAdjustment, scheduleAdjusted, consideredIntervals };
+  return { rule: explicitAbsence ? "time-bank-v4-justified" : input.scheduleStart ? "time-bank-v3-entry" : "time-bank-v1", worked, lunchActual, lunchDeduction, effective: regularEffective + returnedMinutes, credit, debit, ignored, returnedMinutes, delta: credit - debit, scheduleAdjustment, scheduleAdjusted, consideredIntervals, requiredMinutes, justifiedMinutes };
 }
 export function bankBalance(opening: { openingThrough: string | null; openingMinutes: number | null } | null, movements: { day: string; minutes: number }[]) {
   const sinceOpening = movements.filter(m => !opening?.openingThrough || m.day > opening.openingThrough).reduce((sum, m) => sum + m.minutes, 0);
