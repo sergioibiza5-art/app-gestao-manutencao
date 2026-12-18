@@ -57,13 +57,19 @@ async function main() {
     }
     assert.equal(imported.calibrationDate.toISOString().slice(0, 10), "2026-12-18");
     assert.equal(await db.calibrationLog.count({ where: { equipmentId } }), 2);
+    await page.waitForFunction(() => {
+      const form = document.querySelector('form[aria-label="Importar calibrações"]');
+      const button = form?.querySelector("button");
+      return button && !button.disabled && button.textContent?.includes("Importar calibrações");
+    });
+    await page.waitForTimeout(500);
     await upload([[tag, "Equipamento", "Sem validade", "mar/26", "N/A", "N/A"]]);
     for (let i = 0; i < 30; i++) {
       imported = await db.calibrationLog.findFirstOrThrow({ where: { equipmentId, active: true } });
       if (imported.title === "Sem validade") break;
       await page.waitForTimeout(500);
     }
-    assert.equal(imported.calibrationDate.toISOString().slice(0, 10), "2026-03-01");
+    assert.equal(imported.calibrationDate.toISOString().slice(0, 10), "2026-03-01", await form.innerText());
     assert.equal(imported.nextDueDate, null);
     await page.reload({ waitUntil: "networkidle" });
     const warning = page.getByRole("status", { name: "Próxima validade em falta", exact: true });
