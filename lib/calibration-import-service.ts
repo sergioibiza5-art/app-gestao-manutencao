@@ -20,7 +20,7 @@ export async function saveCalibrationImport(rows: CalibrationImportRow[], userId
       await tx.calibrationLog.updateMany({ where: { equipmentId: target.id }, data: { active: false } });
       await tx.calibrationLog.create({ data: {
         equipmentId: target.id, userId, title: row.title, periodicity: row.periodicity, certificateNo: row.certificateNo,
-        calibrationDate: row.calibrationDate, nextDueDate: row.nextDueDate, result: row.result,
+        calibrationDate: row.calibrationDate, nextDueDate: row.nextDueDate, nextDueDateManual: row.nextDueDateManual, result: row.result,
         approved: row.approved, active: true, notes: row.notes,
         documents: row.fileUrl ? { create: { title: row.fileName || `Certificado ${row.certificateNo || row.title || target.name}`, type: "CERTIFICATE", fileUrl: row.fileUrl, fileName: row.fileName, equipmentId: target.id } } : undefined,
       } });

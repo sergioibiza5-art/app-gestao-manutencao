@@ -7,7 +7,7 @@ import { AlertTriangle, CalendarDays, FileSpreadsheet, Search } from "lucide-rea
 
 import { createCalibrationLog, updateCalibrationLog } from "@/app/actions";
 import { CalibrationImportForm } from "./import-form";
-import { CalibrationPeriodicityField } from "./periodicity-field";
+import { CalibrationTimingFields } from "./timing-fields";
 import { calibrationDescription, calibrationImportTemplate } from "@/lib/calibration-description";
 import { AppShell } from "@/app/components/app-shell";
 import { ModuleCodificationField } from "@/app/components/module-codification-field";
@@ -301,12 +301,8 @@ export default async function CalibrationPage({ searchParams }: CalibrationPageP
               ))}
             </select>
             <input name="title" required className={inputClass} placeholder="Descrição da calibração" aria-label="Descrição da calibração" />
-            <CalibrationPeriodicityField />
+            <CalibrationTimingFields />
             <input name="certificateNo" className={inputClass} placeholder="N. certificado" />
-            <div className="grid grid-cols-2 gap-3">
-              <input name="calibrationDate" type="date" className={inputClass} />
-              <input name="nextDueDate" type="date" className={inputClass} />
-            </div>
             <div className="grid grid-cols-2 gap-3">
               <input name="result" className={inputClass} placeholder="Resultado" />
               <select name="approved" className={inputClass}>
@@ -389,10 +385,8 @@ export default async function CalibrationPage({ searchParams }: CalibrationPageP
                     <form action={updateCalibrationLog} className="mt-4 grid gap-2 md:grid-cols-2">
                       <input type="hidden" name="id" value={log.id} />
                       <input name="title" className={inputClass} defaultValue={calibrationDescription(log.title, log.periodicity).title} placeholder="Descrição da calibração" aria-label="Descrição da calibração" />
-                      <CalibrationPeriodicityField value={calibrationDescription(log.title, log.periodicity).periodicity} />
+                      <CalibrationTimingFields key={`${log.id}-${log.updatedAt.toISOString()}`} calibrationDate={log.calibrationDate.toISOString().slice(0, 10)} periodicity={calibrationDescription(log.title, log.periodicity).periodicity} nextDueDate={log.nextDueDate?.toISOString().slice(0, 10) ?? ""} manual={log.nextDueDateManual} />
                       <input name="certificateNo" className={inputClass} defaultValue={log.certificateNo ?? ""} placeholder="N. certificado" />
-                      <input name="calibrationDate" type="date" className={inputClass} defaultValue={log.calibrationDate.toISOString().slice(0, 10)} />
-                      <input name="nextDueDate" type="date" className={inputClass} defaultValue={log.nextDueDate?.toISOString().slice(0, 10) ?? ""} />
                       <input name="result" className={inputClass} defaultValue={log.result ?? ""} placeholder="Resultado" />
                       <select name="approved" className={inputClass} defaultValue={log.approved ? "true" : "false"}>
                         <option value="true">Aprovado</option>

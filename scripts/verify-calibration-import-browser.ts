@@ -76,6 +76,38 @@ async function main() {
     await certificateRow.locator("summary").click();
     assert((await certificateRow.locator("summary").innerText()).includes("Periodicidade: Trienal"));
     assert.equal(await certificateRow.getByLabel("Descrição da calibração", { exact: true }).inputValue(), "Verificação de precisão");
+    await certificateRow.getByRole("checkbox", { name: "Data manual", exact: true }).uncheck();
+    const calibrationDateField = certificateRow.getByLabel("Data da calibração", { exact: true });
+    const validityField = certificateRow.getByLabel("Próxima validade", { exact: true });
+    assert.equal(await validityField.inputValue(), "2029-12-18");
+    await certificateRow.getByLabel("Periodicidade", { exact: true }).selectOption("Anual");
+    await calibrationDateField.fill("2028-02-29");
+    assert.equal(await validityField.inputValue(), "2029-02-28");
+    await validityField.fill("2029-03-05");
+    assert(await certificateRow.getByRole("checkbox", { name: "Data manual", exact: true }).isChecked());
+    await certificateRow.getByLabel("Periodicidade", { exact: true }).selectOption("Bienal");
+    assert.equal(await validityField.inputValue(), "2029-03-05");
+    const saveAndReload = async (manual: boolean, due: string) => {
+      await certificateRow.getByRole("button", { name: "Guardar certificado", exact: true }).click();
+      for (let i = 0; i < 40; i++) {
+        imported = await db.calibrationLog.findUniqueOrThrow({ where: { id: imported.id } });
+        if (imported.nextDueDateManual === manual && imported.nextDueDate?.toISOString().slice(0, 10) === due) break;
+        await page.waitForTimeout(500);
+      }
+      assert.equal(imported.nextDueDateManual, manual); assert.equal(imported.nextDueDate?.toISOString().slice(0, 10), due);
+      await page.reload({ waitUntil: "networkidle" }); await certificateRow.locator("summary").click();
+      assert.equal(await validityField.inputValue(), due);
+      assert.equal(await certificateRow.getByRole("checkbox", { name: "Data manual", exact: true }).isChecked(), manual);
+    };
+    await saveAndReload(true, "2029-03-05");
+    await certificateRow.getByRole("checkbox", { name: "Data manual", exact: true }).uncheck();
+    assert.equal(await validityField.inputValue(), "2030-02-28");
+    await saveAndReload(false, "2030-02-28");
+    await page.setViewportSize({ width: 390, height: 844 });
+    await validityField.scrollIntoViewIfNeeded();
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+    await certificateRow.screenshot({ path: "outputs/calibration-import/automatic-validity-mobile.png" });
+    await page.setViewportSize({ width: 1440, height: 1000 });
     const templateLink = page.getByRole("link", { name: "Descarregar modelo", exact: true });
     const template = decodeURIComponent((await templateLink.getAttribute("href"))!.split(",").slice(1).join(","));
     assert(template.split("\n")[0].includes("descricao;periodicidade;numero_certificado"));
@@ -102,7 +134,7 @@ async function main() {
     await warning.screenshot({ path: "outputs/calibration-import/missing-validity.png" });
     await form.screenshot({ path: "outputs/calibration-import/desktop-success.png" });
     assert.deepEqual(errors, []);
-    console.log("PASS: CSV and Excel uploads, Portuguese dates, inline validation, rollback on unknown equipment, desktop/mobile. Only QA fixtures changed.");
+    console.log("PASS: CSV/Excel import, automatic validity, leap years, manual override and return to auto persisted after reload, desktop/mobile. Only QA fixtures changed.");
   } finally {
     if (browser) await browser.close();
     await db.session.deleteMany({ where: { token } });

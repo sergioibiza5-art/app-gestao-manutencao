@@ -1427,6 +1427,7 @@ model CalibrationLog {
   certificateNo   String?
   calibrationDate DateTime
   nextDueDate     DateTime?
+  nextDueDateManual Boolean @default(false)
   result          String?
   approved        Boolean   @default(true)
   active          Boolean   @default(true)

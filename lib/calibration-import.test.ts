@@ -43,6 +43,13 @@ test("A bad later row rejects the entire file", () => {
 test("N/A validity remains empty and does not grant approval", () => {
   const [row] = parse("EQ;;Bienal;20/06/2024;N/A;N/A;");
   assert.equal(row.nextDueDate, null); assert.equal(row.approved, false);
+  assert.equal(row.nextDueDateManual, true);
+});
+test("Blank validity is calculated, while an explicit date overrides periodicity", () => {
+  const [auto] = parse("EQ;;Anual;10/01/2026;;SIM;");
+  assert.equal(auto.nextDueDate?.toISOString().slice(0, 10), "2027-01-10"); assert.equal(auto.nextDueDateManual, false);
+  const [manual] = parse("EQ;;Anual;10/01/2026;15/12/2026;SIM;");
+  assert.equal(manual.nextDueDate?.toISOString().slice(0, 10), "2026-12-15"); assert.equal(manual.nextDueDateManual, true);
 });
 test("Month-only dates use the first day as requested", () => {
   for (const date of ["mar/26", "março/2026", "03/2026"]) {

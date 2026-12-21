@@ -1,11 +1,12 @@
 import * as XLSX from "xlsx";
 import { unzipSync } from "fflate";
 import { calibrationDescription } from "@/lib/calibration-description";
+import { calibrationValidity } from "@/lib/calibration-validity";
 
 export class CalibrationImportError extends Error {}
 export type CalibrationImportRow = {
   line: number; code: string; equipmentName: string; title: string; periodicity: string | null; certificateNo: string | null;
-  calibrationDate: Date; nextDueDate: Date | null; result: string | null; approved: boolean;
+  calibrationDate: Date; nextDueDate: Date | null; nextDueDateManual: boolean; result: string | null; approved: boolean;
   notes: string | null; fileUrl: string | null; fileName: string | null;
 };
 const clean = (value: unknown) => String(value ?? "").trim();
@@ -81,9 +82,11 @@ export function parseCalibrationImport(buffer: Uint8Array, name: string, now = n
     if (!code && !equipmentName) throw new CalibrationImportError(`Linha ${line}: falta o código ou o nome do equipamento.`);
     const approved = header(row.aprovado);
     if (approved && !["sim", "nao", "true", "false", "1", "0", "n/a", "na"].includes(approved)) throw new CalibrationImportError(`Linha ${line}: aprovado deve ser sim, não ou N/A.`);
-    rows.push({ line, code, equipmentName, ...calibrationDescription(clean(row.descricao || row.titulo), clean(row.periodicidade)), certificateNo: clean(row.numero_certificado) || null,
-      calibrationDate: parseDate(row.data_calibracao, line, "data de calibração", !!book.Workbook?.WBProps?.date1904) || now,
-      nextDueDate: parseDate(row.proxima_validade, line, "próxima validade", !!book.Workbook?.WBProps?.date1904),
+    const description = calibrationDescription(clean(row.descricao || row.titulo), clean(row.periodicidade));
+    const calibrationDate = parseDate(row.data_calibracao, line, "data de calibração", !!book.Workbook?.WBProps?.date1904) || now;
+    const supplied = parseDate(row.proxima_validade, line, "próxima validade", !!book.Workbook?.WBProps?.date1904);
+    rows.push({ line, code, equipmentName, ...description, certificateNo: clean(row.numero_certificado) || null,
+      calibrationDate, ...calibrationValidity(calibrationDate, description.periodicity, supplied, !!clean(row.proxima_validade)),
       result: clean(row.resultado) || null, approved: !["nao", "false", "0", "n/a", "na"].includes(approved), notes: clean(row.notas) || null,
       fileUrl: clean(row.link_certificado) || null, fileName: clean(row.nome_ficheiro) || null });
     } catch (error) {

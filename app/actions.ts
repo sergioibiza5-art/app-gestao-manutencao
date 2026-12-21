@@ -2,6 +2,7 @@
 
 import { isQualityRole } from "@/lib/quality-roles";
 import { calibrationDescription } from "@/lib/calibration-description";
+import { calibrationValidity } from "@/lib/calibration-validity";
 import { isCommunicationOnlyRole } from "@/lib/communication-tickets";
 
 
@@ -4435,12 +4436,15 @@ export async function createCalibrationLog(formData: FormData) {
       data: { active: false },
     });
 
+    const description = calibrationDescription(text(formData, "title"), optionalText(formData, "periodicity"));
+    const calibrationDate = optionalDate(formData, "calibrationDate") ?? new Date();
+    const supplied = optionalDate(formData, "nextDueDate");
     return tx.calibrationLog.create({
       data: {
-        ...calibrationDescription(text(formData, "title"), optionalText(formData, "periodicity")),
+        ...description,
         certificateNo: optionalText(formData, "certificateNo"),
-        calibrationDate: optionalDate(formData, "calibrationDate") ?? new Date(),
-        nextDueDate: optionalDate(formData, "nextDueDate"),
+        calibrationDate,
+        ...calibrationValidity(calibrationDate, description.periodicity, supplied, text(formData, "nextDueDateMode") === "manual" || (!formData.has("nextDueDateMode") && !!supplied)),
         result: optionalText(formData, "result"),
         approved: text(formData, "approved") !== "false",
         active: true,
@@ -4477,7 +4481,7 @@ export async function updateCalibrationLog(formData: FormData) {
 
   const active = text(formData, "active") !== "false";
   const calibration = await prisma.$transaction(async (tx) => {
-    const current = await tx.calibrationLog.findUnique({ where: { id }, select: { equipmentId: true, periodicity: true } });
+    const current = await tx.calibrationLog.findUnique({ where: { id }, select: { equipmentId: true, periodicity: true, nextDueDateManual: true } });
     if (!current) return null;
 
     if (active) {
@@ -4487,13 +4491,16 @@ export async function updateCalibrationLog(formData: FormData) {
       });
     }
 
+    const description = calibrationDescription(text(formData, "title"), formData.has("periodicity") ? optionalText(formData, "periodicity") : current.periodicity);
+    const calibrationDate = optionalDate(formData, "calibrationDate") ?? new Date();
+    const supplied = optionalDate(formData, "nextDueDate");
     return tx.calibrationLog.update({
       where: { id },
       data: {
-        ...calibrationDescription(text(formData, "title"), formData.has("periodicity") ? optionalText(formData, "periodicity") : current.periodicity),
+        ...description,
         certificateNo: optionalText(formData, "certificateNo"),
-        calibrationDate: optionalDate(formData, "calibrationDate") ?? new Date(),
-        nextDueDate: optionalDate(formData, "nextDueDate"),
+        calibrationDate,
+        ...calibrationValidity(calibrationDate, description.periodicity, supplied, formData.has("nextDueDateMode") ? text(formData, "nextDueDateMode") === "manual" : current.nextDueDateManual || !!supplied),
         result: optionalText(formData, "result"),
         approved: text(formData, "approved") !== "false",
         active,
