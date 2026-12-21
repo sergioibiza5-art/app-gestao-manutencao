@@ -52,10 +52,34 @@ async function main() {
     await page.waitForTimeout(1000);
     for (let i = 0; i < 30; i++) {
       imported = await db.calibrationLog.findFirstOrThrow({ where: { equipmentId, active: true } });
-      if (imported.title === "Bienal") break;
+      if (imported.periodicity === "Bienal") break;
       await page.waitForTimeout(500);
     }
     assert.equal(imported.calibrationDate.toISOString().slice(0, 10), "2026-12-18");
+    assert.equal(imported.title, "Calibração"); assert.equal(imported.periodicity, "Bienal");
+    const certificateRow = page.locator(`#calibration-${imported.id}`);
+    await page.reload({ waitUntil: "networkidle" });
+    assert.equal(await certificateRow.locator("h3").innerText(), tag);
+    await certificateRow.locator("summary").click();
+    assert.equal(await certificateRow.getByLabel("Descrição da calibração", { exact: true }).inputValue(), "Calibração");
+    assert.equal(await certificateRow.getByLabel("Periodicidade", { exact: true }).inputValue(), "Bienal");
+    await certificateRow.getByLabel("Descrição da calibração", { exact: true }).fill("Verificação de precisão");
+    await certificateRow.getByLabel("Periodicidade", { exact: true }).selectOption("Trienal");
+    await certificateRow.getByRole("button", { name: "Guardar certificado", exact: true }).click();
+    for (let i = 0; i < 30; i++) {
+      imported = await db.calibrationLog.findUniqueOrThrow({ where: { id: imported.id } });
+      if (imported.periodicity === "Trienal") break;
+      await page.waitForTimeout(500);
+    }
+    assert.equal(imported.title, "Verificação de precisão"); assert.equal(imported.periodicity, "Trienal");
+    await page.reload({ waitUntil: "networkidle" });
+    await certificateRow.locator("summary").click();
+    assert((await certificateRow.locator("summary").innerText()).includes("Periodicidade: Trienal"));
+    assert.equal(await certificateRow.getByLabel("Descrição da calibração", { exact: true }).inputValue(), "Verificação de precisão");
+    const templateLink = page.getByRole("link", { name: "Descarregar modelo", exact: true });
+    const template = decodeURIComponent((await templateLink.getAttribute("href"))!.split(",").slice(1).join(","));
+    assert(template.split("\n")[0].includes("descricao;periodicidade;numero_certificado"));
+    await certificateRow.screenshot({ path: "outputs/calibration-import/periodicity-fields.png" });
     assert.equal(await db.calibrationLog.count({ where: { equipmentId } }), 2);
     await page.waitForFunction(() => {
       const form = document.querySelector('form[aria-label="Importar calibrações"]');

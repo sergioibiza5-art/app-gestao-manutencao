@@ -7,6 +7,8 @@ import { AlertTriangle, CalendarDays, FileSpreadsheet, Search } from "lucide-rea
 
 import { createCalibrationLog, updateCalibrationLog } from "@/app/actions";
 import { CalibrationImportForm } from "./import-form";
+import { CalibrationPeriodicityField } from "./periodicity-field";
+import { calibrationDescription, calibrationImportTemplate } from "@/lib/calibration-description";
 import { AppShell } from "@/app/components/app-shell";
 import { ModuleCodificationField } from "@/app/components/module-codification-field";
 import { buttonClass, EmptyState, inputClass, PageHeader, Panel, textareaClass } from "@/app/components/ui";
@@ -126,12 +128,12 @@ export default async function CalibrationPage({ searchParams }: CalibrationPageP
       .sort((a, b) => (a.nextDueDate?.getTime() ?? 0) - (b.nextDueDate?.getTime() ?? 0)),
   }));
   const filteredLogs = calibrationLogs.filter((log) => {
-    const haystack = [log.title, log.certificateNo, log.result, log.notes, log.equipment.name, log.equipment.code].map(normalize).join(" ");
+    const haystack = [log.title, log.periodicity, log.certificateNo, log.result, log.notes, log.equipment.name, log.equipment.code].map(normalize).join(" ");
     return (!q || haystack.includes(q)) && (approved === "all" || String(log.approved) === approved);
   });
   const templateHref =
     "data:text/csv;charset=utf-8," +
-    encodeURIComponent("codigo_equipamento;equipamento;descricao;numero_certificado;data_calibracao;proxima_validade;resultado;aprovado;link_certificado;nome_ficheiro;notas\nEQ-001;;Calibracao anual;CERT-001;2026-01-10;2027-01-10;Conforme;sim;https://...;certificado.pdf;\n");
+    encodeURIComponent(calibrationImportTemplate);
   const selectedMonthItems = selectedMonth ? annualCalibrationMap[selectedMonth - 1]?.items ?? [] : [];
   const selectedWeeks = selectedMonth ? weekDaysForMonth(selectedYear, selectedMonth - 1) : [];
   const calibrationsByDay = selectedMonthItems.reduce<Record<string, typeof selectedMonthItems>>((acc, log) => {
@@ -208,8 +210,8 @@ export default async function CalibrationPage({ searchParams }: CalibrationPageP
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
-                          <p className="truncate text-xs font-semibold text-zinc-50">{log.title}</p>
-                          <p className="mt-1 truncate text-[11px] text-zinc-400">{log.equipment.name}</p>
+                          <p className="truncate text-xs font-semibold text-zinc-50">{log.equipment.name}</p>
+                          <p className="mt-1 truncate text-[11px] text-zinc-400">{log.equipment.code} · {calibrationDescription(log.title, log.periodicity).title}</p>
                         </div>
                         {calibrationStatus(log.nextDueDate) !== "Sem data" ? (
                           <AlertTriangle size={14} className="shrink-0" />
@@ -270,8 +272,8 @@ export default async function CalibrationPage({ searchParams }: CalibrationPageP
                                   href={`/calibracao?year=${selectedYear}&month=${selectedMonth}&calibrationId=${log.id}#calibration-${log.id}`}
                                   className={`block rounded-md border px-2 py-2 transition hover:border-lime-200/70 ${calibrationTone(log.nextDueDate)}`}
                                 >
-                                  <p className="text-xs font-semibold text-zinc-50">{log.title}</p>
-                                  <p className="mt-1 text-[11px] text-zinc-400">{log.equipment.name}</p>
+                                  <p className="text-xs font-semibold text-zinc-50">{log.equipment.name}</p>
+                                  <p className="mt-1 text-[11px] text-zinc-400">{log.equipment.code} · {calibrationDescription(log.title, log.periodicity).title}</p>
                                   <p className="mt-2 text-[11px] font-semibold">{calibrationStatus(log.nextDueDate)}</p>
                                 </Link>
                               ))
@@ -298,7 +300,8 @@ export default async function CalibrationPage({ searchParams }: CalibrationPageP
                 <option key={item.id} value={item.id}>{item.name}</option>
               ))}
             </select>
-            <input name="title" required className={inputClass} placeholder="Descricao" />
+            <input name="title" required className={inputClass} placeholder="Descrição da calibração" aria-label="Descrição da calibração" />
+            <CalibrationPeriodicityField />
             <input name="certificateNo" className={inputClass} placeholder="N. certificado" />
             <div className="grid grid-cols-2 gap-3">
               <input name="calibrationDate" type="date" className={inputClass} />
@@ -364,8 +367,9 @@ export default async function CalibrationPage({ searchParams }: CalibrationPageP
                   >
                     <summary className="flex cursor-pointer list-none flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                       <div>
-                        <h3 className="font-semibold text-zinc-100">{log.title}</h3>
-                        <p className="mt-1 text-sm text-zinc-500">{log.equipment.name} - {log.certificateNo ?? "sem certificado"}</p>
+                        <h3 className="font-semibold text-zinc-100">{log.equipment.name}</h3>
+                        <p className="mt-1 text-sm text-zinc-500">{log.equipment.code} · {calibrationDescription(log.title, log.periodicity).title} · {log.certificateNo ?? "sem certificado"}</p>
+                        {calibrationDescription(log.title, log.periodicity).periodicity && <p className="mt-1 text-sm text-zinc-500">Periodicidade: {calibrationDescription(log.title, log.periodicity).periodicity}</p>}
                         {certificate && (
                           <a href={certificate.fileUrl ?? "#"} target="_blank" rel="noreferrer" className="mt-2 inline-flex text-xs font-semibold text-sky-300">
                             Abrir certificado
@@ -384,7 +388,8 @@ export default async function CalibrationPage({ searchParams }: CalibrationPageP
                     </summary>
                     <form action={updateCalibrationLog} className="mt-4 grid gap-2 md:grid-cols-2">
                       <input type="hidden" name="id" value={log.id} />
-                      <input name="title" className={inputClass} defaultValue={log.title} placeholder="Descricao" />
+                      <input name="title" className={inputClass} defaultValue={calibrationDescription(log.title, log.periodicity).title} placeholder="Descrição da calibração" aria-label="Descrição da calibração" />
+                      <CalibrationPeriodicityField value={calibrationDescription(log.title, log.periodicity).periodicity} />
                       <input name="certificateNo" className={inputClass} defaultValue={log.certificateNo ?? ""} placeholder="N. certificado" />
                       <input name="calibrationDate" type="date" className={inputClass} defaultValue={log.calibrationDate.toISOString().slice(0, 10)} />
                       <input name="nextDueDate" type="date" className={inputClass} defaultValue={log.nextDueDate?.toISOString().slice(0, 10) ?? ""} />

@@ -1,9 +1,10 @@
 import * as XLSX from "xlsx";
 import { unzipSync } from "fflate";
+import { calibrationDescription } from "@/lib/calibration-description";
 
 export class CalibrationImportError extends Error {}
 export type CalibrationImportRow = {
-  line: number; code: string; equipmentName: string; title: string; certificateNo: string | null;
+  line: number; code: string; equipmentName: string; title: string; periodicity: string | null; certificateNo: string | null;
   calibrationDate: Date; nextDueDate: Date | null; result: string | null; approved: boolean;
   notes: string | null; fileUrl: string | null; fileName: string | null;
 };
@@ -80,7 +81,7 @@ export function parseCalibrationImport(buffer: Uint8Array, name: string, now = n
     if (!code && !equipmentName) throw new CalibrationImportError(`Linha ${line}: falta o código ou o nome do equipamento.`);
     const approved = header(row.aprovado);
     if (approved && !["sim", "nao", "true", "false", "1", "0", "n/a", "na"].includes(approved)) throw new CalibrationImportError(`Linha ${line}: aprovado deve ser sim, não ou N/A.`);
-    rows.push({ line, code, equipmentName, title: clean(row.descricao || row.titulo) || "Calibracao", certificateNo: clean(row.numero_certificado) || null,
+    rows.push({ line, code, equipmentName, ...calibrationDescription(clean(row.descricao || row.titulo), clean(row.periodicidade)), certificateNo: clean(row.numero_certificado) || null,
       calibrationDate: parseDate(row.data_calibracao, line, "data de calibração", !!book.Workbook?.WBProps?.date1904) || now,
       nextDueDate: parseDate(row.proxima_validade, line, "próxima validade", !!book.Workbook?.WBProps?.date1904),
       result: clean(row.resultado) || null, approved: !["nao", "false", "0", "n/a", "na"].includes(approved), notes: clean(row.notas) || null,

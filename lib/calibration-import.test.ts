@@ -11,6 +11,7 @@ test("Portuguese and ISO dates are exact, codes trimmed, quoted CSV supported", 
   assert.equal(row.calibrationDate.toISOString(), "2026-01-26T00:00:00.000Z");
   assert.equal(row.nextDueDate?.toISOString(), "2027-01-26T00:00:00.000Z");
   assert.equal(row.notes, "nota; com separador"); assert.equal(row.approved, true);
+  assert.equal(row.title, "Calibração"); assert.equal(row.periodicity, "Anual");
 });
 test("Windows-1252 accents, optional dates and negative approval", () => {
   const bytes = Buffer.from(headers + "\nEQ;Balan\xe7a;Anual;;31/12/2026;N\xe3o;", "latin1");
@@ -48,4 +49,8 @@ test("Month-only dates use the first day as requested", () => {
     const [row] = parse(`EQ;;Anual;${date};02/03/2027;SIM;`);
     assert.equal(row.calibrationDate.toISOString().slice(0, 10), "2026-03-01");
   }
+});
+test("Explicit periodicity stays separate from equipment and calibration description", () => {
+  const [row] = parseCalibrationImport(Buffer.from("codigo_equipamento;equipamento;descricao;periodicidade;data_calibracao\nBAL_9;Balança AC1;Verificação de precisão;Trienal;18/12/2026"), "t.csv");
+  assert.equal(row.equipmentName, "Balança AC1"); assert.equal(row.title, "Verificação de precisão"); assert.equal(row.periodicity, "Trienal");
 });

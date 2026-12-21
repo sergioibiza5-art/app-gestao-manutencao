@@ -29,6 +29,7 @@ async function main() {
     assert.equal(imported.calibrationDate.toISOString().slice(0, 10), "2026-01-26");
     assert.equal(imported.nextDueDate?.toISOString().slice(0, 10), "2027-01-26");
     assert.equal(imported.userId, user.id); assert.equal(imported.documents.length, 1);
+    assert.equal(imported.periodicity, null);
     assert.equal((await db.calibrationLog.findUniqueOrThrow({ where: { id: old.id } })).active, false);
     const newRow = { ...row, code: tag + "-new", equipmentName: "New QA equipment", nextDueDate: null };
     assert.deepEqual(await saveCalibrationImport([newRow], user.id, true), { imported: 1, created: 1 });

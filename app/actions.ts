@@ -1,6 +1,7 @@
 "use server";
 
 import { isQualityRole } from "@/lib/quality-roles";
+import { calibrationDescription } from "@/lib/calibration-description";
 import { isCommunicationOnlyRole } from "@/lib/communication-tickets";
 
 
@@ -4436,7 +4437,7 @@ export async function createCalibrationLog(formData: FormData) {
 
     return tx.calibrationLog.create({
       data: {
-        title: text(formData, "title") || "Calibracao",
+        ...calibrationDescription(text(formData, "title"), optionalText(formData, "periodicity")),
         certificateNo: optionalText(formData, "certificateNo"),
         calibrationDate: optionalDate(formData, "calibrationDate") ?? new Date(),
         nextDueDate: optionalDate(formData, "nextDueDate"),
@@ -4476,7 +4477,7 @@ export async function updateCalibrationLog(formData: FormData) {
 
   const active = text(formData, "active") !== "false";
   const calibration = await prisma.$transaction(async (tx) => {
-    const current = await tx.calibrationLog.findUnique({ where: { id }, select: { equipmentId: true } });
+    const current = await tx.calibrationLog.findUnique({ where: { id }, select: { equipmentId: true, periodicity: true } });
     if (!current) return null;
 
     if (active) {
@@ -4489,7 +4490,7 @@ export async function updateCalibrationLog(formData: FormData) {
     return tx.calibrationLog.update({
       where: { id },
       data: {
-        title: text(formData, "title") || "Calibracao",
+        ...calibrationDescription(text(formData, "title"), formData.has("periodicity") ? optionalText(formData, "periodicity") : current.periodicity),
         certificateNo: optionalText(formData, "certificateNo"),
         calibrationDate: optionalDate(formData, "calibrationDate") ?? new Date(),
         nextDueDate: optionalDate(formData, "nextDueDate"),

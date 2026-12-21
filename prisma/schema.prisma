@@ -1423,6 +1423,7 @@ model PushSubscription {
 model CalibrationLog {
   id              String    @id @default(cuid())
   title           String
+  periodicity     String?
   certificateNo   String?
   calibrationDate DateTime
   nextDueDate     DateTime?
