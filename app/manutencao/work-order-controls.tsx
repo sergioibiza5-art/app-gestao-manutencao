@@ -3,10 +3,9 @@ import { cancelWorkOrderOpening, pauseWorkOrder, reopenWorkOrder, startWorkOrder
 import { inputClass, textareaClass } from "@/app/components/ui";
 import { formatLisbonDateTimeInput } from "@/lib/lisbon-time";
 import { updateWorkOrderSupplier } from "@/app/actions";
+import { WorkOrderTimingFields } from "./work-order-timing-fields";
 
 export function WorkOrderControls({ workOrder, canManage, ticketLinked = false }: { workOrder: WorkOrder; canManage: boolean; ticketLinked?: boolean }) {
-  const workOrderDurationHours = Math.floor(Math.max(workOrder.totalWorkSeconds, 0) / 3600);
-  const workOrderDurationMinutes = Math.floor((Math.max(workOrder.totalWorkSeconds, 0) % 3600) / 60);
   return <>
     {workOrder.type === "EXTERNAL" && (
       canManage ? <form action={updateWorkOrderSupplier} className="mt-4 grid gap-3">
@@ -100,36 +99,7 @@ export function WorkOrderControls({ workOrder, canManage, ticketLinked = false }
         <input type="hidden" name="workOrderId" value={workOrder.id} />
         <input type="hidden" name="scheduleId" value={workOrder.scheduleId ?? ""} />
         <div className="grid gap-3 md:grid-cols-2">
-          <label className="space-y-2">
-            <span className="text-xs font-medium text-zinc-400">Aberta em</span>
-            <input type="datetime-local" name="openedAt" className={inputClass} defaultValue={formatLisbonDateTimeInput(workOrder.openedAt)} />
-          </label>
-          <label className="space-y-2">
-            <span className="text-xs font-medium text-zinc-400">Iniciada em</span>
-            <input type="datetime-local" name="startedAt" className={inputClass} defaultValue={formatLisbonDateTimeInput(workOrder.startedAt)} />
-          </label>
-          <label className="space-y-2">
-            <span className="text-xs font-medium text-zinc-400">Pausada em</span>
-            <input type="datetime-local" name="pausedAt" className={inputClass} defaultValue={formatLisbonDateTimeInput(workOrder.pausedAt)} />
-          </label>
-          <label className="space-y-2">
-            <span className="text-xs font-medium text-zinc-400">Fechada em</span>
-            <input type="datetime-local" name="closedAt" className={inputClass} defaultValue={formatLisbonDateTimeInput(workOrder.closedAt)} />
-          </label>
-          <label className="space-y-2">
-            <span className="text-xs font-medium text-zinc-400">Validada em</span>
-            <input type="datetime-local" name="validatedAt" className={inputClass} defaultValue={formatLisbonDateTimeInput(workOrder.validatedAt)} />
-          </label>
-          <div className="grid grid-cols-2 gap-2">
-            <label className="space-y-2">
-              <span className="text-xs font-medium text-zinc-400">Horas</span>
-              <input type="number" min="0" name="durationHours" className={inputClass} defaultValue={workOrderDurationHours} />
-            </label>
-            <label className="space-y-2">
-              <span className="text-xs font-medium text-zinc-400">Minutos</span>
-              <input type="number" min="0" max="59" name="durationMinutes" className={inputClass} defaultValue={workOrderDurationMinutes} />
-            </label>
-          </div>
+          <WorkOrderTimingFields key={`${workOrder.id}-${workOrder.updatedAt.toISOString()}`} openedAt={formatLisbonDateTimeInput(workOrder.openedAt)} startedAt={formatLisbonDateTimeInput(workOrder.startedAt)} pausedAt={formatLisbonDateTimeInput(workOrder.pausedAt)} closedAt={formatLisbonDateTimeInput(workOrder.closedAt)} validatedAt={formatLisbonDateTimeInput(workOrder.validatedAt)} totalWorkSeconds={workOrder.totalWorkSeconds} />
           <label className="space-y-2 md:col-span-2">
             <span className="text-xs font-medium text-zinc-400">Custo mão de obra EUR/h</span>
             <input
