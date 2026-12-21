@@ -23,9 +23,25 @@ async function main() {
     const page = await context.newPage(), errors: string[] = [];
     page.on("pageerror", (e: Error) => errors.push(e.message));
     await page.goto(base + "/calibracao", { waitUntil: "networkidle" });
+    mkdirSync("outputs/calibration-import", { recursive: true });
+    const creation = page.getByRole("form", { name: "Nova calibração", exact: true });
+    assert.equal(await page.locator("#nova-calibracao").getAttribute("open"), null);
+    await page.screenshot({ path: "outputs/calibration-import/top-actions.png" });
+    await page.getByRole("button", { name: "Nova calibração", exact: true }).click();
+    assert(await creation.isVisible());
+    await creation.getByLabel("Periodicidade", { exact: true }).selectOption("Anual");
+    await creation.getByLabel("Data da calibração", { exact: true }).fill("2026-01-31");
+    assert.equal(await creation.getByLabel("Próxima validade", { exact: true }).inputValue(), "2027-01-31");
+    await page.setViewportSize({ width: 390, height: 844 });
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+    await page.screenshot({ path: "outputs/calibration-import/new-calibration-mobile.png" });
+    await page.locator("#nova-calibracao").getByRole("button", { name: "Fechar", exact: true }).click();
+    assert.equal(await page.locator("#nova-calibracao").getAttribute("open"), null);
+    await page.setViewportSize({ width: 1440, height: 1000 });
     const form = page.getByRole("form", { name: "Importar calibrações", exact: true });
     const headers = ["codigo_equipamento", "equipamento", "descricao", "data_calibracao", "proxima_validade", "aprovado"];
     const upload = async (rows: string[][]) => {
+      if (!await form.isVisible()) await page.getByRole("button", { name: "Importar calibrações", exact: true }).first().click();
       await form.getByLabel("Ficheiro de calibrações").setInputFiles({ name: "teste.csv", mimeType: "text/csv", buffer: Buffer.from([headers, ...rows].map(row => row.join(";")).join("\n")) });
       await form.getByRole("button", { name: "Importar calibrações", exact: true }).click();
     };
@@ -108,7 +124,7 @@ async function main() {
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
     await certificateRow.screenshot({ path: "outputs/calibration-import/automatic-validity-mobile.png" });
     await page.setViewportSize({ width: 1440, height: 1000 });
-    const templateLink = page.getByRole("link", { name: "Descarregar modelo", exact: true });
+    const templateLink = page.locator('a[download="modelo_calibracoes.csv"]');
     const template = decodeURIComponent((await templateLink.getAttribute("href"))!.split(",").slice(1).join(","));
     assert(template.split("\n")[0].includes("descricao;periodicidade;numero_certificado"));
     await certificateRow.screenshot({ path: "outputs/calibration-import/periodicity-fields.png" });
@@ -132,6 +148,7 @@ async function main() {
     await warning.locator("summary").click();
     assert(await warning.getByRole("link", { name: `${tag} · ${tag}`, exact: true }).isVisible());
     await warning.screenshot({ path: "outputs/calibration-import/missing-validity.png" });
+    if (!await form.isVisible()) await page.getByRole("button", { name: "Importar calibrações", exact: true }).first().click();
     await form.screenshot({ path: "outputs/calibration-import/desktop-success.png" });
     assert.deepEqual(errors, []);
     console.log("PASS: CSV/Excel import, automatic validity, leap years, manual override and return to auto persisted after reload, desktop/mobile. Only QA fixtures changed.");

@@ -3,7 +3,9 @@ import { CalibrationSummary } from "./calibration-summary";
 import { daysToCalibration } from "@/lib/calibration-alerts";
 import { requireUser } from "@/lib/auth";
 import Link from "next/link";
-import { AlertTriangle, CalendarDays, FileSpreadsheet, Search } from "lucide-react";
+import { AlertTriangle, CalendarDays, FileSpreadsheet, Plus, Search } from "lucide-react";
+import { DetailsOpenButton } from "@/app/components/details-open-button";
+import { DetailsPopup } from "@/app/components/details-modal";
 
 import { createCalibrationLog, updateCalibrationLog } from "@/app/actions";
 import { CalibrationImportForm } from "./import-form";
@@ -157,6 +159,7 @@ export default async function CalibrationPage({ searchParams }: CalibrationPageP
         eyebrow="Metrologia"
         title="Calibracao de equipamentos"
         description="Controla certificados, resultados, aprovacao e proxima validade dos equipamentos calibraveis."
+        action={<div className="flex flex-wrap gap-2"><DetailsOpenButton targetId="importar-calibracoes" className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-zinc-800 px-4 text-sm font-semibold"><FileSpreadsheet size={18} />Importar calibrações</DetailsOpenButton><DetailsOpenButton targetId="nova-calibracao" className={buttonClass}><Plus size={18} />Nova calibração</DetailsOpenButton></div>}
       />
 
       {!!missingDueDates.length && <section role="status" aria-label="Próxima validade em falta" className="space-y-2 border-l-4 border-amber-500 bg-amber-50 p-4 text-amber-900">
@@ -290,11 +293,12 @@ export default async function CalibrationPage({ searchParams }: CalibrationPageP
         ) : null}
       </Panel>
 
-      <section className="grid gap-4 xl:grid-cols-[0.75fr_1.25fr]">
+      <section className="space-y-4">
+        <DetailsPopup id="nova-calibracao" title="Nova calibração">
         <Panel>
-          <h2 className="text-xl font-semibold text-zinc-50">Nova calibracao</h2>
-          <form action={createCalibrationLog} className="mt-4 space-y-3">
-            <select name="equipmentId" required className={inputClass}>
+          <h2 className="pr-12 text-xl font-semibold text-zinc-50">Nova calibração</h2>
+          <form action={createCalibrationLog} aria-label="Nova calibração" className="mt-4 space-y-3">
+            <select name="equipmentId" aria-label="Equipamento" required className={inputClass}>
               <option value="">Selecionar equipamento</option>
               {equipment.map((item) => (
                 <option key={item.id} value={item.id}>{item.name}</option>
@@ -315,20 +319,22 @@ export default async function CalibrationPage({ searchParams }: CalibrationPageP
             <textarea name="notes" className={textareaClass} placeholder="Notas e criterios" />
             <button className={buttonClass}>Guardar calibracao</button>
           </form>
-
-          <div className="mt-6 rounded-lg border border-zinc-800 bg-zinc-900/50 p-4">
-            <div className="flex items-center gap-3">
+        </Panel>
+        </DetailsPopup>
+        <DetailsPopup id="importar-calibracoes" title="Importar calibrações" maxWidth="max-w-2xl">
+          <Panel>
+            <div className="flex items-center gap-3 pr-12">
               <FileSpreadsheet size={20} className="text-lime-300" />
-              <h3 className="font-semibold text-zinc-100">Importar por Excel/CSV</h3>
+              <h2 className="text-xl font-semibold text-zinc-100">Importar por Excel/CSV</h2>
             </div>
             <a href={templateHref} download="modelo_calibracoes.csv" className="mt-3 inline-flex text-sm font-semibold text-lime-200">
               Descarregar modelo
             </a>
             <CalibrationImportForm />
-          </div>
-        </Panel>
+          </Panel>
+        </DetailsPopup>
 
-        <Panel>
+        <Panel className="min-w-0">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <h2 className="text-xl font-semibold text-zinc-50">Certificados</h2>
             <form className="grid gap-2 sm:grid-cols-[1fr_150px_auto]">
