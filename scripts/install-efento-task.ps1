@@ -3,10 +3,11 @@ $env:PSModulePath = Join-Path $env:WINDIR 'System32\WindowsPowerShell\v1.0\Modul
 $ErrorActionPreference='Stop'
 $root=Split-Path -Parent $ConfigPath
 $collector=Join-Path $root 'efento-collector.ps1'
-if (-not (Test-Path -LiteralPath $collector) -or -not (Test-Path -LiteralPath $ConfigPath)) { throw 'Missing collector or protected configuration' }
-$exe=Join-Path $env:WINDIR 'System32\WindowsPowerShell\v1.0\powershell.exe'
+$launcher=Join-Path $root 'efento-launcher.vbs'
+$exe=Join-Path $env:WINDIR 'System32\wscript.exe'
+if (-not (Test-Path -LiteralPath $collector) -or -not (Test-Path -LiteralPath $launcher) -or -not (Test-Path -LiteralPath $ConfigPath) -or -not (Test-Path -LiteralPath $exe)) { throw 'Missing collector, windowless launcher or protected configuration' }
 $identity=[Security.Principal.WindowsIdentity]::GetCurrent()
-$action=New-ScheduledTaskAction -Execute $exe -Argument "-NoProfile -NonInteractive -WindowStyle Hidden -File `"$collector`" -ConfigPath `"$ConfigPath`""
+$action=New-ScheduledTaskAction -Execute $exe -Argument "//B //Nologo `"$launcher`" `"$ConfigPath`""
 $triggers=@((New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(1) -RepetitionInterval (New-TimeSpan -Minutes 1)), (New-ScheduledTaskTrigger -AtLogOn -User $identity.Name))
 $principal=New-ScheduledTaskPrincipal -UserId $identity.Name -LogonType Interactive -RunLevel Limited
 $settings=New-ScheduledTaskSettingsSet -MultipleInstances IgnoreNew -StartWhenAvailable -ExecutionTimeLimit (New-TimeSpan -Minutes 2) -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries

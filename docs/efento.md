@@ -6,6 +6,7 @@ The collector uses the same authenticated read endpoints as the installed gatewa
 
 - Windows task: `Oasipor - Recolha Efento`.
 - Runs every minute and at login under the installing user's interactive Windows account, with limited privileges and hidden windows.
+- The task starts `wscript.exe` with a local windowless launcher, which starts PowerShell hidden and waits for its exit code. This avoids Windows Terminal opening a console before PowerShell can apply `-WindowStyle Hidden`.
 - Locking the screen is supported. Logging out, sleep, hibernation and shutdown stop collection. Power settings are not changed.
 - Files are installed under `%LOCALAPPDATA%\Oasipor\Efento`; collection does not depend on Codex or the repository remaining open.
 - Configuration and gateway session credentials are protected with Windows DPAPI for that account. The application stores only the ingestion key hash. Never commit or upload the protected configuration, session or outbox.

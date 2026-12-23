@@ -20,16 +20,17 @@ async function main() {
       if (!actor.active || actor.role !== "ADMIN") throw new Error("Expected authorizing administrator.");
       if (await db.environmentalGateway.findFirst({ where: { name: "Efento salas limpas" } })) throw new Error("Gateway exists but local configuration is missing; refusing credential rotation.");
       const key = randomBytes(32).toString("base64url");
-      const encrypted = execFileSync(ps, ["-NoProfile", "-NonInteractive", "-Command", "$ErrorActionPreference='Stop'; $s=ConvertTo-SecureString $env:EFENTO_CONFIG_JSON -AsPlainText -Force; ConvertFrom-SecureString $s"], { encoding: "utf8", env: { ...nativeEnv, EFENTO_CONFIG_JSON: JSON.stringify({ gateway: "http://192.168.105.142", password: process.env.EFENTO_PASSWORD, destination: "https://app-gestao-manutencao.vercel.app/api/ambiental/efento", key }) } });
+      const encrypted = execFileSync(ps, ["-NoProfile", "-NonInteractive", "-Command", "$ErrorActionPreference='Stop'; $s=ConvertTo-SecureString $env:EFENTO_CONFIG_JSON -AsPlainText -Force; ConvertFrom-SecureString $s"], { windowsHide: true, encoding: "utf8", env: { ...nativeEnv, EFENTO_CONFIG_JSON: JSON.stringify({ gateway: "http://192.168.105.142", password: process.env.EFENTO_PASSWORD, destination: "https://app-gestao-manutencao.vercel.app/api/ambiental/efento", key }) } });
       if (encrypted.trim().length < 80) throw new Error("Credential protection failed.");
       writeFileSync(configPath, encrypted.trim());
-      const sid = execFileSync(ps, ["-NoProfile", "-NonInteractive", "-Command", "[Security.Principal.WindowsIdentity]::GetCurrent().User.Value"], { encoding: "utf8", env: nativeEnv }).trim();
-      execFileSync("icacls.exe", [root, "/inheritance:r", "/grant:r", `*${sid}:(OI)(CI)F`, "*S-1-5-18:(OI)(CI)F"], { stdio: "pipe" });
+      const sid = execFileSync(ps, ["-NoProfile", "-NonInteractive", "-Command", "[Security.Principal.WindowsIdentity]::GetCurrent().User.Value"], { windowsHide: true, encoding: "utf8", env: nativeEnv }).trim();
+      execFileSync("icacls.exe", [root, "/inheritance:r", "/grant:r", `*${sid}:(OI)(CI)F`, "*S-1-5-18:(OI)(CI)F"], { windowsHide: true, stdio: "pipe" });
       const gateway = await db.environmentalGateway.create({ data: { name: "Efento salas limpas", keyHash: efentoKeyHash(key) } });
       console.log(`Gateway registered: ${gateway.id}. Credentials protected with Windows DPAPI for this user.`);
     }
     copyFileSync("scripts/efento-collector.ps1", join(root, "efento-collector.ps1"));
-    execFileSync(ps, ["-NoProfile", "-NonInteractive", "-File", "scripts/install-efento-task.ps1", "-ConfigPath", configPath], { stdio: "inherit", env: nativeEnv });
+    copyFileSync("scripts/efento-launcher.vbs", join(root, "efento-launcher.vbs"));
+    execFileSync(ps, ["-NoProfile", "-NonInteractive", "-File", "scripts/install-efento-task.ps1", "-ConfigPath", configPath], { windowsHide: true, stdio: "inherit", env: nativeEnv });
     console.log(`Protected configuration: ${configPath}`);
   } finally { await db.$disconnect(); }
 }
