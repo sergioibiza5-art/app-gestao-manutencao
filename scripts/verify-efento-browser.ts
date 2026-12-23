@@ -24,15 +24,24 @@ async function main() {
     const page = await context.newPage(), errors: string[] = []; page.on("pageerror", (error: Error) => errors.push(error.message));
     await page.goto(base + "/ambiental?days=1#efento-live", { waitUntil: "networkidle" });
     const panel = page.getByRole("region", { name: "Sensores Efento", exact: true });
-    const row = panel.locator("tr").filter({ hasText: serial });
-    assert((await row.innerText()).includes("0 Pa")); assert((await row.innerText()).includes("Por associar"));
-    await row.getByRole("combobox").selectOption("AC1-SP1");
-    await row.getByRole("button", { name: `Guardar associação de ${tag}`, exact: true }).click();
+    const gatewayPanel = panel.getByTestId(`efento-gateway-${gateway.id}`);
+    const row = gatewayPanel.getByTestId(`efento-reading-${sensor.id}`);
+    assert((await row.innerText()).includes("0 Pa")); assert((await row.innerText()).includes("A receber"));
+    assert.equal(await gatewayPanel.getByRole("combobox").count(), 0);
+    await gatewayPanel.getByRole("button", { name: "Associações", exact: true }).click();
+    const popup = page.locator(`#efento-associations-${gateway.id}`);
+    const association = popup.getByTestId(`efento-association-${sensor.id}`);
+    await association.getByRole("combobox").selectOption("AC1-SP1");
+    await association.getByRole("button", { name: `Guardar associação de ${tag}`, exact: true }).click();
     for (let i = 0; i < 30; i++) { const current = await db.environmentalGatewaySensor.findUniqueOrThrow({ where: { id: sensor.id } }); if (current.zone === "AC1-SP1") break; await page.waitForTimeout(500); }
     assert.equal((await db.environmentalGatewaySensor.findUniqueOrThrow({ where: { id: sensor.id } })).zone, "AC1-SP1");
     assert.equal((await db.environmentalReading.findFirstOrThrow({ where: { sensor: `EFENTO:${serial}` } })).zone, "AC1-SP1");
+    if (await popup.getAttribute("open") !== null) await popup.getByRole("button", { name: "Fechar", exact: true }).click();
     mkdirSync("outputs/efento", { recursive: true }); await panel.screenshot({ path: "outputs/efento/desktop.png" });
     await page.setViewportSize({ width: 390, height: 844 });
+    await gatewayPanel.getByRole("button", { name: "Associações", exact: true }).click();
+    assert(await association.getByRole("combobox").isVisible());
+    await popup.getByRole("button", { name: "Fechar", exact: true }).click();
     await page.screenshot({ path: "outputs/efento/mobile.png" });
     if (!await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)) console.log(await page.evaluate(() => Array.from(document.querySelectorAll("main > *, main input, main select, main section")).filter(el => el.getBoundingClientRect().right > window.innerWidth + 2).slice(0, 15).map(el => ({ tag: el.tagName, class: el.className, width: el.getBoundingClientRect().width }))));
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
