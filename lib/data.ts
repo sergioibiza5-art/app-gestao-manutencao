@@ -1869,14 +1869,15 @@ export async function getEnvironmentalData(filters?: { days?: string; type?: str
       const selectedImportId = filters?.importId || "ALL";
       const where = {
         timestamp: { gte: range.start, lte: range.end },
+        NOT: { zone: "EFENTO_POR_ASSOCIAR" },
         ...(selectedType !== "ALL" ? { type: selectedType } : {}),
         ...(selectedZone !== "ALL" ? { zone: selectedZone } : {}),
         ...(selectedImportId !== "ALL" ? { importId: selectedImportId } : {}),
       };
-      const [readings, imports, settingsRow] = await Promise.all([
+      const [latestReadings, imports, settingsRow, matchingReadingsCount] = await Promise.all([
         prisma.environmentalReading.findMany({
           where,
-          orderBy: { timestamp: "asc" },
+          orderBy: { timestamp: "desc" },
           take: 80_000,
         }),
         prisma.environmentalImport.findMany({
@@ -1884,7 +1885,9 @@ export async function getEnvironmentalData(filters?: { days?: string; type?: str
           take: 100,
         }),
         prisma.environmentalSettings.findUnique({ where: { id: "default" } }),
+        prisma.environmentalReading.count({ where }),
       ]);
+      const readings = latestReadings.reverse();
       const settings = settingsRow ?? defaultEnvironmentalSchedule;
 
       type Reading = (typeof readings)[number];
@@ -1994,6 +1997,7 @@ export async function getEnvironmentalData(filters?: { days?: string; type?: str
 
       return {
         readingsCount: readings.length,
+        readingsTruncated: matchingReadingsCount > readings.length,
         range,
         selectedType,
         selectedZone,
@@ -2017,6 +2021,7 @@ export async function getEnvironmentalData(filters?: { days?: string; type?: str
     },
     {
       readingsCount: 0,
+      readingsTruncated: false,
       range: environmentalRange(filters?.days),
       selectedType: filters?.type || "ALL",
       selectedZone: filters?.zone || "ALL",

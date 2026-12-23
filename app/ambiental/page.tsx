@@ -9,6 +9,7 @@ import { buttonClass, EmptyState, inputClass, PageHeader, Panel } from "@/app/co
 import { EnvironmentalFolderImporter } from "@/app/ambiental/environmental-folder-importer";
 import { getEnvironmentalData } from "@/lib/data";
 import { formatDate } from "@/lib/format";
+import { EfentoPanel } from "./efento-panel";
 
 export const dynamic = "force-dynamic";
 
@@ -255,6 +256,9 @@ export default async function EnvironmentalPage({ searchParams }: EnvironmentalP
         description="Lê relatórios diários Excel a partir de ficheiros ou de uma pasta e organiza temperatura, humidade, pressão diferencial, alertas, ações e eventos por zona."
       />
 
+      <EfentoPanel />
+      {data.readingsTruncated && <p role="alert" className="border-l-4 border-amber-500 bg-amber-50 p-4 text-sm text-amber-900">Consulta parcial: este período excede 80 000 leituras. Os resultados apresentados correspondem às leituras mais recentes do período.</p>}
+
       {importMessage ? (
         <section className={`rounded-lg border p-4 ${params.importError === "db_limit" || params.folderError ? "border-rose-300/40 bg-rose-300/10 text-rose-100" : "border-teal-300/40 bg-teal-300/10 text-teal-100"}`}>
           <div className="flex items-start gap-3">
@@ -291,8 +295,8 @@ export default async function EnvironmentalPage({ searchParams }: EnvironmentalP
       </section>
 
       <section className="space-y-4">
-        <aside className="grid gap-4 xl:grid-cols-4">
-          <Panel className="xl:col-span-4">
+        <aside className="grid min-w-0 grid-cols-1 gap-4 xl:grid-cols-4">
+          <Panel className="min-w-0 xl:col-span-4">
             <div className="flex items-center gap-3">
               <Search size={20} className="text-teal-300" />
               <h2 className="text-xl font-semibold text-zinc-50">Filtros</h2>
@@ -339,7 +343,7 @@ export default async function EnvironmentalPage({ searchParams }: EnvironmentalP
             </form>
           </Panel>
 
-          <Panel className="xl:col-span-4">
+          <Panel className="min-w-0 xl:col-span-4">
             <div className="flex min-w-0 flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
               <div className="flex min-w-0 flex-1 items-start gap-3">
                 <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg border border-teal-300/30 bg-teal-300/10 text-teal-200">

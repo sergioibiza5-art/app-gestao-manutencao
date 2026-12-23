@@ -1336,6 +1336,30 @@ model EnvironmentalSettings {
   updatedAt            DateTime @updatedAt
 }
 
+model EnvironmentalGateway {
+  id         String @id @default(cuid())
+  name       String
+  keyHash    String @unique
+  active     Boolean @default(true)
+  lastSeenAt DateTime?
+  createdAt  DateTime @default(now())
+  sensors    EnvironmentalGatewaySensor[]
+}
+
+model EnvironmentalGatewaySensor {
+  id                String @id @default(cuid())
+  gatewayId         String
+  gateway           EnvironmentalGateway @relation(fields: [gatewayId], references: [id], onDelete: Cascade)
+  serial            String
+  name              String
+  zone              String?
+  mappingHistory    String @default("")
+  periodSeconds     Int
+  lastMeasurementAt DateTime
+  values            Json
+  @@unique([gatewayId, serial])
+}
+
 model TicketEquipmentAccess {
   id String @id @default(cuid())
 
