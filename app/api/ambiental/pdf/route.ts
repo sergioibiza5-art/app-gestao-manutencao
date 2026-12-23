@@ -1,7 +1,7 @@
 import PDFDocument from "pdfkit/js/pdfkit.standalone.js";
 
 import { getEnvironmentalData } from "@/lib/data";
-import { requireCanSgq } from "@/lib/auth";
+import { requireEnvironmentalAccess } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -238,7 +238,7 @@ function stateText(state: string) {
 }
 
 export async function GET(request: Request) {
-  await requireCanSgq();
+  await requireEnvironmentalAccess();
 
   const url = new URL(request.url);
   const days = url.searchParams.get("days") || "7";

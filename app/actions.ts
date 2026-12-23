@@ -14,7 +14,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
 import type { ChecklistResponseStatus, Dl50Answer, Dl50AssessmentStatus, DocumentType, EquipmentStatus, ExpenseStatus, InterventionKind, MaintenanceScheduleStatus, MaintenanceType, Prisma, SGQStatus, TaskFrequency, TaskStatus, UserRole, VehicleFuel, VehicleServiceType } from "@prisma/client";
-import { createSession, destroySession, hashPassword, requireCanAdmin, requireCanManage, requireCanSgq, requireInventoryWrite, requireCanWrite, requireUser, verifyPassword } from "@/lib/auth";
+import { createSession, destroySession, hashPassword, requireCanAdmin, requireCanManage, requireCanSgq, requireInventoryWrite, requireCanWrite, requireUser, verifyPassword, requireEnvironmentalManagement } from "@/lib/auth";
 import { absoluteUrl, isDeliverableEmail } from "@/lib/email-alerts";
 import { sendGmail } from "@/lib/gmail";
 import { importGoogleDriveEnvironmentalReports } from "@/lib/environmental-google-drive";
@@ -4684,6 +4684,7 @@ export async function createUser(formData: FormData) {
         mustChangePassword: true,
         cleaningVerifier: !isCommunicationOnlyRole(role) && formData.get("cleaningVerifier") === "true",
         productionCoordinator: formData.get("productionCoordinator") === "true",
+        environmentalAccess: formData.get("environmentalAccess") === "true",
         qualityExecutor: role === "SGQ" && formData.get("qualityExecutor") === "true",
         pin: null,
         hourlyRate: decimal(formData, "hourlyRate"),
@@ -4762,6 +4763,7 @@ export async function updateUser(formData: FormData) {
         email,
         cleaningVerifier: !isCommunicationOnlyRole(role) && formData.get("cleaningVerifier") === "true",
         productionCoordinator: formData.get("productionCoordinator") === "true",
+        environmentalAccess: formData.get("environmentalAccess") === "true",
         qualityExecutor: role === "SGQ" && formData.get("qualityExecutor") === "true",
 
         ...(role === "TICKET" ? { pin: null } : {}),
@@ -4866,7 +4868,7 @@ export async function deleteVacation(formData: FormData) {
 }
 
 export async function importEnvironmentalReport(formData: FormData) {
-  await requireCanSgq();
+  await requireEnvironmentalManagement();
   const files = [
     ...formData.getAll("files"),
     ...formData.getAll("file"),
@@ -4941,7 +4943,7 @@ function validParsedEnvironmentalReading(reading: ParsedEnvironmentalReadingPayl
 }
 
 export async function importEnvironmentalParsedReports(reports: ParsedEnvironmentalReportPayload[]) {
-  await requireCanSgq();
+  await requireEnvironmentalManagement();
 
   let imported = 0;
   let duplicates = 0;
@@ -5008,7 +5010,7 @@ export async function importEnvironmentalParsedReports(reports: ParsedEnvironmen
 }
 
 export async function syncEnvironmentalFolder() {
-  await requireCanSgq();
+  await requireEnvironmentalManagement();
   const prisma = getPrisma();
   const settings = await prisma.environmentalSettings.findUnique({ where: { id: "default" } });
   const sharePointFolder = settings?.sharePointFolderUrl || process.env.SHAREPOINT_FOLDER_URL || process.env.ONEDRIVE_FOLDER_URL;
@@ -5039,7 +5041,7 @@ export async function syncEnvironmentalFolder() {
 }
 
 export async function deleteEnvironmentalImport(formData: FormData) {
-  await requireCanSgq();
+  await requireEnvironmentalManagement();
 
   const prisma = getPrisma();
   const id = text(formData, "id");
@@ -5058,7 +5060,7 @@ export async function deleteEnvironmentalImport(formData: FormData) {
 }
 
 export async function updateEnvironmentalSettings(formData: FormData) {
-  await requireCanSgq();
+  await requireEnvironmentalManagement();
   const prisma = getPrisma();
   const existing = await prisma.environmentalSettings.findUnique({ where: { id: "default" } });
   const alertStartTime = text(formData, "alertStartTime") || existing?.alertStartTime || "06:00";

@@ -10,6 +10,9 @@ import { EnvironmentalFolderImporter } from "@/app/ambiental/environmental-folde
 import { getEnvironmentalData } from "@/lib/data";
 import { formatDate } from "@/lib/format";
 import { EfentoPanel } from "./efento-panel";
+import { requireEnvironmentalAccess } from "@/lib/auth";
+import { canManageEnvironmental } from "@/lib/environmental-access";
+import { EnvironmentalHistoryButton } from "./history-button";
 
 export const dynamic = "force-dynamic";
 
@@ -177,7 +180,7 @@ function ReadingTable({
           <tbody className="divide-y divide-zinc-800">
             {rows.map((row) => (
               <tr key={`${type}-${row.zone}`} className="text-zinc-200">
-                <td className="px-3 py-3 font-semibold text-zinc-50">{row.zone}</td>
+                <td className="px-3 py-3 font-semibold text-zinc-50"><EnvironmentalHistoryButton zone={row.zone} type={type} label={row.zone} /></td>
                 <td className="px-3 py-3">{formatNumber(row.average)} {unit(type)}</td>
                 <td className="px-3 py-3">{formatNumber(row.min)} {unit(type)}</td>
                 <td className="px-3 py-3">{formatNumber(row.max)} {unit(type)}</td>
@@ -199,6 +202,8 @@ function ReadingTable({
 }
 
 export default async function EnvironmentalPage({ searchParams }: EnvironmentalPageProps) {
+  const user = await requireEnvironmentalAccess();
+  const canManage = canManageEnvironmental(user);
   const params = (await searchParams) ?? {};
   const days = params.days || "7";
   const type = params.type || "ALL";
@@ -343,7 +348,7 @@ export default async function EnvironmentalPage({ searchParams }: EnvironmentalP
             </form>
           </Panel>
 
-          <Panel className="min-w-0 xl:col-span-4">
+          {canManage && <><Panel className="min-w-0 xl:col-span-4">
             <div className="flex min-w-0 flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
               <div className="flex min-w-0 flex-1 items-start gap-3">
                 <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg border border-teal-300/30 bg-teal-300/10 text-teal-200">
@@ -519,6 +524,7 @@ export default async function EnvironmentalPage({ searchParams }: EnvironmentalP
           </Panel>
           </DetailsModal>
           </div>
+          </>}
         </aside>
 
         <section className="space-y-4">
@@ -589,7 +595,7 @@ export default async function EnvironmentalPage({ searchParams }: EnvironmentalP
                 <tbody className="divide-y divide-zinc-800">
                   {pressureRows.map((row) => (
                     <tr key={row.zone} className="text-zinc-200">
-                      <td className="px-3 py-3 font-semibold text-zinc-50">{row.zone}</td>
+                      <td className="px-3 py-3 font-semibold text-zinc-50"><EnvironmentalHistoryButton zone={row.zone} type="PRESSURE" label={row.zone} /></td>
                       <td className="px-3 py-3">{formatNumber(row.average)} Pa</td>
                       <td className="px-3 py-3">{formatNumber(row.min)} Pa</td>
                       <td className="px-3 py-3">{formatNumber(row.max)} Pa</td>

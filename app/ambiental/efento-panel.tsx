@@ -2,7 +2,8 @@ import { Gauge, Save, SlidersHorizontal, Thermometer, Wifi } from "lucide-react"
 import { type EnvironmentalGatewaySensor } from "@prisma/client";
 import { getPrisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/auth";
-import { isQualityRole } from "@/lib/quality-roles";
+import { canManageEnvironmental } from "@/lib/environmental-access";
+import { EnvironmentalHistoryButton } from "./history-button";
 import { pressureZones, temperatureZones } from "@/lib/environmental";
 import { type EfentoValue } from "@/lib/efento";
 import { inputClass, Panel } from "@/app/components/ui";
@@ -37,7 +38,7 @@ function LiveReadings({ sensors, pressure, now }: { sensors: Sensor[]; pressure?
     <table className="w-full table-fixed text-left text-sm"><colgroup><col className={pressure ? "w-[42%] sm:w-[30%]" : "w-[34%] sm:w-[23%]"} /><col />{!pressure && <col />}<col className="hidden sm:table-column sm:w-[24%]" /><col className="hidden sm:table-column sm:w-[23%]" /></colgroup>
       <thead><tr className="border-b border-zinc-800 text-xs text-zinc-500"><th className="py-2 pr-2 font-medium">{pressure ? "Par de salas" : "Sala"}</th><th className="px-1 py-2 font-medium">{pressure ? "Pressão" : "Temp."}</th>{!pressure && <th className="px-1 py-2 font-medium">Humidade</th>}<th className="hidden px-1 py-2 font-medium sm:table-cell">Medição</th><th className="hidden py-2 pl-1 font-medium sm:table-cell">Estado</th></tr></thead>
       <tbody>{sensors.map(sensor => <tr key={sensor.id} data-testid={`efento-reading-${sensor.id}`} className="border-b border-zinc-800">
-        <td className="py-3 pr-2"><span title={`${sensor.name} · ${sensor.serial}`} className="block break-words font-medium">{sensor.zone || sensor.name}</span><div className="mt-1 space-y-1 sm:hidden"><div className="text-xs text-zinc-500">{shortTime(sensor.lastMeasurementAt)}</div><SensorStatus sensor={sensor} now={now} /></div></td>
+        <td className="py-3 pr-2"><EnvironmentalHistoryButton sensorId={sensor.id} label={sensor.zone || sensor.name} /><div className="mt-1 space-y-1 sm:hidden"><div className="text-xs text-zinc-500">{shortTime(sensor.lastMeasurementAt)}</div><SensorStatus sensor={sensor} now={now} /></div></td>
         <td className="px-1 py-3"><Measurement sensor={sensor} type={pressure ? "PRESSURE" : "TEMPERATURE"} /></td>{!pressure && <td className="px-1 py-3"><Measurement sensor={sensor} type="HUMIDITY" /></td>}
         <td title={dateTime(sensor.lastMeasurementAt)} className="hidden px-1 py-3 text-xs tabular-nums text-zinc-500 sm:table-cell">{shortTime(sensor.lastMeasurementAt)}</td><td className="hidden py-3 pl-1 sm:table-cell"><SensorStatus sensor={sensor} now={now} /></td>
       </tr>)}</tbody>
@@ -58,7 +59,7 @@ function Associations({ id, sensors }: { id: string; sensors: Sensor[] }) {
 export async function EfentoPanel() {
   const user = await requireUser(), gateways = await getPrisma().environmentalGateway.findMany({ select: { id: true, name: true, active: true, lastSeenAt: true, sensors: { orderBy: { name: "asc" }, select: { id: true, name: true, serial: true, zone: true, periodSeconds: true, lastMeasurementAt: true, values: true } } } });
   if (!gateways.length) return null;
-  const editable = !user.productionCoordinator && (["ADMIN", "MANAGER"].includes(user.role) || isQualityRole(user.role)), now = new Date().getTime();
+  const editable = canManageEnvironmental(user), now = new Date().getTime();
   return <section id="efento-live" aria-label="Sensores Efento" className="scroll-mt-24 space-y-4 border-y border-zinc-800 py-5"><EfentoRefresh />
     <h2 className="flex items-center gap-2 text-xl font-semibold"><Wifi size={21} />Sensores em direto</h2>
     {gateways.map(gateway => {

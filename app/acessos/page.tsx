@@ -55,6 +55,10 @@ function QualityExecutorCheckbox({ checked = false }: { checked?: boolean }) {
   </label>;
 }
 
+function EnvironmentalAccessCheckbox({ checked = false }: { checked?: boolean }) {
+  return <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border border-zinc-800 px-3 py-2 text-sm md:col-span-2"><input type="checkbox" name="environmentalAccess" value="true" defaultChecked={checked} className="size-4 shrink-0 accent-teal-300" /><span className="font-semibold">Acesso ao módulo Ambiental</span></label>;
+}
+
 export default async function AccessPage({ searchParams }: AccessPageProps) {
   const admin = await requireCanAdmin();
   const params = (await searchParams) ?? {};
@@ -102,6 +106,7 @@ export default async function AccessPage({ searchParams }: AccessPageProps) {
             <CleaningVerifierCheckbox />
             <ProductionCoordinatorCheckbox />
             <QualityExecutorCheckbox />
+            <EnvironmentalAccessCheckbox />
             <div className="rounded-lg border border-zinc-800 bg-zinc-950/55 p-3">
               <p className="text-sm font-semibold text-zinc-100">Horário de alertas</p>
               <div className="mt-3 grid gap-3 sm:grid-cols-2">
@@ -186,6 +191,7 @@ export default async function AccessPage({ searchParams }: AccessPageProps) {
                     <CleaningVerifierCheckbox checked={user.cleaningVerifier} />
                     <ProductionCoordinatorCheckbox checked={user.productionCoordinator} />
                     <QualityExecutorCheckbox checked={user.qualityExecutor} />
+                    <EnvironmentalAccessCheckbox checked={user.environmentalAccess} />
                     <div className="rounded-lg border border-zinc-800 bg-zinc-900/50 p-3 md:col-span-2">
                       <p className="text-sm font-semibold text-zinc-100">Horário de alertas</p>
                       <div className="mt-3 grid gap-3 sm:grid-cols-2">

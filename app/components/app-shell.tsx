@@ -17,6 +17,7 @@ import { isCommunicationOnlyRole } from "@/lib/communication-tickets";
 import { canAccessDepartments } from "@/lib/department-data";
 import { departmentPath } from "@/lib/departments";
 import { personalBankPath } from "@/lib/time-bank";
+import { canAccessEnvironmental } from "@/lib/environmental-access";
 
 type AppShellProps = {
   activeHref?: string;
@@ -26,7 +27,10 @@ type AppShellProps = {
 export async function AppShell({ activeHref = "/", children }: AppShellProps) {
   const user = await requireUser();
   const departmentsAccess = await canAccessDepartments(user);
-  const departmentArea = activeHref === personalBankPath || activeHref === departmentPath && departmentsAccess;
+  const environmentalAccess = canAccessEnvironmental(user);
+  const environmentalArea = activeHref === "/ambiental" && environmentalAccess;
+  if (activeHref === "/ambiental" && !environmentalAccess) redirect("/funcionario");
+  const departmentArea = environmentalArea || activeHref === personalBankPath || activeHref === departmentPath && departmentsAccess;
   const communication = activeHref === "/imagem-comunicacao";
   if (isCommunicationOnlyRole(user.role) && !communication && !departmentArea) redirect("/imagem-comunicacao");
   if (user.productionCoordinator && !departmentArea && !coordinatorModules.some(href => activeHref === href || activeHref.startsWith(`${href}/`))) redirect("/funcionario");
@@ -56,7 +60,8 @@ export async function AppShell({ activeHref = "/", children }: AppShellProps) {
     ? navigation.filter(item => item.href !== "/hsa" || user.role === "ADMIN")
     : navigation.filter((item) => item.href !== "/ferias" && item.href !== "/hsa");
   const visibleNavigation = [
-    ...profileNavigation.filter(item => item.href !== departmentPath && item.href !== personalBankPath),
+    ...profileNavigation.filter(item => item.href !== departmentPath && item.href !== personalBankPath && (item.href !== "/ambiental" || environmentalAccess)),
+    ...(environmentalAccess && !profileNavigation.some(item => item.href === "/ambiental") ? navigation.filter(item => item.href === "/ambiental") : []),
     ...(departmentsAccess ? navigation.filter(item => item.href === departmentPath) : []),
     ...navigation.filter(item => item.href === personalBankPath),
   ];

@@ -153,6 +153,7 @@ model User {
   mustChangePassword Boolean @default(false)
   cleaningVerifier   Boolean @default(false)
   productionCoordinator Boolean @default(false)
+  environmentalAccess Boolean @default(false)
   qualityExecutor Boolean @default(false)
   password        String?
   pin             String?

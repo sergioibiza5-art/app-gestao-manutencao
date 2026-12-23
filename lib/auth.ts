@@ -10,6 +10,7 @@ import { communicationRolePathAllowed, communicationPath, isCommunicationOnlyRol
 import { canAccessDepartments } from "@/lib/department-data";
 import { isDepartmentPath } from "@/lib/departments";
 import { personalBankPath } from "@/lib/time-bank";
+import { canAccessEnvironmental, canManageEnvironmental, isEnvironmentalPath } from "@/lib/environmental-access";
 
 const cookieName = "casa_sgq_session";
 const sessionTtlMs = 1000 * 60 * 60 * 12;
@@ -83,8 +84,11 @@ export async function getCurrentUser() {
     return null;
   }
 
-  const restricted = isCommunicationOnlyRole(session.user.role) || session.user.productionCoordinator;
-  const currentPath = restricted ? (await headers()).get("x-app-pathname") : null;
+  const currentPath = (await headers()).get("x-app-pathname");
+  if (currentPath && isEnvironmentalPath(currentPath)) {
+    if (!canAccessEnvironmental(session.user)) redirect("/funcionario");
+    return session.user;
+  }
   const departmentAccess = !!currentPath && isDepartmentPath(currentPath) && await canAccessDepartments(session.user);
   const personalBankAccess = currentPath === personalBankPath;
   if (isCommunicationOnlyRole(session.user.role) && !departmentAccess && !personalBankAccess) {
@@ -102,6 +106,18 @@ export async function requireUser() {
   const user = await getCurrentUser();
   if (!user) redirect("/login");
   if (user.mustChangePassword) redirect("/alterar-password");
+  return user;
+}
+
+export async function requireEnvironmentalAccess() {
+  const user = await requireUser();
+  if (!canAccessEnvironmental(user)) redirect("/funcionario");
+  return user;
+}
+
+export async function requireEnvironmentalManagement() {
+  const user = await requireEnvironmentalAccess();
+  if (!canManageEnvironmental(user)) redirect("/ambiental");
   return user;
 }
 

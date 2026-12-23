@@ -1,11 +1,11 @@
 "use server";
 import { revalidatePath } from "next/cache";
-import { requireCanSgq } from "@/lib/auth";
+import { requireEnvironmentalManagement } from "@/lib/auth";
 import { getPrisma } from "@/lib/prisma";
 import { efentoUnmappedZone, validEfentoZone, type EfentoValue } from "@/lib/efento";
 
 export async function associateEfentoSensor(form: FormData) {
-  const user = await requireCanSgq(), id = String(form.get("sensorId") || ""), zone = String(form.get("zone") || "");
+  const user = await requireEnvironmentalManagement(), id = String(form.get("sensorId") || ""), zone = String(form.get("zone") || "");
   if (!id || id.length > 100) return;
   const db = getPrisma(), identity = await db.environmentalGatewaySensor.findUnique({ where: { id }, select: { gatewayId: true } });
   if (!identity) return;
